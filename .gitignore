@@ -1,0 +1,37 @@
+# dependencies & build
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.log
+npm-debug.log*
+
+# secrets & local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+*.credentials.json
+
+# editor / OS
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# python / local tools
+__pycache__/
+*.pyc
+.venv/
+venv/
+.rembg/
+*.onnx
+
+# temp working files
+**/*_tmp_*
+**/_tmp*
+*.tmp
