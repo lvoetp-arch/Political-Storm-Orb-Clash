@@ -1,0 +1,26 @@
+{
+  "asset_id": "C001-reference-name-correction-v001",
+  "status": "reference-name-correction-for-review",
+  "tool": "image_gen",
+  "model": null,
+  "generated_images_this_round": 1,
+  "source": "art/references/style/立院攻防戰：揭弊戰神徐巧芯-台詞底片修正版.png",
+  "path": "art/references/style/許小心-標準參考圖-修正版.png",
+  "correct_display_name": "許小心",
+  "locations": [
+    "upper-right gold nameplate",
+    "name on white jacket"
+  ],
+  "preserve": [
+    "照片牌發動！輿論風暴開場！",
+    "empty film strip without people or red circle"
+  ],
+  "runtime_review": "The live game already uses 許小心 in both identity and jacket text; no gameplay code changes.",
+  "sha256": "214f9b9d50bcccad5cc72e8ef2990277238caed4254d1ffd874a07baedb2573a",
+  "source_sha256": "d9efce6a3f4a2588437f1ad0d59804eb8c4a5d915c0c90e56666b7ed44f791ec",
+  "dimensions": [
+    942,
+    1670
+  ],
+  "visual_check": "Both upper-right nameplate and jacket read 許小心; revised speech and empty film retained."
+}
