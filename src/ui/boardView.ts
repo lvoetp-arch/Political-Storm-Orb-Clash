@@ -72,6 +72,7 @@ type Runtime = {
   turn: number;
   paused: boolean;
   pausedAt: number;
+  look: 'baseline' | 'balanced' | 'crisp';
   plaque: HTMLImageElement;
   background: HTMLImageElement;
   reference: HTMLImageElement;
@@ -120,6 +121,7 @@ export function mountBoardView(host: HTMLElement): void {
     turn: 0,
     paused: false,
     pausedAt: 0,
+    look: new URLSearchParams(window.location.search).get('look') === 'baseline' ? 'baseline' : new URLSearchParams(window.location.search).get('look') === 'crisp' ? 'crisp' : 'balanced',
     plaque: load("/draft/ui/laurel-plaque-candidate-v3.png"),
     background: load("/draft/scenes/press-storm-candidate-v3.png"),
     reference: load("/draft/scenes/hall.png"),
@@ -434,7 +436,7 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
 
 const stageCache = new Map<string, HTMLCanvasElement>();
 function paintStage(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
-  const key = [runtime.renderScale, runtime.expression, ready(runtime.background), ready(runtime.boss), ready(runtime.attack)].join(":");
+  const key = [runtime.look, runtime.renderScale, runtime.expression, ready(runtime.background), ready(runtime.boss), ready(runtime.attack)].join(":");
   let surface = stageCache.get(key);
   if (!surface) {
     surface = document.createElement("canvas"); surface.width = Math.round(GAME_W * runtime.renderScale); surface.height = Math.round(GAME_H * runtime.renderScale);

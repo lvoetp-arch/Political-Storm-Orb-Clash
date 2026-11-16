@@ -114,6 +114,16 @@ try {
   await dense.screenshot({path:'test-results/battle-high-density.png'});
   await dense.close();
   console.log('PASS high-density backing resolution and resize');
+  const comparison = await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
+  comparison.on('pageerror', e => errors.push(String(e)));
+  for (const [letter,look] of [['A','baseline'],['B','balanced'],['C','crisp']]) {
+    await comparison.goto(`http://127.0.0.1:5174/?look=${look}`);
+    await comparison.waitForFunction(() => document.querySelector('canvas')?.__boardSnapshot().artReady);
+    await comparison.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await comparison.screenshot({path:`test-results/look-${letter}.png`});
+  }
+  await comparison.close();
+  console.log('PASS A/B/C comparison screenshots');
   assert.deepEqual(errors,[]);
   console.log('PASS pause/resume, mobile/desktop screenshots, no browser or HTTP errors');
 } finally { await browser?.close(); server.kill(); }

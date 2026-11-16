@@ -1,5 +1,7 @@
+import { sharpenPortrait } from "./portraitSharpen";
 /** Presentation regions follow the user's 1–8 component diagram. Coordinates are logical 390×844. */
 export type BattleArt = {
+  look: 'baseline' | 'balanced' | 'crisp';
   plaque: HTMLImageElement;
   background: HTMLImageElement;
   reference: HTMLImageElement;
@@ -87,9 +89,9 @@ function microphone(ctx: Ctx,x: number,y: number,rotation: number,label: string,
   ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.scale(scale,scale);
   ctx.fillStyle=gradient(ctx,-25,95,[[0,'#7c718b'],[.25,'#151321'],[.65,'#30263d'],[1,'#05050c']]);
   ctx.fillRect(-6,0,12,75);
-  ctx.beginPath();ctx.roundRect(-13,-33,26,39,12);ctx.fillStyle=gradient(ctx,-33,39,[[0,'#65546e'],[.25,'#211b29'],[1,'#06050b']]);ctx.fill();
+  ctx.beginPath();ctx.roundRect(-13,-33,26,39,12);ctx.fillStyle=gradient(ctx,-33,39,[[0,'#b9a3c8'],[.25,'#34283e'],[1,'#080710']]);ctx.fill();
   ctx.save();ctx.beginPath();ctx.roundRect(-13,-33,26,39,12);ctx.clip();
-  ctx.strokeStyle='rgba(223,202,237,.12)';ctx.lineWidth=.6;
+  ctx.strokeStyle='rgba(223,202,237,.25)';ctx.lineWidth=.6;
   for(let k=-30;k<4;k+=3){ctx.beginPath();ctx.moveTo(-13,k);ctx.lineTo(13,k);ctx.stroke();}
   for(let k=-10;k<13;k+=3){ctx.beginPath();ctx.moveTo(k,-33);ctx.lineTo(k,6);ctx.stroke();}ctx.restore();
   cut(ctx,-21,1,42,26,3);ctx.fillStyle=gradient(ctx,1,26,[[0,'#fff5e3'],[.16,color],[.85,color],[1,'#180a29']]);ctx.fill();ctx.strokeStyle='#e9d3ee';ctx.lineWidth=.7;ctx.stroke();
@@ -102,64 +104,46 @@ export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
   ctx.fillStyle='#13061c';ctx.fillRect(0,0,390,844);
   if(ready(art.background)) {
     ctx.save();
-    // Depth of field and lower local contrast apply only to the far layer, never the face or HUD.
-    ctx.filter='blur(2px) saturate(70%) brightness(62%) contrast(85%)';
-    ctx.drawImage(art.background,0,0,art.background.naturalWidth,art.background.naturalHeight,-3,-3,396,331);
+    if(art.look === 'balanced')ctx.filter='brightness(90%)';
+    ctx.drawImage(art.background,0,0,art.background.naturalWidth,art.background.naturalHeight,0,0,390,325);
     ctx.restore();
   }
   ctx.save();
-  const separation=ctx.createRadialGradient(215,138,30,215,138,207);
-  separation.addColorStop(0,'rgba(9,10,35,.42)');
-  separation.addColorStop(.65,'rgba(13,10,38,.24)');
-  separation.addColorStop(1,'rgba(16,5,33,0)');
-  ctx.fillStyle=separation;ctx.fillRect(0,0,390,325);
-  ctx.fillStyle=gradient(ctx,0,325,[[0,'rgba(12,8,32,.06)'],[.5,'rgba(22,8,38,.04)'],[1,'rgba(24,5,37,.65)']]);ctx.fillRect(0,0,390,325);
-  // Restrict energy streaks to the outer edges and keep them behind the character.
-  ctx.beginPath();ctx.rect(0,0,30,325);ctx.rect(365,0,25,325);ctx.clip();
-  ctx.globalAlpha=.3;energy(ctx);ctx.restore();
+  ctx.fillStyle=gradient(ctx,0,325,[[0,'rgba(35,5,90,0)'],[.5,'rgba(48,4,87,.06)'],[1,'rgba(40,5,69,.55)']]);ctx.fillRect(0,0,390,325);
+  ctx.globalCompositeOperation='screen';
+  const halo=ctx.createRadialGradient(222,138,12,222,138,204);halo.addColorStop(0,'rgba(255,204,150,.6)');halo.addColorStop(.5,'rgba(176,72,247,.2)');halo.addColorStop(1,'rgba(100,0,170,0)');ctx.fillStyle=halo;ctx.fillRect(0,0,390,325);
+  ctx.restore();
+  energy(ctx);
   const boss=art.expression==='attack'?art.attack:art.boss;
   if(ready(boss)) {
     ctx.save();ctx.beginPath();ctx.rect(0,0,390,322);ctx.clip();
     const srcH=boss.naturalHeight*.55;
     const height=458;const width=boss.naturalWidth*height/srcH;
-    // Process only the displayed portrait layer, once when the stage cache rebuilds.
-    // A small alpha erosion removes colored matte fringes without blurring facial detail.
-    const scale=ctx.getTransform().a;
-    const portrait=document.createElement('canvas');
-    portrait.width=Math.round(390*scale);portrait.height=Math.round(325*scale);
-    const painter=portrait.getContext('2d');
-    if(painter) {
-      painter.scale(scale,scale);painter.imageSmoothingQuality='high';
-      painter.drawImage(boss,0,0,boss.naturalWidth,srcH,6,4,width,height);
-      const pixels=painter.getImageData(0,0,portrait.width,portrait.height);
-      const original=new Uint8ClampedArray(pixels.data);
-      const radius=Math.ceil(scale*.5);
-      for(let y=radius;y<portrait.height-radius;y++) for(let x=radius;x<portrait.width-radius;x++) {
-        const i=(y*portrait.width+x)*4;
-        if(!original[i+3])continue;
-        let alpha=original[i+3]!;
-        for(let offset=1;offset<=radius;offset++) {
-          alpha=Math.min(alpha,original[i-offset*4+3]!,original[i+offset*4+3]!,
-            original[i-offset*portrait.width*4+3]!,original[i+offset*portrait.width*4+3]!);
-        }
-        if(original[i+1]!>original[i]!*1.12 && original[i+1]!>original[i+2]!*1.08 &&
-          original[i+1]!-Math.min(original[i]!,original[i+2]!)>35)alpha=0;
-        pixels.data[i+3]=alpha;
+    ctx.imageSmoothingQuality='high';
+    if(art.look === 'baseline') {
+      ctx.drawImage(boss,0,0,boss.naturalWidth,srcH,6,4,width,height);
+    } else {
+      const scale=ctx.getTransform().a;
+      const surface=document.createElement('canvas');
+      surface.width=Math.round(390*scale);surface.height=Math.round(325*scale);
+      const painter=surface.getContext('2d');
+      if(painter) {
+        painter.scale(scale,scale);painter.imageSmoothingQuality='high';
+        painter.drawImage(boss,0,0,boss.naturalWidth,srcH,6,4,width,height);
+        const pixels=painter.getImageData(0,0,surface.width,surface.height);
+        sharpenPortrait(pixels.data,surface.width,surface.height,.2);
+        painter.putImageData(pixels,0,0);
+        ctx.drawImage(surface,0,0,390,325);
       }
-      painter.putImageData(pixels,0,0);
-      ctx.imageSmoothingQuality='high';ctx.filter='contrast(104%) saturate(98%)';
-      ctx.shadowColor='rgba(3,2,12,.85)';ctx.shadowBlur=7*scale;ctx.shadowOffsetY=3*scale;
-      ctx.drawImage(portrait,0,0,390,325);
     }
     ctx.restore();
   }
-  ctx.save();ctx.filter='brightness(65%) saturate(70%) contrast(115%)';
   microphone(ctx,252,278,-.46,'PRESS','#ad183c',1.25);
   microphone(ctx,304,278,.27,'TV','#2847a2',1.3);
   microphone(ctx,355,279,.52,'NEWS','#234e81',1.35);
-  ctx.restore();
   ctx.fillStyle=gradient(ctx,259,70,[[0,'rgba(18,5,29,0)'],[1,'#14051f']]);ctx.fillRect(0,259,390,70);
-  // No additive light is drawn over the face or foreground: it would flatten their contrast.
+  // Foreground energy is kept to the sides, leaving the face clear.
+  ctx.save();ctx.beginPath();ctx.rect(0,0,36,325);ctx.rect(360,0,30,325);ctx.clip();energy(ctx);ctx.restore();
 }
 
 // Regions 1 & 2. All interactive hit targets stay at their previously verified coordinates.
