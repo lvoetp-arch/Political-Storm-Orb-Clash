@@ -39,13 +39,26 @@
   "model": null,
   "generated_date": "2026-11-16",
   "transparent_background": true,
-  "status": "candidate",
-  "approval": null,
+  "status": "approved",
+  "approval": {
+    "approval_id": "USER-2026-11-16-C001-attack-expression-v001",
+    "reviewer": "user",
+    "date": "2026-11-16",
+    "statement": "好,你可以去網路搜尋一些他的表情,本名徐巧芯(立委)",
+    "scope": "head-and-shoulders attack expression and identity only",
+    "excludes": [
+      "full-body registration",
+      "pixel-perfect alignment",
+      "alpha cleanup",
+      "gameplay release"
+    ]
+  },
   "generated_images_this_round": 1,
   "scope": "Head-and-shoulders attack/speaking expression difference for human review, not a production or full-body asset.",
   "notes": [
     "Generator was instructed to preserve pose, canvas and non-face details. This is an instruction, not proof of pixel registration.",
     "Review fixed-coordinate overlay and switching before approving alignment.",
     "Whole-canvas RGB/alpha differences do not by themselves measure identity or expression quality."
-  ]
+  ],
+  "approved_master_path": "art/approved/bosses/xu-qiaoxin/C001-expression-attack-master-v001.png"
 }
