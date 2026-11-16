@@ -148,7 +148,7 @@ export function mountBoardView(host: HTMLElement): void {
     look: new URLSearchParams(window.location.search).get('look') === 'baseline' ? 'baseline' : new URLSearchParams(window.location.search).get('look') === 'crisp' ? 'crisp' : 'balanced',
     plaque: load("/draft/ui/laurel-plaque-candidate-v3.png"),
     background: load("/draft/scenes/press-storm-candidate-v3.png"),
-    reference: load("/draft/scenes/hall.png"),
+    reference: load("/assets/ui/team-and-rail-atlas.png"),
     expression: "idle",
     portraits: {
       idle: load(new URL('../../art/approved/bosses/xu-qiaoxin/C001-expression-idle-master-v001.png', import.meta.url).href),

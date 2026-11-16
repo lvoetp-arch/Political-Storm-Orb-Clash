@@ -2,7 +2,7 @@
 
 **P0 規劃文件包 v1.3**＋**P1 轉珠灰盒實作中**（尚未通過 P0／P1 Gate 簽核）。
 
-本機預覽：`npm install` 後執行 `npm run dev`（http://localhost:5173）。符石為程式繪製的形狀占位，非正式美術。
+本機預覽：`npm install` 後執行 `npm run dev`（http://localhost:5173）。六種珠子使用原創公民徽記獨立 SVG／PNG，仍屬整合預覽。
 
 `docs/north-star.md` 是產品範圍、已批准設計、命名與 Gate 的**單一真實來源**；其他文件只做細化，出入時以 north-star 為準。文件層級見 north-star「文件體系」。
 
@@ -16,3 +16,12 @@
 7. `P0-ACCEPTANCE.md`
 
 GitHub: https://github.com/lvoetp-arch/Political-Storm-Orb-Clash
+
+## 現行珠子視覺預覽
+
+- [六款素材、配色與灰階檢視](public/assets/orbs/civic-v1/review.html)
+- [五張新版展示圖](public/showcase/index.html)（網站路徑 `/showcase/`，概念合成非實機）
+- [製作來源與重建紀錄](art/reviews/civic-v1-design.md)
+- [新版實機與備援驗收](docs/acceptance/civic-v1/README.md)
+
+上述為現行展示；舊參考圖與歷史驗收圖保留追溯，包含舊符石的圖不再作為新版展示。

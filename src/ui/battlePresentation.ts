@@ -1,3 +1,5 @@
+import {drawOrbShape} from '../orbs/drawOrb';
+import {CIVIC_KINDS} from '../orbs/civicDesign';
 import { paintCityPortrait, keyedSprite } from './keyedSprite';
 import { forecastAction, bossName, sceneName, actionName, moveDuration } from '../core/battle/round';
 import { cleanPortraitAlpha, paintPortraitRig, EXPRESSION_LABELS, type Expression, type Portraits } from "./portraitRig";
@@ -59,12 +61,6 @@ function text(ctx: Ctx, label: string, x: number, y: number, size: number, color
   ctx.strokeStyle='#150818';ctx.lineWidth=Math.max(2,size*.16);ctx.strokeText(label,x,y);
   ctx.fillStyle=gold ? gradient(ctx,y-size,size,[[0,'#fffde1'],[.4,'#fff4a2'],[.55,'#ffd95a'],[1,'#d48a17']]) : color;
   ctx.fillText(label,x,y);ctx.restore();
-}
-function jewel(ctx: Ctx,x: number,y: number,r: number,color: string): void {
-  ctx.save();ctx.shadowColor=color;ctx.shadowBlur=8;
-  cut(ctx,x-r,y-r,r*2,r*2,r*.65);ctx.fillStyle=gradient(ctx,y-r,r*2,[[0,'#f9e1ff'],[.25,color],[1,'#321451']]);ctx.fill();
-  ctx.shadowBlur=0;ctx.strokeStyle='#ffec9f';ctx.lineWidth=1.5;ctx.stroke();
-  ctx.beginPath();ctx.moveTo(x,y-r*.6);ctx.lineTo(x+r*.45,y);ctx.lineTo(x,y+r*.6);ctx.lineTo(x-r*.45,y);ctx.closePath();ctx.strokeStyle='#fff9ef';ctx.stroke();ctx.restore();
 }
 function sparkle(ctx: Ctx,x: number,y: number,r: number,color='#fff6c9'): void {
   ctx.save();ctx.strokeStyle=color;ctx.lineWidth=.8;ctx.shadowColor=color;ctx.shadowBlur=8;
@@ -218,6 +214,8 @@ export function paintBattleTeam(ctx: Ctx,art: BattleArt): void {
     ctx.save();cut(ctx,x+2,330,61,57,4);ctx.clip();
     if(ready(art.reference))ctx.drawImage(art.reference,crops[i]!,788,149,137,x+1,329,63,59);
     ctx.restore();
+    // Explicit element badge remains consistent even when SVG loads fall back to vectors.
+    ctx.fillStyle='#24162c';ctx.fillRect(x+1,329,25,25);drawOrbShape(ctx,CIVIC_KINDS[i]!,x+14,342,12);
     ctx.fillStyle=gradient(ctx,391,5,[[0,'#fff6b8'],[.4,'#f6b32d'],[1,'#59320d']]);ctx.beginPath();ctx.roundRect(x+3,392,59,4,2);ctx.fill();
     sparkle(ctx,x+58,332,2.5);
   }
@@ -232,7 +230,7 @@ export function paintVitalBar(ctx: Ctx,x: number,y: number,w: number,h: number,c
 }
 export function paintBattlePlayerHp(ctx: Ctx,hp: number,maxHp: number,ratio = hp/maxHp): void {
   paintVitalBar(ctx,35,402,339,15,'#fa369a',`${hp.toLocaleString('en-US')} / ${maxHp.toLocaleString('en-US')}`,ratio);
-  jewel(ctx,23,409,10,'#f2369b');text(ctx,'♥',23,414,17,'#ffe0ee','center');
+  drawOrbShape(ctx,'HEART',23,409,12.8);
 }
 
 // Region 6: only the border changes; the playable 360×300 board remains untouched.
@@ -267,5 +265,5 @@ export function paintBattleBanner(ctx: Ctx,art: BattleArt): void {
   text(ctx,art.battle.outcome!=='playing'?'再戰一次':'敵 人 預 告',0,17,24,'','left',true);ctx.restore();
   text(ctx,art.battle.outcome!=='playing'?'點底部重試本局':`下次：${actionName(art.battle,forecastAction(art.battle))}`,104,794,10,'#fff2e0');
   text(ctx,art.battle.outcome!=='playing'?'點此重試':art.debug?'點此預覽三段神態演出':art.battle.charging?'蓄力中！下次敵方行動將爆發':art.battle.stage==='chiang'?(art.battle.phase===1?'第 1 階段 · 擊倒後皇冠版接戰':'第 2 階段 · 擊倒才正式通關'):art.battle.shortMoveTurns?'轉珠縮為 3 秒 · 用完此回合解除':art.battle.shield?'護盾減傷 50% · 下次普攻強化':forecastAction(art.battle)==='shock'?'傷害＋3 顆障礙 · 鄰消可清除':forecastAction(art.battle)==='ultimate'?'全隊傷害 · 下回合轉珠縮為 3 秒':'按住符石，沿途連續交換',104,810,10,'#d7bfe7');
-  jewel(ctx,340,788,15,'#9843e8');
+  drawOrbShape(ctx,'DARK',340,788,19);
 }

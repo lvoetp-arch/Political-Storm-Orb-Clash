@@ -156,8 +156,8 @@ try {
   await missTurn();
   await page.waitForFunction(()=>{const s=document.querySelector('canvas').__boardSnapshot();return s.combatAction==='ultimate'&&s.combatPhase==='windup';});
   assert.equal((await state()).audio.lastCue,'ultimate-windup');
-  await page.screenshot({path:'test-results/battle-recorder-windup.png'});
   assert.equal((await state()).moveDuration,5000,'debuff begins at impact, not anticipation');
+  await page.screenshot({path:'test-results/battle-recorder-windup.png'});
   await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked);
   assert.equal((await state()).moveDuration,3000);assert.equal((await state()).battle.shortMoveTurns,1);
   await page.screenshot({path:'test-results/battle-shortened.png'});
