@@ -1,7 +1,9 @@
+import { actionForTurn, ACTION_NAMES, moveDuration } from '../core/battle/round';
 import { cleanPortraitAlpha, paintPortraitRig, EXPRESSION_LABELS, type Expression, type Portraits } from "./portraitRig";
 import { sharpenPortrait } from "./portraitSharpen";
 /** Presentation regions follow the user's 1–8 component diagram. Coordinates are logical 390×844. */
 export type BattleArt = {
+  board: import('../core/board').Board;
   debug: boolean;
   battle: import('../core/battle/round').Battle;
   look: 'baseline' | 'balanced' | 'crisp';
@@ -177,7 +179,7 @@ export function paintBattleIdentity(ctx: Ctx,art: BattleArt): void {
   ctx.fillText(art.expression==='idle'?'換你出招！':art.expression==='forceful'?'聽我說完！':'換我發言！',0,13);ctx.restore();
 
   metalFrame(ctx,8,201,83,29,'#bc6ef1',6);text(ctx,'戰鬥回合',15,220,10);text(ctx,String(art.battle.turn+1),84,222,23,'','right',true);
-  const rows:[string,string,string][]=[['◷','轉珠時間 5 秒','#69c9ff'],['✦',art.battle.shield?'戰鬥藍：減傷 50%':'八方向連續交換','#cf8aff']];
+  const rows:[string,string,string][]=[['◷',`轉珠${moveDuration(art.battle)/1000}秒${art.battle.shortMoveTurns?' · 1回合':''}`,art.battle.shortMoveTurns?'#ff96dc':'#69c9ff'],['✦',art.battle.shield?'戰鬥藍：減傷 50%':art.board.cells.flat().includes('OBSTACLE')?`障礙${art.board.cells.flat().filter(k=>k==='OBSTACLE').length} · 鄰消清除`:'八方向連續交換','#cf8aff']];
   rows.forEach(([icon,label,color],i)=>{
     const y=236+i*18;metalFrame(ctx,8,y,106,15,color,4);
     text(ctx,icon,17,y+11,11,color);text(ctx,label,30,y+11,9.5,'#f2e6f8');
@@ -246,8 +248,8 @@ export function paintBattleBanner(ctx: Ctx,art: BattleArt): void {
     ctx.drawImage(avatar,460,65,650,780,7,738,93,104);ctx.restore();
   }
   ctx.save();ctx.translate(103,755);ctx.transform(1,0,-.15,1,0,0);
-  text(ctx,art.battle.outcome!=='playing'?'再戰一次':art.battle.shield?'戰鬥藍':'言語攻擊',0,17,24,'','left',true);ctx.restore();
-  text(ctx,art.lastCombo>0?`上一回合 ${art.lastCombo} Combo`:'按住符石，沿途連續交換',104,794,11,'#fff2e0');
-  text(ctx,art.battle.outcome!=='playing'?'點此重試':art.debug?'點此預覽三段神態演出':art.battle.shield?'護盾減傷 50% · 下次普攻強化':'敵人每 3 回合施放戰鬥藍',104,810,10,'#d7bfe7');
+  text(ctx,art.battle.outcome!=='playing'?'再戰一次':'敵 人 預 告',0,17,24,'','left',true);ctx.restore();
+  text(ctx,art.battle.outcome!=='playing'?'點底部重試本局':`下次：${ACTION_NAMES[actionForTurn(art.battle.turn+1)]}`,104,794,10,'#fff2e0');
+  text(ctx,art.battle.outcome!=='playing'?'點此重試':art.debug?'點此預覽三段神態演出':art.battle.shortMoveTurns?'轉珠縮為 3 秒 · 用完此回合解除':art.battle.shield?'護盾減傷 50% · 下次普攻強化':actionForTurn(art.battle.turn+1)==='shock'?'傷害＋3 顆障礙 · 鄰消可清除':actionForTurn(art.battle.turn+1)==='ultimate'?'全隊傷害 · 下回合轉珠縮為 3 秒':'按住符石，沿途連續交換',104,810,10,'#d7bfe7');
   jewel(ctx,340,788,15,'#9843e8');
 }

@@ -8,6 +8,7 @@ export type Gesture = {
   point: Point;
   deadline: number | null;
   swaps: number;
+  durationMs: number;
 };
 
 /** Points are in board-cell units. Traverse actual grid intersections, not a guessed diagonal. */
@@ -39,9 +40,9 @@ export function clampPoint(point: Point): Point {
   return { x: Math.max(0.001, Math.min(COLS - 0.001, point.x)), y: Math.max(0.001, Math.min(ROWS - 0.001, point.y)) };
 }
 
-export function beginGesture(pointerId: number, point: Point): Gesture {
+export function beginGesture(pointerId: number, point: Point, durationMs = MOVE_TIME_MS): Gesture {
   const p = clampPoint(point);
-  return { pointerId, cell: { col: Math.floor(p.x), row: Math.floor(p.y) }, point: p, deadline: null, swaps: 0 };
+  return { pointerId, cell: { col: Math.floor(p.x), row: Math.floor(p.y) }, point: p, deadline: null, swaps: 0, durationMs };
 }
 
 export function moveGesture(board: Board, gesture: Gesture, point: Point, now: number): {
@@ -58,5 +59,5 @@ export function moveGesture(board: Board, gesture: Gesture, point: Point, now: n
     const step = applyDragStep(current, cell, next);
     if (step.swapped) { current = step.board; cell = next; swaps++; applied.push(next); }
   }
-  return { board: current, gesture: { ...gesture, point: p, cell, swaps, deadline: gesture.deadline ?? (swaps > 0 ? now + MOVE_TIME_MS : null) }, path: applied, expired: false };
+  return { board: current, gesture: { ...gesture, point: p, cell, swaps, deadline: gesture.deadline ?? (swaps > 0 ? now + gesture.durationMs : null) }, path: applied, expired: false };
 }

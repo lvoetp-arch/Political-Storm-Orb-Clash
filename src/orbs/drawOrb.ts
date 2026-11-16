@@ -8,7 +8,7 @@ type Gem = {
   core: string;
 };
 
-const GEMS: Record<OrbKind, Gem> = {
+const GEMS: Record<Exclude<OrbKind,'OBSTACLE'>, Gem> = {
   FIRE: { hi: "#ffd0a0", mid: "#ff4e2a", lo: "#7a0d0c", rim: "#5a2208", core: "#fff3c8" },
   WATER: { hi: "#c4f0ff", mid: "#2b86ff", lo: "#083a92", rim: "#082a5a", core: "#eef9ff" },
   WOOD: { hi: "#d8ff8a", mid: "#48c01c", lo: "#14580c", rim: "#1a3a08", core: "#f4ffd4" },
@@ -22,12 +22,13 @@ let atlas: HTMLImageElement | null = null;
 
 /** The current atlas is existing reference art, restricted to the labelled development preview. */
 function referenceOrb(kind: OrbKind): HTMLCanvasElement | null {
+  if (kind === "OBSTACLE") return null;
   if (typeof document === "undefined") return null;
   if (!atlas) { atlas = new Image(); atlas.src = "/draft/scenes/hall.png"; }
   if (!atlas.complete || !atlas.naturalWidth) return null;
   const existing = cache.get(kind);
   if (existing) return existing;
-  const centers: Record<OrbKind, number> = { FIRE: 117, WATER: 260, WOOD: 400, LIGHT: 540, DARK: 682, HEART: 828 };
+  const centers: Record<Exclude<OrbKind,'OBSTACLE'>, number> = { FIRE: 117, WATER: 260, WOOD: 400, LIGHT: 540, DARK: 682, HEART: 828 };
   const sprite = document.createElement("canvas"); sprite.width = sprite.height = 128;
   const painter = sprite.getContext("2d");
   if (!painter) return null;
@@ -44,6 +45,16 @@ export function drawOrbShape(
   y: number,
   radius: number,
 ): void {
+  if(kind==='OBSTACLE') {
+    ctx.save();
+    const g=ctx.createLinearGradient(x-radius,y-radius,x+radius,y+radius);
+    g.addColorStop(0,'#d0d9e4');g.addColorStop(.4,'#657588');g.addColorStop(1,'#202536');
+    polygon(ctx,x,y,radius*.92,6,Math.PI/6);ctx.fillStyle=g;ctx.fill();
+    ctx.strokeStyle='#f4ac5b';ctx.lineWidth=2;ctx.stroke();
+    ctx.strokeStyle='#17202d';ctx.lineWidth=3;ctx.beginPath();
+    ctx.moveTo(x-10,y-13);ctx.lineTo(x+3,y-4);ctx.lineTo(x-3,y+5);ctx.lineTo(x+11,y+13);ctx.stroke();
+    ctx.textAlign='center';ctx.font=`900 ${radius*.55}px sans-serif`;ctx.fillStyle='#fff0ce';ctx.fillText('障',x,y+radius*.25);ctx.restore();return;
+  }
   const sprite = referenceOrb(kind);
   if (sprite) { ctx.drawImage(sprite, x - radius, y - radius, radius * 2, radius * 2); return; }
   const g = GEMS[kind];

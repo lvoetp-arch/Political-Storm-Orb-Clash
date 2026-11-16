@@ -67,6 +67,11 @@ export function clearGroups(board: Board, groups: MatchGroup[]): Board {
   for (const group of groups) {
     for (const cell of group.cells) {
       setOrb(next, cell.col, cell.row, null);
+      // Clear only orthogonally adjacent obstacles; they never add a Combo or damage.
+      for(const [dc,dr] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+        const col=cell.col+dc!,row=cell.row+dr!;
+        if(getOrb(board,col,row)==='OBSTACLE') setOrb(next,col,row,null);
+      }
     }
   }
   return next;

@@ -1,4 +1,5 @@
-import { createBattle, playerRound, enemyAction, TUNING, type Battle, type Round } from '../core/battle/round';
+import { paintSkillEffect } from './skillEffects';
+import { createBattle, playerRound, enemyAction, spawnObstacles, moveDuration, ACTION_NAMES, TUNING, type Battle, type Round } from '../core/battle/round';
 import { nextExpression, type Expression, type Portraits } from "./portraitRig";
 import { renderScale } from "./renderScale";
 import { paintBattleStage, paintBattleControls, paintBattleIdentity, paintBattleTitle, paintBattleTeam, paintBattlePlayerHp, paintVitalBar, paintBoardTrim, paintBattleBanner } from "./battlePresentation";
@@ -52,7 +53,7 @@ type Slide = {
   startedAt: number;
 };
 
-type CombatPlay = { round: Round; phase: 'player' | 'windup' | 'impact'; endsAt: number; damage: number };
+type CombatPlay = { round: Round; phase: 'player' | 'windup' | 'impact'; endsAt: number; duration: number; damage: number };
 
 type Runtime = {
   battle: Battle;
@@ -219,7 +220,7 @@ export function mountBoardView(host: HTMLElement): void {
     const cell = cellAt(x, y);
     if (!cell) return;
     canvas.setPointerCapture(event.pointerId);
-    runtime.gesture = beginGesture(event.pointerId, point(x, y));
+    runtime.gesture = beginGesture(event.pointerId, point(x, y), moveDuration(runtime.battle));
     runtime.dragging = true;
     runtime.lastCell = cell;
     runtime.swapped = false;
@@ -282,7 +283,8 @@ export function mountBoardView(host: HTMLElement): void {
     cells: runtime.board.cells.map(row => row.slice()), turn: runtime.turn,
     dragging: runtime.dragging, deadline: runtime.moveEndsAt, locked: runtime.locked,
     paused: runtime.paused, combo: runtime.lastCombo, cell: runtime.lastCell,
-    battle: {...runtime.battle}, combatPhase: runtime.combat?.phase ?? null, debug: runtime.debug,
+    moveDuration: moveDuration(runtime.battle), obstacles: runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length,
+    combatAction: runtime.combat?.round.action ?? null, battle: {...runtime.battle}, combatPhase: runtime.combat?.phase ?? null, debug: runtime.debug,
     expression: runtime.expression, previewing: runtime.previewStartedAt !== null,
     artReady: [runtime.plaque, runtime.background, runtime.reference, runtime.boss, ...Object.values(runtime.portraits)].every(ready),
   }) });
@@ -445,18 +447,22 @@ function beginCombat(runtime: Runtime, waves: ResolveWave[], now: number): void 
   const round = playerRound(runtime.battle, waves);
   runtime.battle = round.battle;
   runtime.expression = 'idle'; runtime.locked = true;
-  runtime.combat = {round,phase:'player',endsAt:now+420,damage:round.damage};
+  runtime.combat = {round,phase:'player',endsAt:now+420,duration:420,damage:round.damage};
 }
 function tickCombat(runtime: Runtime, now: number): void {
   const play=runtime.combat;
   if(!play || now<play.endsAt) return;
   if(play.phase==='player') {
     if(runtime.battle.outcome!=='playing') { runtime.combat=null; runtime.locked=false; return; }
-    play.phase='windup'; play.endsAt=now+500;
-    runtime.expression=play.round.action==='defense'?'forceful':'attack';
+    play.phase='windup';play.duration=play.round.action==='ultimate'?1000:play.round.action==='shock'?700:500;play.endsAt=now+play.duration;
+    runtime.expression=play.round.action==='normal'?'attack':'forceful';
   } else if(play.phase==='windup') {
     const result=enemyAction(runtime.battle,play.round.action);
-    runtime.battle=result.battle;play.damage=result.damage;play.phase='impact';play.endsAt=now+330;
+    runtime.battle=result.battle;play.damage=result.damage;play.phase='impact';
+    play.duration=play.round.action==='shock'||play.round.action==='ultimate'?600:330;play.endsAt=now+play.duration;
+    if(play.round.action==='shock' && result.battle.outcome==='playing') {
+      runtime.board=spawnObstacles(runtime.board,createMulberry32(`skill-${runtime.seed}-${runtime.turn}`)).board;
+    }
   } else {runtime.combat=null;runtime.locked=false;runtime.expression='idle';}
 }
 
@@ -472,7 +478,7 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
     ctx.translate(Math.sin(now*.09)*2*t,0);
   }
   paintStage(ctx, runtime);ctx.restore();
-  const key = [runtime.renderScale, runtime.expression, runtime.paused, runtime.lastCombo, runtime.debug, runtime.battle.turn, runtime.battle.shield, runtime.battle.outcome, ready(runtime.plaque), ready(runtime.reference), ...Object.values(runtime.portraits).map(ready)].join(":");
+  const key = [runtime.renderScale, runtime.expression, runtime.paused, runtime.lastCombo, runtime.debug, runtime.battle.turn, runtime.battle.shield, runtime.battle.outcome, runtime.battle.shortMoveTurns, runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length, ready(runtime.plaque), ready(runtime.reference), ...Object.values(runtime.portraits).map(ready)].join(":");
   let hud = hudCache.get(key);
   if (!hud) {
     hud = document.createElement("canvas"); hud.width = Math.round(GAME_W * runtime.renderScale); hud.height = Math.round(GAME_H * runtime.renderScale);
@@ -648,7 +654,7 @@ function paintBoard(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number
   }
 
   if (runtime.dragging && runtime.moveEndsAt > now) {
-    const remain = Math.max(0, runtime.moveEndsAt - now) / MOVE_TIME_MS;
+    const remain = Math.max(0, runtime.moveEndsAt - now) / (runtime.gesture?.durationMs ?? MOVE_TIME_MS);
     ctx.fillStyle = "rgba(0,0,0,0.55)";
     ctx.fillRect(BOARD_LEFT, BOARD_TOP - 18, COLS * CELL, 14);
     ctx.fillStyle = "#ffd24a";
@@ -714,7 +720,7 @@ function paintCombat(ctx: CanvasRenderingContext2D, runtime: Runtime, now: numbe
       const remain=Math.max(0,Math.min(1,(combat.endsAt-now)/420));
       shownBoss+=Math.round(combat.round.damage*remain);
       shownPlayer-=Math.round(combat.round.healing*remain);
-    } else if(combat.phase==='impact') shownPlayer+=Math.round(combat.damage*Math.max(0,Math.min(1,(combat.endsAt-now)/330)));
+    } else if(combat.phase==='impact') shownPlayer+=Math.round(combat.damage*Math.max(0,Math.min(1,(combat.endsAt-now)/combat.duration)));
   }
   paintVitalBar(ctx,22,305,346,14,'#f82435',`${battle.bossHp.toLocaleString('en-US')} / ${TUNING.bossHp.toLocaleString('en-US')}`,shownBoss/TUNING.bossHp);
   paintBattlePlayerHp(ctx,battle.playerHp,TUNING.playerHp,shownPlayer/TUNING.playerHp);
@@ -726,13 +732,14 @@ function paintCombat(ctx: CanvasRenderingContext2D, runtime: Runtime, now: numbe
   }
   if(combat) {
     const defense=combat.round.action==='defense';
-    const label=combat.phase==='player' ? (combat.damage ? `−${combat.damage.toLocaleString('en-US')}` : '未造成傷害') : defense ? '戰鬥藍 · 護盾／強化' : combat.phase==='windup'?'言語攻擊':`−${combat.damage.toLocaleString('en-US')}`;
+    if(combat.phase!=='player') paintSkillEffect(ctx,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion);
+    const label=combat.phase==='player' ? (combat.damage ? `−${combat.damage.toLocaleString('en-US')}` : '未造成傷害') : defense ? '戰鬥藍 · 護盾／強化' : combat.phase==='windup'?ACTION_NAMES[combat.round.action]:`−${combat.damage.toLocaleString('en-US')}`;
     const y=combat.phase==='player'?285:combat.phase==='windup'?350:389;
-    ctx.save();ctx.textAlign='center';ctx.font='900 21px sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#200f32';ctx.fillStyle=defense?'#79dcff':'#fff0ac';
+    ctx.save();ctx.textAlign='center';ctx.font=`900 ${label.length>10?17:21}px sans-serif`;ctx.lineWidth=4;ctx.strokeStyle='#200f32';ctx.fillStyle=defense?'#79dcff':'#fff0ac';
     ctx.strokeText(label,195,y);ctx.fillText(label,195,y);
     if(combat.phase==='player' && combat.round.healing>0) {ctx.fillStyle='#7affaa';ctx.font='bold 15px sans-serif';ctx.fillText(`回復 +${combat.round.healing.toLocaleString('en-US')}`,195,378);}
     if(combat.phase==='impact' && !runtime.reducedMotion) {
-      const t=Math.max(0,(combat.endsAt-now)/330);ctx.globalAlpha=t*.3;
+      const t=Math.max(0,(combat.endsAt-now)/combat.duration);ctx.globalAlpha=t*.3;
       ctx.fillStyle=defense?'#33aaff':'#ff497e';ctx.fillRect(16,395,360,25);
       ctx.globalAlpha=t;ctx.strokeStyle=defense?'#79dcff':'#fff0ac';ctx.lineWidth=2;
       for(let i=0;i<9;i++) {const a=i*Math.PI*2/9;ctx.beginPath();ctx.moveTo(195+Math.cos(a)*35,365+Math.sin(a)*16);ctx.lineTo(195+Math.cos(a)*(80+(1-t)*50),365+Math.sin(a)*40);ctx.stroke();}

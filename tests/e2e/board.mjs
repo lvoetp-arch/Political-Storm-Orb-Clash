@@ -138,6 +138,39 @@ try {
   await missTurn();await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked);
   assert.equal((await state()).battle.playerHp,154560);assert.equal((await state()).battle.shield,false);
   assert.deepEqual((await state()).cells,beforeCombat);
+  // Skills resolve only at impact; their readable pre-warning is shown during player input.
+  await page.screenshot({path:'test-results/battle-shock-warning.png'});
+  await missTurn();
+  await page.waitForFunction(()=>{const s=document.querySelector('canvas').__boardSnapshot();return s.combatAction==='shock'&&s.combatPhase==='windup';});
+  assert.equal((await state()).obstacles,0);assert.equal((await state()).expression,'forceful');
+  await page.screenshot({path:'test-results/battle-shock-windup.png'});
+  await page.mouse.click(360,20);await page.waitForTimeout(800);assert.equal((await state()).obstacles,0);
+  await page.mouse.click(360,20);
+  await page.waitForFunction(()=>document.querySelector('canvas').__boardSnapshot().combatPhase==='impact');
+  assert.equal((await state()).obstacles,3);
+  await page.screenshot({path:'test-results/battle-shock-impact.png'});
+  await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked);
+  assert.equal((await state()).obstacles,3);assert.equal((await state()).battle.playerHp,126560);
+  await missTurn();await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked);
+  await missTurn();
+  await page.waitForFunction(()=>{const s=document.querySelector('canvas').__boardSnapshot();return s.combatAction==='ultimate'&&s.combatPhase==='windup';});
+  await page.screenshot({path:'test-results/battle-recorder-windup.png'});
+  assert.equal((await state()).moveDuration,5000,'debuff begins at impact, not anticipation');
+  await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked);
+  assert.equal((await state()).moveDuration,3000);assert.equal((await state()).battle.shortMoveTurns,1);
+  await page.screenshot({path:'test-results/battle-shortened.png'});
+  const shortenedTurn=(await state()).turn;
+  await page.mouse.move(45,458);await page.mouse.down();await page.waitForTimeout(3200);
+  assert.equal((await state()).deadline,0);await page.mouse.up();
+  assert.equal((await state()).turn,shortenedTurn);assert.equal((await state()).battle.shortMoveTurns,1);
+  await page.mouse.move(45,458);await page.mouse.down();await page.mouse.move(105,458);
+  const remaining=await page.evaluate(()=>document.querySelector('canvas').__boardSnapshot().deadline-performance.now());
+  assert.ok(remaining>2500&&remaining<=3000);
+  await page.mouse.move(45,458);await page.waitForTimeout(3200);
+  assert.equal((await state()).dragging,false);assert.equal((await state()).turn,shortenedTurn+1);
+  await page.mouse.up();await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked);
+  assert.equal((await state()).moveDuration,5000);assert.equal((await state()).battle.shortMoveTurns,0);
+  console.log('PASS shock anticipation/pause/seeded obstacles, recorder VFX/debuff, held tap preserves debuff, three-second timeout and recovery');
   // Play through a loss; retry resets both combat state and board.
   for(let i=0;i<14 && (await state()).battle.outcome==='playing';i++) {
     await missTurn();await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked);
@@ -146,6 +179,7 @@ try {
   await page.mouse.click(45,458);assert.equal((await state()).dragging,false);
   await page.mouse.click(200,780);assert.equal((await state()).battle.playerHp,238560);
   assert.equal((await state()).battle.turn,0);assert.equal((await state()).battle.outcome,'playing');
+  assert.equal((await state()).obstacles,0);assert.equal((await state()).moveDuration,5000);
   console.log('PASS automatic attack/skill expressions, pause, input lock, shield/boost, defeat/retry; manual previews opt-in');
   await page.setViewportSize({width:1440,height:900});await page.screenshot({path:'test-results/battle-desktop.png'});
   for (const viewport of [{width:360,height:740},{width:393,height:780}]) {
