@@ -1,7 +1,9 @@
+import { paintCitySkillEffect } from './citySkillEffects';
 import type { EnemyAction } from '../core/battle/round';
 
 /** Stateless overlays: each action has a charge and a distinct impact/release. */
 export function paintSkillEffect(ctx: CanvasRenderingContext2D, action: EnemyAction, progress: number, reduced: boolean, phase:'windup'|'impact'='windup'): void {
+  if(paintCitySkillEffect(ctx,action,progress,reduced,phase))return;
   if(action==='normal'||action==='none') return;
   const p=reduced?.55:Math.max(0,Math.min(1,progress));
   const impact=phase==='impact';

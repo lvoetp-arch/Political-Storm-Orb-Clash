@@ -1,8 +1,11 @@
-import { actionForTurn, ACTION_NAMES, moveDuration } from '../core/battle/round';
+import { paintCityPortrait, keyedSprite } from './keyedSprite';
+import { forecastAction, bossName, sceneName, actionName, moveDuration } from '../core/battle/round';
 import { cleanPortraitAlpha, paintPortraitRig, EXPRESSION_LABELS, type Expression, type Portraits } from "./portraitRig";
 import { sharpenPortrait } from "./portraitSharpen";
 /** Presentation regions follow the user's 1–8 component diagram. Coordinates are logical 390×844. */
 export type BattleArt = {
+  cityBackground:HTMLImageElement;
+  cityBodies:{suit:HTMLImageElement;crown:HTMLImageElement};
   board: import('../core/board').Board;
   debug: boolean;
   battle: import('../core/battle/round').Battle;
@@ -106,10 +109,12 @@ function microphone(ctx: Ctx,x: number,y: number,rotation: number,label: string,
 // Region 8: distinct backdrop, light, character, foreground and vignette layers.
 export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
   ctx.fillStyle='#13061c';ctx.fillRect(0,0,390,844);
-  if(ready(art.background)) {
+  const background=art.battle.stage==='chiang'?art.cityBackground:art.background;
+  if(ready(background)) {
     ctx.save();
     if(art.look === 'balanced')ctx.filter='brightness(90%)';
-    ctx.drawImage(art.background,0,0,art.background.naturalWidth,art.background.naturalHeight,0,0,390,325);
+    if(art.battle.stage==='chiang'&&art.battle.phase===2)ctx.filter='brightness(85%) hue-rotate(30deg)';
+    ctx.drawImage(background,0,0,background.naturalWidth,background.naturalHeight,0,0,390,325);
     ctx.restore();
   }
   ctx.save();
@@ -119,7 +124,9 @@ export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
   ctx.restore();
   energy(ctx);
   const portrait=art.portraits[art.expression];
-  if(ready(portrait)) {
+  if(art.battle.stage==='chiang') {
+    paintCityPortrait(ctx,art.cityBodies[art.battle.phase===1?'suit':'crown'],art.battle.phase,art.look==='baseline'?0:.2);
+  } else if(ready(portrait)) {
     ctx.save();ctx.beginPath();ctx.rect(0,0,390,322);ctx.clip();
     const scale=ctx.getTransform().a;
     const surface=document.createElement('canvas');
@@ -146,8 +153,8 @@ export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
 
 // Regions 1 & 2. All interactive hit targets stay at their previously verified coordinates.
 export function paintBattleControls(ctx: Ctx, art: BattleArt): void {
-  metalFrame(ctx,8,8,73,30,'#d982ff',7);text(ctx,'關卡 1-1',44,28,13,'','center',true);
-  text(ctx,'◆ 戰鬥議場',12,52,10,'#fff0d5');
+  metalFrame(ctx,8,8,73,30,'#d982ff',7);text(ctx,art.battle.stage==='chiang'?`階段 ${art.battle.phase}/2`:'關卡 1-1',44,28,13,'','center',true);
+  text(ctx,'◆ '+sceneName(art.battle),12,52,10,'#fff0d5');
   metalFrame(ctx,88,8,39,26,'#e19cff',8);text(ctx,'重來',107.5,26,11,'#fff9e9','center');
   metalFrame(ctx,248,8,84,26,'#d982ff',10);text(ctx,art.debug?'表情 · '+EXPRESSION_LABELS[art.expression]:'第 '+(art.battle.turn+1)+' 回合',290,26,11,'#fff8e5','center');
   metalFrame(ctx,339,8,42,26,'#f2b94f',10);
@@ -162,12 +169,12 @@ export function paintBattleIdentity(ctx: Ctx,art: BattleArt): void {
   // Rich painted crest, with live names kept separate from the artwork.
   ctx.save();ctx.translate(315,72);ctx.rotate(-.09);
   plaque(ctx,art,-74,-32,148,63);
-  text(ctx,'許小心',0,6,27,'','center',true);
-  text(ctx,'立 法 戰 將',0,30,10,'#fff1dc','center');
+  text(ctx,bossName(art.battle),0,6,27,'','center',true);
+  text(ctx,art.battle.stage==='chiang'?(art.battle.phase===1?'市 政 戰 將':'王 冠 主 場'):'立 法 戰 將',0,30,10,'#fff1dc','center');
   text(ctx,'★★★★★',0,46,15,'','center',true);ctx.restore();
 
   // Comic speech burst sits in the negative space beside the face, never on top of it.
-  ctx.save();ctx.translate(49,143);ctx.rotate(-.09);
+  ctx.save();ctx.translate(49,art.battle.stage==='chiang'?162:143);ctx.rotate(-.09);
   ctx.beginPath();
   const points=[[-44,-27],[-29,-26],[-24,-36],[-11,-29],[1,-37],[10,-28],[29,-33],[27,-21],[43,-22],[37,-7],[48,0],[37,9],[43,24],[26,23],[21,33],[9,28],[-2,36],[-13,28],[-28,34],[-28,23],[-44,25],[-39,9],[-49,2],[-39,-9]];
   points.forEach(([x,y],i)=>i?ctx.lineTo(x!,y!):ctx.moveTo(x!,y!));ctx.closePath();
@@ -175,11 +182,11 @@ export function paintBattleIdentity(ctx: Ctx,art: BattleArt): void {
   ctx.lineWidth=2.5;ctx.strokeStyle='#241022';ctx.stroke();
   ctx.lineWidth=.7;ctx.strokeStyle='#f3b735';ctx.stroke();
   ctx.font=`900 14px ${FONT}`;ctx.textAlign='center';ctx.fillStyle='#161020';
-  ctx.fillText(art.expression==='idle'?'準備好了？':'這回合，',0,-7);
-  ctx.fillText(art.expression==='idle'?'換你出招！':art.expression==='forceful'?'聽我說完！':'換我發言！',0,13);ctx.restore();
+  ctx.fillText(art.battle.stage==='chiang'?(art.battle.phase===1?'臺北隊！':'主場時間！'):art.expression==='idle'?'準備好了？':'這回合，',0,-7);
+  ctx.fillText(art.battle.stage==='chiang'?(art.battle.charging?'警報準備中！':art.battle.phase===1?'準備上場！':'聽我的安排！'):art.expression==='idle'?'換你出招！':art.expression==='forceful'?'聽我說完！':'換我發言！',0,13);ctx.restore();
 
   metalFrame(ctx,8,201,83,29,'#bc6ef1',6);text(ctx,'戰鬥回合',15,220,10);text(ctx,String(art.battle.turn+1),84,222,23,'','right',true);
-  const rows:[string,string,string][]=[['◷',`轉珠${moveDuration(art.battle)/1000}秒${art.battle.shortMoveTurns?' · 1回合':''}`,art.battle.shortMoveTurns?'#ff96dc':'#69c9ff'],['✦',art.battle.shield?'戰鬥藍：減傷 50%':art.board.cells.flat().includes('OBSTACLE')?`障礙${art.board.cells.flat().filter(k=>k==='OBSTACLE').length} · 鄰消清除`:'八方向連續交換','#cf8aff']];
+  const rows:[string,string,string][]=[['◷',`轉珠${moveDuration(art.battle)/1000}秒${art.battle.shortMoveTurns?' · 1回合':''}`,art.battle.shortMoveTurns?'#ff96dc':'#69c9ff'],['✦',art.battle.charging?'警報蓄力 · 下回合':art.battle.shield?(art.battle.stage==='chiang'?'鮮乳護盾 · 減傷':'戰鬥藍：減傷 50%'):art.board.cells.flat().includes('OBSTACLE')?`障礙${art.board.cells.flat().filter(k=>k==='OBSTACLE').length} · 鄰消清除`:'八方向連續交換','#cf8aff']];
   rows.forEach(([icon,label,color],i)=>{
     const y=236+i*18;metalFrame(ctx,8,y,106,15,color,4);
     text(ctx,icon,17,y+11,11,color);text(ctx,label,30,y+11,9.5,'#f2e6f8');
@@ -189,7 +196,7 @@ export function paintBattleIdentity(ctx: Ctx,art: BattleArt): void {
 export function paintBattleTitle(ctx: Ctx,art: BattleArt): void {
   // Painted boss crest replaces the old geometric capsule.
   plaque(ctx,art,76,268,245,37);
-  text(ctx,'戰 鬥 議 場',200,294,19,'','center',true);
+  text(ctx,sceneName(art.battle),200,294,19,'','center',true);
 
 }
 
@@ -243,13 +250,14 @@ export function paintBattleBanner(ctx: Ctx,art: BattleArt): void {
   // Wide illustrated enamel and gold scrolls; copy and portrait are separate layers.
   plaque(ctx,art,0,735,390,102);
   const avatar=art.portraits[art.expression];
-  if(ready(avatar)) {
+  const cityAvatar=art.battle.stage==='chiang'?keyedSprite(art.cityBodies[art.battle.phase===1?'suit':'crown']):null;
+  if(cityAvatar||ready(avatar)) {
     ctx.save();ctx.beginPath();ctx.moveTo(12,745);ctx.lineTo(98,745);ctx.lineTo(80,824);ctx.lineTo(12,824);ctx.closePath();ctx.clip();
-    ctx.drawImage(avatar,460,65,650,780,7,738,93,104);ctx.restore();
+    if(cityAvatar)ctx.drawImage(cityAvatar,cityAvatar.width*(art.battle.phase===1?.34:.26),cityAvatar.height*(art.battle.phase===1?0:.04),cityAvatar.width*.43,cityAvatar.height*.48,7,738,93,104);else ctx.drawImage(avatar,460,65,650,780,7,738,93,104);ctx.restore();
   }
   ctx.save();ctx.translate(103,755);ctx.transform(1,0,-.15,1,0,0);
   text(ctx,art.battle.outcome!=='playing'?'再戰一次':'敵 人 預 告',0,17,24,'','left',true);ctx.restore();
-  text(ctx,art.battle.outcome!=='playing'?'點底部重試本局':`下次：${ACTION_NAMES[actionForTurn(art.battle.turn+1)]}`,104,794,10,'#fff2e0');
-  text(ctx,art.battle.outcome!=='playing'?'點此重試':art.debug?'點此預覽三段神態演出':art.battle.shortMoveTurns?'轉珠縮為 3 秒 · 用完此回合解除':art.battle.shield?'護盾減傷 50% · 下次普攻強化':actionForTurn(art.battle.turn+1)==='shock'?'傷害＋3 顆障礙 · 鄰消可清除':actionForTurn(art.battle.turn+1)==='ultimate'?'全隊傷害 · 下回合轉珠縮為 3 秒':'按住符石，沿途連續交換',104,810,10,'#d7bfe7');
+  text(ctx,art.battle.outcome!=='playing'?'點底部重試本局':`下次：${actionName(art.battle,forecastAction(art.battle))}`,104,794,10,'#fff2e0');
+  text(ctx,art.battle.outcome!=='playing'?'點此重試':art.debug?'點此預覽三段神態演出':art.battle.charging?'蓄力中！下次敵方行動將爆發':art.battle.stage==='chiang'?(art.battle.phase===1?'第 1 階段 · 擊倒後皇冠版接戰':'第 2 階段 · 擊倒才正式通關'):art.battle.shortMoveTurns?'轉珠縮為 3 秒 · 用完此回合解除':art.battle.shield?'護盾減傷 50% · 下次普攻強化':forecastAction(art.battle)==='shock'?'傷害＋3 顆障礙 · 鄰消可清除':forecastAction(art.battle)==='ultimate'?'全隊傷害 · 下回合轉珠縮為 3 秒':'按住符石，沿途連續交換',104,810,10,'#d7bfe7');
   jewel(ctx,340,788,15,'#9843e8');
 }

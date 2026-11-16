@@ -22,7 +22,7 @@ try {
   // Render real PCM. Reject silence, clipping, unbounded duration and identical skill timbres.
   const renders=await page.evaluate(async()=>{
     const {synthesizeCue}=await import('/src/audio/battleAudio.ts');
-    const cues=['defense-windup','defense-impact','shock-windup','shock-impact','ultimate-windup','ultimate-impact','match','player-hit','heal','won','lost','normal-windup','normal-impact'];
+    const cues=['defense-windup','defense-impact','shock-windup','shock-impact','ultimate-windup','ultimate-impact','match','player-hit','heal','won','lost','normal-windup','normal-impact','heal-windup','heal-impact','convert-windup','convert-impact','charge-windup','charge-impact','alarm-windup','alarm-impact'];
     const results=[];
     for(const cue of cues) {
       const ctx=new OfflineAudioContext(1,48000,24000);const gain=ctx.createGain();gain.gain.value=.18;gain.connect(ctx.destination);
@@ -35,7 +35,7 @@ try {
   });
   for(const r of renders){assert.ok(r.peak>.005&&r.peak<.25,`${r.cue}: audible, bounded peak`);assert.ok(r.energy>0);assert.equal(r.tail,0,'cue ends within 1.5s');}
   assert.notEqual(renders.find(r=>r.cue==='defense-windup').crossings,renders.find(r=>r.cue==='ultimate-windup').crossings);
-  console.log('PASS all 13 cues render finite, non-silent, bounded PCM with quiet tails; distinct skill pitches');
+  console.log('PASS all 21 cues render finite, non-silent, bounded PCM with quiet tails; distinct skill pitches');
   // Keyboard-accessible mute persists, stops active voices, and never queues missed cues.
   let button=page.getByRole('button',{name:'關閉音效'});
   await button.focus();await page.keyboard.press('Space');assert.equal((await state()).audio.muted,true);

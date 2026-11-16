@@ -15,7 +15,7 @@ try {
   assert.ok(ready);
   browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})});
   const page=await browser.newPage({viewport:{width:390,height:844}});
-  const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+  const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
   await page.goto('http://127.0.0.1:5178/?debug=1');
   await page.waitForFunction(()=>[...document.images].every(i=>i.complete));
   await page.waitForTimeout(1500);
@@ -62,6 +62,13 @@ try {
     await phone.close();
   }
   console.log('PASS fractional DPR portrait/landscape/portrait: stable dimensions, visible pixels and viewport fit');
+  await page.goto('http://127.0.0.1:5178/?stage=chiang');await page.waitForLoadState('networkidle');
+  assert.equal(await page.getByRole('combobox',{name:'選擇關卡'}).inputValue(),'chiang');
+  assert.equal(await page.locator('canvas').evaluate(c=>c.getContext('2d').getImageData(c.width/2,c.height/2,1,1).data[3]),255);
+  await page.screenshot({path:'test-results/chiang-production-suit.png'});
+  await page.getByRole('combobox',{name:'選擇關卡'}).selectOption('xu');
+  assert.equal(await page.getByRole('combobox',{name:'選擇關卡'}).inputValue(),'xu');
+  console.log('PASS built Chiang deep link, draft assets and stage selection');
   assert.deepEqual(errors,[]);
   console.log('PASS built production hides dev snapshot, ignores expression preview controls and persists accessible mute');
 } finally {await browser?.close();server.kill();}

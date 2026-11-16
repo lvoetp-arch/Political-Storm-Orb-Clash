@@ -1,6 +1,6 @@
 # G0-03｜虛構角色與黨派命名規範 v1.0
 
-狀態：使用者已批准；Codex 維持凍結。上位依據：`docs/north-star.md` v1.2。
+狀態：使用者已批准；Codex 維持凍結。上位依據：`docs/north-star.md` v1.3。
 
 ## 正式角色名稱
 

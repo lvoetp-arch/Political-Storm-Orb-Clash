@@ -1,9 +1,9 @@
 # Character System｜角色、時期與事件資料 v1.3
 
-> 上位依據：`docs/north-star.md` v1.2；名稱與 ID 對照以 `docs/G0-03-Fictional-Names-v1.0.md` 為準；技能以 Boss 規格 v1.2 §1 為準。
+> 上位依據：`docs/north-star.md` v1.3；名稱與 ID 對照以 `docs/G0-03-Fictional-Names-v1.0.md` 為準；技能以 Boss 規格 v1.3 §1 為準。
 
 ## 資料關聯
-`character → variant(era) → event → state`，並關聯 `skills[]`, `dialogues[]`, `asset_ids[]`, `source_ids[]`。同一政治人物可有多時期，MVP 每人只發行一個時期，保留 P7 階段變身擴充。
+`character → variant(era) → event → state`，並關聯 `skills[]`, `dialogues[]`, `asset_ids[]`, `source_ids[]`。同一政治人物可有多時期，MVP 每人一個首期關卡；C002 經使用者批准，在同一關內由西裝階段切換皇冠階段，並非另開兩個時期／關卡。其他多時期及變身仍保留 P7。
 
 ## 建議 Schema（示意，不是已完成程式）
 ```json
@@ -46,3 +46,7 @@
 
 ## 新增時期流程（P7）
 新增 era/event → 核實來源 → 真人姿勢 → Prompt → 主圖與差分 → 人工審核 → 新技能與數值 → 自動測試 → 手機驗收 → 發行。既有 variant 版本與資產 hash 不得靜默覆寫。
+
+## C002 兩階段例外
+
+同一 variant 的 phase 1（西裝）→ phase 2（皇冠）；第一階段敵 HP=0 進 transitionPending，不是 won。轉場結束才建立皇冠血條，保留全局回合／盤面／統計並重設階段回合與負面狀態。詳見 `decisions/ADR-002-chiang-two-phase.md`。

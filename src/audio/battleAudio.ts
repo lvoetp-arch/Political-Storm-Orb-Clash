@@ -5,6 +5,14 @@ type Note = { hz:number; end?:number; at:number; length:number; gain:number; wav
 const note=(hz:number,at=0,length=.16,gain=.22,end?:number):Note=>({hz,at,length,gain,end});
 function score(cue:SoundCue):Note[] {
   switch(cue) {
+    case 'heal-windup': return [note(523,0,.2,.15),note(659,.12,.2,.13)];
+    case 'heal-impact': return [note(784,0,.3,.17),note(1047,.08,.25,.12)];
+    case 'convert-windup': return [note(330,0,.16,.18),note(440,.15,.16,.18)];
+    case 'convert-impact': return [note(554,0,.22,.19),note(370,.08,.2,.14)];
+    case 'charge-windup': return [note(220,0,.4,.15,440),note(330,.15,.3,.12,660)];
+    case 'charge-impact': return [note(440,0,.25,.18),note(330,.16,.25,.18)];
+    case 'alarm-windup': return [note(330,0,.3,.2,660),note(660,.3,.3,.2,330)];
+    case 'alarm-impact': return [note(150,0,.35,.35,45),note(660,0,.2,.15,220)];
     case 'match': return [note(660,0,.09,.16),note(990,.055,.1,.12)];
     case 'heal': return [note(523,0,.18,.15),note(659,.09,.2,.12),note(784,.18,.22,.1)];
     case 'player-hit': return [note(190,0,.18,.3,60),note(760,0,.07,.08,280)];
