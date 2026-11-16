@@ -222,5 +222,15 @@
     "composition_license": "CC BY-SA 4.0",
     "composition_license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "individual_photos": "Retain the respective CC BY / CC BY-SA licenses, authors and source URLs listed above."
-  }
+  },
+  "usage_log": [
+    {
+      "date": "2026-11-16",
+      "source_id": "XU-PHOTO-03",
+      "user_instruction": "go（製作一張強力發言差分）",
+      "use": "visible mouth-opening and teeth-articulation reference only",
+      "output_asset_id": "C001-expression-forceful-candidate-v001",
+      "original_photo_game_release_approval": null
+    }
+  ]
 }
