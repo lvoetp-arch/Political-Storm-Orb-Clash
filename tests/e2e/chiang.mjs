@@ -49,8 +49,9 @@ try {
       const before=await state();assert.equal(before.battle.outcome,'playing');assert.equal(before.battle.bossHp,0);assert.equal(before.battle.phase,1);
       assert.equal(await page.getByRole('button',{name:'再戰同一局'}).isVisible(),false);
       assert.equal(await page.getByRole('combobox',{name:'選擇關卡'}).isDisabled(),true);
+      await page.mouse.click(360,20);assert.equal((await state()).paused,true);
       await page.screenshot({path:'test-results/chiang-transition.png'});
-      await page.mouse.click(360,20);await page.waitForTimeout(2400);assert.equal((await state()).transitioning,true);assert.equal((await state()).battle.phase,1);
+      await page.waitForTimeout(2400);assert.equal((await state()).transitioning,true);assert.equal((await state()).battle.phase,1);
       await page.mouse.click(360,20);
       await page.waitForFunction(()=>document.querySelector('canvas').__boardSnapshot().battle.phase===2);
       await page.waitForFunction(()=>['問 A 答 B？','這是整體考量！','你們要有','更高的視野！'].every(line=>window.__paintedDialogue.has(line)));

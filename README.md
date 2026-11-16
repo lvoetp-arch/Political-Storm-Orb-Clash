@@ -25,3 +25,9 @@ GitHub: https://github.com/lvoetp-arch/Political-Storm-Orb-Clash
 - [新版實機與備援驗收](docs/acceptance/civic-v1/README.md)
 
 上述為現行展示；舊參考圖與歷史驗收圖保留追溯，包含舊符石的圖不再作為新版展示。
+
+## 三人挑戰預覽
+
+遊戲上方人物下拉可選許小心、講灣灣（西裝→皇冠）、沉波羊（群眾集會・洋流廣場）。直接入口分別為 `/`、`/?stage=chiang`、`/?stage=shen`；選人會重開戰鬥，保留既有轉珠規則。
+
+[沉波羊玩法與實機證據](docs/acceptance/shen/README.md)。

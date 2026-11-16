@@ -1,0 +1,61 @@
+{
+  "id": "C003-rally-preview-v001",
+  "date": "2026-11-16",
+  "status": "integration-preview-awaiting-user-art-review",
+  "authorization": "蔣的做完後去做沈的，我要在遊戲中可以選擇人物",
+  "spec": [
+    "docs/north-star.md: 群眾集會・洋流廣場",
+    "docs/bosses/G0-03-Boss-Art-Production-Spec-v1.2.md §2.3"
+  ],
+  "tool": "image_gen.imagegen",
+  "model_version": "not exposed by tool",
+  "generation_count": 2,
+  "external_paid_api_enabled": false,
+  "monetary_cost": "not reported by image tool; no zero-cost claim",
+  "pose_source_status": "generated preview pose; no verified documentary-photo pose claim",
+  "input_reference": {
+    "path": "art/working/bosses/shen-boyang/casual/main_01.png",
+    "sha256": "30937bfdb3eba9891aee3ac5548716b98f290a1766e1121cfddddd445d9363b0"
+  },
+  "assets": [
+    {
+      "id": "C003-ERA01-rally-speaker-preview-v001",
+      "prompt": "Create a standalone high resolution transparent-background upper-body character asset for this project's satirical comic mobile RPG. Preserve exactly the supplied character identity: Taiwanese male adult, voluminous curly brown hair, thin dark rectangular glasses, recognizable friendly intense face, beige casual blazer and white crew neck t-shirt. Crisp detailed polished Japanese comic game rendering matching reference, warm dimensional highlights, purple edge lighting. Character turned slightly toward viewer left, speaking passionately into a handheld black microphone in RIGHT hand beside mouth. LEFT arm bent near torso, palm open naturally upward at waist height, NO reaching forward at camera and NO exaggerated foreshortened hand. Crop waist-up with entire hair, hands and arms in frame, character fills canvas, no cut-off head. Transparent background. NO text, labels, panels, borders, symbols, UI, props except microphone. No shadow figure, no suit or crown. This is a fictional game character named 沉波羊. Output one clean independent portrait asset only.",
+      "transparent_background": true,
+      "master": {
+        "path": "art/working/bosses/shen-boyang/rally/C003-rally-speaker-preview-v001.png",
+        "sha256": "cbcc09d5faca2426098dcc784487b3590f68b2e9c67ead699c82c579fe91b4df"
+      },
+      "runtime": {
+        "path": "public/draft/shen-boyang/rally-speaker-v1.png",
+        "sha256": "cbcc09d5faca2426098dcc784487b3590f68b2e9c67ead699c82c579fe91b4df"
+      }
+    },
+    {
+      "id": "C003-ERA01-rally-plaza-preview-v001",
+      "prompt": "Create one premium 2D Japanese comic mobile RPG battle BACKGROUND ONLY, landscape 3:2 composition, detailed painted anime comic style with clean sharp edges and strong depth, spectacular but readable. Fictional Taiwanese civic outdoor public rally at a large city plaza at blue hour with violet cyan stage lights, warm golden horizon, distant Taipei-like skyline. Rich diverse engaged crowds in middle ground and foreground left and right, clearly recognizable many different faces and silhouettes, people waving hands, raised neutral violet and cyan blank flags and blank placards, no real party emblems or readable text. Camera looking from front of small stage toward the crowds: crowd filling lower half and side regions, city and monumental plaza architecture behind. Keep central upper-middle somewhat calm and lighter for overlaying a separate waist-up speaker character. Cyan light ribbons flowing across audience like an ocean current, symbolic collective crowd wave. NO main character, NO boss, no isolated black shadow person, no political party logos, no text, NO UI, no frames, no icons, no orbs, no board. High contrast architectural depth, crisp crowd edges, purple and electric turquoise lighting, energetic polished game illustration. Must feel distinctly like an outdoor crowd rally, never an indoor lab, office, podium press conference or military control room.",
+      "transparent_background": false,
+      "master": {
+        "path": "art/working/bosses/shen-boyang/rally/C003-rally-plaza-preview-v001.png",
+        "sha256": "0388bf1c927d078773f3d89e090c5203470ed6e96bea31ecf94bf8798700cfe5"
+      },
+      "runtime": {
+        "path": "public/draft/shen-boyang/rally-plaza-v1.png",
+        "sha256": "0388bf1c927d078773f3d89e090c5203470ed6e96bea31ecf94bf8798700cfe5"
+      }
+    }
+  ],
+  "review": {
+    "verified": [
+      "separate character/background, no baked UI",
+      "crowd and speaker share game frame",
+      "own microphone, no copied Chiang silhouette/pose",
+      "no old orbs in generated images",
+      "fictional display name 沉波羊"
+    ],
+    "human_approval": false,
+    "formal_release_gate": false
+  },
+  "gameplay": "src/core/board unchanged; Shen-specific battle state/actions only; Xu/Chiang rules retained",
+  "evidence": "docs/acceptance/shen/README.md"
+}

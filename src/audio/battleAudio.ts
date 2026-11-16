@@ -5,6 +5,12 @@ type Note = { hz:number; end?:number; at:number; length:number; gain:number; wav
 const note=(hz:number,at=0,length=.16,gain=.22,end?:number):Note=>({hz,at,length,gain,end});
 function score(cue:SoundCue):Note[] {
   switch(cue) {
+    case 'counter-windup':return [note(392,0,.2,.16),note(587,.16,.2,.16)];
+    case 'counter-impact':return [note(784,0,.25,.18),note(988,.08,.2,.15)];
+    case 'english-windup':return [note(440,0,.16,.14),note(554,.14,.16,.14),note(659,.28,.16,.14)];
+    case 'english-impact':return [note(880,0,.22,.18),note(554,.1,.2,.16)];
+    case 'ocean-windup':return [note(130,0,.6,.18,520),note(195,.2,.5,.14,780)];
+    case 'ocean-impact':return [note(260,0,.5,.3,45),note(520,.06,.35,.16,130)];
     case 'heal-windup': return [note(523,0,.2,.15),note(659,.12,.2,.13)];
     case 'heal-impact': return [note(784,0,.3,.17),note(1047,.08,.25,.12)];
     case 'convert-windup': return [note(330,0,.16,.18),note(440,.15,.16,.18)];

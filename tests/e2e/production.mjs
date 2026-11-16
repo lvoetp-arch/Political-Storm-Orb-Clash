@@ -69,6 +69,18 @@ try {
   await page.getByRole('combobox',{name:'選擇關卡'}).selectOption('xu');
   assert.equal(await page.getByRole('combobox',{name:'選擇關卡'}).inputValue(),'xu');
   console.log('PASS built Chiang deep link, draft assets and stage selection');
+  await page.goto('http://127.0.0.1:5178/?stage=shen');await page.waitForLoadState('networkidle');
+  assert.equal(await page.getByRole('combobox',{name:'選擇關卡'}).inputValue(),'shen');
+  assert.match(await page.locator('canvas').getAttribute('aria-label'),/沉波羊/);
+  await page.screenshot({path:'test-results/shen-production.png'});
+  for(const stage of ['xu','chiang','shen']){await page.getByRole('combobox',{name:'選擇關卡'}).selectOption(stage);assert.equal(await page.getByRole('combobox',{name:'選擇關卡'}).inputValue(),stage);}
+  const shenPhone=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
+  shenPhone.on('pageerror',e=>errors.push(String(e)));
+  await shenPhone.addInitScript(()=>{window.__lines=new Set();const original=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(label,...args){window.__lines.add(label);return original.call(this,label,...args);};});
+  await shenPhone.goto('http://127.0.0.1:5178/?stage=shen');await shenPhone.waitForLoadState('networkidle');
+  await shenPhone.waitForFunction(()=>['這不是單一事件！','而是系統性的','認知作戰威脅！'].every(line=>window.__lines.has(line)));
+  await shenPhone.screenshot({path:'docs/acceptance/shen/rally-390.png'});await shenPhone.close();
+  console.log('PASS built Shen deep link, classic dialogue and three-character selector');
   assert.deepEqual(errors,[]);
   console.log('PASS built production hides dev snapshot, ignores expression preview controls and persists accessible mute');
 } finally {await browser?.close();server.kill();}
