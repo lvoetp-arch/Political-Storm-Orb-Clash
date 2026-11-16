@@ -182,8 +182,16 @@ export function paintBattleIdentity(ctx: Ctx,art: BattleArt): void {
   ctx.lineWidth=2.5;ctx.strokeStyle='#241022';ctx.stroke();
   ctx.lineWidth=.7;ctx.strokeStyle='#f3b735';ctx.stroke();
   ctx.font=`900 14px ${FONT}`;ctx.textAlign='center';ctx.fillStyle='#161020';
-  ctx.fillText(art.battle.stage==='chiang'?(art.battle.phase===1?'臺北隊！':'主場時間！'):art.expression==='idle'?'準備好了？':'這回合，',0,-7);
-  ctx.fillText(art.battle.stage==='chiang'?(art.battle.charging?'警報準備中！':art.battle.phase===1?'準備上場！':'聽我的安排！'):art.expression==='idle'?'換你出招！':art.expression==='forceful'?'聽我說完！':'換我發言！',0,13);ctx.restore();
+  if(art.battle.stage==='xu') {
+    ctx.font=`900 12px ${FONT}`;
+    ctx.fillText('照片牌發動！',0,-12);
+    ctx.fillText('輿論風暴',0,6);
+    ctx.fillText('開場！',0,24);
+  } else {
+    ctx.fillText(art.battle.phase===1?'臺北隊！':'主場時間！',0,-7);
+    ctx.fillText(art.battle.charging?'警報準備中！':art.battle.phase===1?'準備上場！':'聽我的安排！',0,13);
+  }
+  ctx.restore();
 
   metalFrame(ctx,8,201,83,29,'#bc6ef1',6);text(ctx,'戰鬥回合',15,220,10);text(ctx,String(art.battle.turn+1),84,222,23,'','right',true);
   const rows:[string,string,string][]=[['◷',`轉珠${moveDuration(art.battle)/1000}秒${art.battle.shortMoveTurns?' · 1回合':''}`,art.battle.shortMoveTurns?'#ff96dc':'#69c9ff'],['✦',art.battle.charging?'警報蓄力 · 下回合':art.battle.shield?(art.battle.stage==='chiang'?'鮮乳護盾 · 減傷':'戰鬥藍：減傷 50%'):art.board.cells.flat().includes('OBSTACLE')?`障礙${art.board.cells.flat().filter(k=>k==='OBSTACLE').length} · 鄰消清除`:'八方向連續交換','#cf8aff']];
