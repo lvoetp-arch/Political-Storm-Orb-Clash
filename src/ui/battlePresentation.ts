@@ -183,9 +183,13 @@ export function paintBattleIdentity(ctx: Ctx,art: BattleArt): void {
     ctx.fillText('照片牌發動！',0,-12);
     ctx.fillText('輿論風暴',0,6);
     ctx.fillText('開場！',0,24);
+  } else if(art.battle.phase===2) {
+    // Keep the defining crown-stage line visible; charge warnings have their own HUD row.
+    ctx.font=`900 10.5px ${FONT}`;
+    ['問 A 答 B？','這是整體考量！','你們要有','更高的視野！'].forEach((line,i)=>ctx.fillText(line,0,-20+i*15));
   } else {
-    ctx.fillText(art.battle.phase===1?'臺北隊！':'主場時間！',0,-7);
-    ctx.fillText(art.battle.charging?'警報準備中！':art.battle.phase===1?'準備上場！':'聽我的安排！',0,13);
+    ctx.fillText('臺北隊！',0,-7);
+    ctx.fillText('全力以赴！',0,13);
   }
   ctx.restore();
 
