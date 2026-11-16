@@ -1,3 +1,4 @@
+import { nextExpression, type Expression, type Portraits } from "./portraitRig";
 import { renderScale } from "./renderScale";
 import { paintBattleStage, paintBattleControls, paintBattleIdentity, paintBattleTitle, paintBattleTeam, paintBattlePlayerHp, paintBoardTrim, paintBattleBanner } from "./battlePresentation";
 import { beginGesture, moveGesture, type Gesture } from "../core/board/gesture";
@@ -76,10 +77,10 @@ type Runtime = {
   plaque: HTMLImageElement;
   background: HTMLImageElement;
   reference: HTMLImageElement;
-  expression: "idle" | "attack";
-  attack: HTMLImageElement;
+  expression: Expression;
+  portraits: Portraits;
   boss: HTMLImageElement;
-  face: HTMLImageElement;
+  previewStartedAt: number | null;
 };
 
 export function mountBoardView(host: HTMLElement): void {
@@ -126,9 +127,13 @@ export function mountBoardView(host: HTMLElement): void {
     background: load("/draft/scenes/press-storm-candidate-v3.png"),
     reference: load("/draft/scenes/hall.png"),
     expression: "idle",
-    attack: load("/draft/xu-qiaoxin/attack-candidate-v1.png"),
+    portraits: {
+      idle: load(new URL('../../art/approved/bosses/xu-qiaoxin/C001-expression-idle-master-v001.png', import.meta.url).href),
+      attack: load(new URL('../../art/approved/bosses/xu-qiaoxin/C001-expression-attack-master-v001.png', import.meta.url).href),
+      forceful: load(new URL('../../art/approved/bosses/xu-qiaoxin/C001-expression-forceful-master-v001.png', import.meta.url).href),
+    },
+    previewStartedAt: null,
     boss: load("/draft/xu-qiaoxin/idle.png"),
-    face: load("/draft/xu-qiaoxin/face.png"),
   };
   deal(runtime);
   const resize = () => {
@@ -182,6 +187,7 @@ export function mountBoardView(host: HTMLElement): void {
       if (runtime.gesture?.deadline != null) runtime.gesture.deadline += elapsed;
       if (runtime.moveEndsAt) runtime.moveEndsAt += elapsed;
       if (runtime.resolvePlay) runtime.resolvePlay.phaseEndsAt += elapsed;
+      if (runtime.previewStartedAt !== null) runtime.previewStartedAt += elapsed;
       runtime.slides.forEach(slide => { slide.startedAt += elapsed; });
       runtime.paused = false;
     }
@@ -192,8 +198,10 @@ export function mountBoardView(host: HTMLElement): void {
     const { x, y } = toLocal(event);
     if (hit(x, y, 336, 6, 46, 30)) { togglePause(); return; }
     if (runtime.paused || runtime.locked) return;
-    if (hit(x,y,248,6,84,30)) { runtime.expression = runtime.expression === "idle" ? "attack" : "idle"; return; }
+    if (hit(x,y,248,6,84,30)) { runtime.previewStartedAt = null; runtime.expression = nextExpression(runtime.expression); return; }
     if (hit(x, y, 86, 8, 44, 28)) { runtime.seed++; deal(runtime); return; }
+    if (hit(x,y,8,735,374,102)) { runtime.previewStartedAt = performance.now(); runtime.expression = 'idle'; return; }
+    if (runtime.previewStartedAt !== null) return;
     const cell = cellAt(x, y);
     if (!cell) return;
     canvas.setPointerCapture(event.pointerId);
@@ -260,14 +268,22 @@ export function mountBoardView(host: HTMLElement): void {
     cells: runtime.board.cells.map(row => row.slice()), turn: runtime.turn,
     dragging: runtime.dragging, deadline: runtime.moveEndsAt, locked: runtime.locked,
     paused: runtime.paused, combo: runtime.lastCombo, cell: runtime.lastCell,
-    artReady: [runtime.plaque, runtime.background, runtime.reference, runtime.boss, runtime.attack, runtime.face].every(ready),
+    expression: runtime.expression, previewing: runtime.previewStartedAt !== null,
+    artReady: [runtime.plaque, runtime.background, runtime.reference, runtime.boss, ...Object.values(runtime.portraits)].every(ready),
   }) });
 
   const loop = (now: number): void => {
     if (!runtime.paused && runtime.dragging && !runtime.locked && runtime.moveEndsAt > 0 && now >= runtime.moveEndsAt) {
       finishMove(runtime, now);
     }
-    if (!runtime.paused) tickResolve(runtime, now);
+    if (!runtime.paused) {
+      tickResolve(runtime, now);
+      if (runtime.previewStartedAt !== null) {
+        const elapsed = now - runtime.previewStartedAt;
+        runtime.expression = elapsed < 300 ? 'idle' : elapsed < 1000 ? 'attack' : elapsed < 1800 ? 'forceful' : 'idle';
+        if (elapsed >= 1800) runtime.previewStartedAt = null;
+      }
+    }
     paint(ctx, runtime, runtime.paused ? runtime.pausedAt : now);
     if (runtime.paused) {
       ctx.fillStyle = "rgba(7,3,18,.8)"; ctx.fillRect(0, 48, GAME_W, GAME_H - 48);
@@ -296,6 +312,7 @@ function deal(runtime: Runtime): void {
   runtime.swapped = false;
   runtime.moveEndsAt = 0;
   runtime.locked = false;
+  runtime.previewStartedAt = null;
   runtime.turn = 0;
   runtime.lastCombo = 0;
   runtime.slides = [];
@@ -414,7 +431,7 @@ function hit(x: number, y: number, bx: number, by: number, bw: number, bh: numbe
 const hudCache = new Map<string, HTMLCanvasElement>();
 function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): void {
   paintStage(ctx, runtime);
-  const key = [runtime.renderScale, runtime.expression, runtime.paused, runtime.lastCombo, ready(runtime.plaque), ready(runtime.reference), ready(runtime.face)].join(":");
+  const key = [runtime.renderScale, runtime.expression, runtime.paused, runtime.lastCombo, ready(runtime.plaque), ready(runtime.reference), ...Object.values(runtime.portraits).map(ready)].join(":");
   let hud = hudCache.get(key);
   if (!hud) {
     hud = document.createElement("canvas"); hud.width = Math.round(GAME_W * runtime.renderScale); hud.height = Math.round(GAME_H * runtime.renderScale);
@@ -428,7 +445,8 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
     paintBattlePlayerHp(painter);
     paintBoardTrim(painter, runtime);
     paintBattleBanner(painter, runtime);
-    hudCache.clear(); hudCache.set(key, hud);
+    if (hudCache.size >= 3) hudCache.clear();
+    hudCache.set(key, hud);
   }
   ctx.drawImage(hud, 0, 0, GAME_W, GAME_H);
   paintBoard(ctx, runtime, now);
@@ -436,14 +454,15 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
 
 const stageCache = new Map<string, HTMLCanvasElement>();
 function paintStage(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
-  const key = [runtime.look, runtime.renderScale, runtime.expression, ready(runtime.background), ready(runtime.boss), ready(runtime.attack)].join(":");
+  const key = [runtime.look, runtime.renderScale, runtime.expression, ready(runtime.background), ready(runtime.boss), ...Object.values(runtime.portraits).map(ready)].join(":");
   let surface = stageCache.get(key);
   if (!surface) {
     surface = document.createElement("canvas"); surface.width = Math.round(GAME_W * runtime.renderScale); surface.height = Math.round(GAME_H * runtime.renderScale);
     const painter = surface.getContext("2d");
     if (!painter) return;
     painter.scale(runtime.renderScale, runtime.renderScale); paintBattleStage(painter, runtime);
-    stageCache.clear(); stageCache.set(key, surface);
+    if (stageCache.size >= 3) stageCache.clear();
+    stageCache.set(key, surface);
   }
   ctx.drawImage(surface, 0, 0, GAME_W, GAME_H);
 }

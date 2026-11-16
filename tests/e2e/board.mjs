@@ -92,6 +92,22 @@ try {
   await mkdir('test-results',{recursive:true});
   await page.screenshot({path:'test-results/battle-mobile.png'});
   await page.mouse.click(280,20);await page.waitForTimeout(200);await page.screenshot({path:'test-results/battle-attack.png'});
+  assert.equal((await state()).expression,'attack');
+  await page.mouse.click(280,20);assert.equal((await state()).expression,'forceful');
+  await page.screenshot({path:'test-results/battle-forceful.png'});
+  await page.mouse.click(280,20);assert.equal((await state()).expression,'idle');
+  const previewBoard=(await state()).cells;
+  await page.mouse.click(200,780);assert.equal((await state()).previewing,true);
+  await page.mouse.move(45,458);await page.mouse.down();await page.mouse.move(105,458);await page.mouse.up();
+  assert.deepEqual((await state()).cells,previewBoard,'skill preview cannot mutate board');
+  await page.waitForFunction(()=>document.querySelector('canvas').__boardSnapshot().expression==='attack');
+  await page.mouse.click(360,20);const pausedExpression=(await state()).expression;
+  await page.waitForTimeout(900);assert.equal((await state()).expression,pausedExpression,'paused preview freezes expression time');
+  await page.mouse.click(360,20);
+  await page.waitForFunction(()=>document.querySelector('canvas').__boardSnapshot().expression==='forceful');
+  await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().previewing);
+  assert.equal((await state()).expression,'idle');assert.deepEqual((await state()).cells,previewBoard);
+  console.log('PASS reviewed portraits, three-state cycle, skill preview timing/pause, board unchanged');
   await page.setViewportSize({width:1440,height:900});await page.screenshot({path:'test-results/battle-desktop.png'});
   for (const viewport of [{width:360,height:740},{width:393,height:780}]) {
     await page.setViewportSize(viewport);

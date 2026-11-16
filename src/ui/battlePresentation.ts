@@ -1,3 +1,4 @@
+import { cleanPortraitAlpha, paintPortraitRig, EXPRESSION_LABELS, type Expression, type Portraits } from "./portraitRig";
 import { sharpenPortrait } from "./portraitSharpen";
 /** Presentation regions follow the user's 1–8 component diagram. Coordinates are logical 390×844. */
 export type BattleArt = {
@@ -6,9 +7,8 @@ export type BattleArt = {
   background: HTMLImageElement;
   reference: HTMLImageElement;
   boss: HTMLImageElement;
-  attack: HTMLImageElement;
-  face: HTMLImageElement;
-  expression: 'idle' | 'attack';
+  portraits: Portraits;
+  expression: Expression;
   paused: boolean;
   lastCombo: number;
 };
@@ -114,27 +114,21 @@ export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
   const halo=ctx.createRadialGradient(222,138,12,222,138,204);halo.addColorStop(0,'rgba(255,204,150,.6)');halo.addColorStop(.5,'rgba(176,72,247,.2)');halo.addColorStop(1,'rgba(100,0,170,0)');ctx.fillStyle=halo;ctx.fillRect(0,0,390,325);
   ctx.restore();
   energy(ctx);
-  const boss=art.expression==='attack'?art.attack:art.boss;
-  if(ready(boss)) {
+  const portrait=art.portraits[art.expression];
+  if(ready(portrait)) {
     ctx.save();ctx.beginPath();ctx.rect(0,0,390,322);ctx.clip();
-    const srcH=boss.naturalHeight*.55;
-    const height=458;const width=boss.naturalWidth*height/srcH;
-    ctx.imageSmoothingQuality='high';
-    if(art.look === 'baseline') {
-      ctx.drawImage(boss,0,0,boss.naturalWidth,srcH,6,4,width,height);
-    } else {
-      const scale=ctx.getTransform().a;
-      const surface=document.createElement('canvas');
-      surface.width=Math.round(390*scale);surface.height=Math.round(325*scale);
-      const painter=surface.getContext('2d');
-      if(painter) {
-        painter.scale(scale,scale);painter.imageSmoothingQuality='high';
-        painter.drawImage(boss,0,0,boss.naturalWidth,srcH,6,4,width,height);
-        const pixels=painter.getImageData(0,0,surface.width,surface.height);
-        sharpenPortrait(pixels.data,surface.width,surface.height,.2);
-        painter.putImageData(pixels,0,0);
-        ctx.drawImage(surface,0,0,390,325);
-      }
+    const scale=ctx.getTransform().a;
+    const surface=document.createElement('canvas');
+    surface.width=Math.round(390*scale);surface.height=Math.round(325*scale);
+    const painter=surface.getContext('2d');
+    if(painter) {
+      painter.scale(scale,scale);
+      paintPortraitRig(painter,art.boss,portrait);
+      const pixels=painter.getImageData(0,0,surface.width,surface.height);
+      cleanPortraitAlpha(pixels.data);
+      if(art.look !== 'baseline')sharpenPortrait(pixels.data,surface.width,surface.height,.2);
+      painter.putImageData(pixels,0,0);
+      ctx.drawImage(surface,0,0,390,325);
     }
     ctx.restore();
   }
@@ -151,7 +145,7 @@ export function paintBattleControls(ctx: Ctx, art: BattleArt): void {
   metalFrame(ctx,8,8,73,30,'#d982ff',7);text(ctx,'關卡 1-1',44,28,13,'','center',true);
   text(ctx,'◆ 戰鬥議場',12,52,10,'#fff0d5');
   metalFrame(ctx,88,8,39,26,'#e19cff',8);text(ctx,'新盤',107.5,26,11,'#fff9e9','center');
-  metalFrame(ctx,248,8,84,26,'#d982ff',10);text(ctx,art.expression==='idle'?'表情 · 待機':'表情 · 出招',290,26,11,'#fff8e5','center');
+  metalFrame(ctx,248,8,84,26,'#d982ff',10);text(ctx,'表情 · '+EXPRESSION_LABELS[art.expression],290,26,11,'#fff8e5','center');
   metalFrame(ctx,339,8,42,26,'#f2b94f',10);
   ctx.save();ctx.fillStyle='#ffe68f';
   if(art.paused) { ctx.beginPath();ctx.moveTo(356,14);ctx.lineTo(367,21);ctx.lineTo(356,28);ctx.closePath();ctx.fill(); }
@@ -177,8 +171,8 @@ export function paintBattleIdentity(ctx: Ctx,art: BattleArt): void {
   ctx.lineWidth=2.5;ctx.strokeStyle='#241022';ctx.stroke();
   ctx.lineWidth=.7;ctx.strokeStyle='#f3b735';ctx.stroke();
   ctx.font=`900 14px ${FONT}`;ctx.textAlign='center';ctx.fillStyle='#161020';
-  ctx.fillText(art.expression==='attack'?'這回合，':'準備好了？',0,-7);
-  ctx.fillText(art.expression==='attack'?'換我發言！':'換你出招！',0,13);ctx.restore();
+  ctx.fillText(art.expression==='idle'?'準備好了？':'這回合，',0,-7);
+  ctx.fillText(art.expression==='idle'?'換你出招！':art.expression==='forceful'?'聽我說完！':'換我發言！',0,13);ctx.restore();
 
   metalFrame(ctx,8,201,83,29,'#bc6ef1',6);text(ctx,'練習回合',15,220,10);text(ctx,'∞',84,222,23,'','right',true);
   const rows:[string,string,string][]=[['◷','轉珠時間 5 秒','#69c9ff'],['✦','八方向連續交換','#cf8aff']];
@@ -244,13 +238,14 @@ export function paintBoardTrim(ctx: Ctx,art: BattleArt): void {
 export function paintBattleBanner(ctx: Ctx,art: BattleArt): void {
   // Wide illustrated enamel and gold scrolls; copy and portrait are separate layers.
   plaque(ctx,art,0,735,390,102);
-  if(ready(art.face)) {
+  const avatar=art.portraits[art.expression];
+  if(ready(avatar)) {
     ctx.save();ctx.beginPath();ctx.moveTo(12,745);ctx.lineTo(98,745);ctx.lineTo(80,824);ctx.lineTo(12,824);ctx.closePath();ctx.clip();
-    ctx.drawImage(art.face,0,0,art.face.naturalWidth,art.face.naturalHeight,7,738,93,104);ctx.restore();
+    ctx.drawImage(avatar,460,65,650,780,7,738,93,104);ctx.restore();
   }
   ctx.save();ctx.translate(103,755);ctx.transform(1,0,-.15,1,0,0);
   text(ctx,'言語攻擊',0,17,24,'','left',true);ctx.restore();
   text(ctx,art.lastCombo>0?`上一回合 ${art.lastCombo} Combo`:'按住符石，沿途連續交換',104,794,11,'#fff2e0');
-  text(ctx,'首換起計 5 秒 · 放手結算',104,810,10,'#d7bfe7');
+  text(ctx,'點此預覽三段神態演出',104,810,10,'#d7bfe7');
   jewel(ctx,340,788,15,'#9843e8');
 }
