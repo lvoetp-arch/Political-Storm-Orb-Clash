@@ -1,0 +1,45 @@
+{
+  "asset_id": "C001-expression-idle-candidate-v001",
+  "path": "art/concepts/bosses/xu-qiaoxin/C001-expression-idle-candidate-v001.png",
+  "sha256": "8defe2f280ea6a73085167a63cdcc3b3a572a4fcc5002232e9a80fbd7533d3f7",
+  "dimensions": [
+    1325,
+    1187
+  ],
+  "mode": "RGBA",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "alpha_bbox": [
+    16,
+    0,
+    1325,
+    1187
+  ],
+  "references": [
+    {
+      "path": "art/references/style/立院攻防戰：揭弊戰神徐巧芯.png",
+      "sha256": "73e07b072bd908ae37bce8d4db35ba8f1334a698a83645849457339a75868c03"
+    },
+    {
+      "path": "public/draft/xu-qiaoxin/idle.png",
+      "sha256": "47ccdc10bfc77916570e4d98511433379885aad4198243c1acc18e3b5cc2e0e0"
+    }
+  ],
+  "prompt": "Create ONE high-resolution HEAD-AND-SHOULDERS expression master candidate of the fictional 2D manga game woman 許小心. The FIRST attached image is the authoritative desired FACE IDENTITY, facial proportions, expression, camera angle and polished shading reference. The SECOND is the existing game cutout used only for hairstyle/clothing continuity; do NOT inherit its more worried pinched brow or pout. Match the FIRST reference woman's recognizable specific face as faithfully as possible: three-quarter head turned slightly toward viewer's right, chin gently elevated, eyes looking just above the viewer with steady calm self-assurance, slightly narrowed focused eyes rather than enlarged cute anime eyes, composed natural eyebrows with a restrained inner lift rather than deeply knitted anger, softly CLOSED lips, subtle assertive mouth corners, distinctive small cheek mole, fuller natural oval cheeks and jaw, original nose and eye spacing. Expression is composed, proud, quietly challenging, NOT frightened, NOT sad, NOT furious, NOT smiling, NOT screaming. Keep long swept-back dark chestnut hair with rich fine strands and warm glints; match the reference's elegant detailed facial rendering and smooth skin transitions, clear precise eyes and lashes, crisp linework, high-end Japanese manga RPG illustration. Output a single large bust including complete hair silhouette, head, neck, both shoulders, jacket collar and upper chest, with facial region taking roughly 45 percent of canvas height so it has genuinely large pixel detail. Keep enough clear margin around hair, don't crop the head, no hands, no legs, no extra heads. White zip jacket with navy collar and navy trim as in the reference, but keep upper chest plain without lettering, flags or logos in this face-expression study. Fully transparent background and clean alpha edges with no green/magenta matte, no thick glowing white cutout halo. No scenery, no interface, no panels, no text, no sprite sheet, no second character. This is an individual face master for human review, not a collage. Retain the first reference's character identity rather than making a generic attractive anime woman.",
+  "tool": "image_gen",
+  "model": null,
+  "generated_date": "2026-11-16",
+  "transparent_background": true,
+  "status": "candidate",
+  "approval": null,
+  "scope": "Head-and-shoulders expression study for human review; not an aligned gameplay replacement.",
+  "generated_images_this_round": 1,
+  "notes": [
+    "Original files and game look B unchanged.",
+    "Closed lips remain subtly parted; face proportions and degree of realism need human review.",
+    "Hair silhouette has fine colored edge pixels and approaches the top canvas boundary; alpha existence is not proof of clean edges.",
+    "No attack/hit/victory/defeat difference made in this round."
+  ]
+}
