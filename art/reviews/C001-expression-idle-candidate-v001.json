@@ -32,8 +32,20 @@
   "model": null,
   "generated_date": "2026-11-16",
   "transparent_background": true,
-  "status": "candidate",
-  "approval": null,
+  "status": "approved",
+  "approval": {
+    "reviewer": "user",
+    "date": "2026-11-16",
+    "statement": "可以",
+    "scope": "head-and-shoulders identity and idle-expression master only",
+    "excludes": [
+      "gameplay asset release",
+      "full-body alignment",
+      "alpha-edge cleanup",
+      "other expressions"
+    ],
+    "approval_id": "USER-2026-11-16-C001-idle-expression-v001"
+  },
   "scope": "Head-and-shoulders expression study for human review; not an aligned gameplay replacement.",
   "generated_images_this_round": 1,
   "notes": [
@@ -41,5 +53,6 @@
     "Closed lips remain subtly parted; face proportions and degree of realism need human review.",
     "Hair silhouette has fine colored edge pixels and approaches the top canvas boundary; alpha existence is not proof of clean edges.",
     "No attack/hit/victory/defeat difference made in this round."
-  ]
+  ],
+  "approved_master_path": "art/approved/bosses/xu-qiaoxin/C001-expression-idle-master-v001.png"
 }

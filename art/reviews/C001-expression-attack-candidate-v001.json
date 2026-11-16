@@ -1,0 +1,51 @@
+{
+  "asset_id": "C001-expression-attack-candidate-v001",
+  "path": "art/concepts/bosses/xu-qiaoxin/C001-expression-attack-candidate-v001.png",
+  "dimensions": [
+    1325,
+    1187
+  ],
+  "mode": "RGBA",
+  "sha256": "923e0ec78b4c09b0a58788e24753f977ef8a580da595c7d334e0d51ca3840386",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "alpha_bbox": [
+    16,
+    0,
+    1325,
+    1187
+  ],
+  "reference": {
+    "path": "art/approved/bosses/xu-qiaoxin/C001-expression-idle-master-v001.png",
+    "sha256": "8defe2f280ea6a73085167a63cdcc3b3a572a4fcc5002232e9a80fbd7533d3f7"
+  },
+  "dimensions_match": true,
+  "whole_canvas_mean_abs_difference_rgba": [
+    8.435667530320611,
+    8.056218467358649,
+    7.710790799701165,
+    1.6768832159717697
+  ],
+  "alpha_difference_bbox": [
+    16,
+    0,
+    1325,
+    1187
+  ],
+  "prompt": "Edit the attached APPROVED head-and-shoulders portrait of fictional manga game character 許小心 to make ONE attack/speaking expression DIFFERENCE. This is an extremely constrained edit: KEEP the exact original canvas dimensions and framing, exact pixel positions and size of the head, nose, ears, cheek mole, jaw, neck, shoulders, jacket collar and zipper, identical hairstyle, hair silhouette and strands, identical clothing folds, colors, lighting and high-resolution polished rendering. Do NOT change the head angle, camera, gaze direction, face identity, facial proportions or body pose. Modify ONLY the facial expression inside the eyebrow/eye and mouth region: eyebrows slightly more determined and focused, upper eyelids subtly narrowed; open the mouth moderately to speak one emphatic line, with natural visible upper teeth and a small shadow inside the mouth. She is confidently delivering a pointed argument, NOT screaming, NOT smiling, NOT shocked, NOT enraged. Keep lips recognizable and anatomically natural; no excessive jaw lowering, no tongue sticking out, no comic distortion. All changes should be concentrated in eyes, eyebrows and lips; everything else must stay registered to the approved source for animation toggling. Keep the same clean transparent background; do not add background, props, hands, effects, text, logos, UI, border, additional heads or a sprite sheet. Return ONE single edited bust matching the approved portrait's canvas, with the same detailed warm skin shading, crisp brown eyes, individual chestnut hair strands, white jacket and navy trim. This is one candidate difference for human review, not a new illustration or character redesign.",
+  "tool": "image_gen",
+  "model": null,
+  "generated_date": "2026-11-16",
+  "transparent_background": true,
+  "status": "candidate",
+  "approval": null,
+  "generated_images_this_round": 1,
+  "scope": "Head-and-shoulders attack/speaking expression difference for human review, not a production or full-body asset.",
+  "notes": [
+    "Generator was instructed to preserve pose, canvas and non-face details. This is an instruction, not proof of pixel registration.",
+    "Review fixed-coordinate overlay and switching before approving alignment.",
+    "Whole-canvas RGB/alpha differences do not by themselves measure identity or expression quality."
+  ]
+}
