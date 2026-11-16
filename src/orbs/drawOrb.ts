@@ -17,6 +17,26 @@ const GEMS: Record<OrbKind, Gem> = {
   HEART: { hi: "#ffd0e8", mid: "#ff4a96", lo: "#8e104e", rim: "#4a0828", core: "#fff0f6" },
 };
 
+const cache = new Map<OrbKind, HTMLCanvasElement>();
+let atlas: HTMLImageElement | null = null;
+
+/** The current atlas is existing reference art, restricted to the labelled development preview. */
+function referenceOrb(kind: OrbKind): HTMLCanvasElement | null {
+  if (typeof document === "undefined") return null;
+  if (!atlas) { atlas = new Image(); atlas.src = "/draft/scenes/hall.png"; }
+  if (!atlas.complete || !atlas.naturalWidth) return null;
+  const existing = cache.get(kind);
+  if (existing) return existing;
+  const centers: Record<OrbKind, number> = { FIRE: 117, WATER: 260, WOOD: 400, LIGHT: 540, DARK: 682, HEART: 828 };
+  const sprite = document.createElement("canvas"); sprite.width = sprite.height = 128;
+  const painter = sprite.getContext("2d");
+  if (!painter) return null;
+  painter.beginPath(); painter.arc(64, 64, 62, 0, Math.PI * 2); painter.clip();
+  painter.drawImage(atlas, centers[kind] - 56, 998, 112, 92, 0, 0, 128, 128);
+  cache.set(kind, sprite);
+  return sprite;
+}
+
 export function drawOrbShape(
   ctx: CanvasRenderingContext2D,
   kind: OrbKind,
@@ -24,6 +44,8 @@ export function drawOrbShape(
   y: number,
   radius: number,
 ): void {
+  const sprite = referenceOrb(kind);
+  if (sprite) { ctx.drawImage(sprite, x - radius, y - radius, radius * 2, radius * 2); return; }
   const g = GEMS[kind];
   ctx.save();
 

@@ -1,0 +1,36 @@
+{
+  "assets": [
+    {
+      "path": "public/draft/scenes/parliament-candidate-v1.png",
+      "sha256": "7c03f149bb8a7a676dd4e5c6a2eaf8c1c109dbddea5c1cd0c3efea70418f99e7",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "status": "candidate",
+      "approval": null,
+      "scope": "user-authorized development preview; not approved for release",
+      "source": "image_gen; generated 2026-11-16",
+      "reference": null,
+      "prompt": "Create one high quality 2D Japanese manga mobile game background ONLY, portrait 9:16. Fictional parliamentary press hall, richly detailed ivory neoclassical rotunda dome on upper left, ornate legislative hall balconies, press cameras silhouetted in lower corners, luminous violet and indigo sky with pink energy streaks, golden sunlight, saturated jewel tones, crisp professionally painted linework and rich shading. Central middle area clear for separately composited large character. Architecture recognizable and detailed, theatrical but not childish. No people, NO character, NO text, NO flags, NO lettering, NO logos, NO UI, NO panels, NO orbs. The scene must work as a rich full bleed backdrop behind a large foreground half-body character in a mobile game.",
+      "transparent_background": false
+    },
+    {
+      "path": "public/draft/xu-qiaoxin/attack-candidate-v1.png",
+      "sha256": "7a29455f07be6ac1499135b5b152ab581e3f52260ac485a5bd273fe92d12d732",
+      "dimensions": [
+        807,
+        1949
+      ],
+      "mode": "RGBA",
+      "status": "candidate",
+      "approval": null,
+      "scope": "user-authorized development preview; not approved for release",
+      "source": "image_gen; generated 2026-11-16",
+      "reference": "public/draft/xu-qiaoxin/idle.png",
+      "prompt": "Create ONE single high-resolution expression-difference candidate of the attached 2D game character. Preserve the exact full-body composition, canvas proportions, head size and location, same hairstyle, same face identity including mole, same body pose, same raised middle finger, same hand positions, same jacket and trousers and shoes. Change ONLY the facial expression to an emphatic speaking/attack expression: eyebrows lowered with determination, eyes intent, mouth visibly open speaking (not grotesque, no exaggerated deformation). Maintain polished crisp Japanese manga mobile RPG rendering, rich layered hair shading, precise eyes and skin shading. Preserve the clothing text 許小心. Clean alpha cutout with fully transparent background; eliminate green key fringes and stray disconnected pieces at edges. Do not add background, panels, UI, props, additional figures, extra heads, or a sprite sheet. ONE full-body character only. This must remain visibly the same character and pose so it can replace the idle state.",
+      "transparent_background": true
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { mkdir } from 'node:fs/promises';
+
+const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', '5174', '--strictPort'], { stdio: ['ignore','pipe','pipe'] });
+let output = '';
+server.stdout.on('data', d => { output += d; });
+server.stderr.on('data', d => { output += d; });
+let browser;
+try {
+  let ready = false;
+  for (let i = 0; i < 100; i++) {
+    if (server.exitCode !== null) throw new Error(output);
+    try { const r = await fetch('http://127.0.0.1:5174'); if (r.ok) { ready = true; break; } } catch {}
+    await new Promise(r => setTimeout(r, 100));
+  }
+  assert.ok(ready, 'Vite startup');
+  browser = await chromium.launch({ ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? {executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH} : {}), headless:true });
+  const page = await browser.newPage({ viewport:{width:390,height:844}, deviceScaleFactor:2, hasTouch:true });
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
+  const open = async () => { await page.goto('http://127.0.0.1:5174'); await page.waitForFunction(() => document.querySelector('canvas')?.__boardSnapshot); await page.waitForTimeout(200); };
+  const state = () => page.locator('canvas').evaluate(c => c.__boardSnapshot());
+  await open();
+  // Holding still never starts the timer, even beyond the five-second move limit.
+  const initial = await state();
+  await page.mouse.move(45,458); await page.mouse.down(); await page.waitForTimeout(5200);
+  assert.equal((await state()).deadline, 0);
+  assert.equal((await state()).dragging, true);
+  await page.mouse.up();
+  assert.equal((await state()).turn,0);
+  assert.deepEqual((await state()).cells,initial.cells);
+  console.log('PASS hold >5s and tap do not start timer or consume a turn');
+
+  // One sparse pointer sample must preserve the complete row, then reverse it.
+  await page.mouse.move(45,458); await page.mouse.down(); await page.mouse.move(345,458);
+  const moved = await state();
+  assert.equal(moved.cells[0][5],initial.cells[0][0]);
+  assert.deepEqual(moved.cells[0].slice(0,5),initial.cells[0].slice(1));
+  assert.ok(moved.deadline > 0);
+  await page.mouse.move(45,458); assert.deepEqual((await state()).cells,initial.cells);
+  await page.mouse.up();
+  console.log('PASS fast horizontal drag and full reversal');
+
+  // Real touch events, secondary pointer ignored, cancellation unlocks.
+  await open();
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:45,y:458,id:1}]});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:285,y:698,id:1}]});
+  assert.deepEqual((await state()).cell,{col:4,row:4});
+  const beforeSecond = await state();
+  await page.locator('canvas').dispatchEvent('pointermove',{pointerId:999,isPrimary:false,clientX:105,clientY:518});
+  assert.deepEqual((await state()).cells,beforeSecond.cells);
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
+  assert.equal((await state()).dragging,false);
+  console.log('PASS diagonal touch, secondary-pointer isolation and cancellation');
+
+  // Build a genuine match using an adjacent swap found from the live board.
+  await open();
+  const live = await state();
+  const matched = board => board.some(row=>row.some((v,c)=>c<4 && v===row[c+1] && v===row[c+2])) || board.some((row,r)=>r<3 && row.some((v,c)=>v===board[r+1][c] && v===board[r+2][c]));
+  let move;
+  for(let r=0;r<5 && !move;r++) for(let c=0;c<6 && !move;c++) for(const [dc,dr] of [[1,0],[0,1],[1,1],[-1,1]]) {
+    const nc=c+dc,nr=r+dr;if(nc<0||nc>=6||nr>=5)continue;
+    const cells=live.cells.map(row=>row.slice());[cells[r][c],cells[nr][nc]]=[cells[nr][nc],cells[r][c]];
+    if(matched(cells)) { move={c,r,nc,nr};break; }
+  }
+  assert.ok(move,'matching move exists');
+  await page.mouse.move(45+move.c*60,458+move.r*60);await page.mouse.down();
+  await page.mouse.move(45+move.nc*60,458+move.nr*60);
+  assert.equal((await state()).locked,false,'no resolution during drag');
+  assert.equal((await state()).turn,0);
+  await page.mouse.up();
+  assert.equal((await state()).locked,true);
+  await page.mouse.click(105,518);assert.equal((await state()).dragging,false,'resolution input lock');
+  await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked,{},{timeout:15000});
+  const settled=await state();assert.ok(settled.combo>=1);assert.ok(!matched(settled.cells));assert.ok(settled.cells.flat().every(Boolean));
+  console.log('PASS release → combo → gravity/refill → stable playable board');
+
+  await open();
+  await page.mouse.move(45,458);await page.mouse.down();await page.mouse.move(105,458);
+  await page.waitForTimeout(5200);
+  assert.equal((await state()).dragging,false);assert.equal((await state()).turn,1);
+  await page.mouse.up();assert.equal((await state()).turn,1);
+  console.log('PASS timeout resolves exactly once');
+
+  await open();await page.mouse.click(360,20);assert.equal((await state()).paused,true);
+  await page.mouse.click(45,458);assert.equal((await state()).dragging,false);
+  await page.mouse.click(360,20);assert.equal((await state()).paused,false);
+  await mkdir('test-results',{recursive:true});
+  await page.screenshot({path:'test-results/battle-mobile.png'});
+  await page.mouse.click(280,20);await page.waitForTimeout(200);await page.screenshot({path:'test-results/battle-attack.png'});
+  await page.setViewportSize({width:1440,height:900});await page.screenshot({path:'test-results/battle-desktop.png'});
+  assert.deepEqual(errors,[]);
+  console.log('PASS pause/resume, mobile/desktop screenshots, no browser or HTTP errors');
+} finally { await browser?.close(); server.kill(); }

@@ -1,19 +1,18 @@
+import { beginGesture, moveGesture, type Gesture } from "../core/board/gesture";
 import {
   COLS,
   MOVE_TIME_MS,
   ROWS,
-  applyDragStep,
   findMatchedMask,
   generateOpeningBoard,
   getOrb,
   resolveBoard,
-  walkAdjacentPath,
   type Board,
   type Cell,
   type OrbKind,
   type ResolveWave,
 } from "../core/board";
-import { createMulberry32, hashSeed } from "../core/rng";
+import { createMulberry32 } from "../core/rng";
 import { drawOrbShape } from "../orbs/drawOrb";
 
 const GAME_W = 390;
@@ -23,9 +22,9 @@ const BOARD_LEFT = (GAME_W - COLS * CELL) / 2;
 const BOARD_TOP = 428;
 const SLIDE_MS = 110;
 const PHASE_MS = {
-  flash: 340,
-  holes: 200,
-  fallen: 240,
+  flash: 260,
+  holes: 20,
+  fallen: 200,
   filled: 180,
 } as const;
 
@@ -57,8 +56,6 @@ type Runtime = {
   swapped: boolean;
   moveEndsAt: number;
   locked: boolean;
-  muted: boolean;
-  auto: boolean;
   status: string;
   lastCombo: number;
   reducedMotion: boolean;
@@ -68,6 +65,14 @@ type Runtime = {
   resolvePlay: ResolvePlay | null;
   hint: string;
   hintUntil: number;
+  gesture: Gesture | null;
+  turn: number;
+  paused: boolean;
+  pausedAt: number;
+  background: HTMLImageElement;
+  reference: HTMLImageElement;
+  expression: "idle" | "attack";
+  attack: HTMLImageElement;
   boss: HTMLImageElement;
   face: HTMLImageElement;
 };
@@ -80,6 +85,8 @@ export function mountBoardView(host: HTMLElement): void {
   canvas.style.maxWidth = "100%";
   canvas.style.maxHeight = "100%";
   canvas.style.touchAction = "none";
+  canvas.setAttribute("aria-label", "許小心戰鬥開發預覽，六乘五符石盤，按住拖曳交換，第一次交換後五秒結算");
+  canvas.setAttribute("role", "img");
   host.appendChild(canvas);
   const ctx = canvas.getContext("2d");
   if (!ctx) {
@@ -95,8 +102,6 @@ export function mountBoardView(host: HTMLElement): void {
     swapped: false,
     moveEndsAt: 0,
     locked: false,
-    muted: false,
-    auto: false,
     status: "拖曳符石",
     lastCombo: 0,
     reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -106,6 +111,14 @@ export function mountBoardView(host: HTMLElement): void {
     resolvePlay: null,
     hint: "",
     hintUntil: 0,
+    gesture: null,
+    turn: 0,
+    paused: false,
+    pausedAt: 0,
+    background: load("/draft/scenes/parliament-candidate-v1.png"),
+    reference: load("/draft/scenes/hall.png"),
+    expression: "idle",
+    attack: load("/draft/xu-qiaoxin/attack-candidate-v1.png"),
     boss: load("/draft/xu-qiaoxin/idle.png"),
     face: load("/draft/xu-qiaoxin/face.png"),
   };
@@ -139,82 +152,108 @@ export function mountBoardView(host: HTMLElement): void {
     };
   };
 
+  const point = (x: number, y: number) => ({ x: (x - BOARD_LEFT) / CELL, y: (y - BOARD_TOP) / CELL });
+  const togglePause = () => {
+    const now = performance.now();
+    if (!runtime.paused) { runtime.pausedAt = now; runtime.paused = true; }
+    else {
+      const elapsed = now - runtime.pausedAt;
+      if (runtime.gesture?.deadline != null) runtime.gesture.deadline += elapsed;
+      if (runtime.moveEndsAt) runtime.moveEndsAt += elapsed;
+      if (runtime.resolvePlay) runtime.resolvePlay.phaseEndsAt += elapsed;
+      runtime.slides.forEach(slide => { slide.startedAt += elapsed; });
+      runtime.paused = false;
+    }
+  };
   canvas.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || runtime.gesture) return;
     event.preventDefault();
-    try {
-      canvas.setPointerCapture(event.pointerId);
-    } catch {
-      /* ignore */
-    }
-    if (runtime.locked || runtime.dragging) return;
     const { x, y } = toLocal(event);
-    if (hit(x, y, 86, 8, 40, 24)) {
-      runtime.seed += 1;
-      deal(runtime);
-      return;
-    }
-    if (hit(x, y, 248, 6, 46, 26)) {
-      runtime.auto = !runtime.auto;
-      return;
-    }
-    if (hit(x, y, 336, 6, 46, 26)) {
-      runtime.muted = !runtime.muted;
-      return;
-    }
+    if (hit(x, y, 336, 6, 46, 30)) { togglePause(); return; }
+    if (runtime.paused || runtime.locked) return;
+    if (hit(x,y,248,6,84,30)) { runtime.expression = runtime.expression === "idle" ? "attack" : "idle"; return; }
+    if (hit(x, y, 86, 8, 44, 28)) { runtime.seed++; deal(runtime); return; }
     const cell = cellAt(x, y);
     if (!cell) return;
+    canvas.setPointerCapture(event.pointerId);
+    runtime.gesture = beginGesture(event.pointerId, point(x, y));
     runtime.dragging = true;
     runtime.lastCell = cell;
     runtime.swapped = false;
     runtime.pointerX = x;
     runtime.pointerY = y;
     runtime.slides = [];
-    runtime.moveEndsAt = performance.now() + MOVE_TIME_MS;
-    runtime.status = "轉珠中";
+    runtime.moveEndsAt = 0;
+    runtime.status = "移動後開始計時";
   });
 
-  canvas.addEventListener("pointermove", (event) => {
-    if (!runtime.dragging || runtime.locked || !runtime.lastCell) return;
+  const movePointer = (event: PointerEvent) => {
+    const gesture = runtime.gesture;
+    if (!gesture || gesture.pointerId !== event.pointerId || runtime.paused || runtime.locked) return;
     const { x, y } = toLocal(event);
-    runtime.pointerX = x;
-    runtime.pointerY = y;
-    const cell = cellAt(x, y, true);
-    if (!cell || (cell.col === runtime.lastCell.col && cell.row === runtime.lastCell.row)) return;
-    const path = walkAdjacentPath(runtime.lastCell, cell);
     const now = performance.now();
-    for (const next of path) {
-      const displaced = getOrb(runtime.board, next.col, next.row);
-      const step = applyDragStep(runtime.board, runtime.lastCell, next);
-      if (!step.swapped || !runtime.lastCell) break;
-      if (displaced && !runtime.reducedMotion) {
-        runtime.slides.push({
-          kind: displaced,
-          fromCol: next.col,
-          fromRow: next.row,
-          toCol: runtime.lastCell.col,
-          toRow: runtime.lastCell.row,
-          startedAt: now,
-        });
+    const result = moveGesture(runtime.board, gesture, point(x, y), now);
+    if (result.expired) { finishMove(runtime, now); return; }
+    let previous = gesture.cell;
+    // Retire any old destination animation touched by this move, including reversals.
+    for (const next of result.path) {
+      runtime.slides = runtime.slides.filter(slide =>
+        !(slide.toCol === next.col && slide.toRow === next.row) &&
+        !(slide.toCol === previous.col && slide.toRow === previous.row));
+      const displaced = getOrb(result.board, previous.col, previous.row);
+      if (displaced && !runtime.reducedMotion && result.path.length === 1) {
+        runtime.slides.push({kind: displaced, fromCol: next.col, fromRow: next.row,
+          toCol: previous.col, toRow: previous.row, startedAt: now});
       }
-      runtime.board = step.board;
-      runtime.lastCell = next;
-      runtime.swapped = true;
+      previous = next;
     }
+    runtime.board = result.board;
+    runtime.gesture = result.gesture;
+    runtime.lastCell = result.gesture.cell;
+    runtime.swapped = result.gesture.swaps > 0;
+    runtime.moveEndsAt = result.gesture.deadline ?? 0;
+    runtime.pointerX = BOARD_LEFT + result.gesture.point.x * CELL;
+    runtime.pointerY = BOARD_TOP + result.gesture.point.y * CELL;
+    runtime.status = runtime.swapped ? "轉珠中" : "移動後開始計時";
+  };
+  canvas.addEventListener("pointermove", event => {
+    const samples = event.getCoalescedEvents?.() ?? [];
+    for (const sample of samples) movePointer(sample);
+    movePointer(event);
   });
-
-  const endDrag = (): void => {
-    if (!runtime.dragging || runtime.locked) return;
-    finishMove(runtime);
+  const endDrag = (event: PointerEvent): void => {
+    if (runtime.gesture?.pointerId !== event.pointerId) return;
+    if (!runtime.paused && event.type === "pointerup") movePointer(event);
+    if (runtime.dragging) finishMove(runtime, runtime.paused ? runtime.pausedAt : performance.now());
+    if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
   };
   canvas.addEventListener("pointerup", endDrag);
   canvas.addEventListener("pointercancel", endDrag);
+  canvas.addEventListener("lostpointercapture", endDrag);
+  window.addEventListener("blur", () => { if (runtime.dragging) finishMove(runtime); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && !runtime.paused) togglePause();
+  });
+  // Development-only snapshot for repeatable browser acceptance, never exposed in production.
+  if (import.meta.env.DEV) Object.defineProperty(canvas, "__boardSnapshot", { value: () => ({
+    cells: runtime.board.cells.map(row => row.slice()), turn: runtime.turn,
+    dragging: runtime.dragging, deadline: runtime.moveEndsAt, locked: runtime.locked,
+    paused: runtime.paused, combo: runtime.lastCombo, cell: runtime.lastCell,
+  }) });
 
   const loop = (now: number): void => {
-    if (runtime.dragging && !runtime.locked && runtime.moveEndsAt > 0 && now >= runtime.moveEndsAt) {
+    if (!runtime.paused && runtime.dragging && !runtime.locked && runtime.moveEndsAt > 0 && now >= runtime.moveEndsAt) {
       finishMove(runtime, now);
     }
-    tickResolve(runtime, now);
-    paint(ctx, runtime, now);
+    if (!runtime.paused) tickResolve(runtime, now);
+    paint(ctx, runtime, runtime.paused ? runtime.pausedAt : now);
+    if (runtime.paused) {
+      ctx.fillStyle = "rgba(7,3,18,.8)"; ctx.fillRect(0, 48, GAME_W, GAME_H - 48);
+      ctx.fillStyle = "#ffe7a0"; ctx.font = "bold 26px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("已暫停", GAME_W / 2, GAME_H / 2);
+      ctx.font = "14px sans-serif"; ctx.fillText("點右上角繼續", GAME_W / 2, GAME_H / 2 + 32);
+      ctx.textAlign = "left";
+    }
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
@@ -229,11 +268,13 @@ function load(src: string): HTMLImageElement {
 function deal(runtime: Runtime): void {
   const generated = generateOpeningBoard(createMulberry32(runtime.seed));
   runtime.board = generated.board;
+  runtime.gesture = null;
   runtime.dragging = false;
   runtime.lastCell = null;
   runtime.swapped = false;
   runtime.moveEndsAt = 0;
   runtime.locked = false;
+  runtime.turn = 0;
   runtime.lastCombo = 0;
   runtime.slides = [];
   runtime.resolvePlay = null;
@@ -243,6 +284,7 @@ function deal(runtime: Runtime): void {
 }
 
 function finishMove(runtime: Runtime, now = performance.now()): void {
+  runtime.gesture = null;
   runtime.dragging = false;
   runtime.moveEndsAt = 0;
   runtime.slides = [];
@@ -254,9 +296,10 @@ function finishMove(runtime: Runtime, now = performance.now()): void {
     return;
   }
   runtime.swapped = false;
+  runtime.turn++;
   const result = resolveBoard(
     runtime.board,
-    createMulberry32(`r-${runtime.seed}-${hashSeed(Math.floor(now))}`),
+    createMulberry32(`r-${runtime.seed}-${runtime.turn}`),
   );
   runtime.lastCombo = result.totalCombo;
   if (result.waves.length === 0) {
@@ -351,74 +394,10 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
   paintTopBar(ctx, runtime);
   paintSpeech(ctx);
   paintTitleAndHp(ctx);
-  paintTeam(ctx);
+  paintTeam(ctx, runtime);
   paintPlayerHp(ctx);
   paintBoard(ctx, runtime, now);
   paintBanner(ctx, runtime);
-}
-
-function paintCapitol(ctx: CanvasRenderingContext2D): void {
-  ctx.save();
-  ctx.fillStyle = "rgba(210,190,255,0.18)";
-  ctx.beginPath();
-  ctx.ellipse(78, 168, 72, 28, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = "rgba(236,220,255,0.55)";
-  ctx.beginPath();
-  ctx.arc(78, 118, 42, Math.PI, 0);
-  ctx.fill();
-  ctx.fillRect(48, 118, 60, 58);
-  for (let i = 0; i < 5; i += 1) {
-    ctx.fillRect(52 + i * 11, 126, 6, 48);
-  }
-  ctx.fillRect(40, 174, 76, 10);
-  ctx.restore();
-}
-
-function paintLightning(ctx: CanvasRenderingContext2D): void {
-  ctx.save();
-  ctx.strokeStyle = "rgba(220,190,255,0.55)";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(310, 8);
-  ctx.lineTo(292, 48);
-  ctx.lineTo(318, 52);
-  ctx.lineTo(286, 118);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(40, 20);
-  ctx.lineTo(62, 58);
-  ctx.lineTo(44, 64);
-  ctx.lineTo(78, 112);
-  ctx.stroke();
-  ctx.restore();
-}
-
-function paintCameras(ctx: CanvasRenderingContext2D): void {
-  const cams = [
-    { x: 318, y: 168, s: 0.9 },
-    { x: 348, y: 196, s: 1.1 },
-    { x: 300, y: 214, s: 0.8 },
-  ];
-  for (const cam of cams) {
-    ctx.save();
-    ctx.translate(cam.x, cam.y);
-    ctx.scale(cam.s, cam.s);
-    ctx.fillStyle = "rgba(18,12,28,0.85)";
-    round(ctx, -18, -10, 36, 22, 4);
-    ctx.fill();
-    ctx.fillStyle = "#7ec8ff";
-    ctx.beginPath();
-    ctx.arc(0, 0, 8, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#0b1a2a";
-    ctx.beginPath();
-    ctx.arc(0, 0, 4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#c9a24a";
-    ctx.fillRect(-4, -18, 8, 8);
-    ctx.restore();
-  }
 }
 
 function paintMics(ctx: CanvasRenderingContext2D): void {
@@ -447,7 +426,21 @@ function paintMics(ctx: CanvasRenderingContext2D): void {
   }
 }
 
+const stageCache = new Map<string, HTMLCanvasElement>();
 function paintStage(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
+  const key = [runtime.expression, ready(runtime.background), ready(runtime.boss), ready(runtime.attack)].join(":");
+  let surface = stageCache.get(key);
+  if (!surface) {
+    surface = document.createElement("canvas"); surface.width = GAME_W * 2; surface.height = GAME_H * 2;
+    const painter = surface.getContext("2d");
+    if (!painter) return;
+    painter.scale(2, 2); paintStageContent(painter, runtime);
+    stageCache.clear(); stageCache.set(key, surface);
+  }
+  ctx.drawImage(surface, 0, 0, GAME_W, GAME_H);
+}
+
+function paintStageContent(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
   ctx.fillStyle = "#12051a";
   ctx.fillRect(0, 0, GAME_W, GAME_H);
 
@@ -465,17 +458,21 @@ function paintStage(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, GAME_W, 340);
 
-  paintCapitol(ctx);
-  paintLightning(ctx);
-  paintCameras(ctx);
+  if (ready(runtime.background)) {
+    ctx.drawImage(runtime.background, 0, 0, runtime.background.naturalWidth,
+      runtime.background.naturalHeight * .68, 0, 0, GAME_W, 340);
+    const shade = ctx.createLinearGradient(0, 0, 0, 340);
+    shade.addColorStop(0, "rgba(31,5,60,.12)"); shade.addColorStop(1, "rgba(28,4,40,.55)");
+    ctx.fillStyle = shade; ctx.fillRect(0, 0, GAME_W, 340);
+  }
 
-  const boss = runtime.boss;
+  const boss = runtime.expression === "attack" ? runtime.attack : runtime.boss;
   if (ready(boss)) {
     const srcH = boss.naturalHeight * 0.55;
-    const destH = 318;
+    const destH = 340;
     const scale = destH / srcH;
     const destW = boss.naturalWidth * scale;
-    ctx.drawImage(boss, 0, 0, boss.naturalWidth, srcH, 42, 8, destW, destH);
+    ctx.drawImage(boss, 0, 0, boss.naturalWidth, srcH, 30, 26, destW, destH);
   }
 
   paintMics(ctx);
@@ -497,30 +494,16 @@ function paintTopBar(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
   ctx.font = "11px sans-serif";
   ctx.fillText("戰鬥議場", 16, 37);
   pill(ctx, 86, 8, 40, 24, "#5b2d9a", "新盤");
-  pill(ctx, 248, 8, 46, 24, runtime.auto ? "#d4b24a" : "rgba(20,12,40,0.72)", "AUTO");
-  pill(ctx, 298, 8, 34, 24, "rgba(20,12,40,0.72)", "x2");
-  pill(ctx, 336, 8, 46, 24, "rgba(20,12,40,0.72)", runtime.muted ? "靜音" : "❚❚");
+  pill(ctx, 248, 8, 84, 24, "rgba(20,12,40,0.85)", runtime.expression === "idle" ? "表情：待機" : "表情：出招");
+  pill(ctx, 336, 8, 46, 24, "rgba(20,12,40,0.72)", runtime.paused ? "▶" : "❚❚");
 }
 
 function paintSpeech(ctx: CanvasRenderingContext2D): void {
-  ctx.fillStyle = "rgba(255,255,255,0.94)";
-  round(ctx, 12, 78, 158, 76, 10);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.moveTo(138, 154);
-  ctx.lineTo(162, 154);
-  ctx.lineTo(186, 176);
-  ctx.fill();
-  ctx.fillStyle = "#4a1d86";
-  ctx.font = "bold 15px sans-serif";
-  ctx.fillText("請別再傳", 24, 104);
-  ctx.fillText("這張照片！", 24, 124);
-  ctx.fillText("我才沒有…！", 24, 144);
-
+  ctx.textAlign = "left";
   ctx.save();
-  ctx.translate(302, 58);
+  ctx.translate(319, 58);
   ctx.fillStyle = "rgba(12,8,28,0.72)";
-  round(ctx, -68, 0, 136, 70, 12);
+  round(ctx, -56, 0, 112, 57, 8);
   ctx.fill();
   ctx.strokeStyle = "#e8c45a";
   ctx.lineWidth = 2;
@@ -529,24 +512,24 @@ function paintSpeech(ctx: CanvasRenderingContext2D): void {
   ctx.font = "bold 18px sans-serif";
   ctx.textAlign = "center";
   ctx.fillText("許小心", 0, 28);
-  ctx.font = "12px sans-serif";
-  ctx.fillText("立法戰將  ★★★★★", 0, 48);
+  ctx.font = "10px sans-serif";
+  ctx.fillText("立法戰將  ★★★★★", 0, 46);
   ctx.restore();
 
   ctx.fillStyle = "rgba(10,6,24,0.72)";
-  round(ctx, 12, 172, 128, 72, 8);
+  round(ctx, 8, 174, 106, 64, 8);
   ctx.fill();
   ctx.fillStyle = "#d8ecff";
   ctx.font = "11px sans-serif";
   ctx.fillText("剩餘回合", 22, 192);
   ctx.fillStyle = "#fff";
   ctx.font = "bold 22px sans-serif";
-  ctx.fillText("10", 86, 196);
+  ctx.fillText("∞", 80, 196);
   ctx.fillStyle = "#ffd36a";
   ctx.font = "11px sans-serif";
-  ctx.fillText("轉珠時間 5 秒", 22, 214);
+  ctx.fillText("首換起計 5 秒", 16, 214);
   ctx.fillStyle = "#b8ffc4";
-  ctx.fillText("示意狀態 · 草稿", 22, 232);
+  ctx.fillText("轉珠練習 · 預覽", 16, 232);
 }
 
 function paintTitleAndHp(ctx: CanvasRenderingContext2D): void {
@@ -562,45 +545,25 @@ function paintTitleAndHp(ctx: CanvasRenderingContext2D): void {
   ctx.fillText("★  戰鬥議場  ★", GAME_W / 2, 278);
   ctx.textAlign = "left";
 
-  drawHp(ctx, 24, 300, 342, 18, 0.92, "#e23b48", "1,250,000 / 1,250,000");
+  drawHp(ctx, 24, 300, 342, 18, 1, "#e23b48", "1,250,000 / 1,250,000");
 }
 
-function paintTeam(ctx: CanvasRenderingContext2D): void {
-  const pals = ["#c45c4a", "#7f8cff", "#c17a3a", "#6b3a2a", "#4aa0d8"];
-  const hairs = ["#2b1a14", "#c9d4ff", "#5a2a18", "#1a0e0c", "#6ec7ff"];
-  const size = 62;
-  const gap = 6;
-  const total = 5 * size + 4 * gap;
-  let x = (GAME_W - total) / 2;
-  for (let i = 0; i < 5; i += 1) {
-    const y = 328;
-    ctx.fillStyle = "#1a1028";
-    round(ctx, x, y, size, size, 8);
-    ctx.fill();
+function paintTeam(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
+  // Existing quality-reference artwork is sampled only in this explicitly marked draft preview.
+  const crops = [38, 214, 392, 572, 754];
+  for (let i = 0; i < 5; i++) {
+    const x = 22 + i * 70;
     ctx.save();
-    round(ctx, x + 3, y + 3, size - 6, size - 18, 6);
-    ctx.clip();
-    ctx.fillStyle = pals[i] ?? "#444";
-    ctx.fillRect(x, y, size, size);
-    ctx.fillStyle = hairs[i] ?? "#222";
-    ctx.beginPath();
-    ctx.ellipse(x + size / 2, y + 16, 18, 14, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#f3d2b8";
-    ctx.beginPath();
-    ctx.ellipse(x + size / 2, y + 28, 13, 14, 0, 0, Math.PI * 2);
-    ctx.fill();
+    round(ctx, x, 328, 65, 62, 7);
+    ctx.fillStyle = "#21102d"; ctx.fill(); ctx.clip();
+    if (ready(runtime.reference)) ctx.drawImage(runtime.reference, crops[i]!, 788, 149, 137, x, 328, 65, 60);
     ctx.restore();
-    ctx.strokeStyle = "#e6c25a";
-    ctx.lineWidth = 2.5;
-    round(ctx, x, y, size, size, 8);
-    ctx.stroke();
-    ctx.fillStyle = "#ffe38a";
-    ctx.font = "9px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("★★★", x + size / 2, y + size - 5);
-    ctx.textAlign = "left";
-    x += size + gap;
+    const gold = ctx.createLinearGradient(x, 328, x + 65, 390);
+    gold.addColorStop(0, "#fff4c0"); gold.addColorStop(.25, "#edab29");
+    gold.addColorStop(.55, "#754012"); gold.addColorStop(.8, "#ffd96a"); gold.addColorStop(1, "#fff2af");
+    ctx.strokeStyle = gold; ctx.lineWidth = 2; round(ctx,x,328,65,62,7);ctx.stroke();
+    ctx.fillStyle = "#3c2211"; round(ctx,x+4,392,57,3,2);ctx.fill();
+    ctx.fillStyle = "#ffda66"; round(ctx,x+4,392,57,2,1);ctx.fill();
   }
 }
 
@@ -608,7 +571,7 @@ function paintPlayerHp(ctx: CanvasRenderingContext2D): void {
   ctx.fillStyle = "#ff6b9d";
   ctx.font = "16px sans-serif";
   ctx.fillText("♥", 16, 414);
-  drawHp(ctx, 40, 400, 334, 16, 0.86, "#3ad07a", "238,560 / 238,560");
+  drawHp(ctx, 40, 400, 334, 16, 1, "#ff338f", "238,560 / 238,560");
 }
 
 function cellCenter(col: number, row: number): { x: number; y: number } {
@@ -658,7 +621,7 @@ function paintBoard(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number
   const held = runtime.dragging ? runtime.lastCell : null;
   const heldKind = held ? getOrb(runtime.board, held.col, held.row) : null;
   const matchMask =
-    runtime.dragging || runtime.resolvePlay?.phase === "flash"
+    runtime.resolvePlay?.phase === "flash"
       ? findMatchedMask(runtime.board)
       : null;
   const flashGroups = runtime.resolvePlay?.phase === "flash"
@@ -682,20 +645,52 @@ function paintBoard(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number
       if (held && col === held.col && row === held.row) {
         if (heldKind) {
           ctx.globalAlpha = 0.32;
-          drawOrbShape(ctx, heldKind, cx + CELL / 2, cy + CELL / 2, 25);
+          drawOrbShape(ctx, heldKind, cx + CELL / 2, cy + CELL / 2, 27);
           ctx.globalAlpha = 1;
         }
         continue;
       }
       if (slidingTo.has(`${col},${row}`)) continue;
+      const phase = runtime.resolvePlay?.phase;
+      if (phase === "fallen" || phase === "filled") continue;
       const kind = getOrb(runtime.board, col, row);
       if (!kind) continue;
       const flashing = flashCells.has(`${col},${row}`);
-      const radius = flashing ? 25 + Math.sin(now / 45) * 3 : 25;
+      const radius = flashing ? 25 + Math.sin(now / 45) * 3 : 27;
       if (flashing) ctx.globalAlpha = 0.55 + 0.45 * Math.abs(Math.sin(now / 70));
       drawOrbShape(ctx, kind, cx + CELL / 2, cy + CELL / 2, radius);
       ctx.globalAlpha = 1;
     }
+  }
+
+  const animation = runtime.resolvePlay;
+  const wave = animation?.waves[animation.waveIndex];
+  if (animation && wave && (animation.phase === "fallen" || animation.phase === "filled")) {
+    const duration = phaseMs(runtime, animation.phase);
+    const progress = Math.max(0, Math.min(1, 1 - (animation.phaseEndsAt - now) / duration));
+    const eased = runtime.reducedMotion ? 1 : 1 - (1 - progress) ** 3;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(BOARD_LEFT, BOARD_TOP, COLS * CELL, ROWS * CELL); ctx.clip();
+    for (let col = 0; col < COLS; col++) {
+      const survivors: {kind: OrbKind; row: number}[] = [];
+      for (let row = 0; row < ROWS; row++) {
+        const kind = getOrb(wave.cleared, col, row);
+        if (kind) survivors.push({kind, row});
+      }
+      const empty = ROWS - survivors.length;
+      survivors.forEach((orb, i) => {
+        const target = empty + i;
+        const row = animation.phase === "fallen" ? orb.row + (target - orb.row) * eased : target;
+        const center = cellCenter(col, row); drawOrbShape(ctx, orb.kind, center.x, center.y, 27);
+      });
+      if (animation.phase === "filled") for (let row = 0; row < empty; row++) {
+        const kind = getOrb(wave.filled, col, row);
+        if (!kind) continue;
+        const center = cellCenter(col, row - empty * (1 - eased));
+        drawOrbShape(ctx, kind, center.x, center.y, 27);
+      }
+    }
+    ctx.restore();
   }
 
   for (const slide of runtime.slides) {
@@ -791,8 +786,8 @@ function paintBanner(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
     ctx.stroke();
   }
   ctx.fillStyle = "#ffe9a6";
-  ctx.font = "bold 18px sans-serif";
-  ctx.fillText("言語攻擊", 100, 776);
+  ctx.font = "bold 15px sans-serif";
+  ctx.fillText(runtime.expression === "attack" ? "言語攻擊 · 出招預覽" : "許小心 · 待機預覽", 100, 776);
   ctx.fillStyle = "#d7c9f2";
   ctx.font = "13px sans-serif";
   const line =
@@ -802,7 +797,7 @@ function paintBanner(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
   ctx.fillText(line, 100, 798);
   ctx.fillStyle = "#9a86b8";
   ctx.font = "11px sans-serif";
-  ctx.fillText("草稿立繪 · 戰鬥數值尚未接上", 100, 818);
+  ctx.fillText("美術預覽 · 轉珠練習，非完整戰鬥", 100, 818);
 }
 
 function drawHp(
@@ -821,7 +816,10 @@ function drawHp(
   ctx.save();
   round(ctx, x, y, w, h, 8);
   ctx.clip();
-  ctx.fillStyle = fill;
+  const gloss = ctx.createLinearGradient(0, y, 0, y + h);
+  gloss.addColorStop(0, "#fff0df"); gloss.addColorStop(.18, fill);
+  gloss.addColorStop(.52, fill); gloss.addColorStop(1, "#620d2e");
+  ctx.fillStyle = gloss;
   ctx.fillRect(x, y, w * ratio, h);
   ctx.restore();
   ctx.strokeStyle = "#f0d78a";
