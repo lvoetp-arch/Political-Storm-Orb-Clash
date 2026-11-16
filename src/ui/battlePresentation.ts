@@ -2,6 +2,8 @@ import { cleanPortraitAlpha, paintPortraitRig, EXPRESSION_LABELS, type Expressio
 import { sharpenPortrait } from "./portraitSharpen";
 /** Presentation regions follow the user's 1–8 component diagram. Coordinates are logical 390×844. */
 export type BattleArt = {
+  debug: boolean;
+  battle: import('../core/battle/round').Battle;
   look: 'baseline' | 'balanced' | 'crisp';
   plaque: HTMLImageElement;
   background: HTMLImageElement;
@@ -144,8 +146,8 @@ export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
 export function paintBattleControls(ctx: Ctx, art: BattleArt): void {
   metalFrame(ctx,8,8,73,30,'#d982ff',7);text(ctx,'關卡 1-1',44,28,13,'','center',true);
   text(ctx,'◆ 戰鬥議場',12,52,10,'#fff0d5');
-  metalFrame(ctx,88,8,39,26,'#e19cff',8);text(ctx,'新盤',107.5,26,11,'#fff9e9','center');
-  metalFrame(ctx,248,8,84,26,'#d982ff',10);text(ctx,'表情 · '+EXPRESSION_LABELS[art.expression],290,26,11,'#fff8e5','center');
+  metalFrame(ctx,88,8,39,26,'#e19cff',8);text(ctx,'重來',107.5,26,11,'#fff9e9','center');
+  metalFrame(ctx,248,8,84,26,'#d982ff',10);text(ctx,art.debug?'表情 · '+EXPRESSION_LABELS[art.expression]:'第 '+(art.battle.turn+1)+' 回合',290,26,11,'#fff8e5','center');
   metalFrame(ctx,339,8,42,26,'#f2b94f',10);
   ctx.save();ctx.fillStyle='#ffe68f';
   if(art.paused) { ctx.beginPath();ctx.moveTo(356,14);ctx.lineTo(367,21);ctx.lineTo(356,28);ctx.closePath();ctx.fill(); }
@@ -174,8 +176,8 @@ export function paintBattleIdentity(ctx: Ctx,art: BattleArt): void {
   ctx.fillText(art.expression==='idle'?'準備好了？':'這回合，',0,-7);
   ctx.fillText(art.expression==='idle'?'換你出招！':art.expression==='forceful'?'聽我說完！':'換我發言！',0,13);ctx.restore();
 
-  metalFrame(ctx,8,201,83,29,'#bc6ef1',6);text(ctx,'練習回合',15,220,10);text(ctx,'∞',84,222,23,'','right',true);
-  const rows:[string,string,string][]=[['◷','轉珠時間 5 秒','#69c9ff'],['✦','八方向連續交換','#cf8aff']];
+  metalFrame(ctx,8,201,83,29,'#bc6ef1',6);text(ctx,'戰鬥回合',15,220,10);text(ctx,String(art.battle.turn+1),84,222,23,'','right',true);
+  const rows:[string,string,string][]=[['◷','轉珠時間 5 秒','#69c9ff'],['✦',art.battle.shield?'戰鬥藍：減傷 50%':'八方向連續交換','#cf8aff']];
   rows.forEach(([icon,label,color],i)=>{
     const y=236+i*18;metalFrame(ctx,8,y,106,15,color,4);
     text(ctx,icon,17,y+11,11,color);text(ctx,label,30,y+11,9.5,'#f2e6f8');
@@ -186,7 +188,7 @@ export function paintBattleTitle(ctx: Ctx,art: BattleArt): void {
   // Painted boss crest replaces the old geometric capsule.
   plaque(ctx,art,76,268,245,37);
   text(ctx,'戰 鬥 議 場',200,294,19,'','center',true);
-  paintVitalBar(ctx,22,305,346,14,'#f82435','1,250,000 / 1,250,000');
+
 }
 
 export function paintBattleTeam(ctx: Ctx,art: BattleArt): void {
@@ -204,15 +206,15 @@ export function paintBattleTeam(ctx: Ctx,art: BattleArt): void {
   }
 }
 
-export function paintVitalBar(ctx: Ctx,x: number,y: number,w: number,h: number,color: string,label: string): void {
+export function paintVitalBar(ctx: Ctx,x: number,y: number,w: number,h: number,color: string,label: string,ratio = 1): void {
   metalFrame(ctx,x,y,w,h,color,h/2);
   ctx.save();cut(ctx,x+3,y+3,w-6,h-6,h/2);ctx.clip();
-  ctx.fillStyle=gradient(ctx,y,h,[[0,'#fffbd9'],[.18,color],[.48,color],[.58,'#c00f3d'],[1,'#4e0827']]);ctx.fillRect(x+3,y+3,w-6,h-6);
+  ctx.fillStyle=gradient(ctx,y,h,[[0,'#fffbd9'],[.18,color],[.48,color],[.58,'#c00f3d'],[1,'#4e0827']]);ctx.fillRect(x+3,y+3,(w-6)*Math.max(0,Math.min(1,ratio)),h-6);
   ctx.fillStyle='rgba(255,255,255,.32)';ctx.fillRect(x+6,y+3,w-12,2);ctx.restore();
   text(ctx,label,x+w/2,y+h-3,h<18?10:11,'#fff8f4','center');
 }
-export function paintBattlePlayerHp(ctx: Ctx): void {
-  paintVitalBar(ctx,35,402,339,15,'#fa369a','238,560 / 238,560');
+export function paintBattlePlayerHp(ctx: Ctx,hp: number,maxHp: number,ratio = hp/maxHp): void {
+  paintVitalBar(ctx,35,402,339,15,'#fa369a',`${hp.toLocaleString('en-US')} / ${maxHp.toLocaleString('en-US')}`,ratio);
   jewel(ctx,23,409,10,'#f2369b');text(ctx,'♥',23,414,17,'#ffe0ee','center');
 }
 
@@ -244,8 +246,8 @@ export function paintBattleBanner(ctx: Ctx,art: BattleArt): void {
     ctx.drawImage(avatar,460,65,650,780,7,738,93,104);ctx.restore();
   }
   ctx.save();ctx.translate(103,755);ctx.transform(1,0,-.15,1,0,0);
-  text(ctx,'言語攻擊',0,17,24,'','left',true);ctx.restore();
+  text(ctx,art.battle.outcome!=='playing'?'再戰一次':art.battle.shield?'戰鬥藍':'言語攻擊',0,17,24,'','left',true);ctx.restore();
   text(ctx,art.lastCombo>0?`上一回合 ${art.lastCombo} Combo`:'按住符石，沿途連續交換',104,794,11,'#fff2e0');
-  text(ctx,'點此預覽三段神態演出',104,810,10,'#d7bfe7');
+  text(ctx,art.battle.outcome!=='playing'?'點此重試':art.debug?'點此預覽三段神態演出':art.battle.shield?'護盾減傷 50% · 下次普攻強化':'敵人每 3 回合施放戰鬥藍',104,810,10,'#d7bfe7');
   jewel(ctx,340,788,15,'#9843e8');
 }

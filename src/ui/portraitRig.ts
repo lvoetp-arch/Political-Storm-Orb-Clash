@@ -29,9 +29,25 @@ export function paintPortraitRig(
   const poseScale=458/(body.naturalHeight*.55);
   // Restore the original raised-hand silhouette as an independent foreground part.
   ctx.save();ctx.translate(6,4);ctx.scale(poseScale,poseScale);
-  ctx.beginPath();
-  ctx.moveTo(1010,345);ctx.lineTo(1140,345);ctx.lineTo(1272,600);
-  ctx.lineTo(1272,1220);ctx.lineTo(960,1220);ctx.lineTo(900,900);
-  ctx.lineTo(905,600);ctx.lineTo(980,540);ctx.closePath();ctx.clip();
-  ctx.drawImage(body,0,0);ctx.restore();
+  // Feather only the sleeve join, keeping fingertips and the face crisp.
+  // Isolate the mask so destination-in never erases the approved bust below it.
+  const sleeve=document.createElement('canvas');
+  sleeve.width=body.naturalWidth;sleeve.height=1220;
+  const arm=sleeve.getContext('2d');
+  if(arm) {
+    arm.beginPath();arm.moveTo(1010,345);arm.lineTo(1140,345);
+    arm.lineTo(1272,600);arm.lineTo(1272,1220);arm.lineTo(960,1220);
+    arm.bezierCurveTo(930,1120,900,1000,900,900);
+    arm.lineTo(905,600);arm.lineTo(980,540);arm.closePath();arm.clip();
+    arm.drawImage(body,0,0);
+    arm.globalCompositeOperation='destination-in';
+    const edge=arm.createLinearGradient(900,0,955,0);
+    edge.addColorStop(0,'transparent');edge.addColorStop(1,'#fff');
+    arm.fillStyle=edge;arm.fillRect(0,0,sleeve.width,sleeve.height);
+    const hem=arm.createLinearGradient(0,1155,0,1220);
+    hem.addColorStop(0,'#fff');hem.addColorStop(1,'transparent');
+    arm.fillStyle=hem;arm.fillRect(0,0,sleeve.width,sleeve.height);
+    ctx.drawImage(sleeve,0,0);
+  }
+  ctx.restore();
 }

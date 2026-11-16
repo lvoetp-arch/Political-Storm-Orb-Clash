@@ -1,6 +1,7 @@
+import { createBattle, playerRound, enemyAction, TUNING, type Battle, type Round } from '../core/battle/round';
 import { nextExpression, type Expression, type Portraits } from "./portraitRig";
 import { renderScale } from "./renderScale";
-import { paintBattleStage, paintBattleControls, paintBattleIdentity, paintBattleTitle, paintBattleTeam, paintBattlePlayerHp, paintBoardTrim, paintBattleBanner } from "./battlePresentation";
+import { paintBattleStage, paintBattleControls, paintBattleIdentity, paintBattleTitle, paintBattleTeam, paintBattlePlayerHp, paintVitalBar, paintBoardTrim, paintBattleBanner } from "./battlePresentation";
 import { beginGesture, moveGesture, type Gesture } from "../core/board/gesture";
 import {
   COLS,
@@ -51,7 +52,12 @@ type Slide = {
   startedAt: number;
 };
 
+type CombatPlay = { round: Round; phase: 'player' | 'windup' | 'impact'; endsAt: number; damage: number };
+
 type Runtime = {
+  battle: Battle;
+  combat: CombatPlay | null;
+  debug: boolean;
   board: Board;
   renderScale: number;
   seed: number;
@@ -101,6 +107,8 @@ export function mountBoardView(host: HTMLElement): void {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   const runtime: Runtime = {
+    battle: createBattle(), combat: null,
+    debug: import.meta.env.DEV && new URLSearchParams(location.search).get('debug') === '1',
     board: generateOpeningBoard(createMulberry32(1)).board,
     renderScale: dpr,
     seed: 1,
@@ -187,6 +195,7 @@ export function mountBoardView(host: HTMLElement): void {
       if (runtime.gesture?.deadline != null) runtime.gesture.deadline += elapsed;
       if (runtime.moveEndsAt) runtime.moveEndsAt += elapsed;
       if (runtime.resolvePlay) runtime.resolvePlay.phaseEndsAt += elapsed;
+      if (runtime.combat) runtime.combat.endsAt += elapsed;
       if (runtime.previewStartedAt !== null) runtime.previewStartedAt += elapsed;
       runtime.slides.forEach(slide => { slide.startedAt += elapsed; });
       runtime.paused = false;
@@ -197,10 +206,15 @@ export function mountBoardView(host: HTMLElement): void {
     event.preventDefault();
     const { x, y } = toLocal(event);
     if (hit(x, y, 336, 6, 46, 30)) { togglePause(); return; }
-    if (runtime.paused || runtime.locked) return;
-    if (hit(x,y,248,6,84,30)) { runtime.previewStartedAt = null; runtime.expression = nextExpression(runtime.expression); return; }
-    if (hit(x, y, 86, 8, 44, 28)) { runtime.seed++; deal(runtime); return; }
-    if (hit(x,y,8,735,374,102)) { runtime.previewStartedAt = performance.now(); runtime.expression = 'idle'; return; }
+    if (runtime.paused) return;
+    if (hit(x,y,86,8,44,28) && !runtime.locked) { runtime.seed++; deal(runtime); return; }
+    if (runtime.battle.outcome !== 'playing') {
+      if (hit(x,y,8,735,374,102)) deal(runtime);
+      return;
+    }
+    if (runtime.locked) return;
+    if (runtime.debug && hit(x,y,248,6,84,30)) { runtime.previewStartedAt = null; runtime.expression = nextExpression(runtime.expression); return; }
+    if (runtime.debug && hit(x,y,8,735,374,102)) { runtime.previewStartedAt = performance.now(); runtime.expression = 'idle'; return; }
     if (runtime.previewStartedAt !== null) return;
     const cell = cellAt(x, y);
     if (!cell) return;
@@ -268,6 +282,7 @@ export function mountBoardView(host: HTMLElement): void {
     cells: runtime.board.cells.map(row => row.slice()), turn: runtime.turn,
     dragging: runtime.dragging, deadline: runtime.moveEndsAt, locked: runtime.locked,
     paused: runtime.paused, combo: runtime.lastCombo, cell: runtime.lastCell,
+    battle: {...runtime.battle}, combatPhase: runtime.combat?.phase ?? null, debug: runtime.debug,
     expression: runtime.expression, previewing: runtime.previewStartedAt !== null,
     artReady: [runtime.plaque, runtime.background, runtime.reference, runtime.boss, ...Object.values(runtime.portraits)].every(ready),
   }) });
@@ -278,6 +293,7 @@ export function mountBoardView(host: HTMLElement): void {
     }
     if (!runtime.paused) {
       tickResolve(runtime, now);
+      tickCombat(runtime, now);
       if (runtime.previewStartedAt !== null) {
         const elapsed = now - runtime.previewStartedAt;
         runtime.expression = elapsed < 300 ? 'idle' : elapsed < 1000 ? 'attack' : elapsed < 1800 ? 'forceful' : 'idle';
@@ -306,6 +322,7 @@ function load(src: string): HTMLImageElement {
 function deal(runtime: Runtime): void {
   const generated = generateOpeningBoard(createMulberry32(runtime.seed));
   runtime.board = generated.board;
+  runtime.battle = createBattle(); runtime.combat = null; runtime.expression = 'idle';
   runtime.gesture = null;
   runtime.dragging = false;
   runtime.lastCell = null;
@@ -343,9 +360,9 @@ function finishMove(runtime: Runtime, now = performance.now()): void {
   runtime.lastCombo = result.totalCombo;
   if (result.waves.length === 0) {
     runtime.board = result.board;
-    runtime.locked = false;
+    beginCombat(runtime, [], now);
     runtime.status = "沒有消除";
-    runtime.hint = "沒有消除（至少橫或直連 3 顆，越多越好）";
+    runtime.hint = "沒有消除：橫／直連 3 顆以上";
     runtime.hintUntil = now + 1600;
     return;
   }
@@ -385,7 +402,7 @@ function tickResolve(runtime: Runtime, now: number): void {
   if (!wave) {
     runtime.board = play.finalBoard;
     runtime.resolvePlay = null;
-    runtime.locked = false;
+    beginCombat(runtime, play.waves, now);
     runtime.hint = summarizeCombos(play.waves, play.totalCombo);
     runtime.hintUntil = now + 1400;
     return;
@@ -413,7 +430,7 @@ function tickResolve(runtime: Runtime, now: number): void {
   if (!nextWave) {
     runtime.board = play.finalBoard;
     runtime.resolvePlay = null;
-    runtime.locked = false;
+    beginCombat(runtime, play.waves, now);
     runtime.hint = summarizeCombos(play.waves, play.totalCombo);
     runtime.hintUntil = now + 1400;
     return;
@@ -424,14 +441,38 @@ function tickResolve(runtime: Runtime, now: number): void {
   runtime.board = nextWave.before;
 }
 
+function beginCombat(runtime: Runtime, waves: ResolveWave[], now: number): void {
+  const round = playerRound(runtime.battle, waves);
+  runtime.battle = round.battle;
+  runtime.expression = 'idle'; runtime.locked = true;
+  runtime.combat = {round,phase:'player',endsAt:now+420,damage:round.damage};
+}
+function tickCombat(runtime: Runtime, now: number): void {
+  const play=runtime.combat;
+  if(!play || now<play.endsAt) return;
+  if(play.phase==='player') {
+    if(runtime.battle.outcome!=='playing') { runtime.combat=null; runtime.locked=false; return; }
+    play.phase='windup'; play.endsAt=now+500;
+    runtime.expression=play.round.action==='defense'?'forceful':'attack';
+  } else if(play.phase==='windup') {
+    const result=enemyAction(runtime.battle,play.round.action);
+    runtime.battle=result.battle;play.damage=result.damage;play.phase='impact';play.endsAt=now+330;
+  } else {runtime.combat=null;runtime.locked=false;runtime.expression='idle';}
+}
+
 function hit(x: number, y: number, bx: number, by: number, bw: number, bh: number): boolean {
   return x >= bx && x <= bx + bw && y >= by && y <= by + bh;
 }
 
 const hudCache = new Map<string, HTMLCanvasElement>();
 function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): void {
-  paintStage(ctx, runtime);
-  const key = [runtime.renderScale, runtime.expression, runtime.paused, runtime.lastCombo, ready(runtime.plaque), ready(runtime.reference), ...Object.values(runtime.portraits).map(ready)].join(":");
+  ctx.save();
+  if(runtime.combat && !runtime.reducedMotion && runtime.combat.phase==='player' && runtime.combat.damage>0) {
+    const t=Math.max(0,(runtime.combat.endsAt-now)/420);
+    ctx.translate(Math.sin(now*.09)*2*t,0);
+  }
+  paintStage(ctx, runtime);ctx.restore();
+  const key = [runtime.renderScale, runtime.expression, runtime.paused, runtime.lastCombo, runtime.debug, runtime.battle.turn, runtime.battle.shield, runtime.battle.outcome, ready(runtime.plaque), ready(runtime.reference), ...Object.values(runtime.portraits).map(ready)].join(":");
   let hud = hudCache.get(key);
   if (!hud) {
     hud = document.createElement("canvas"); hud.width = Math.round(GAME_W * runtime.renderScale); hud.height = Math.round(GAME_H * runtime.renderScale);
@@ -442,7 +483,7 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
     paintBattleIdentity(painter, runtime);
     paintBattleTitle(painter, runtime);
     paintBattleTeam(painter, runtime);
-    paintBattlePlayerHp(painter);
+
     paintBoardTrim(painter, runtime);
     paintBattleBanner(painter, runtime);
     if (hudCache.size >= 3) hudCache.clear();
@@ -450,6 +491,7 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
   }
   ctx.drawImage(hud, 0, 0, GAME_W, GAME_H);
   paintBoard(ctx, runtime, now);
+  paintCombat(ctx, runtime, now);
 }
 
 const stageCache = new Map<string, HTMLCanvasElement>();
@@ -662,4 +704,44 @@ function round(
 
 function ready(img: HTMLImageElement): boolean {
   return img.complete && img.naturalWidth > 0;
+}
+
+function paintCombat(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): void {
+  const {battle,combat}=runtime;
+  let shownBoss=battle.bossHp, shownPlayer=battle.playerHp;
+  if(combat && !runtime.reducedMotion) {
+    if(combat.phase==='player') {
+      const remain=Math.max(0,Math.min(1,(combat.endsAt-now)/420));
+      shownBoss+=Math.round(combat.round.damage*remain);
+      shownPlayer-=Math.round(combat.round.healing*remain);
+    } else if(combat.phase==='impact') shownPlayer+=Math.round(combat.damage*Math.max(0,Math.min(1,(combat.endsAt-now)/330)));
+  }
+  paintVitalBar(ctx,22,305,346,14,'#f82435',`${battle.bossHp.toLocaleString('en-US')} / ${TUNING.bossHp.toLocaleString('en-US')}`,shownBoss/TUNING.bossHp);
+  paintBattlePlayerHp(ctx,battle.playerHp,TUNING.playerHp,shownPlayer/TUNING.playerHp);
+  if(battle.shield || (combat?.round.action==='defense' && combat.phase!=='player')) {
+    ctx.save();ctx.strokeStyle='#69d7ff';ctx.lineWidth=2;
+    ctx.shadowColor='#167dff';ctx.shadowBlur=runtime.reducedMotion?0:12;
+    ctx.beginPath();ctx.moveTo(25,191);ctx.bezierCurveTo(12,278,98,302,195,303);
+    ctx.bezierCurveTo(292,302,378,278,365,191);ctx.stroke();ctx.restore();
+  }
+  if(combat) {
+    const defense=combat.round.action==='defense';
+    const label=combat.phase==='player' ? (combat.damage ? `−${combat.damage.toLocaleString('en-US')}` : '未造成傷害') : defense ? '戰鬥藍 · 護盾／強化' : combat.phase==='windup'?'言語攻擊':`−${combat.damage.toLocaleString('en-US')}`;
+    const y=combat.phase==='player'?285:combat.phase==='windup'?350:389;
+    ctx.save();ctx.textAlign='center';ctx.font='900 21px sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#200f32';ctx.fillStyle=defense?'#79dcff':'#fff0ac';
+    ctx.strokeText(label,195,y);ctx.fillText(label,195,y);
+    if(combat.phase==='player' && combat.round.healing>0) {ctx.fillStyle='#7affaa';ctx.font='bold 15px sans-serif';ctx.fillText(`回復 +${combat.round.healing.toLocaleString('en-US')}`,195,378);}
+    if(combat.phase==='impact' && !runtime.reducedMotion) {
+      const t=Math.max(0,(combat.endsAt-now)/330);ctx.globalAlpha=t*.3;
+      ctx.fillStyle=defense?'#33aaff':'#ff497e';ctx.fillRect(16,395,360,25);
+      ctx.globalAlpha=t;ctx.strokeStyle=defense?'#79dcff':'#fff0ac';ctx.lineWidth=2;
+      for(let i=0;i<9;i++) {const a=i*Math.PI*2/9;ctx.beginPath();ctx.moveTo(195+Math.cos(a)*35,365+Math.sin(a)*16);ctx.lineTo(195+Math.cos(a)*(80+(1-t)*50),365+Math.sin(a)*40);ctx.stroke();}
+    }
+    ctx.restore();
+  }
+  if(battle.outcome!=='playing') {
+    ctx.fillStyle='rgba(12,3,25,.87)';ctx.fillRect(15,490,360,170);
+    ctx.textAlign='center';ctx.fillStyle='#ffe39b';ctx.font='900 30px sans-serif';ctx.fillText(battle.outcome==='won'?'戰鬥勝利':'挑戰失敗',195,548);
+    ctx.font='16px sans-serif';ctx.fillText('點底部重試本局',195,587);ctx.textAlign='left';
+  }
 }

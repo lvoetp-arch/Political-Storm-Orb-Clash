@@ -77,7 +77,9 @@ try {
   await page.mouse.click(105,518);assert.equal((await state()).dragging,false,'resolution input lock');
   await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked,{},{timeout:15000});
   const settled=await state();assert.ok(settled.combo>=1);assert.ok(!matched(settled.cells));assert.ok(settled.cells.flat().every(Boolean));
-  console.log('PASS release → combo → gravity/refill → stable playable board');
+  assert.ok(settled.battle.bossHp < 1250000 || settled.battle.playerHp < 238560);
+  assert.equal(settled.expression,'idle');assert.equal(settled.battle.turn,1);
+  console.log('PASS release → combo → gravity/refill → player/enemy combat → stable playable board');
 
   await open();
   await page.mouse.move(45,458);await page.mouse.down();await page.mouse.move(105,458);
@@ -86,7 +88,7 @@ try {
   await page.mouse.up();assert.equal((await state()).turn,1);
   console.log('PASS timeout resolves exactly once');
 
-  await open();await page.mouse.click(360,20);assert.equal((await state()).paused,true);
+  await open();await page.goto('http://127.0.0.1:5174/?debug=1');await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);await page.mouse.click(360,20);assert.equal((await state()).paused,true);
   await page.mouse.click(45,458);assert.equal((await state()).dragging,false);
   await page.mouse.click(360,20);assert.equal((await state()).paused,false);
   await mkdir('test-results',{recursive:true});
@@ -108,6 +110,43 @@ try {
   await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().previewing);
   assert.equal((await state()).expression,'idle');assert.deepEqual((await state()).cells,previewBoard);
   console.log('PASS reviewed portraits, three-state cycle, skill preview timing/pause, board unchanged');
+  await open();
+  assert.equal((await state()).debug,false);
+  await page.mouse.click(280,20);await page.mouse.click(200,780);
+  assert.equal((await state()).previewing,false);assert.equal((await state()).expression,'idle');
+  const beforeCombat=(await state()).cells;
+  const missTurn=async()=>{
+    await page.mouse.move(45,458);await page.mouse.down();await page.mouse.move(105,458);await page.mouse.move(45,458);await page.mouse.up();
+  };
+  await missTurn();
+  await page.waitForFunction(()=>document.querySelector('canvas').__boardSnapshot().combatPhase==='windup');
+  assert.equal((await state()).expression,'attack');
+  const hpBeforePause=(await state()).battle.playerHp;
+  await page.mouse.click(360,20);await page.waitForTimeout(800);
+  assert.equal((await state()).battle.playerHp,hpBeforePause);assert.equal((await state()).expression,'attack');
+  await page.mouse.click(360,20);
+  await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked);
+  assert.equal((await state()).battle.playerHp,214560);
+  await missTurn();await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked);
+  await missTurn();
+  await page.waitForFunction(()=>document.querySelector('canvas').__boardSnapshot().expression==='forceful');
+  await page.screenshot({path:'test-results/battle-defense-windup.png'});
+  await page.mouse.click(45,458);assert.equal((await state()).dragging,false);
+  await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked);
+  assert.equal((await state()).battle.shield,true);assert.equal((await state()).battle.playerHp,190560);
+  await page.screenshot({path:'test-results/battle-combat.png'});
+  await missTurn();await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked);
+  assert.equal((await state()).battle.playerHp,154560);assert.equal((await state()).battle.shield,false);
+  assert.deepEqual((await state()).cells,beforeCombat);
+  // Play through a loss; retry resets both combat state and board.
+  for(let i=0;i<14 && (await state()).battle.outcome==='playing';i++) {
+    await missTurn();await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked);
+  }
+  assert.equal((await state()).battle.outcome,'lost');
+  await page.mouse.click(45,458);assert.equal((await state()).dragging,false);
+  await page.mouse.click(200,780);assert.equal((await state()).battle.playerHp,238560);
+  assert.equal((await state()).battle.turn,0);assert.equal((await state()).battle.outcome,'playing');
+  console.log('PASS automatic attack/skill expressions, pause, input lock, shield/boost, defeat/retry; manual previews opt-in');
   await page.setViewportSize({width:1440,height:900});await page.screenshot({path:'test-results/battle-desktop.png'});
   for (const viewport of [{width:360,height:740},{width:393,height:780}]) {
     await page.setViewportSize(viewport);
