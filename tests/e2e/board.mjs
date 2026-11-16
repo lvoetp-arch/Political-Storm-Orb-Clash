@@ -179,7 +179,7 @@ try {
   }
   assert.equal((await state()).battle.outcome,'lost');
   await page.mouse.click(45,458);assert.equal((await state()).dragging,false);
-  await page.mouse.click(200,780);assert.equal((await state()).battle.playerHp,238560);
+  await page.getByRole('button',{name:'再戰同一局'}).click();assert.equal((await state()).battle.playerHp,238560);
   assert.equal((await state()).battle.turn,0);assert.equal((await state()).battle.outcome,'playing');
   assert.equal((await state()).obstacles,0);assert.equal((await state()).moveDuration,5000);
   console.log('PASS automatic attack/skill expressions, pause, input lock, shield/boost, defeat/retry; manual previews opt-in');
