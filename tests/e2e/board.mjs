@@ -21,7 +21,7 @@ try {
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
-  const open = async () => { await page.goto('http://127.0.0.1:5174'); await page.waitForFunction(() => document.querySelector('canvas')?.__boardSnapshot); await page.waitForTimeout(200); };
+  const open = async () => { await page.goto('http://127.0.0.1:5174'); await page.waitForFunction(() => document.querySelector('canvas')?.__boardSnapshot); await page.waitForFunction(() => document.querySelector('canvas').__boardSnapshot().artReady); };
   const state = () => page.locator('canvas').evaluate(c => c.__boardSnapshot());
   await open();
   // Holding still never starts the timer, even beyond the five-second move limit.

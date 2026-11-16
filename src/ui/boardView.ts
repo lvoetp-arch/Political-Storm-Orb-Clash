@@ -1,3 +1,4 @@
+import { paintBattleStage, paintBattleControls, paintBattleIdentity, paintBattleTitle, paintBattleTeam, paintBattlePlayerHp, paintBoardTrim, paintBattleBanner } from "./battlePresentation";
 import { beginGesture, moveGesture, type Gesture } from "../core/board/gesture";
 import {
   COLS,
@@ -239,6 +240,7 @@ export function mountBoardView(host: HTMLElement): void {
     cells: runtime.board.cells.map(row => row.slice()), turn: runtime.turn,
     dragging: runtime.dragging, deadline: runtime.moveEndsAt, locked: runtime.locked,
     paused: runtime.paused, combo: runtime.lastCombo, cell: runtime.lastCell,
+    artReady: [runtime.background, runtime.reference, runtime.boss, runtime.attack, runtime.face].every(ready),
   }) });
 
   const loop = (now: number): void => {
@@ -389,41 +391,27 @@ function hit(x: number, y: number, bx: number, by: number, bw: number, bh: numbe
   return x >= bx && x <= bx + bw && y >= by && y <= by + bh;
 }
 
+const hudCache = new Map<string, HTMLCanvasElement>();
 function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): void {
   paintStage(ctx, runtime);
-  paintTopBar(ctx, runtime);
-  paintSpeech(ctx);
-  paintTitleAndHp(ctx);
-  paintTeam(ctx, runtime);
-  paintPlayerHp(ctx);
-  paintBoard(ctx, runtime, now);
-  paintBanner(ctx, runtime);
-}
-
-function paintMics(ctx: CanvasRenderingContext2D): void {
-  const mics = [
-    { x: 92, y: 236, label: "新聞" },
-    { x: 138, y: 248, label: "TV" },
-    { x: 186, y: 244, label: "NEWS" },
-  ];
-  for (const mic of mics) {
-    ctx.save();
-    ctx.translate(mic.x, mic.y);
-    ctx.rotate(-0.35);
-    ctx.fillStyle = "#1a1024";
-    ctx.fillRect(-3, 8, 6, 28);
-    ctx.fillStyle = "#2a1a3a";
-    round(ctx, -16, -14, 32, 24, 8);
-    ctx.fill();
-    ctx.strokeStyle = "#e8c45a";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-    ctx.fillStyle = "#ffe38a";
-    ctx.font = "bold 8px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(mic.label, 0, 2);
-    ctx.restore();
+  const key = [runtime.expression, runtime.paused, runtime.lastCombo, ready(runtime.reference), ready(runtime.face)].join(":");
+  let hud = hudCache.get(key);
+  if (!hud) {
+    hud = document.createElement("canvas"); hud.width = GAME_W * 2; hud.height = GAME_H * 2;
+    const painter = hud.getContext("2d");
+    if (!painter) return;
+    painter.scale(2, 2);
+    paintBattleControls(painter, runtime);
+    paintBattleIdentity(painter);
+    paintBattleTitle(painter);
+    paintBattleTeam(painter, runtime);
+    paintBattlePlayerHp(painter);
+    paintBoardTrim(painter);
+    paintBattleBanner(painter, runtime);
+    hudCache.clear(); hudCache.set(key, hud);
   }
+  ctx.drawImage(hud, 0, 0, GAME_W, GAME_H);
+  paintBoard(ctx, runtime, now);
 }
 
 const stageCache = new Map<string, HTMLCanvasElement>();
@@ -434,144 +422,10 @@ function paintStage(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
     surface = document.createElement("canvas"); surface.width = GAME_W * 2; surface.height = GAME_H * 2;
     const painter = surface.getContext("2d");
     if (!painter) return;
-    painter.scale(2, 2); paintStageContent(painter, runtime);
+    painter.scale(2, 2); paintBattleStage(painter, runtime);
     stageCache.clear(); stageCache.set(key, surface);
   }
   ctx.drawImage(surface, 0, 0, GAME_W, GAME_H);
-}
-
-function paintStageContent(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
-  ctx.fillStyle = "#12051a";
-  ctx.fillRect(0, 0, GAME_W, GAME_H);
-
-  const sky = ctx.createLinearGradient(0, 0, 0, 340);
-  sky.addColorStop(0, "#6a2bb8");
-  sky.addColorStop(0.45, "#3a1478");
-  sky.addColorStop(1, "#14061c");
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, GAME_W, 340);
-
-  const glow = ctx.createRadialGradient(230, 150, 20, 230, 160, 220);
-  glow.addColorStop(0, "rgba(255,210,120,0.35)");
-  glow.addColorStop(0.45, "rgba(180,70,255,0.18)");
-  glow.addColorStop(1, "rgba(20,6,28,0)");
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, GAME_W, 340);
-
-  if (ready(runtime.background)) {
-    ctx.drawImage(runtime.background, 0, 0, runtime.background.naturalWidth,
-      runtime.background.naturalHeight * .68, 0, 0, GAME_W, 340);
-    const shade = ctx.createLinearGradient(0, 0, 0, 340);
-    shade.addColorStop(0, "rgba(31,5,60,.12)"); shade.addColorStop(1, "rgba(28,4,40,.55)");
-    ctx.fillStyle = shade; ctx.fillRect(0, 0, GAME_W, 340);
-  }
-
-  const boss = runtime.expression === "attack" ? runtime.attack : runtime.boss;
-  if (ready(boss)) {
-    const srcH = boss.naturalHeight * 0.55;
-    const destH = 340;
-    const scale = destH / srcH;
-    const destW = boss.naturalWidth * scale;
-    ctx.drawImage(boss, 0, 0, boss.naturalWidth, srcH, 30, 26, destW, destH);
-  }
-
-  paintMics(ctx);
-
-  const fade = ctx.createLinearGradient(0, 250, 0, 348);
-  fade.addColorStop(0, "rgba(18,5,26,0)");
-  fade.addColorStop(1, "#12051a");
-  ctx.fillStyle = fade;
-  ctx.fillRect(0, 250, GAME_W, 98);
-}
-
-function paintTopBar(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
-  pill(ctx, 8, 8, 72, 36, "rgba(12,6,24,0.78)", "");
-  ctx.fillStyle = "#ffe38a";
-  ctx.font = "bold 13px sans-serif";
-  ctx.textAlign = "left";
-  ctx.fillText("關卡 1-1", 16, 23);
-  ctx.fillStyle = "#ff8b9a";
-  ctx.font = "11px sans-serif";
-  ctx.fillText("戰鬥議場", 16, 37);
-  pill(ctx, 86, 8, 40, 24, "#5b2d9a", "新盤");
-  pill(ctx, 248, 8, 84, 24, "rgba(20,12,40,0.85)", runtime.expression === "idle" ? "表情：待機" : "表情：出招");
-  pill(ctx, 336, 8, 46, 24, "rgba(20,12,40,0.72)", runtime.paused ? "▶" : "❚❚");
-}
-
-function paintSpeech(ctx: CanvasRenderingContext2D): void {
-  ctx.textAlign = "left";
-  ctx.save();
-  ctx.translate(319, 58);
-  ctx.fillStyle = "rgba(12,8,28,0.72)";
-  round(ctx, -56, 0, 112, 57, 8);
-  ctx.fill();
-  ctx.strokeStyle = "#e8c45a";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.fillStyle = "#ffe38a";
-  ctx.font = "bold 18px sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText("許小心", 0, 28);
-  ctx.font = "10px sans-serif";
-  ctx.fillText("立法戰將  ★★★★★", 0, 46);
-  ctx.restore();
-
-  ctx.fillStyle = "rgba(10,6,24,0.72)";
-  round(ctx, 8, 174, 106, 64, 8);
-  ctx.fill();
-  ctx.fillStyle = "#d8ecff";
-  ctx.font = "11px sans-serif";
-  ctx.fillText("剩餘回合", 22, 192);
-  ctx.fillStyle = "#fff";
-  ctx.font = "bold 22px sans-serif";
-  ctx.fillText("∞", 80, 196);
-  ctx.fillStyle = "#ffd36a";
-  ctx.font = "11px sans-serif";
-  ctx.fillText("首換起計 5 秒", 16, 214);
-  ctx.fillStyle = "#b8ffc4";
-  ctx.fillText("轉珠練習 · 預覽", 16, 232);
-}
-
-function paintTitleAndHp(ctx: CanvasRenderingContext2D): void {
-  ctx.fillStyle = "rgba(18,8,32,0.9)";
-  round(ctx, 58, 252, 274, 40, 20);
-  ctx.fill();
-  ctx.strokeStyle = "#e4c056";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.fillStyle = "#ffe9a6";
-  ctx.font = "bold 18px sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText("★  戰鬥議場  ★", GAME_W / 2, 278);
-  ctx.textAlign = "left";
-
-  drawHp(ctx, 24, 300, 342, 18, 1, "#e23b48", "1,250,000 / 1,250,000");
-}
-
-function paintTeam(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
-  // Existing quality-reference artwork is sampled only in this explicitly marked draft preview.
-  const crops = [38, 214, 392, 572, 754];
-  for (let i = 0; i < 5; i++) {
-    const x = 22 + i * 70;
-    ctx.save();
-    round(ctx, x, 328, 65, 62, 7);
-    ctx.fillStyle = "#21102d"; ctx.fill(); ctx.clip();
-    if (ready(runtime.reference)) ctx.drawImage(runtime.reference, crops[i]!, 788, 149, 137, x, 328, 65, 60);
-    ctx.restore();
-    const gold = ctx.createLinearGradient(x, 328, x + 65, 390);
-    gold.addColorStop(0, "#fff4c0"); gold.addColorStop(.25, "#edab29");
-    gold.addColorStop(.55, "#754012"); gold.addColorStop(.8, "#ffd96a"); gold.addColorStop(1, "#fff2af");
-    ctx.strokeStyle = gold; ctx.lineWidth = 2; round(ctx,x,328,65,62,7);ctx.stroke();
-    ctx.fillStyle = "#3c2211"; round(ctx,x+4,392,57,3,2);ctx.fill();
-    ctx.fillStyle = "#ffda66"; round(ctx,x+4,392,57,2,1);ctx.fill();
-  }
-}
-
-function paintPlayerHp(ctx: CanvasRenderingContext2D): void {
-  ctx.fillStyle = "#ff6b9d";
-  ctx.font = "16px sans-serif";
-  ctx.fillText("♥", 16, 414);
-  drawHp(ctx, 40, 400, 334, 16, 1, "#ff338f", "238,560 / 238,560");
 }
 
 function cellCenter(col: number, row: number): { x: number; y: number } {
@@ -601,19 +455,6 @@ function arcPoint(
 }
 
 function paintBoard(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): void {
-  const pad = 7;
-  ctx.save();
-  ctx.fillStyle = "#3a220c";
-  round(ctx, BOARD_LEFT - pad, BOARD_TOP - pad, COLS * CELL + pad * 2, ROWS * CELL + pad * 2, 10);
-  ctx.fill();
-  ctx.strokeStyle = "#e8c45a";
-  ctx.lineWidth = 4;
-  ctx.stroke();
-  ctx.strokeStyle = "#8a5a18";
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-  ctx.restore();
-
   runtime.slides = runtime.slides.filter((slide) => now - slide.startedAt < SLIDE_MS);
   const slidingTo = new Set(
     runtime.slides.map((slide) => `${slide.toCol},${slide.toRow}`),
@@ -766,92 +607,6 @@ function paintBoard(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number
     ctx.fillText(runtime.hint, BOARD_LEFT + (COLS * CELL) / 2, BOARD_TOP + ROWS * CELL * 0.38 + 28);
     ctx.textAlign = "left";
   }
-}
-
-function paintBanner(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
-  ctx.fillStyle = "rgba(16,6,28,0.94)";
-  round(ctx, 8, 736, GAME_W - 16, 96, 8);
-  ctx.fill();
-  ctx.strokeStyle = "#c9a24a";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  if (ready(runtime.face)) {
-    ctx.save();
-    round(ctx, 16, 748, 72, 72, 8);
-    ctx.clip();
-    ctx.drawImage(runtime.face, 16, 748, 72, 72);
-    ctx.restore();
-    ctx.strokeStyle = "#e6c25a";
-    round(ctx, 16, 748, 72, 72, 8);
-    ctx.stroke();
-  }
-  ctx.fillStyle = "#ffe9a6";
-  ctx.font = "bold 15px sans-serif";
-  ctx.fillText(runtime.expression === "attack" ? "言語攻擊 · 出招預覽" : "許小心 · 待機預覽", 100, 776);
-  ctx.fillStyle = "#d7c9f2";
-  ctx.font = "13px sans-serif";
-  const line =
-    runtime.lastCombo > 0
-      ? `上一回合 Combo ${runtime.lastCombo}`
-      : "對全場放話，造成示意傷害";
-  ctx.fillText(line, 100, 798);
-  ctx.fillStyle = "#9a86b8";
-  ctx.font = "11px sans-serif";
-  ctx.fillText("美術預覽 · 轉珠練習，非完整戰鬥", 100, 818);
-}
-
-function drawHp(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  ratio: number,
-  fill: string,
-  label: string,
-): void {
-  ctx.fillStyle = "#3a1218";
-  round(ctx, x, y, w, h, 8);
-  ctx.fill();
-  ctx.save();
-  round(ctx, x, y, w, h, 8);
-  ctx.clip();
-  const gloss = ctx.createLinearGradient(0, y, 0, y + h);
-  gloss.addColorStop(0, "#fff0df"); gloss.addColorStop(.18, fill);
-  gloss.addColorStop(.52, fill); gloss.addColorStop(1, "#620d2e");
-  ctx.fillStyle = gloss;
-  ctx.fillRect(x, y, w * ratio, h);
-  ctx.restore();
-  ctx.strokeStyle = "#f0d78a";
-  ctx.lineWidth = 1.5;
-  round(ctx, x, y, w, h, 8);
-  ctx.stroke();
-  ctx.fillStyle = "#fff";
-  ctx.font = "bold 11px sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText(label, x + w / 2, y + h - 4);
-  ctx.textAlign = "left";
-}
-
-function pill(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  fill: string,
-  label: string,
-): void {
-  ctx.fillStyle = fill;
-  round(ctx, x, y, w, h, 11);
-  ctx.fill();
-  ctx.fillStyle = "#fff";
-  ctx.font = "bold 11px sans-serif";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(label, x + w / 2, y + h / 2 + 1);
-  ctx.textAlign = "left";
-  ctx.textBaseline = "alphabetic";
 }
 
 function round(
