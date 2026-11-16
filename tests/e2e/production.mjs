@@ -31,6 +31,37 @@ try {
   await page.waitForTimeout(400);
   await mkdir('test-results',{recursive:true});
   await page.screenshot({path:'test-results/battle-production.png'});
+  // Regression: fractional DPR used to resize/erase the canvas continuously in portrait.
+  for(const dpr of [2.625,2.75,3]) {
+    const phone=await browser.newPage({viewport:{width:393,height:780},deviceScaleFactor:dpr,isMobile:true,hasTouch:true});
+    phone.on('pageerror',e=>errors.push(String(e)));
+    await phone.addInitScript(()=>{
+      window.__canvasResets=0;
+      const descriptor=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'width');
+      Object.defineProperty(HTMLCanvasElement.prototype,'width',{...descriptor,set(value){
+        if(this.parentElement?.id==='game')window.__canvasResets++;
+        descriptor.set.call(this,value);
+      }});
+    });
+    await phone.goto('http://127.0.0.1:5178');
+    for(const size of [{width:393,height:780},{width:780,height:393},{width:393,height:780},{width:360,height:640},{width:384,height:752}]) {
+      await phone.setViewportSize(size);await phone.waitForTimeout(400);
+      const before=await phone.evaluate(()=>window.__canvasResets);
+      await phone.waitForTimeout(400);
+      const geometry=await phone.locator('canvas').evaluate(c=>{
+        const r=c.getBoundingClientRect();
+        const alpha=c.getContext('2d').getImageData(Math.floor(c.width/2),Math.floor(c.height/2),1,1).data[3];
+        return {resets:window.__canvasResets,alpha,x:r.x,y:r.y,width:r.width,height:r.height};
+      });
+      assert.equal(geometry.resets,before,`stable backing size: DPR ${dpr} ${size.width}x${size.height}`);
+      assert.equal(geometry.alpha,255,'game frame remains painted, never transparent after resize');
+      assert.ok(geometry.x>=-1&&geometry.y>=-1&&geometry.x+geometry.width<=size.width+1&&geometry.y+geometry.height<=size.height+1);
+      assert.ok(Math.abs(geometry.width/geometry.height-390/844)<.001,'fixed visual aspect ratio');
+    }
+    if(dpr===2.625)await phone.screenshot({path:'test-results/battle-portrait-regression.png'});
+    await phone.close();
+  }
+  console.log('PASS fractional DPR portrait/landscape/portrait: stable dimensions, visible pixels and viewport fit');
   assert.deepEqual(errors,[]);
   console.log('PASS built production hides dev snapshot, ignores expression preview controls and persists accessible mute');
 } finally {await browser?.close();server.kill();}
