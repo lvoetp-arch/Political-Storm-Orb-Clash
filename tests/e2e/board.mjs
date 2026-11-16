@@ -99,6 +99,21 @@ try {
     assert.ok(bounds && bounds.x >= -1 && bounds.y >= -1 && bounds.x + bounds.width <= viewport.width + 1 && bounds.y + bounds.height <= viewport.height + 1, 'complete canvas fits the available mobile viewport');
   }
   await page.screenshot({path:'test-results/battle-narrow.png'});
+  // A 3x phone must not upscale a 2x backing store, and resizing must refresh cached art too.
+  const dense = await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:3});
+  dense.on('pageerror', e => errors.push(String(e)));
+  await dense.goto('http://127.0.0.1:5174');
+  await dense.waitForFunction(() => document.querySelector('canvas')?.__boardSnapshot().artReady);
+  await dense.waitForFunction(() => document.querySelector('canvas').width === 1170);
+  await dense.setViewportSize({width:360,height:740});
+  await dense.waitForFunction(() => {
+    const c = document.querySelector('canvas');
+    const target = Math.round(Math.min(3,c.getBoundingClientRect().width / 390 * devicePixelRatio)*390);
+    return Math.abs(c.width-target) <= 1;
+  });
+  await dense.screenshot({path:'test-results/battle-high-density.png'});
+  await dense.close();
+  console.log('PASS high-density backing resolution and resize');
   assert.deepEqual(errors,[]);
   console.log('PASS pause/resume, mobile/desktop screenshots, no browser or HTTP errors');
 } finally { await browser?.close(); server.kill(); }

@@ -1,3 +1,4 @@
+import { renderScale } from "./renderScale";
 import { paintBattleStage, paintBattleControls, paintBattleIdentity, paintBattleTitle, paintBattleTeam, paintBattlePlayerHp, paintBoardTrim, paintBattleBanner } from "./battlePresentation";
 import { beginGesture, moveGesture, type Gesture } from "../core/board/gesture";
 import {
@@ -51,6 +52,7 @@ type Slide = {
 
 type Runtime = {
   board: Board;
+  renderScale: number;
   seed: number;
   dragging: boolean;
   lastCell: Cell | null;
@@ -81,7 +83,7 @@ type Runtime = {
 
 export function mountBoardView(host: HTMLElement): void {
   const canvas = document.createElement("canvas");
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const dpr = renderScale(GAME_W, GAME_W, window.devicePixelRatio || 1);
   canvas.width = Math.round(GAME_W * dpr);
   canvas.height = Math.round(GAME_H * dpr);
   canvas.style.maxWidth = "100%";
@@ -98,6 +100,7 @@ export function mountBoardView(host: HTMLElement): void {
 
   const runtime: Runtime = {
     board: generateOpeningBoard(createMulberry32(1)).board,
+    renderScale: dpr,
     seed: 1,
     dragging: false,
     lastCell: null,
@@ -126,6 +129,19 @@ export function mountBoardView(host: HTMLElement): void {
     face: load("/draft/xu-qiaoxin/face.png"),
   };
   deal(runtime);
+  const resize = () => {
+    const scale = renderScale(canvas.getBoundingClientRect().width, GAME_W, window.devicePixelRatio || 1);
+    const width = Math.round(GAME_W * scale);
+    const height = Math.round(GAME_H * scale);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width; canvas.height = height;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      runtime.renderScale = scale;
+    }
+  };
+  resize();
+  new ResizeObserver(resize).observe(canvas);
+  window.addEventListener("resize", resize);
 
   const toLocal = (event: PointerEvent): { x: number; y: number } => {
     const rect = canvas.getBoundingClientRect();
@@ -396,13 +412,13 @@ function hit(x: number, y: number, bx: number, by: number, bw: number, bh: numbe
 const hudCache = new Map<string, HTMLCanvasElement>();
 function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): void {
   paintStage(ctx, runtime);
-  const key = [runtime.expression, runtime.paused, runtime.lastCombo, ready(runtime.plaque), ready(runtime.reference), ready(runtime.face)].join(":");
+  const key = [runtime.renderScale, runtime.expression, runtime.paused, runtime.lastCombo, ready(runtime.plaque), ready(runtime.reference), ready(runtime.face)].join(":");
   let hud = hudCache.get(key);
   if (!hud) {
-    hud = document.createElement("canvas"); hud.width = GAME_W * 2; hud.height = GAME_H * 2;
+    hud = document.createElement("canvas"); hud.width = Math.round(GAME_W * runtime.renderScale); hud.height = Math.round(GAME_H * runtime.renderScale);
     const painter = hud.getContext("2d");
     if (!painter) return;
-    painter.scale(2, 2);
+    painter.scale(runtime.renderScale, runtime.renderScale);
     paintBattleControls(painter, runtime);
     paintBattleIdentity(painter, runtime);
     paintBattleTitle(painter, runtime);
@@ -418,13 +434,13 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
 
 const stageCache = new Map<string, HTMLCanvasElement>();
 function paintStage(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
-  const key = [runtime.expression, ready(runtime.background), ready(runtime.boss), ready(runtime.attack)].join(":");
+  const key = [runtime.renderScale, runtime.expression, ready(runtime.background), ready(runtime.boss), ready(runtime.attack)].join(":");
   let surface = stageCache.get(key);
   if (!surface) {
-    surface = document.createElement("canvas"); surface.width = GAME_W * 2; surface.height = GAME_H * 2;
+    surface = document.createElement("canvas"); surface.width = Math.round(GAME_W * runtime.renderScale); surface.height = Math.round(GAME_H * runtime.renderScale);
     const painter = surface.getContext("2d");
     if (!painter) return;
-    painter.scale(2, 2); paintBattleStage(painter, runtime);
+    painter.scale(runtime.renderScale, runtime.renderScale); paintBattleStage(painter, runtime);
     stageCache.clear(); stageCache.set(key, surface);
   }
   ctx.drawImage(surface, 0, 0, GAME_W, GAME_H);
