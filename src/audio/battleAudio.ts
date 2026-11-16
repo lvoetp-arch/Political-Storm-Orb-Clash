@@ -1,0 +1,83 @@
+import type { EnemyAction } from '../core/battle/round';
+
+export type SoundCue = 'match' | 'player-hit' | 'heal' | 'won' | 'lost' | `${Exclude<EnemyAction,'none'>}-${'windup'|'impact'}`;
+type Note = { hz:number; end?:number; at:number; length:number; gain:number; wave?:OscillatorType };
+const note=(hz:number,at=0,length=.16,gain=.22,end?:number):Note=>({hz,at,length,gain,end});
+function score(cue:SoundCue):Note[] {
+  switch(cue) {
+    case 'match': return [note(660,0,.09,.16),note(990,.055,.1,.12)];
+    case 'heal': return [note(523,0,.18,.15),note(659,.09,.2,.12),note(784,.18,.22,.1)];
+    case 'player-hit': return [note(190,0,.18,.3,60),note(760,0,.07,.08,280)];
+    case 'normal-windup': return [note(260,0,.16,.15,420)];
+    case 'normal-impact': return [note(145,0,.17,.3,55)];
+    case 'defense-windup': return [note(220,0,.2,.18),note(330,.12,.2,.17),note(440,.25,.22,.16)];
+    case 'defense-impact': return [note(440,0,.28,.16),note(660,0,.32,.12),note(880,0,.35,.08)];
+    case 'shock-windup': return [note(90,0,.48,.22,300)];
+    case 'shock-impact': return [note(210,0,.3,.38,42),note(92,.045,.26,.24,38),note(1320,0,.06,.06,260)];
+    case 'ultimate-windup': return [784,880,1047,988,880,784].map((hz,i)=>note(hz,i*.13,.16,.13));
+    case 'ultimate-impact': return [note(392,0,.35,.16),note(494,.04,.32,.12),note(587,.08,.3,.1)];
+    case 'won': return [523,659,784,1047].map((hz,i)=>note(hz,i*.12,.23,.15));
+    case 'lost': return [330,294,220].map((hz,i)=>note(hz,i*.16,.22,.14));
+  }
+}
+
+/** Original synthesized cues; exported so browser acceptance can render actual PCM offline. */
+export function synthesizeCue(ctx:BaseAudioContext,destination:AudioNode,cue:SoundCue,at=ctx.currentTime):OscillatorNode[] {
+  return score(cue).map(n=>{
+    const osc=ctx.createOscillator();const envelope=ctx.createGain();
+    const start=at+n.at,end=start+n.length;
+    osc.type=n.wave??'sine';osc.frequency.setValueAtTime(n.hz,start);
+    if(n.end)osc.frequency.exponentialRampToValueAtTime(n.end,end);
+    envelope.gain.setValueAtTime(0,start);
+    envelope.gain.linearRampToValueAtTime(n.gain,start+.008);
+    envelope.gain.exponentialRampToValueAtTime(.0001,end);
+    osc.connect(envelope);envelope.connect(destination);
+    osc.onended=()=>{osc.disconnect();envelope.disconnect();};
+    osc.start(start);osc.stop(end+.01);return osc;
+  });
+}
+
+const KEY='political-storm.sound-muted';
+export class BattleAudio {
+  muted=false;
+  private ctx:AudioContext|null=null;
+  private master:GainNode|null=null;
+  private voices=new Set<OscillatorNode>();
+  private paused=false;
+  private played=0;
+  private lastCue:SoundCue|null=null;
+  private available=typeof AudioContext!=='undefined';
+  constructor() {try {this.muted=localStorage.getItem(KEY)==='true';} catch {/* Storage may be disabled. */}}
+  /** Called only from an actual pointer/keyboard action; never queues autoplay. */
+  unlock():void {
+    if(this.muted||this.paused||!this.available) return;
+    try {
+      if(!this.ctx) {this.ctx=new AudioContext();this.master=this.ctx.createGain();this.master.gain.value=.18;this.master.connect(this.ctx.destination);}
+      if(this.ctx.state!=='closed') void this.ctx.resume().catch(()=>{});
+    } catch {this.available=false;}
+  }
+  setMuted(muted:boolean):void {
+    this.muted=muted;
+    try {localStorage.setItem(KEY,String(muted));} catch {/* Gameplay still works. */}
+    if(muted) this.stop(); else this.unlock();
+  }
+  setPaused(paused:boolean):void {
+    this.paused=paused;
+    if(paused) {this.stop();if(this.ctx?.state==='running')void this.ctx.suspend().catch(()=>{});}
+    else this.unlock();
+  }
+  stop():void {
+    for(const osc of this.voices) {try {osc.stop();osc.disconnect();} catch {/* Already finished. */}}
+    this.voices.clear();
+  }
+  play(cue:SoundCue):void {
+    if(this.muted||this.paused||this.ctx?.state!=='running'||!this.master) return;
+    if(this.voices.size>24) return;
+    try {
+      const voices=synthesizeCue(this.ctx,this.master,cue);
+      for(const osc of voices) {this.voices.add(osc);osc.addEventListener('ended',()=>this.voices.delete(osc),{once:true});}
+      this.played++;this.lastCue=cue;
+    } catch {this.stop();}
+  }
+  snapshot() {return {muted:this.muted,paused:this.paused,supported:this.available,state:this.ctx?.state??'uninitialized',voices:this.voices.size,played:this.played,lastCue:this.lastCue};}
+}

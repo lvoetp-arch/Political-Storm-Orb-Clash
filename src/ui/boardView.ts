@@ -1,3 +1,4 @@
+import { BattleAudio } from '../audio/battleAudio';
 import { paintSkillEffect } from './skillEffects';
 import { createBattle, playerRound, enemyAction, spawnObstacles, moveDuration, ACTION_NAMES, TUNING, type Battle, type Round } from '../core/battle/round';
 import { nextExpression, type Expression, type Portraits } from "./portraitRig";
@@ -56,6 +57,7 @@ type Slide = {
 type CombatPlay = { round: Round; phase: 'player' | 'windup' | 'impact'; endsAt: number; duration: number; damage: number };
 
 type Runtime = {
+  audio: BattleAudio;
   battle: Battle;
   combat: CombatPlay | null;
   debug: boolean;
@@ -108,6 +110,7 @@ export function mountBoardView(host: HTMLElement): void {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   const runtime: Runtime = {
+    audio: new BattleAudio(),
     battle: createBattle(), combat: null,
     debug: import.meta.env.DEV && new URLSearchParams(location.search).get('debug') === '1',
     board: generateOpeningBoard(createMulberry32(1)).board,
@@ -145,8 +148,21 @@ export function mountBoardView(host: HTMLElement): void {
     boss: load("/draft/xu-qiaoxin/idle.png"),
   };
   deal(runtime);
+  // An actual button supports keyboard and assistive technology independently of canvas.
+  const muteButton=document.createElement('button');muteButton.type='button';
+  Object.assign(muteButton.style,{position:'fixed',zIndex:'2',padding:'0',border:'2px solid #dfb65b',borderRadius:'8px',background:'linear-gradient(#452951,#160d25)',color:'#fff1bc',fontWeight:'900',cursor:'pointer',touchAction:'manipulation'});
+  const updateMute=()=>{
+    muteButton.textContent=runtime.audio.muted?'靜音':'音效';
+    muteButton.setAttribute('aria-label',runtime.audio.muted?'開啟音效':'關閉音效');
+    muteButton.setAttribute('aria-pressed',String(runtime.audio.muted));
+    muteButton.title=runtime.audio.muted?'開啟音效':'關閉音效';
+  };
+  updateMute();host.appendChild(muteButton);
+  muteButton.addEventListener('click',()=>{runtime.audio.setMuted(!runtime.audio.muted);updateMute();});
   const resize = () => {
-    const scale = renderScale(canvas.getBoundingClientRect().width, GAME_W, window.devicePixelRatio || 1);
+    const rect=canvas.getBoundingClientRect();const cssScale=rect.width/GAME_W;
+    Object.assign(muteButton.style,{left:`${rect.left+134*cssScale}px`,top:`${rect.top+8*cssScale}px`,width:`${44*cssScale}px`,height:`${28*cssScale}px`,fontSize:`${11*cssScale}px`});
+    const scale = renderScale(rect.width, GAME_W, window.devicePixelRatio || 1);
     const width = Math.round(GAME_W * scale);
     const height = Math.round(GAME_H * scale);
     if (canvas.width !== width || canvas.height !== height) {
@@ -190,7 +206,7 @@ export function mountBoardView(host: HTMLElement): void {
   const point = (x: number, y: number) => ({ x: (x - BOARD_LEFT) / CELL, y: (y - BOARD_TOP) / CELL });
   const togglePause = () => {
     const now = performance.now();
-    if (!runtime.paused) { runtime.pausedAt = now; runtime.paused = true; }
+    if (!runtime.paused) { runtime.pausedAt = now; runtime.paused = true; runtime.audio.setPaused(true); }
     else {
       const elapsed = now - runtime.pausedAt;
       if (runtime.gesture?.deadline != null) runtime.gesture.deadline += elapsed;
@@ -199,12 +215,13 @@ export function mountBoardView(host: HTMLElement): void {
       if (runtime.combat) runtime.combat.endsAt += elapsed;
       if (runtime.previewStartedAt !== null) runtime.previewStartedAt += elapsed;
       runtime.slides.forEach(slide => { slide.startedAt += elapsed; });
-      runtime.paused = false;
+      runtime.paused = false;runtime.audio.setPaused(false);
     }
   };
   canvas.addEventListener("pointerdown", (event) => {
     if (!event.isPrimary || runtime.gesture) return;
     event.preventDefault();
+    runtime.audio.unlock();
     const { x, y } = toLocal(event);
     if (hit(x, y, 336, 6, 46, 30)) { togglePause(); return; }
     if (runtime.paused) return;
@@ -283,6 +300,7 @@ export function mountBoardView(host: HTMLElement): void {
     cells: runtime.board.cells.map(row => row.slice()), turn: runtime.turn,
     dragging: runtime.dragging, deadline: runtime.moveEndsAt, locked: runtime.locked,
     paused: runtime.paused, combo: runtime.lastCombo, cell: runtime.lastCell,
+    audio: runtime.audio.snapshot(),
     moveDuration: moveDuration(runtime.battle), obstacles: runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length,
     combatAction: runtime.combat?.round.action ?? null, battle: {...runtime.battle}, combatPhase: runtime.combat?.phase ?? null, debug: runtime.debug,
     expression: runtime.expression, previewing: runtime.previewStartedAt !== null,
@@ -322,6 +340,7 @@ function load(src: string): HTMLImageElement {
 }
 
 function deal(runtime: Runtime): void {
+  runtime.audio.stop();
   const generated = generateOpeningBoard(createMulberry32(runtime.seed));
   runtime.board = generated.board;
   runtime.battle = createBattle(); runtime.combat = null; runtime.expression = 'idle';
@@ -368,6 +387,7 @@ function finishMove(runtime: Runtime, now = performance.now()): void {
     runtime.hintUntil = now + 1600;
     return;
   }
+  runtime.audio.play('match');
   runtime.locked = true;
   runtime.status = `Combo ${result.totalCombo}`;
   runtime.board = result.waves[0]?.before ?? result.board;
@@ -437,6 +457,7 @@ function tickResolve(runtime: Runtime, now: number): void {
     runtime.hintUntil = now + 1400;
     return;
   }
+  runtime.audio.play('match');
   play.waveIndex = nextIndex;
   play.phase = "flash";
   play.phaseEndsAt = now + phaseMs(runtime, "flash");
@@ -446,6 +467,8 @@ function tickResolve(runtime: Runtime, now: number): void {
 function beginCombat(runtime: Runtime, waves: ResolveWave[], now: number): void {
   const round = playerRound(runtime.battle, waves);
   runtime.battle = round.battle;
+  if(round.damage>0) runtime.audio.play('player-hit');
+  if(round.healing>0) runtime.audio.play('heal');
   runtime.expression = 'idle'; runtime.locked = true;
   runtime.combat = {round,phase:'player',endsAt:now+420,duration:420,damage:round.damage};
 }
@@ -453,17 +476,22 @@ function tickCombat(runtime: Runtime, now: number): void {
   const play=runtime.combat;
   if(!play || now<play.endsAt) return;
   if(play.phase==='player') {
-    if(runtime.battle.outcome!=='playing') { runtime.combat=null; runtime.locked=false; return; }
+    if(runtime.battle.outcome!=='playing') {runtime.audio.play(runtime.battle.outcome==='won'?'won':'lost'); runtime.combat=null; runtime.locked=false; return; }
     play.phase='windup';play.duration=play.round.action==='ultimate'?1000:play.round.action==='shock'?700:500;play.endsAt=now+play.duration;
     runtime.expression=play.round.action==='normal'?'attack':'forceful';
+    if(play.round.action!=='none')runtime.audio.play(`${play.round.action}-windup`);
   } else if(play.phase==='windup') {
     const result=enemyAction(runtime.battle,play.round.action);
+    if(play.round.action!=='none')runtime.audio.play(`${play.round.action}-impact`);
     runtime.battle=result.battle;play.damage=result.damage;play.phase='impact';
     play.duration=play.round.action==='shock'||play.round.action==='ultimate'?600:330;play.endsAt=now+play.duration;
     if(play.round.action==='shock' && result.battle.outcome==='playing') {
       runtime.board=spawnObstacles(runtime.board,createMulberry32(`skill-${runtime.seed}-${runtime.turn}`)).board;
     }
-  } else {runtime.combat=null;runtime.locked=false;runtime.expression='idle';}
+  } else {
+    if(runtime.battle.outcome!=='playing')runtime.audio.play(runtime.battle.outcome==='won'?'won':'lost');
+    runtime.combat=null;runtime.locked=false;runtime.expression='idle';
+  }
 }
 
 function hit(x: number, y: number, bx: number, by: number, bw: number, bh: number): boolean {
@@ -732,7 +760,7 @@ function paintCombat(ctx: CanvasRenderingContext2D, runtime: Runtime, now: numbe
   }
   if(combat) {
     const defense=combat.round.action==='defense';
-    if(combat.phase!=='player') paintSkillEffect(ctx,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion);
+    if(combat.phase!=='player') paintSkillEffect(ctx,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase);
     const label=combat.phase==='player' ? (combat.damage ? `−${combat.damage.toLocaleString('en-US')}` : '未造成傷害') : defense ? '戰鬥藍 · 護盾／強化' : combat.phase==='windup'?ACTION_NAMES[combat.round.action]:`−${combat.damage.toLocaleString('en-US')}`;
     const y=combat.phase==='player'?285:combat.phase==='windup'?350:389;
     ctx.save();ctx.textAlign='center';ctx.font=`900 ${label.length>10?17:21}px sans-serif`;ctx.lineWidth=4;ctx.strokeStyle='#200f32';ctx.fillStyle=defense?'#79dcff':'#fff0ac';

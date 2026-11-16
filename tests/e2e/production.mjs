@@ -24,8 +24,13 @@ try {
   const before=await canvas.evaluate(c=>c.toDataURL());
   await page.mouse.click(280,20);await page.mouse.click(200,780);await page.waitForTimeout(650);
   assert.equal(await canvas.evaluate(c=>c.toDataURL()),before,'production ignores manual expression and preview clicks even with debug query');
+  await page.getByRole('button',{name:'關閉音效'}).click();
+  assert.equal(await page.getByRole('button',{name:'開啟音效'}).getAttribute('aria-pressed'),'true');
+  await page.reload();await page.getByRole('button',{name:'開啟音效'}).waitFor();
+  await page.getByRole('button',{name:'開啟音效'}).click();
+  await page.waitForTimeout(400);
   await mkdir('test-results',{recursive:true});
   await page.screenshot({path:'test-results/battle-production.png'});
   assert.deepEqual(errors,[]);
-  console.log('PASS built production hides dev snapshot and ignores expression preview controls');
+  console.log('PASS built production hides dev snapshot, ignores expression preview controls and persists accessible mute');
 } finally {await browser?.close();server.kill();}
