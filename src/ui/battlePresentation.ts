@@ -1,5 +1,6 @@
 /** Presentation regions follow the user's 1–8 component diagram. Coordinates are logical 390×844. */
 export type BattleArt = {
+  plaque: HTMLImageElement;
   background: HTMLImageElement;
   reference: HTMLImageElement;
   boss: HTMLImageElement;
@@ -31,21 +32,19 @@ function cut(ctx: Ctx, x: number, y: number, w: number, h: number, corner = 7): 
 /** Layered bevels, dark recess, light-catching upper edge. Text remains a separate live layer. */
 export function metalFrame(ctx: Ctx, x: number, y: number, w: number, h: number, accent = '#b653ee', corner = 8): void {
   ctx.save();
-  ctx.shadowColor = '#07000e'; ctx.shadowBlur = 5; ctx.shadowOffsetY = 2;
-  cut(ctx, x, y, w, h, corner); ctx.fillStyle = '#260c35'; ctx.fill();
-  ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-  ctx.strokeStyle = '#2c120c'; ctx.lineWidth = 6; ctx.stroke();
-  ctx.strokeStyle = gradient(ctx, y, h, [[0,'#fffbc7'],[.15,'#f7c651'],[.35,'#96520b'],[.52,'#ffe4a0'],[.72,'#c58a21'],[1,'#fff0ac']]);
-  ctx.lineWidth = 3.2; ctx.stroke();
-  cut(ctx,x+3,y+3,w-6,h-6,Math.max(2,corner-2));
-  ctx.fillStyle = gradient(ctx,y,h,[[0,'#35213d'],[.4,'#100918'],[1,'#170c22']]);ctx.fill();
-  ctx.strokeStyle = '#4d311a';ctx.lineWidth = 1;ctx.stroke();
-  ctx.beginPath();ctx.moveTo(x+corner,y+5);ctx.lineTo(x+w-corner,y+5);
-  ctx.strokeStyle = 'rgba(255,249,206,.5)';ctx.stroke();
-  ctx.beginPath();ctx.moveTo(x+corner,y+h-4);ctx.lineTo(x+w-corner,y+h-4);
-  ctx.strokeStyle = accent;ctx.globalAlpha=.6;ctx.stroke();
-  ctx.restore();
+  ctx.shadowColor='#07000e';ctx.shadowBlur=4;ctx.shadowOffsetY=2;
+  ctx.beginPath();ctx.roundRect(x,y,w,h,corner);ctx.fillStyle=gradient(ctx,y,h,[[0,'#5b485a'],[.15,'#24172a'],[.5,'#090710'],[1,'#211127']]);ctx.fill();
+  ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  ctx.strokeStyle=gradient(ctx,y,h,[[0,'#fff4ad'],[.3,'#ba7d25'],[.55,'#f6d66b'],[1,'#744514']]);ctx.lineWidth=1.7;ctx.stroke();
+  ctx.beginPath();ctx.roundRect(x+2,y+2,w-4,h-4,Math.max(2,corner-2));ctx.strokeStyle='rgba(255,245,205,.25)';ctx.lineWidth=.6;ctx.stroke();
+  ctx.fillStyle=accent;ctx.globalAlpha=.18;ctx.fillRect(x+corner,y+h-3,w-corner*2,1);ctx.restore();
 }
+
+function plaque(ctx: Ctx,art: BattleArt,x: number,y: number,w: number,h: number): void {
+  if(ready(art.plaque))ctx.drawImage(art.plaque,x,y,w,h);
+  else metalFrame(ctx,x,y,w,h);
+}
+
 function text(ctx: Ctx, label: string, x: number, y: number, size: number, color = '#fff6da', align: CanvasTextAlign = 'left', gold = false): void {
   ctx.save();ctx.font=`900 ${size}px ${FONT}`;ctx.textAlign=align;ctx.lineJoin='round';
   ctx.strokeStyle='#150818';ctx.lineWidth=Math.max(2,size*.16);ctx.strokeText(label,x,y);
@@ -57,20 +56,6 @@ function jewel(ctx: Ctx,x: number,y: number,r: number,color: string): void {
   cut(ctx,x-r,y-r,r*2,r*2,r*.65);ctx.fillStyle=gradient(ctx,y-r,r*2,[[0,'#f9e1ff'],[.25,color],[1,'#321451']]);ctx.fill();
   ctx.shadowBlur=0;ctx.strokeStyle='#ffec9f';ctx.lineWidth=1.5;ctx.stroke();
   ctx.beginPath();ctx.moveTo(x,y-r*.6);ctx.lineTo(x+r*.45,y);ctx.lineTo(x,y+r*.6);ctx.lineTo(x-r*.45,y);ctx.closePath();ctx.strokeStyle='#fff9ef';ctx.stroke();ctx.restore();
-}
-function laurel(ctx: Ctx,x: number,y: number,scale: number): void {
-  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
-  for(const side of [-1,1]) {
-    ctx.strokeStyle='#e9b638';ctx.lineWidth=1.5;
-    ctx.beginPath();ctx.moveTo(side*12,12);ctx.quadraticCurveTo(side*32,0,side*22,-22);ctx.stroke();
-    for(let i=0;i<7;i++) {
-      const angle=-.6+i*.3;const lx=side*(17+Math.sin(angle)*9);const ly=10-i*4.5;
-      ctx.save();ctx.translate(lx,ly);ctx.rotate(side*(-.7+i*.15));
-      ctx.beginPath();ctx.ellipse(0,0,1.8,4.1,0,0,Math.PI*2);
-      ctx.fillStyle=gradient(ctx,-5,10,[[0,'#fff6b7'],[.5,'#f6bd2c'],[1,'#9c5710']]);ctx.fill();ctx.restore();
-    }
-  }
-  ctx.restore();
 }
 function sparkle(ctx: Ctx,x: number,y: number,r: number,color='#fff6c9'): void {
   ctx.save();ctx.strokeStyle=color;ctx.lineWidth=.8;ctx.shadowColor=color;ctx.shadowBlur=8;
@@ -116,10 +101,10 @@ function microphone(ctx: Ctx,x: number,y: number,rotation: number,label: string,
 export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
   ctx.fillStyle='#13061c';ctx.fillRect(0,0,390,844);
   if(ready(art.background)) {
-    ctx.drawImage(art.background,0,0,art.background.naturalWidth,art.background.naturalHeight*.57,0,0,390,325);
+    ctx.drawImage(art.background,0,0,art.background.naturalWidth,art.background.naturalHeight,0,0,390,325);
   }
   ctx.save();
-  ctx.fillStyle=gradient(ctx,0,325,[[0,'rgba(35,5,90,.12)'],[.5,'rgba(48,4,87,.35)'],[1,'rgba(40,5,69,.8)']]);ctx.fillRect(0,0,390,325);
+  ctx.fillStyle=gradient(ctx,0,325,[[0,'rgba(35,5,90,0)'],[.5,'rgba(48,4,87,.06)'],[1,'rgba(40,5,69,.55)']]);ctx.fillRect(0,0,390,325);
   ctx.globalCompositeOperation='screen';
   const halo=ctx.createRadialGradient(222,138,12,222,138,204);halo.addColorStop(0,'rgba(255,204,150,.6)');halo.addColorStop(.5,'rgba(176,72,247,.2)');halo.addColorStop(1,'rgba(100,0,170,0)');ctx.fillStyle=halo;ctx.fillRect(0,0,390,325);
   ctx.restore();
@@ -128,13 +113,13 @@ export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
   if(ready(boss)) {
     ctx.save();ctx.beginPath();ctx.rect(0,0,390,322);ctx.clip();
     const srcH=boss.naturalHeight*.55;
-    const height=405;const width=boss.naturalWidth*height/srcH;
-    ctx.drawImage(boss,0,0,boss.naturalWidth,srcH,24,7,width,height);
+    const height=458;const width=boss.naturalWidth*height/srcH;
+    ctx.drawImage(boss,0,0,boss.naturalWidth,srcH,6,4,width,height);
     ctx.restore();
   }
-  microphone(ctx,259,266,-.48,'PRESS','#ad183c',1.15);
-  microphone(ctx,308,270,.27,'TV','#2847a2',1.18);
-  microphone(ctx,359,269,.52,'NEWS','#234e81',1.2);
+  microphone(ctx,252,278,-.46,'PRESS','#ad183c',1.25);
+  microphone(ctx,304,278,.27,'TV','#2847a2',1.3);
+  microphone(ctx,355,279,.52,'NEWS','#234e81',1.35);
   ctx.fillStyle=gradient(ctx,259,70,[[0,'rgba(18,5,29,0)'],[1,'#14051f']]);ctx.fillRect(0,259,390,70);
   // Foreground energy is kept to the sides, leaving the face clear.
   ctx.save();ctx.beginPath();ctx.rect(0,0,36,325);ctx.rect(360,0,30,325);ctx.clip();energy(ctx);ctx.restore();
@@ -154,26 +139,39 @@ export function paintBattleControls(ctx: Ctx, art: BattleArt): void {
 }
 
 // Region 3 displays actual practice state, never fictional active debuffs.
-export function paintBattleIdentity(ctx: Ctx): void {
-  ctx.save();ctx.translate(324,67);ctx.rotate(-.055);
-  metalFrame(ctx,-57,-24,114,45,'#d97dff',12);
-  ctx.save();ctx.scale(1.5,.8);laurel(ctx,0,0,1.55);ctx.restore();text(ctx,'許小心',0,4,25,'','center',true);
-  text(ctx,'立 法 戰 將',0,24,10,'#fff1dc','center');text(ctx,'★★★★★',0,40,15,'','center',true);
-  ctx.restore();
-  metalFrame(ctx,8,184,91,30,'#bc6ef1',5);text(ctx,'轉珠練習',16,204,11);text(ctx,'∞',85,205,21,'','right',true);
-  const rows:[string,string,string][]=[['◷','首次交換計時','#69c9ff'],['✦','八方向自由拖曳','#cf8aff'],['◆','美術候選預覽','#f6c64b']];
+export function paintBattleIdentity(ctx: Ctx,art: BattleArt): void {
+  // Rich painted crest, with live names kept separate from the artwork.
+  ctx.save();ctx.translate(315,72);ctx.rotate(-.09);
+  plaque(ctx,art,-74,-32,148,63);
+  text(ctx,'許小心',0,6,27,'','center',true);
+  text(ctx,'立 法 戰 將',0,30,10,'#fff1dc','center');
+  text(ctx,'★★★★★',0,46,15,'','center',true);ctx.restore();
+
+  // Comic speech burst sits in the negative space beside the face, never on top of it.
+  ctx.save();ctx.translate(49,143);ctx.rotate(-.09);
+  ctx.beginPath();
+  const points=[[-44,-27],[-29,-26],[-24,-36],[-11,-29],[1,-37],[10,-28],[29,-33],[27,-21],[43,-22],[37,-7],[48,0],[37,9],[43,24],[26,23],[21,33],[9,28],[-2,36],[-13,28],[-28,34],[-28,23],[-44,25],[-39,9],[-49,2],[-39,-9]];
+  points.forEach(([x,y],i)=>i?ctx.lineTo(x!,y!):ctx.moveTo(x!,y!));ctx.closePath();
+  ctx.shadowColor='#f847e4';ctx.shadowBlur=6;ctx.fillStyle='#fff9e7';ctx.fill();ctx.shadowBlur=0;
+  ctx.lineWidth=2.5;ctx.strokeStyle='#241022';ctx.stroke();
+  ctx.lineWidth=.7;ctx.strokeStyle='#f3b735';ctx.stroke();
+  ctx.font=`900 14px ${FONT}`;ctx.textAlign='center';ctx.fillStyle='#161020';
+  ctx.fillText(art.expression==='attack'?'這回合，':'準備好了？',0,-7);
+  ctx.fillText(art.expression==='attack'?'換我發言！':'換你出招！',0,13);ctx.restore();
+
+  metalFrame(ctx,8,201,83,29,'#bc6ef1',6);text(ctx,'練習回合',15,220,10);text(ctx,'∞',84,222,23,'','right',true);
+  const rows:[string,string,string][]=[['◷','轉珠時間 5 秒','#69c9ff'],['✦','八方向連續交換','#cf8aff']];
   rows.forEach(([icon,label,color],i)=>{
-    const y=219+i*18;metalFrame(ctx,8,y,105,15,color,4);
+    const y=236+i*18;metalFrame(ctx,8,y,106,15,color,4);
     text(ctx,icon,17,y+11,11,color);text(ctx,label,30,y+11,9.5,'#f2e6f8');
   });
 }
 
-export function paintBattleTitle(ctx: Ctx): void {
-  // Region 4: crest and boss HP, avoiding a large opaque capsule over the character.
-  metalFrame(ctx,95,274,215,24,'#b85cff',11);
-  laurel(ctx,115,286,.75);laurel(ctx,291,286,.75);
-  jewel(ctx,119,285,10,'#9b32e8');text(ctx,'戰 鬥 議 場',210,292,18,'','center',true);
-  paintVitalBar(ctx,22,303,346,16,'#f82435','1,250,000 / 1,250,000');
+export function paintBattleTitle(ctx: Ctx,art: BattleArt): void {
+  // Painted boss crest replaces the old geometric capsule.
+  plaque(ctx,art,76,268,245,37);
+  text(ctx,'戰 鬥 議 場',200,294,19,'','center',true);
+  paintVitalBar(ctx,22,305,346,14,'#f82435','1,250,000 / 1,250,000');
 }
 
 export function paintBattleTeam(ctx: Ctx,art: BattleArt): void {
@@ -181,7 +179,8 @@ export function paintBattleTeam(ctx: Ctx,art: BattleArt): void {
   const crops=[38,214,392,572,754];
   for(let i=0;i<5;i++) {
     const x=22+i*70;
-    metalFrame(ctx,x,328,65,62,['#f9493b','#46c7ff','#75de48','#ffd452','#d565ff'][i],5);
+    ctx.save();ctx.shadowBlur=7;ctx.shadowColor=['#f9493b','#46c7ff','#75de48','#ffd452','#d565ff'][i]!;
+    ctx.fillStyle='#3b1c15';ctx.beginPath();ctx.roundRect(x,328,65,62,5);ctx.fill();ctx.restore();
     ctx.save();cut(ctx,x+2,330,61,57,4);ctx.clip();
     if(ready(art.reference))ctx.drawImage(art.reference,crops[i]!,788,149,137,x+1,329,63,59);
     ctx.restore();
@@ -203,33 +202,34 @@ export function paintBattlePlayerHp(ctx: Ctx): void {
 }
 
 // Region 6: only the border changes; the playable 360×300 board remains untouched.
-export function paintBoardTrim(ctx: Ctx): void {
-  metalFrame(ctx,8,421,374,314,'#b757ed',9);
-  for(const [x,y,sx,sy] of [[10,423,1,1],[380,423,-1,1],[10,733,1,-1],[380,733,-1,-1]]) {
-    ctx.save();ctx.translate(x!,y!);ctx.scale(sx!,sy!);
-    ctx.beginPath();ctx.moveTo(0,16);ctx.lineTo(0,3);ctx.lineTo(3,0);ctx.lineTo(17,0);ctx.lineTo(7,6);ctx.closePath();ctx.fillStyle='#f8d474';ctx.fill();
-    ctx.beginPath();ctx.moveTo(3,11);ctx.lineTo(3,3);ctx.lineTo(11,3);ctx.strokeStyle='#fff5c8';ctx.lineWidth=1;ctx.stroke();ctx.restore();
+export function paintBoardTrim(ctx: Ctx,art: BattleArt): void {
+  if(!ready(art.reference)){metalFrame(ctx,8,421,374,314,'#b757ed',9);return;}
+  // Sample only the clean vertical gold rail, then rotate it for the horizontal edges.
+  // Reusing the source top edge would include baked HP/orb pixels from the reference.
+  const rail = (x: number,y: number,length: number,rotation: number) => {
+    ctx.save();ctx.translate(x,y);ctx.rotate(rotation);
+    ctx.drawImage(art.reference,25,1050,8,330,0,0,7,length);ctx.restore();
+  };
+  rail(8,428,300,0);rail(375,428,300,0);
+  rail(15,428,360,-Math.PI/2);rail(375,728,360,Math.PI/2);
+  for(const [x,y] of [[12,425],[378,425],[12,731],[378,731]]) {
+    ctx.save();ctx.translate(x!,y!);ctx.rotate(Math.PI/4);
+    ctx.fillStyle=gradient(ctx,-3,6,[[0,'#fff3a5'],[.45,'#e8ad29'],[1,'#8a480d']]);
+    ctx.fillRect(-3,-3,6,6);ctx.strokeStyle='#fff8c2';ctx.lineWidth=.5;ctx.strokeRect(-3,-3,6,6);ctx.restore();
   }
 }
 
 // Region 7: separate portrait, skill copy, scene effects and icon. Never a baked fake UI.
 export function paintBattleBanner(ctx: Ctx,art: BattleArt): void {
-  metalFrame(ctx,8,741,374,88,'#dc48ff',9);
-  ctx.save();cut(ctx,11,744,368,82,7);ctx.clip();
-  const glow=ctx.createRadialGradient(322,778,2,322,778,145);glow.addColorStop(0,'#793596');glow.addColorStop(.35,'#321347');glow.addColorStop(1,'#140b21');ctx.fillStyle=glow;ctx.fillRect(11,744,368,82);
-  ctx.save();ctx.translate(197,525);ctx.scale(.5,.85);energy(ctx);ctx.restore();
+  // Wide illustrated enamel and gold scrolls; copy and portrait are separate layers.
+  plaque(ctx,art,0,735,390,102);
   if(ready(art.face)) {
-    ctx.drawImage(art.face,0,0,art.face.naturalWidth,art.face.naturalHeight,13,744,78,88);
+    ctx.save();ctx.beginPath();ctx.moveTo(12,745);ctx.lineTo(98,745);ctx.lineTo(80,824);ctx.lineTo(12,824);ctx.closePath();ctx.clip();
+    ctx.drawImage(art.face,0,0,art.face.naturalWidth,art.face.naturalHeight,7,738,93,104);ctx.restore();
   }
-  // Slanted portrait divider echoes the battle-card composition.
-  ctx.beginPath();ctx.moveTo(93,744);ctx.lineTo(78,826);ctx.strokeStyle='#ffd36b';ctx.lineWidth=2;ctx.stroke();
-  jewel(ctx,348,781,18,'#9843e8');
-  ctx.save();ctx.translate(348,781);ctx.rotate(-.4);ctx.strokeStyle='#fff2d3';ctx.lineWidth=2;
-  for(let i=-1;i<=1;i++){ctx.beginPath();ctx.arc(i*6,-i*4,5,Math.PI*.2,Math.PI*1.5);ctx.stroke();}ctx.restore();
-  text(ctx,'言 語 攻 擊',105,767,21,'','left',true);
-  ctx.strokeStyle='rgba(237,180,78,.5)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(104,775);ctx.lineTo(318,775);ctx.stroke();
-  text(ctx,art.lastCombo>0?`上一回合 ${art.lastCombo} Combo`:'按住符石，沿途連續交換',104,793,11,'#fff2e0');
-  text(ctx,'首換起計 5 秒 · 放手結算',104,809,10,'#d7bfe7');
-  ctx.restore();
-  ctx.save();ctx.font=`9px ${FONT}`;ctx.textAlign='center';ctx.fillStyle='#c3a6cf';ctx.fillText('開發預覽 · 美術待驗收 · 戰鬥數值尚未接上',195,840);ctx.restore();
+  ctx.save();ctx.translate(103,755);ctx.transform(1,0,-.15,1,0,0);
+  text(ctx,'言語攻擊',0,17,24,'','left',true);ctx.restore();
+  text(ctx,art.lastCombo>0?`上一回合 ${art.lastCombo} Combo`:'按住符石，沿途連續交換',104,794,11,'#fff2e0');
+  text(ctx,'首換起計 5 秒 · 放手結算',104,810,10,'#d7bfe7');
+  jewel(ctx,340,788,15,'#9843e8');
 }

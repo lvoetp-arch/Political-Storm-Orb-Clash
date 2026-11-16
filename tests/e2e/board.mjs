@@ -93,6 +93,12 @@ try {
   await page.screenshot({path:'test-results/battle-mobile.png'});
   await page.mouse.click(280,20);await page.waitForTimeout(200);await page.screenshot({path:'test-results/battle-attack.png'});
   await page.setViewportSize({width:1440,height:900});await page.screenshot({path:'test-results/battle-desktop.png'});
+  for (const viewport of [{width:360,height:740},{width:393,height:780}]) {
+    await page.setViewportSize(viewport);
+    const bounds = await page.locator('canvas').boundingBox();
+    assert.ok(bounds && bounds.x >= -1 && bounds.y >= -1 && bounds.x + bounds.width <= viewport.width + 1 && bounds.y + bounds.height <= viewport.height + 1, 'complete canvas fits the available mobile viewport');
+  }
+  await page.screenshot({path:'test-results/battle-narrow.png'});
   assert.deepEqual(errors,[]);
   console.log('PASS pause/resume, mobile/desktop screenshots, no browser or HTTP errors');
 } finally { await browser?.close(); server.kill(); }

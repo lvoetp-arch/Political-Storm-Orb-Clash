@@ -70,6 +70,7 @@ type Runtime = {
   turn: number;
   paused: boolean;
   pausedAt: number;
+  plaque: HTMLImageElement;
   background: HTMLImageElement;
   reference: HTMLImageElement;
   expression: "idle" | "attack";
@@ -116,7 +117,8 @@ export function mountBoardView(host: HTMLElement): void {
     turn: 0,
     paused: false,
     pausedAt: 0,
-    background: load("/draft/scenes/parliament-candidate-v1.png"),
+    plaque: load("/draft/ui/laurel-plaque-candidate-v3.png"),
+    background: load("/draft/scenes/press-storm-candidate-v3.png"),
     reference: load("/draft/scenes/hall.png"),
     expression: "idle",
     attack: load("/draft/xu-qiaoxin/attack-candidate-v1.png"),
@@ -240,7 +242,7 @@ export function mountBoardView(host: HTMLElement): void {
     cells: runtime.board.cells.map(row => row.slice()), turn: runtime.turn,
     dragging: runtime.dragging, deadline: runtime.moveEndsAt, locked: runtime.locked,
     paused: runtime.paused, combo: runtime.lastCombo, cell: runtime.lastCell,
-    artReady: [runtime.background, runtime.reference, runtime.boss, runtime.attack, runtime.face].every(ready),
+    artReady: [runtime.plaque, runtime.background, runtime.reference, runtime.boss, runtime.attack, runtime.face].every(ready),
   }) });
 
   const loop = (now: number): void => {
@@ -394,7 +396,7 @@ function hit(x: number, y: number, bx: number, by: number, bw: number, bh: numbe
 const hudCache = new Map<string, HTMLCanvasElement>();
 function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): void {
   paintStage(ctx, runtime);
-  const key = [runtime.expression, runtime.paused, runtime.lastCombo, ready(runtime.reference), ready(runtime.face)].join(":");
+  const key = [runtime.expression, runtime.paused, runtime.lastCombo, ready(runtime.plaque), ready(runtime.reference), ready(runtime.face)].join(":");
   let hud = hudCache.get(key);
   if (!hud) {
     hud = document.createElement("canvas"); hud.width = GAME_W * 2; hud.height = GAME_H * 2;
@@ -402,11 +404,11 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
     if (!painter) return;
     painter.scale(2, 2);
     paintBattleControls(painter, runtime);
-    paintBattleIdentity(painter);
-    paintBattleTitle(painter);
+    paintBattleIdentity(painter, runtime);
+    paintBattleTitle(painter, runtime);
     paintBattleTeam(painter, runtime);
     paintBattlePlayerHp(painter);
-    paintBoardTrim(painter);
+    paintBoardTrim(painter, runtime);
     paintBattleBanner(painter, runtime);
     hudCache.clear(); hudCache.set(key, hud);
   }
