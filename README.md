@@ -39,3 +39,9 @@ GitHub: https://github.com/lvoetp-arch/Political-Storm-Orb-Clash
 ## 本地優先（2026-11-17）
 
 未取得明確 Netlify 發布指示前，不推送遠端或部署；每輪提供 ZIP 本地測試包。詳見 [本地測試規則](LOCAL_TESTING.md)。小洋洋最新採「立院西裝 → 便服群眾」同關兩階段，第二階段保留現有群眾背景與大洋流特效；第一階段擊敗不結算勝利。
+
+## 完整遊戲後續規劃（2026-11-17）
+
+- [原有開發路線與待定決策](docs/development-roadmap.md)：角色／難度直接開放、組隊人數待定，本機紀錄不作解鎖條件。
+- [初版音樂音效範圍](docs/gameplay-spec.md#初版聲音規格)：三首 BGM、共用音效、獨立音量，不含角色配音。
+- 本輪為文件更新；以上新增流程與聲音尚未實作。GitHub 測試分支供本地測試，Netlify 發布仍須另行明確指示。
