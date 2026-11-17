@@ -1,4 +1,5 @@
 import { enemyForecast, type EnemyForecast } from '../core/battle/forecast';
+import { summarizeBattle } from '../core/battle/summary';
 import { latestHealthEvent, playerEvents, counterEvent, enemyEvents, phaseHealingEvent, eventSummary, CATEGORY_NAMES, eventAmount, type BattleEvent, type PendingEvent } from '../core/battle/events';
 import { renderCombatReport } from './combatReport';
 import './combatReport.css';
@@ -425,7 +426,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
       const buttonColor=runtime.battle.outcome==='won'?'linear-gradient(#78502d,#30203c)':'linear-gradient(#613266,#25152f)';
       retryButton.style.background=buttonColor;freshButton.style.background=buttonColor;
     }
-    const accessibleLabel=showEnding?`${runtime.battle.outcome==='won'?'戰鬥勝利':'挑戰失敗'}，${bossName(runtime.battle)}，戰鬥 ${runtime.battle.turn} 回合，最高 ${runtime.endingStats.bestCombo} Combo。可選再戰同一局、換個盤面再戰或返回選擇對手。`:`${bossName(runtime.battle)}，${DIFFICULTIES[runtime.battle.difficulty].name}難度，${sceneName(runtime.battle)}，六乘五符石盤，按住拖曳交換，第一次交換後開始計時${runtime.battle.englishTurns?'。英文遮蔽一回合，八格仍顯示公民屬性標籤':''}`;
+    const accessibleLabel=showEnding?`${runtime.battle.outcome==='won'?'戰鬥勝利':'挑戰失敗'}，${bossName(runtime.battle)}，戰鬥 ${runtime.battle.turn} 回合，最高 ${runtime.endingStats.bestCombo} Combo。${endingSummaryLabel(runtime)}可選再戰同一局、換個盤面再戰或返回選擇對手。`:`${bossName(runtime.battle)}，${DIFFICULTIES[runtime.battle.difficulty].name}難度，${sceneName(runtime.battle)}，六乘五符石盤，按住拖曳交換，第一次交換後開始計時${runtime.battle.englishTurns?'。英文遮蔽一回合，八格仍顯示公民屬性標籤':''}`;
     const lastHealth=latestHealthEvent(runtime.events);
     const readableLabel=accessibleLabel+`。敵人提示：${forecastForRuntime(runtime).name}，${forecastForRuntime(runtime).timing}`+(lastHealth?`。最近戰況：${eventSummary(lastHealth)}`:'');
     if(canvas.getAttribute('aria-label')!==readableLabel)canvas.setAttribute('aria-label',readableLabel);
@@ -663,11 +664,11 @@ let endingCache:{key:string;surface:HTMLCanvasElement}|null=null;
 function isEnding(runtime:Runtime):boolean {return runtime.battle.outcome!=='playing'&&runtime.combat===null&&runtime.resolvePlay===null&&runtime.phaseTransition===null;}
 function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): void {
   if(isEnding(runtime)) {
-    const key=[runtime.stageId,runtime.battle.difficulty,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,...Object.values(runtime.cityBodies).map(ready),runtime.renderScale,runtime.battle.outcome,runtime.battle.turn,runtime.battle.bossHp,runtime.endingStats.bestCombo,runtime.endingStats.healing,ready(runtime.background),...Object.values(runtime.portraits).map(ready)].join(':');
+    const key=[runtime.stageId,runtime.battle.difficulty,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,...Object.values(runtime.cityBodies).map(ready),runtime.renderScale,runtime.events.length,runtime.battle.outcome,runtime.battle.turn,runtime.battle.bossHp,runtime.endingStats.bestCombo,runtime.endingStats.healing,ready(runtime.background),...Object.values(runtime.portraits).map(ready)].join(':');
     if(endingCache?.key!==key) {
       const surface=document.createElement('canvas');surface.width=Math.round(GAME_W*runtime.renderScale);surface.height=Math.round(GAME_H*runtime.renderScale);
       const painter=surface.getContext('2d');
-      if(painter) {painter.scale(runtime.renderScale,runtime.renderScale);paintBattleEnding(painter,runtime.battle,runtime.endingStats,runtime.portraits,runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenChamber:runtime.shenBackground):runtime.stageId==='chiang'?runtime.cityBackground:runtime.background,runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenSuitPortrait:runtime.shenPortrait):runtime.stageId==='chiang'?runtime.cityBodies[runtime.battle.phase===1?'suit':'crown']:undefined);endingCache={key,surface};}
+      if(painter) {painter.scale(runtime.renderScale,runtime.renderScale);paintBattleEnding(painter,runtime.battle,runtime.endingStats,runtime.portraits,runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenChamber:runtime.shenBackground):runtime.stageId==='chiang'?runtime.cityBackground:runtime.background,runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenSuitPortrait:runtime.shenPortrait):runtime.stageId==='chiang'?runtime.cityBodies[runtime.battle.phase===1?'suit':'crown']:undefined,runtime.events);endingCache={key,surface};}
     }
     if(endingCache)ctx.drawImage(endingCache.surface,0,0,GAME_W,GAME_H);
     return;
@@ -952,9 +953,12 @@ function paintCombat(ctx: CanvasRenderingContext2D, runtime: Runtime, now: numbe
       paintShenSkill(ctx,'counter',1,runtime.reducedMotion,'impact');
     }
     const label=combat.phase==='counter'?`反擊 −${combat.round.counterDamage.toLocaleString('en-US')}・問 A 答 A+`:combat.phase==='player'?(combat.damage?`我方攻擊 −${combat.damage.toLocaleString('en-US')}`:'我方未造成傷害'):combat.phase==='windup'?actionName(battle,combat.round.action):combat.round.action==='heal'?`敵方回復 +${combat.healing.toLocaleString('en-US')}・生生有鮮乳`:combat.round.action==='counter'?'問 A 答 A+・反擊待命':combat.round.action==='english'?'英文遮蔽・持續 1 次轉珠':combat.round.action==='charge'?'蓄力完成・下次敵方行動爆發':defense?'戰鬥藍・減傷／強化':`${combat.round.action==='normal'?'普攻':'技能'} −${combat.damage.toLocaleString('en-US')}・${actionName(battle,combat.round.action)}`;
+    if(combat.phase==='windup'||combat.phase==='counter') {
+      paintSkillCallout(ctx,actionName(battle,combat.phase==='counter'?'counter':combat.round.action),Math.max(0,Math.min(1,1-(combat.endsAt-now)/combat.duration)),runtime.reducedMotion,combat.round.action==='ultimate'||combat.round.action==='alarm'||combat.round.action==='ocean');
+    }
     const y=combat.phase==='player'?285:combat.phase==='windup'?350:389;
     ctx.save();ctx.textAlign='center';ctx.font=`900 ${label.length>20?14:label.length>10?17:21}px sans-serif`;ctx.lineWidth=4;ctx.strokeStyle='#200f32';ctx.fillStyle=defense?'#79dcff':'#fff0ac';
-    ctx.strokeText(label,195,y);ctx.fillText(label,195,y);
+    if(combat.phase!=='windup'){ctx.strokeText(label,195,y);ctx.fillText(label,195,y);}
     if(combat.phase==='player' && combat.round.healing>0) {ctx.fillStyle='#7affaa';ctx.font='bold 15px sans-serif';ctx.fillText(`心珠回血 +${combat.round.healing.toLocaleString('en-US')}`,195,378);}
     if(combat.phase==='impact' && !runtime.reducedMotion) {
       const t=Math.max(0,(combat.endsAt-now)/combat.duration);ctx.globalAlpha=t*.3;
@@ -965,6 +969,25 @@ function paintCombat(ctx: CanvasRenderingContext2D, runtime: Runtime, now: numbe
     ctx.restore();
   }
 
+}
+
+function endingSummaryLabel(runtime:Runtime):string {
+  const summary=summarizeBattle(runtime.events);
+  return `實際受傷 ${summary.damageTaken.toLocaleString('en-US')}。${summary.sources.slice(0,3).map(row=>`${CATEGORY_NAMES[row.category]} ${row.source} ${row.amount.toLocaleString('en-US')}，佔 ${row.percent}%`).join('。')}。心珠回血 ${summary.heartHealing}，轉場回血 ${summary.phaseHealing}，敵方回血 ${summary.enemyHealing}。`;
+}
+
+function paintSkillCallout(ctx:CanvasRenderingContext2D,name:string,progress:number,reduced:boolean,ultimate:boolean):void {
+  const entry=reduced?1:Math.min(1,progress/.18);
+  const exit=reduced?1:Math.min(1,(1-progress)/.12);
+  ctx.save();ctx.globalAlpha=Math.max(0,exit);ctx.translate(reduced?0:(1-entry)*90,0);
+  const color=ultimate?'#ffae57':'#a8edff';
+  const band=ctx.createLinearGradient(0,0,390,0);band.addColorStop(0,'rgba(15,4,32,.3)');band.addColorStop(.18,'rgba(15,4,32,.96)');band.addColorStop(.82,'rgba(15,4,32,.96)');band.addColorStop(1,'rgba(15,4,32,.3)');
+  ctx.fillStyle=band;ctx.beginPath();ctx.moveTo(0,173);ctx.lineTo(390,157);ctx.lineTo(390,245);ctx.lineTo(0,261);ctx.closePath();ctx.fill();
+  ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,173);ctx.lineTo(390,157);ctx.moveTo(0,261);ctx.lineTo(390,245);ctx.stroke();
+  ctx.textAlign='center';ctx.fillStyle=color;ctx.font='900 12px sans-serif';ctx.fillText(ultimate?'必 殺 技 ・ 發 動':'敵 方 出 招',195,185);
+  ctx.translate(195,220);const scale=reduced?1:1+(1-entry)*.16;ctx.scale(scale,scale);ctx.rotate(reduced?0:-.035);
+  ctx.font=`900 ${name.length>12?25:name.length>8?30:36}px sans-serif`;ctx.lineJoin='round';ctx.lineWidth=7;ctx.strokeStyle='#120922';ctx.strokeText(name,0,0,350);
+  const ink=ctx.createLinearGradient(0,-33,0,7);ink.addColorStop(0,'#fffef3');ink.addColorStop(.5,ultimate?'#ffe078':'#e6fcff');ink.addColorStop(1,color);ctx.fillStyle=ink;ctx.fillText(name,0,0,350);ctx.restore();
 }
 
 function paintPhaseTransition(ctx:CanvasRenderingContext2D,runtime:Runtime,now:number):void {

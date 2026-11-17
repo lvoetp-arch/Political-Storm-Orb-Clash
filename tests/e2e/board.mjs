@@ -165,10 +165,11 @@ try {
   assert.equal((await state()).obstacles,3);assert.equal((await state()).battle.playerHp,126560);
   await missTurn();await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked);
   await missTurn();
-  await page.waitForFunction(()=>{const s=document.querySelector('canvas').__boardSnapshot();return s.combatAction==='ultimate'&&s.combatPhase==='windup';});
+  await pauseAt('windup','ultimate');
   assert.equal((await state()).audio.lastCue,'ultimate-windup');
   assert.equal((await state()).moveDuration,5000,'debuff begins at impact, not anticipation');
   await page.screenshot({path:'test-results/battle-recorder-windup.png'});
+  await page.mouse.click(360,20);
   await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked);
   assert.equal((await state()).moveDuration,3000);assert.equal((await state()).battle.shortMoveTurns,1);
   await page.screenshot({path:'test-results/battle-shortened.png'});

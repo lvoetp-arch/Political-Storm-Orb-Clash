@@ -59,3 +59,5 @@ GitHub: https://github.com/lvoetp-arch/Political-Storm-Orb-Clash
 紅／粉珠已拉開為暖朱紅與明亮冷粉；選人畫面延伸到頂並以浮動首頁鈕導覽，難度／開始鍵採珠光、琺瑯與細金框。[本輪視覺驗收](docs/acceptance/visual-polish/README.md)。
 
 項目 5／6 已接入：底部可讀取招式、發動時機與效果；點「戰況紀錄」查看本場普攻、技能、反擊及各類回血來源。開啟會暫停，勝敗後也能查看，重試會清空；結算主要傷害來源統計仍是下一步。[本輪驗收](docs/acceptance/combat-feedback/README.md)。
+
+出招橫幅與結算受傷來源統計本地初版：[驗收紀錄](docs/acceptance/ending-feedback/README.md)。不改轉珠／技能數值；尚未部署 Netlify。

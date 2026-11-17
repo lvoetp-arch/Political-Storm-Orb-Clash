@@ -10,7 +10,7 @@ try{
  let ready=false;for(let i=0;i<100;i++){if(server.exitCode!==null)throw Error(output);try{if((await fetch(base)).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,100));}assert.ok(ready);
  browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})});
  const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true});const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
- const evidence=production?'test-results/combat-feedback-production':'docs/acceptance/combat-feedback';await mkdir(evidence,{recursive:true});
+ const evidence=production?'test-results/combat-feedback-production':'test-results/combat-feedback';await mkdir(evidence,{recursive:true});
  const state=()=>page.locator('canvas[data-battle]').evaluate(c=>c.__boardSnapshot());
  const idle=()=>page.waitForFunction(()=>!document.querySelector('canvas[data-battle]').__boardSnapshot().locked,{},{timeout:20000});
  const open=async stage=>{await page.goto(`${base}/?stage=${stage}`);if(production){await page.waitForLoadState('networkidle');assert.equal(await page.locator('canvas').evaluate(c=>typeof c.__boardSnapshot),'undefined');}else await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);};
@@ -44,10 +44,11 @@ try{
   assert.equal((await state()).forecast.damage,36000);await miss();await idle();
   assert.equal((await state()).forecast.action,'shock');await page.screenshot({path:`${evidence}/shock-warning.png`});
   await miss();await pauseAt('windup','shock');const pending=await state();assert.equal(pending.events.filter(e=>e.source==='中指衝擊波').length,0);
-  await report();await page.waitForTimeout(500);assert.equal((await state()).events.length,pending.events.length);await closeReport();await resume();await idle();
+  await page.screenshot({path:`${evidence}/skill-callout.png`});await report();await page.waitForTimeout(500);assert.equal((await state()).events.length,pending.events.length);await closeReport();await resume();await idle();
   const shock=await state();assert.equal(shock.events.filter(e=>e.source==='中指衝擊波').length,1);assert.equal(shock.events.at(-1).category,'skill');assert.equal(shock.events.at(-1).amount,28000);
   while((await state()).battle.outcome==='playing'){await miss();await idle();}
   const lost=await state();assert.equal(lost.events.filter(e=>e.target==='player'&&e.effect==='damage').reduce((sum,e)=>sum+e.amount,0),238560);
+  assert.match(await page.locator('canvas[data-battle]').getAttribute('aria-label'),/實際受傷 238,560/);await page.screenshot({path:`${evidence}/ending-summary.png`});
   await report();await page.screenshot({path:`${evidence}/terminal-sources.png`});await closeReport();assert.equal((await state()).battle.outcome,'lost');
   await page.getByRole('button',{name:'再戰同一局',exact:true}).click();assert.deepEqual((await state()).events,[]);await report();assert.match(await page.getByRole('dialog',{name:'本場戰況紀錄'}).innerText(),/尚未結算/);await closeReport();
   await open('chiang');await miss();await idle();await miss();await idle();

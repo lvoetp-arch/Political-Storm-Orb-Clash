@@ -288,7 +288,7 @@ export function paintBattleBanner(ctx: Ctx,art: BattleArt,forecast:EnemyForecast
   ctx.save();
   text(ctx,forecast.danger?'危險預告':'敵人預告',104,752,11,forecast.danger?'#ffb48e':'#dfc48a');
   text(ctx,forecast.timing,373,752,10,'#ddd1e5','right');
-  text(ctx,forecast.name,104,774,17,forecast.danger?'#ffdf9b':'#fff0b9','left',true);
+  text(ctx,forecast.name,104,776,Math.min(21,265/Math.max(1,forecast.name.length)),forecast.danger?'#ffdf9b':'#fff0b9','left',true);
   text(ctx,forecast.details[0],104,794,12,'#fff6e9');
   text(ctx,forecast.details[1],104,811,11.5,'#ddd5e5');
   const status=forecast.warnings.length?forecast.warnings.join('・'):receipt;
