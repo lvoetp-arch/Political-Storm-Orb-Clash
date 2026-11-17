@@ -1,6 +1,6 @@
 # 政壇風暴：轉珠攻防戰 / Political Storm: Orb Clash
 
-**P0 規劃文件包 v1.3**＋**P1 轉珠灰盒實作中**（尚未通過 P0／P1 Gate 簽核）。
+**首頁與三位對手挑戰流程本地整合預覽**；規格基線 north-star v1.6，正式美術及發行 Gate 仍依驗收紀錄判定。
 
 本機預覽：`npm install` 後執行 `npm run dev`（http://localhost:5173）。六種珠子使用原創公民徽記獨立 SVG／PNG，仍屬整合預覽。
 
@@ -44,4 +44,12 @@ GitHub: https://github.com/lvoetp-arch/Political-Storm-Orb-Clash
 
 - [原有開發路線與待定決策](docs/development-roadmap.md)：角色／難度直接開放、組隊人數待定，本機紀錄不作解鎖條件。
 - [初版音樂音效範圍](docs/gameplay-spec.md#初版聲音規格)：三首 BGM、共用音效、獨立音量，不含角色配音。
-- 本輪為文件更新；以上新增流程與聲音尚未實作。GitHub 測試分支供本地測試，Netlify 發布仍須另行明確指示。
+- 首頁／對手與三難度選擇／戰鬥及結算返回已接入本地整合；完整組隊與聲音計畫尚未實作。GitHub 測試分支供本地測試，Netlify 發布仍須另行明確指示。
+
+## 首頁與挑戰流程本地測試
+
+更新 `improve/xu-battle-preview` 後，執行 `npm run dev -- --host 0.0.0.0`，一般入口 `/` 顯示首頁。選擇對手與難度後進戰鬥；舊 `?stage=chiang`／`?stage=shen` 分享連結仍直接進指定對手，一般難度為預設。測試不同完整流程請從 `/` 開始。
+
+- [首頁／選角／勝敗返回的瀏覽器驗收](docs/acceptance/game-flow/README.md)
+- [清爽版無字主視覺、Prompt 與來源紀錄](art/reviews/home-cover-light-v2.md)
+- 轉珠核心與現有戰鬥美術保留；三難度倍率仍為本地測試值。

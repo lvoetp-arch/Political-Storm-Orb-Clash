@@ -1,3 +1,4 @@
+import {chooseOpponent, noInBattleSelector} from './navigation.mjs';
 import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
 import {mkdir} from 'node:fs/promises';
@@ -14,7 +15,7 @@ try{
   assert.match(await page.locator('canvas').getAttribute('aria-label'),new RegExp(name));
   await page.waitForFunction(name=>window.__labels.has(name),name);
   const labels=await page.evaluate(()=>[...window.__labels]);assert.equal(labels.some(s=>/許小心|講灣灣|沉波羊/.test(s)),false);
-  assert.deepEqual(await page.getByRole('combobox',{name:'選擇關卡'}).locator('option').allTextContents(),['小心心','小灣灣','小洋洋']);
+  await noInBattleSelector(page);
   await page.screenshot({path:`docs/acceptance/names-ocean-v2/${stage}-name.png`});
  }
  // Render fixed effect checkpoints on a frozen real game frame; no gameplay state mutation.

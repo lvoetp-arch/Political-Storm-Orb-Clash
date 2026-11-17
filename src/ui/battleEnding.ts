@@ -1,3 +1,4 @@
+import { DIFFICULTIES } from '../core/battle/difficulty';
 import { metalFrame } from './battlePresentation';
 import type { Portraits } from './portraitRig';
 import type { Battle } from '../core/battle/round';
@@ -20,7 +21,7 @@ export function paintBattleEnding(ctx:CanvasRenderingContext2D,battle:Battle,sta
   for(let i=0;i<12;i++) {
     const a=i*Math.PI/6;ctx.beginPath();ctx.moveTo(195+Math.cos(a)*125,260+Math.sin(a)*125);ctx.lineTo(195+Math.cos(a)*270,260+Math.sin(a)*270);ctx.stroke();
   }
-  ctx.textAlign='center';ctx.fillStyle='#f8e4bd';ctx.font='900 13px sans-serif';ctx.fillText(bossName(battle)+' · '+sceneName(battle),195,75);
+  ctx.textAlign='center';ctx.fillStyle='#f8e4bd';ctx.font='900 13px sans-serif';ctx.fillText(bossName(battle)+' · '+DIFFICULTIES[battle.difficulty].name+' · '+sceneName(battle),195,75);
   ctx.font='900 40px sans-serif';ctx.strokeStyle='#1b1024';ctx.lineWidth=6;
   const title=won?'戰 鬥 勝 利':'挑 戰 失 敗';ctx.strokeText(title,195,124);ctx.fillStyle=accent;ctx.fillText(title,195,124);
   const portrait=portraits[won?'idle':'forceful'];

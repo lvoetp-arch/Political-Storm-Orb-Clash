@@ -1,3 +1,4 @@
+import {chooseOpponent, noInBattleSelector} from './navigation.mjs';
 import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
 import {mkdir} from 'node:fs/promises';
@@ -11,7 +12,7 @@ try{
  await page.goto('http://127.0.0.1:5184/?stage=shen');await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);
  const state=()=>page.locator('canvas').evaluate(c=>c.__boardSnapshot());
  assert.equal((await state()).battle.stage,'shen');assert.equal((await state()).battle.bossHp,600000);assert.match(await page.locator('canvas').getAttribute('aria-label'),/小洋洋/);
- const select=page.getByRole('combobox',{name:'選擇關卡'});assert.deepEqual(await select.locator('option').allTextContents(),['小心心','小灣灣','小洋洋']);
+ await noInBattleSelector(page);const select={selectOption:stage=>chooseOpponent(page,stage)};
  await page.screenshot({path:'docs/acceptance/shen/rally-390.png'});
  const miss=async()=>{await page.mouse.move(45,458);await page.mouse.down();await page.mouse.move(105,458);await page.mouse.move(45,458);await page.mouse.up();};
  const idle=()=>page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked,{},{timeout:20000});
@@ -41,7 +42,7 @@ try{
  for(let i=0;i<15&&(await state()).battle.phase===1;i++){
   await drag(await bestPath());await page.waitForFunction(()=>{const s=document.querySelector('canvas').__boardSnapshot();return s.transitioning||!s.locked;},{},{timeout:20000});
   if((await state()).transitioning){
-   const suit=await state();await page.mouse.click(360,20);assert.equal((await state()).paused,true);assert.equal(suit.battle.outcome,'playing');assert.equal(suit.ending,false);assert.equal(suit.battle.bossHp,0);assert.equal(await select.isDisabled(),true);
+   const suit=await state();await page.mouse.click(360,20);assert.equal((await state()).paused,true);assert.equal(suit.battle.outcome,'playing');assert.equal(suit.ending,false);assert.equal(suit.battle.bossHp,0);await noInBattleSelector(page);
    await page.screenshot({path:'docs/acceptance/shen/transition.png'});await page.waitForTimeout(2400);assert.equal((await state()).battle.phase,1);await page.mouse.click(360,20);
    await page.waitForFunction(()=>document.querySelector('canvas').__boardSnapshot().battle.phase===2);await idle();const rally=await state();assert.equal(rally.battle.playerHp,suit.battle.playerHp);assert.equal(rally.battle.turn,suit.battle.turn);assert.deepEqual(rally.cells,suit.cells);assert.equal(rally.battle.counterReady,false);assert.equal(rally.battle.englishTurns,0);assert.equal(rally.battle.bossHp,750000);assert.equal(rally.battle.phaseTurn,0);transitioned=true;
   }

@@ -10,7 +10,7 @@ try {
   browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})});
   const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
-  await page.goto('http://127.0.0.1:5181');await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);
+  await page.goto('http://127.0.0.1:5181/?battle=1');await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);
   const state=()=>page.locator('canvas').evaluate(c=>c.__boardSnapshot());
   const initial=await state();let bestCombo=0;
   // Win through real pointer input, using a seeded search over legal paths. No game-state setters.

@@ -1,0 +1,42 @@
+{
+  "asset_id": "HOME-ensemble-cover-light-v002",
+  "date": "2026-11-17",
+  "timezone": "Asia/Taipei",
+  "tool": "image_gen.imagegen",
+  "model": null,
+  "model_version": null,
+  "generation_round": 2,
+  "status": "candidate-local-preview",
+  "formal_art_approval": null,
+  "merchandise_approval": null,
+  "output": "art/concepts/home/ensemble-cover-light-v2.png",
+  "sha256": "c508a7dac62af98309976492c199a599f14d1d1af230fbca54d3f2866a103b3e",
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "prompt": "ensemble-cover-light-v2.prompt.txt",
+  "referenced_images": [
+    {
+      "path": "public/draft/xu-qiaoxin/idle.png",
+      "sha256": "47ccdc10bfc77916570e4d98511433379885aad4198243c1acc18e3b5cc2e0e0"
+    },
+    {
+      "path": "public/draft/chiang-wanan/suit-upper-preview.png",
+      "sha256": "bd72f842fe3f9d89559eb1c6cbc3062dc38a09eed6097768e35c4275fd6af67e"
+    },
+    {
+      "path": "public/draft/shen-boyang/legislature-professional-closeup-v2.png",
+      "sha256": "e5026c47085892d4f27b44011b132d24726db30257adecbfe953e8c2a25d01cd"
+    }
+  ],
+  "generation_result_source": "/workspace/generated_images/exec-9e913e8f-fea0-4496-9ea8-2d0cb5df513c.png",
+  "additional_paid_api_cost_twd": 0,
+  "seed": null,
+  "notes": [
+    "User requested a light, fresh and humorous ensemble cover after rejecting the serious black/gold direction.",
+    "Text-free raster illustration; title, names and buttons are separate DOM layers.",
+    "Existing combat artwork and formal released asset manifest are unchanged.",
+    "A single composited raster is not an editable layered character master or a print-ready sticker."
+  ]
+}

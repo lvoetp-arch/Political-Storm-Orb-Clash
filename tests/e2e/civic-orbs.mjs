@@ -19,7 +19,7 @@ try{
   const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});const errors=[];const requested=[];
   page.on('pageerror',e=>errors.push(String(e)));page.on('request',r=>requested.push(r.url()));
   if(fallback)await page.route('**/assets/orbs/civic-v2/*.svg',r=>r.abort());
-  await page.goto('http://127.0.0.1:5177');await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot?.().artReady);await page.waitForTimeout(500);
+  await page.goto('http://127.0.0.1:5177/?battle=1');await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot?.().artReady);await page.waitForTimeout(500);
   await page.screenshot({path:`docs/acceptance/civic-v2/${fallback?'fallback':'runtime'}-390.png`});
   const state=()=>page.locator('canvas').evaluate(c=>c.__boardSnapshot());const initial=await state();
   await page.mouse.move(45,458);await page.mouse.down();await page.mouse.move(345,458);assert.equal((await state()).cells[0][5],initial.cells[0][0]);await page.mouse.move(45,458);assert.deepEqual((await state()).cells,initial.cells);await page.mouse.up();

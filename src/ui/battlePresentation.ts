@@ -1,3 +1,4 @@
+import { DIFFICULTIES } from '../core/battle/difficulty';
 import {paintCityAdvisor,paintCityAdvisorTag} from './cityAdvisor';
 import {paintShenPortrait} from './shenPresentation';
 import {drawOrbShape} from '../orbs/drawOrb';
@@ -164,6 +165,7 @@ export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
 export function paintBattleControls(ctx: Ctx, art: BattleArt): void {
   metalFrame(ctx,8,8,73,30,'#d982ff',7);text(ctx,(art.battle.stage==='chiang'||art.battle.stage==='shen')?`階段 ${art.battle.phase}/2`:'關卡 1-1',44,28,13,'','center',true);
   text(ctx,'◆ '+sceneName(art.battle),12,52,10,'#fff0d5');
+  text(ctx,DIFFICULTIES[art.battle.difficulty].name,377,52,10,'#fff0d5','right');
   metalFrame(ctx,88,8,39,26,'#e19cff',8);text(ctx,'重來',107.5,26,11,'#fff9e9','center');
   metalFrame(ctx,248,8,84,26,'#d982ff',10);text(ctx,art.debug?'表情 · '+EXPRESSION_LABELS[art.expression]:'第 '+(art.battle.turn+1)+' 回合',290,26,11,'#fff8e5','center');
   metalFrame(ctx,339,8,42,26,'#f2b94f',10);

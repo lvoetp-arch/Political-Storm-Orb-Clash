@@ -1,4 +1,4 @@
-import {CHARACTER_NAMES} from '../content/characterNames';
+import { DIFFICULTIES, type Difficulty } from '../core/battle/difficulty';
 import {paintShenSkill} from './shenPresentation';
 import { paintBattleEnding, type EndingStats } from './battleEnding';
 import { BattleAudio } from '../audio/battleAudio';
@@ -106,8 +106,13 @@ type Runtime = {
   previewStartedAt: number | null;
 };
 
-export function mountBoardView(host: HTMLElement): void {
-  const canvas = document.createElement("canvas");
+export type BattleViewOptions = { stage: StageId; difficulty: Difficulty; onReturn: () => void };
+export function mountBoardView(host: HTMLElement, options: BattleViewOptions): () => void {
+  const lifetime = new AbortController();
+  let disposed = false;
+  let frame = 0;
+  let renderedFrames = 0;
+  const canvas = document.createElement("canvas");canvas.dataset.battle = "true";
   const dpr = renderScale(GAME_W, GAME_W, window.devicePixelRatio || 1);
   canvas.width = Math.round(GAME_W * dpr);
   canvas.height = Math.round(GAME_H * dpr);
@@ -124,7 +129,7 @@ export function mountBoardView(host: HTMLElement): void {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   const runtime: Runtime = {
-    stageId:(['chiang','shen'].includes(new URLSearchParams(location.search).get('stage')??'')?new URLSearchParams(location.search).get('stage'):'xu') as StageId,
+    stageId:options.stage,
     shenSuitPortrait:new Image(),
     shenChamber:new Image(),
     shenOcean:new Image(),
@@ -136,7 +141,7 @@ export function mountBoardView(host: HTMLElement): void {
     phaseTransition:null,
     audio: new BattleAudio(),
     endingStats: {bestCombo:0,healing:0},
-    battle: createBattle(), combat: null,
+    battle: createBattle(options.stage, options.difficulty), combat: null,
     debug: import.meta.env.DEV && new URLSearchParams(location.search).get('debug') === '1',
     board: generateOpeningBoard(createMulberry32(1)).board,
     renderScale: dpr,
@@ -193,21 +198,34 @@ export function mountBoardView(host: HTMLElement): void {
   }
   retryButton.addEventListener('click',()=>{if(isEnding(runtime)){deal(runtime);}});
   freshButton.addEventListener('click',()=>{if(isEnding(runtime)){runtime.seed++;deal(runtime);}});
-  const stageSelect=document.createElement('select');stageSelect.setAttribute('aria-label','選擇關卡');stageSelect.title='選擇挑戰人物';
-  stageSelect.innerHTML=Object.entries(CHARACTER_NAMES).map(([id,name])=>`<option value="${id}">${name}</option>`).join('');stageSelect.value=runtime.stageId;
-  Object.assign(stageSelect.style,{position:'fixed',zIndex:'2',padding:'0',border:'1px solid #d9b761',borderRadius:'7px',background:'#291b38',color:'#ffefbe',fontWeight:'900'});
-  host.appendChild(stageSelect);
-  stageSelect.addEventListener('change',()=>{
-    runtime.stageId=stageSelect.value==='shen'?'shen':stageSelect.value==='chiang'?'chiang':'xu';runtime.seed=1;deal(runtime);
-    const url=new URL(location.href);if(runtime.stageId==='xu')url.searchParams.delete('stage');else url.searchParams.set('stage',runtime.stageId);history.replaceState(null,'',url);
+  const returnButton=document.createElement('button');returnButton.type='button';returnButton.textContent='選擇對手';
+  returnButton.setAttribute('aria-label','返回選擇對手');
+  Object.assign(returnButton.style,{position:'fixed',zIndex:'2',padding:'0',border:'1px solid #d9b761',borderRadius:'7px',background:'#291b38',color:'#ffefbe',fontWeight:'900',cursor:'pointer',touchAction:'manipulation'});
+  host.appendChild(returnButton);
+  const leaveDialog=document.createElement('dialog');leaveDialog.className='leave-dialog';
+  leaveDialog.setAttribute('aria-labelledby','leave-title');
+  leaveDialog.innerHTML='<p class="eyebrow">LEAVE ENCOUNTER</p><h2 id="leave-title">返回選擇對手？</h2><p>本場戰鬥將結束。你可以隨時重新挑戰。</p><div class="dialog-actions"><button type="button" data-stay>繼續戰鬥</button><button type="button" data-leave>放棄本場並返回</button></div>';
+  host.appendChild(leaveDialog);
+  let resumeAfterDialog=false;
+  const closeDialog=()=>{leaveDialog.close();if(resumeAfterDialog&&runtime.paused)togglePause();resumeAfterDialog=false;returnButton.focus();};
+  leaveDialog.querySelector('[data-stay]')!.addEventListener('click',closeDialog);
+  leaveDialog.addEventListener('cancel',event=>{event.preventDefault();closeDialog();});
+  leaveDialog.querySelector('[data-leave]')!.addEventListener('click',()=>{leaveDialog.close();options.onReturn();});
+  returnButton.addEventListener('click',()=>{
+    if(isEnding(runtime)){options.onReturn();return;}
+    if(runtime.dragging)finishMove(runtime, runtime.paused ? runtime.pausedAt : performance.now());
+    resumeAfterDialog=!runtime.paused;
+    if(!runtime.paused)togglePause();
+    leaveDialog.showModal();
+    (leaveDialog.querySelector('[data-stay]') as HTMLButtonElement).focus();
   });
   const resize = () => {
     const rect=canvas.getBoundingClientRect();const cssScale=rect.width/GAME_W;
     Object.assign(muteButton.style,{left:`${rect.left+134*cssScale}px`,top:`${rect.top+8*cssScale}px`,width:`${44*cssScale}px`,height:`${28*cssScale}px`,fontSize:`${11*cssScale}px`});
-    for(const [button,y,h] of [[retryButton,708,46],[freshButton,767,42]] as const) {
+    for(const [button,y,h] of [[retryButton,694,39],[freshButton,742,37]] as const) {
       Object.assign(button.style,{left:`${rect.left+42*cssScale}px`,top:`${rect.top+y*cssScale}px`,width:`${306*cssScale}px`,height:`${h*cssScale}px`,fontSize:`${16*cssScale}px`});
     }
-    Object.assign(stageSelect.style,{left:`${rect.left+183*cssScale}px`,top:`${rect.top+8*cssScale}px`,width:`${59*cssScale}px`,height:`${28*cssScale}px`,fontSize:`${10*cssScale}px`});
+    Object.assign(returnButton.style,{left:`${rect.left+(isEnding(runtime)?42:183)*cssScale}px`,top:`${rect.top+(isEnding(runtime)?788:8)*cssScale}px`,width:`${(isEnding(runtime)?306:59)*cssScale}px`,height:`${(isEnding(runtime)?34:28)*cssScale}px`,fontSize:`${(isEnding(runtime)?14:10)*cssScale}px`});
     const scale = renderScale(rect.width, GAME_W, window.devicePixelRatio || 1);
     const width = Math.round(GAME_W * scale);
     const height = Math.round(GAME_H * scale);
@@ -218,8 +236,8 @@ export function mountBoardView(host: HTMLElement): void {
     }
   };
   resize();
-  new ResizeObserver(resize).observe(canvas);
-  window.addEventListener("resize", resize);
+  const observer = new ResizeObserver(resize);observer.observe(canvas);
+  window.addEventListener("resize", resize, {signal:lifetime.signal});
 
   const toLocal = (event: PointerEvent): { x: number; y: number } => {
     const rect = canvas.getBoundingClientRect();
@@ -336,13 +354,13 @@ export function mountBoardView(host: HTMLElement): void {
   canvas.addEventListener("pointerup", endDrag);
   canvas.addEventListener("pointercancel", endDrag);
   canvas.addEventListener("lostpointercapture", endDrag);
-  window.addEventListener("blur", () => { if (runtime.dragging) finishMove(runtime); });
+  window.addEventListener("blur", () => { if (runtime.dragging) finishMove(runtime); }, {signal:lifetime.signal});
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && !runtime.paused) togglePause();
-  });
+  }, {signal:lifetime.signal});
   // Development-only snapshot for repeatable browser acceptance, never exposed in production.
   if (import.meta.env.DEV) Object.defineProperty(canvas, "__boardSnapshot", { value: () => ({
-    cells: runtime.board.cells.map(row => row.slice()), turn: runtime.turn,
+    disposed, renderedFrames, cells: runtime.board.cells.map(row => row.slice()), turn: runtime.turn,
     dragging: runtime.dragging, deadline: runtime.moveEndsAt, locked: runtime.locked,
     paused: runtime.paused, combo: runtime.lastCombo, cell: runtime.lastCell,
     transitioning:runtime.phaseTransition!==null,
@@ -355,6 +373,8 @@ export function mountBoardView(host: HTMLElement): void {
   }) });
 
   const loop = (now: number): void => {
+    if(disposed)return;
+    renderedFrames++;
     if (!runtime.paused && runtime.dragging && !runtime.locked && runtime.moveEndsAt > 0 && now >= runtime.moveEndsAt) {
       finishMove(runtime, now);
     }
@@ -372,15 +392,15 @@ export function mountBoardView(host: HTMLElement): void {
         if (elapsed >= 1800) runtime.previewStartedAt = null;
       }
     }
-    stageSelect.disabled=runtime.locked||runtime.dragging||runtime.paused;
     const showEnding=isEnding(runtime)&&!runtime.paused;
     if(retryButton.hidden===showEnding) {
       retryButton.hidden=!showEnding;freshButton.hidden=!showEnding;
+      resize();
 
       const buttonColor=runtime.battle.outcome==='won'?'linear-gradient(#78502d,#30203c)':'linear-gradient(#613266,#25152f)';
       retryButton.style.background=buttonColor;freshButton.style.background=buttonColor;
     }
-    const accessibleLabel=showEnding?`${runtime.battle.outcome==='won'?'戰鬥勝利':'挑戰失敗'}，${bossName(runtime.battle)}，戰鬥 ${runtime.battle.turn} 回合，最高 ${runtime.endingStats.bestCombo} Combo。可選再戰同一局或換個盤面再戰。`:`${bossName(runtime.battle)}，${sceneName(runtime.battle)}，六乘五符石盤，按住拖曳交換，第一次交換後開始計時${runtime.battle.englishTurns?'。英文遮蔽一回合，八格仍顯示公民屬性標籤':''}`;
+    const accessibleLabel=showEnding?`${runtime.battle.outcome==='won'?'戰鬥勝利':'挑戰失敗'}，${bossName(runtime.battle)}，戰鬥 ${runtime.battle.turn} 回合，最高 ${runtime.endingStats.bestCombo} Combo。可選再戰同一局、換個盤面再戰或返回選擇對手。`:`${bossName(runtime.battle)}，${DIFFICULTIES[runtime.battle.difficulty].name}難度，${sceneName(runtime.battle)}，六乘五符石盤，按住拖曳交換，第一次交換後開始計時${runtime.battle.englishTurns?'。英文遮蔽一回合，八格仍顯示公民屬性標籤':''}`;
     if(canvas.getAttribute('aria-label')!==accessibleLabel)canvas.setAttribute('aria-label',accessibleLabel);
     paint(ctx, runtime, runtime.paused ? runtime.pausedAt : now);
     if(runtime.phaseTransition)paintPhaseTransition(ctx,runtime,runtime.paused?runtime.pausedAt:now);
@@ -391,9 +411,17 @@ export function mountBoardView(host: HTMLElement): void {
       ctx.font = "14px sans-serif"; ctx.fillText("點右上角繼續", GAME_W / 2, GAME_H / 2 + 32);
       ctx.textAlign = "left";
     }
-    requestAnimationFrame(loop);
+    frame=requestAnimationFrame(loop);
   };
-  requestAnimationFrame(loop);
+  frame=requestAnimationFrame(loop);
+  return () => {
+    if(disposed)return;
+    disposed=true;cancelAnimationFrame(frame);observer.disconnect();lifetime.abort();
+    if(runtime.gesture&&canvas.hasPointerCapture(runtime.gesture.pointerId))canvas.releasePointerCapture(runtime.gesture.pointerId);
+    runtime.audio.dispose();endingCache=null;hudCache.clear();stageCache.clear();
+    if(leaveDialog.open)leaveDialog.close();
+    for(const node of [canvas,muteButton,retryButton,freshButton,returnButton,leaveDialog])node.remove();
+  };
 }
 
 function load(src: string): HTMLImageElement {
@@ -411,7 +439,7 @@ function deal(runtime: Runtime): void {
   runtime.endingStats={bestCombo:0,healing:0};
   const generated = generateOpeningBoard(createMulberry32(runtime.seed));
   runtime.board = generated.board;
-  runtime.battle = createBattle(runtime.stageId); runtime.phaseTransition=null;runtime.combat = null; runtime.expression = 'idle';
+  runtime.battle = createBattle(runtime.stageId, runtime.battle.difficulty); runtime.phaseTransition=null;runtime.combat = null; runtime.expression = 'idle';
   runtime.gesture = null;
   runtime.dragging = false;
   runtime.lastCell = null;
@@ -581,7 +609,7 @@ let endingCache:{key:string;surface:HTMLCanvasElement}|null=null;
 function isEnding(runtime:Runtime):boolean {return runtime.battle.outcome!=='playing'&&runtime.combat===null&&runtime.resolvePlay===null&&runtime.phaseTransition===null;}
 function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): void {
   if(isEnding(runtime)) {
-    const key=[runtime.stageId,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,...Object.values(runtime.cityBodies).map(ready),runtime.renderScale,runtime.battle.outcome,runtime.battle.turn,runtime.battle.bossHp,runtime.endingStats.bestCombo,runtime.endingStats.healing,ready(runtime.background),...Object.values(runtime.portraits).map(ready)].join(':');
+    const key=[runtime.stageId,runtime.battle.difficulty,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,...Object.values(runtime.cityBodies).map(ready),runtime.renderScale,runtime.battle.outcome,runtime.battle.turn,runtime.battle.bossHp,runtime.endingStats.bestCombo,runtime.endingStats.healing,ready(runtime.background),...Object.values(runtime.portraits).map(ready)].join(':');
     if(endingCache?.key!==key) {
       const surface=document.createElement('canvas');surface.width=Math.round(GAME_W*runtime.renderScale);surface.height=Math.round(GAME_H*runtime.renderScale);
       const painter=surface.getContext('2d');
@@ -596,7 +624,7 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
     ctx.translate(Math.sin(now*.09)*2*t,0);
   }
   paintStage(ctx, runtime);ctx.restore();
-  const key = [runtime.stageId,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,runtime.battle.phaseTurn,runtime.battle.charging,...Object.values(runtime.cityBodies).map(ready),runtime.renderScale, runtime.expression, runtime.paused, runtime.lastCombo, runtime.debug, runtime.battle.turn, runtime.battle.shield, runtime.battle.outcome, runtime.battle.shortMoveTurns, runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length, ready(runtime.plaque), ready(runtime.reference), ...Object.values(runtime.portraits).map(ready)].join(":");
+  const key = [runtime.stageId,runtime.battle.difficulty,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,runtime.battle.phaseTurn,runtime.battle.charging,...Object.values(runtime.cityBodies).map(ready),runtime.renderScale, runtime.expression, runtime.paused, runtime.lastCombo, runtime.debug, runtime.battle.turn, runtime.battle.shield, runtime.battle.outcome, runtime.battle.shortMoveTurns, runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length, ready(runtime.plaque), ready(runtime.reference), ...Object.values(runtime.portraits).map(ready)].join(":");
   let hud = hudCache.get(key);
   if (!hud) {
     hud = document.createElement("canvas"); hud.width = Math.round(GAME_W * runtime.renderScale); hud.height = Math.round(GAME_H * runtime.renderScale);
@@ -620,7 +648,7 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
 
 const stageCache = new Map<string, HTMLCanvasElement>();
 function paintStage(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
-  const key = [runtime.stageId,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,ready(runtime.cityAdvisor),ready(runtime.cityBackground),...Object.values(runtime.cityBodies).map(ready),runtime.look, runtime.renderScale, runtime.expression, ready(runtime.background), ready(runtime.boss), ...Object.values(runtime.portraits).map(ready)].join(":");
+  const key = [runtime.stageId,runtime.battle.difficulty,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,ready(runtime.cityAdvisor),ready(runtime.cityBackground),...Object.values(runtime.cityBodies).map(ready),runtime.look, runtime.renderScale, runtime.expression, ready(runtime.background), ready(runtime.boss), ...Object.values(runtime.portraits).map(ready)].join(":");
   let surface = stageCache.get(key);
   if (!surface) {
     surface = document.createElement("canvas"); surface.width = Math.round(GAME_W * runtime.renderScale); surface.height = Math.round(GAME_H * runtime.renderScale);

@@ -1,3 +1,4 @@
+import { difficultyHp, difficultyDamage, type Difficulty } from './difficulty';
 import {CHARACTER_NAMES} from '../../content/characterNames';
 import { cloneBoard, hasMatch, findOneMatchingMove, MOVE_TIME_MS, type Board, type ResolveWave } from '../board';
 import type { Rng } from '../rng/mulberry32';
@@ -6,7 +7,7 @@ import type { Rng } from '../rng/mulberry32';
 export const TUNING = { bossHp: 1_250_000, playerHp: 238_560, memberAttack: 33_000, teamRecovery: 12_000, enemyDamage: 24_000, shockDamage: 28_000, ultimateDamage: 32_000, shortenedMoveMs: 3000, obstacleCount: 3, maxObstacles: 6 } as const;
 export const SHEN_TUNING={suitHp:600_000,rallyHp:750_000,normalDamage:22_000,counterDamage:18_000,oceanDamage:42_000} as const;
 export type StageId = 'xu' | 'chiang' | 'shen';
-export type Battle = { stage:StageId; phase:1|2; phaseTurn:number; bossMaxHp:number; damageDealt:number; transitionPending:boolean; charging:boolean; counterReady:boolean; englishTurns:number; bossHp: number; playerHp: number; turn: number; shield: boolean; boosted: boolean; shortMoveTurns: number; outcome: 'playing' | 'won' | 'lost' };
+export type Battle = { stage:StageId; difficulty:Difficulty; phase:1|2; phaseTurn:number; bossMaxHp:number; damageDealt:number; transitionPending:boolean; charging:boolean; counterReady:boolean; englishTurns:number; bossHp: number; playerHp: number; turn: number; shield: boolean; boosted: boolean; shortMoveTurns: number; outcome: 'playing' | 'won' | 'lost' };
 export type EnemyAction = 'normal' | 'defense' | 'shock' | 'ultimate' | 'heal' | 'convert' | 'charge' | 'alarm' | 'counter' | 'english' | 'ocean' | 'none';
 export const ACTION_NAMES: Record<EnemyAction,string> = {normal:'言語攻擊',defense:'戰鬥藍',shock:'中指衝擊波',ultimate:'魔音直笛・議場交響曲',heal:'生生有鮮乳',convert:'問 A 答 B',charge:'萬安警報・蓄力',alarm:'萬安警報・全城戒備',counter:'問 A 答 A+',english:'博士學霸・英文溜',ocean:'台北大洋流',none:'戰鬥結束'};
 export function actionForTurn(turn: number): EnemyAction {
@@ -30,16 +31,16 @@ export function actionForBattle(battle:Battle):EnemyAction {
 export function forecastAction(battle:Battle):EnemyAction {return actionForBattle({...battle,turn:battle.turn+1,phaseTurn:battle.phaseTurn+1});}
 export function enterCrownPhase(previous:Battle):Battle {
   if(previous.stage!=='chiang'||previous.phase!==1||!previous.transitionPending||previous.outcome!=='playing'||previous.playerHp<=0)return previous;
-  return {...previous,phase:2,phaseTurn:0,bossHp:CHIANG_TUNING.crownHp,bossMaxHp:CHIANG_TUNING.crownHp,playerHp:Math.min(TUNING.playerHp,previous.playerHp+Math.floor(TUNING.playerHp*CHIANG_TUNING.transitionHeal)),transitionPending:false,shield:false,boosted:false,charging:false,shortMoveTurns:0};
+  return {...previous,phase:2,phaseTurn:0,bossHp:difficultyHp(CHIANG_TUNING.crownHp,previous.difficulty),bossMaxHp:difficultyHp(CHIANG_TUNING.crownHp,previous.difficulty),playerHp:Math.min(TUNING.playerHp,previous.playerHp+Math.floor(TUNING.playerHp*CHIANG_TUNING.transitionHeal)),transitionPending:false,shield:false,boosted:false,charging:false,shortMoveTurns:0};
 }
 export function enterRallyPhase(previous:Battle):Battle {
   if(previous.stage!=='shen'||previous.phase!==1||!previous.transitionPending||previous.outcome!=='playing'||previous.playerHp<=0)return previous;
-  return {...previous,phase:2,phaseTurn:0,bossHp:SHEN_TUNING.rallyHp,bossMaxHp:SHEN_TUNING.rallyHp,transitionPending:false,shield:false,boosted:false,charging:false,counterReady:false,englishTurns:0,shortMoveTurns:0};
+  return {...previous,phase:2,phaseTurn:0,bossHp:difficultyHp(SHEN_TUNING.rallyHp,previous.difficulty),bossMaxHp:difficultyHp(SHEN_TUNING.rallyHp,previous.difficulty),transitionPending:false,shield:false,boosted:false,charging:false,counterReady:false,englishTurns:0,shortMoveTurns:0};
 }
 export function enterNextPhase(previous:Battle):Battle {return previous.stage==='shen'?enterRallyPhase(previous):enterCrownPhase(previous);}
-export function createBattle(stage:StageId='xu'): Battle {
-  const bossHp=stage==='shen'?SHEN_TUNING.suitHp:stage==='chiang'?CHIANG_TUNING.suitHp:TUNING.bossHp;
-  return {stage,phase:1,phaseTurn:0,bossMaxHp:bossHp,damageDealt:0,transitionPending:false,charging:false,counterReady:false,englishTurns:0,bossHp,playerHp:TUNING.playerHp,turn:0,shield:false,boosted:false,shortMoveTurns:0,outcome:'playing'};
+export function createBattle(stage:StageId='xu',difficulty:Difficulty='normal'): Battle {
+  const bossHp=difficultyHp(stage==='shen'?SHEN_TUNING.suitHp:stage==='chiang'?CHIANG_TUNING.suitHp:TUNING.bossHp,difficulty);
+  return {stage,difficulty,phase:1,phaseTurn:0,bossMaxHp:bossHp,damageDealt:0,transitionPending:false,charging:false,counterReady:false,englishTurns:0,bossHp,playerHp:TUNING.playerHp,turn:0,shield:false,boosted:false,shortMoveTurns:0,outcome:'playing'};
 }
 export function playerRound(previous: Battle, waves: ResolveWave[]): Round {
   if (previous.outcome !== 'playing'||previous.transitionPending) return {battle:previous,damage:0,healing:0,counterDamage:0,action:'none'};
@@ -52,7 +53,7 @@ export function playerRound(previous: Battle, waves: ResolveWave[]): Round {
   const healing=Math.min(TUNING.playerHp-previous.playerHp,Math.floor(groupPower(true)*TUNING.teamRecovery*multiplier));
   const bossHp=previous.bossHp-damage;
   // Counter is reactive: no damage on activation, only after a surviving boss is hit.
-  const counterDamage=previous.stage==='shen'&&previous.counterReady&&damage>0&&bossHp>0?Math.min(previous.playerHp+healing,SHEN_TUNING.counterDamage):0;
+  const counterDamage=previous.stage==='shen'&&previous.counterReady&&damage>0&&bossHp>0?Math.min(previous.playerHp+healing,difficultyDamage(SHEN_TUNING.counterDamage,previous.difficulty)):0;
   const playerHp=previous.playerHp+healing-counterDamage;
   const transitionPending=bossHp===0&&(previous.stage==='chiang'||previous.stage==='shen')&&previous.phase===1;
   const battle:Battle={...previous,bossHp,transitionPending,damageDealt:previous.damageDealt+damage,phaseTurn:previous.phaseTurn+1,playerHp,counterReady:previous.counterReady&&damage===0,englishTurns:Math.max(0,previous.englishTurns-1),turn:previous.turn+1,shield:false,shortMoveTurns:Math.max(0,previous.shortMoveTurns-1),outcome:bossHp===0&&!transitionPending?'won':playerHp===0?'lost':'playing'};
@@ -67,7 +68,7 @@ export function enemyAction(previous: Battle, action: Round['action']): {battle:
   if(action==='heal')return {battle:{...previous,bossHp:Math.min(previous.bossMaxHp,previous.bossHp+Math.floor(previous.bossMaxHp*(previous.phase===1?.08:.1))),shield:true},damage:0};
   if(action==='defense') return {battle:{...previous,shield:true,boosted:true},damage:0};
   const base=previous.stage==='shen'?(action==='ocean'?SHEN_TUNING.oceanDamage:previous.phase===1?18_000:SHEN_TUNING.normalDamage):previous.stage==='chiang'?(action==='alarm'?(previous.phase===1?54000:68000):action==='convert'?(previous.phase===1?12000:18000):(previous.phase===1?20000:28000)):action==='shock'?TUNING.shockDamage:action==='ultimate'?TUNING.ultimateDamage:TUNING.enemyDamage;
-  const damage=Math.min(previous.playerHp,base*(action==='normal'&&previous.boosted?1.5:1));
+  const damage=Math.min(previous.playerHp,difficultyDamage(base*(action==='normal'&&previous.boosted?1.5:1),previous.difficulty));
   const playerHp=previous.playerHp-damage;
   return {battle:{...previous,playerHp,charging:action==='alarm'?false:previous.charging,boosted:action==='normal'?false:previous.boosted,shortMoveTurns:action==='ultimate'?1:previous.shortMoveTurns,outcome:playerHp===0?'lost':'playing'},damage};
 }
