@@ -1,0 +1,107 @@
+{
+  "version": "civic-v2",
+  "status": "design-and-integration-preview",
+  "origin": "Original civic paths with a shared enamel/optical-metal material",
+  "geometry_references": [],
+  "legacy_asset_inputs": [],
+  "generator": "scripts/build-civic-assets.mjs",
+  "source": "src/orbs/civicDesign.ts",
+  "assets": [
+    {
+      "id": "civic-v2-fire",
+      "kind": "FIRE",
+      "label": "公共發聲",
+      "symbol": "擴音器",
+      "palette": [
+        "#FFB86C",
+        "#F23C59",
+        "#782833"
+      ],
+      "path": "public/assets/orbs/civic-v2/voice.svg",
+      "url": "/assets/orbs/civic-v2/voice.svg",
+      "sha256": "350454d343c8655df7844b128c45c2cf635d941090f8f885b35cd5fd2be98abe",
+      "png": "public/assets/orbs/civic-v2/voice.png",
+      "png_sha256": "6b9b7ce45bb967882d6032170a12d15046b4ce86a45c82b98a42deef8240d6a3"
+    },
+    {
+      "id": "civic-v2-water",
+      "kind": "WATER",
+      "label": "知情資訊",
+      "symbol": "開放書冊",
+      "palette": [
+        "#8EE8F3",
+        "#147DE2",
+        "#174567"
+      ],
+      "path": "public/assets/orbs/civic-v2/knowledge.svg",
+      "url": "/assets/orbs/civic-v2/knowledge.svg",
+      "sha256": "ad8dc3d074fe38387d213117b36d7f6ea6482bec5372b28d008a1838ec6603cb",
+      "png": "public/assets/orbs/civic-v2/knowledge.png",
+      "png_sha256": "141927ddfb81d24ef7ddab889c1c41a2bbc3477ab927afe75f08c1c4b3cf33c7"
+    },
+    {
+      "id": "civic-v2-wood",
+      "kind": "WOOD",
+      "label": "公民參與",
+      "symbol": "投票箱",
+      "palette": [
+        "#BAE89A",
+        "#19AD73",
+        "#194C40"
+      ],
+      "path": "public/assets/orbs/civic-v2/ballot.svg",
+      "url": "/assets/orbs/civic-v2/ballot.svg",
+      "sha256": "188207fb3547642d41a829d25d9144130d3b80b6d59e6d6a733af386c076fe6f",
+      "png": "public/assets/orbs/civic-v2/ballot.png",
+      "png_sha256": "485a2bfda51688414a00b8897a3ccc2b9fed29ca39d30c4e8e208a4fdeac86b9"
+    },
+    {
+      "id": "civic-v2-light",
+      "kind": "LIGHT",
+      "label": "程序問責",
+      "symbol": "議事槌",
+      "palette": [
+        "#FFE6A0",
+        "#E4A72C",
+        "#72502A"
+      ],
+      "path": "public/assets/orbs/civic-v2/procedure.svg",
+      "url": "/assets/orbs/civic-v2/procedure.svg",
+      "sha256": "8634a3013d41913f54320473346373f485e50f0d3c6e9e1b15db823ef88c2fba",
+      "png": "public/assets/orbs/civic-v2/procedure.png",
+      "png_sha256": "1e7e0b94a6461130ec41841655b02b493dc28042da79f5808747c14dc4817033"
+    },
+    {
+      "id": "civic-v2-dark",
+      "kind": "DARK",
+      "label": "公開監督",
+      "symbol": "監督之眼",
+      "palette": [
+        "#D6B9F0",
+        "#A648E8",
+        "#3D2C65"
+      ],
+      "path": "public/assets/orbs/civic-v2/oversight.svg",
+      "url": "/assets/orbs/civic-v2/oversight.svg",
+      "sha256": "7dbef994a3e8f4116e6d21033fe7f7b491e7da083f9c5ff43620db89c6824559",
+      "png": "public/assets/orbs/civic-v2/oversight.png",
+      "png_sha256": "80f095223b2a6e3c79e33b796fac2e672c43ba606fda2f93af28e3ef27dbd2b0"
+    },
+    {
+      "id": "civic-v2-heart",
+      "kind": "HEART",
+      "label": "互助照護",
+      "symbol": "雙手托十字",
+      "palette": [
+        "#F9BCCD",
+        "#EA4C99",
+        "#712F58"
+      ],
+      "path": "public/assets/orbs/civic-v2/solidarity.svg",
+      "url": "/assets/orbs/civic-v2/solidarity.svg",
+      "sha256": "52d57e3bdaafb23feaf4a6d57d5f71616f92274a3bfd17bd2773530653dd8820",
+      "png": "public/assets/orbs/civic-v2/solidarity.png",
+      "png_sha256": "4d6e643f87352565e3c1d844d8ce6317caa3f6c3ef538eab0ad4281e82c22039"
+    }
+  ]
+}

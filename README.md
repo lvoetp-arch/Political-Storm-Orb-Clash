@@ -19,10 +19,10 @@ GitHub: https://github.com/lvoetp-arch/Political-Storm-Orb-Clash
 
 ## 現行珠子視覺預覽
 
-- [六款素材、配色與灰階檢視](public/assets/orbs/civic-v1/review.html)
+- [六款素材、配色與灰階檢視](public/assets/orbs/civic-v2/review.html)
 - [五張新版展示圖](public/showcase/index.html)（網站路徑 `/showcase/`，概念合成非實機）
-- [製作來源與重建紀錄](art/reviews/civic-v1-design.md)
-- [新版實機與備援驗收](docs/acceptance/civic-v1/README.md)
+- [製作來源與重建紀錄](art/reviews/civic-v2-design.md)
+- [新版實機與備援驗收](docs/acceptance/civic-v2/README.md)
 
 上述為現行展示；舊參考圖與歷史驗收圖保留追溯，包含舊符石的圖不再作為新版展示。
 
@@ -33,3 +33,5 @@ GitHub: https://github.com/lvoetp-arch/Political-Storm-Orb-Clash
 [小洋洋玩法與實機證據](docs/acceptance/shen/README.md)。
 
 2026-11-17：遊戲顯示名統一為小心心／小灣灣／小洋洋。小洋洋「台北大洋流」升級為群眾三流匯聚、城市捲浪與浪花爆散；[新版畫面與驗證](docs/acceptance/names-ocean-v2/README.md)。
+
+2026-11-17 珠子美術 v2：公民琉光／玻璃琺瑯，新輪廓、細金屬包邊與珠光浮雕；遊戲、備援與現行展示同步，v1 留作比較。

@@ -1,6 +1,6 @@
 # 許小心標準參考圖修訂
 
-現行展示優先使用 [`public/showcase/xu-civic-v1.png`](../../../public/showcase/xu-civic-v1.png)，已換成公民徽記。
+現行展示優先使用 [`public/showcase/xu-civic-v2.png`](../../../public/showcase/xu-civic-v2.png)，已換成公民徽記。
 
 `許小心-標準參考圖-修正版.png` 保留為角色／背景來源與歷史追溯，包含舊符石，不作現行珠子展示：
 

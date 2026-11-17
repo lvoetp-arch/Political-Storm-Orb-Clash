@@ -1,26 +1,33 @@
 import type { OrbKind } from '../core/board';
-import {CIVIC_DESIGNS,type CivicKind} from './civicDesign';
+import {civicMaterial,CIVIC_DESIGNS,CIVIC_STYLE_VERSION,type CivicKind} from './civicDesign';
 const sprites=new Map<CivicKind,HTMLImageElement>();
 function spriteFor(kind:CivicKind):HTMLImageElement|null {
   if(typeof Image==='undefined')return null;
   let image=sprites.get(kind);
-  if(!image){image=new Image();image.decoding='async';image.src=`/assets/orbs/civic-v1/${CIVIC_DESIGNS[kind].file}.svg`;sprites.set(kind,image);}
+  if(!image){image=new Image();image.decoding='async';image.src=`/assets/orbs/${CIVIC_STYLE_VERSION}/${CIVIC_DESIGNS[kind].file}.svg`;sprites.set(kind,image);}
   return image.complete&&image.naturalWidth>0?image:null;
 }
-/** Fallback uses the SAME original paths, never legacy flames/leaves/crescents. */
+const fallbackCache=new Map<CivicKind,HTMLCanvasElement>();
+/** Render the same declarative material once, then reuse it at any game size. */
 export function drawCivicVector(ctx:CanvasRenderingContext2D,kind:CivicKind,x:number,y:number,radius:number):void {
-  const d=CIVIC_DESIGNS[kind];ctx.save();ctx.translate(x-radius,y-radius);ctx.scale(radius*2/512,radius*2/512);
-  const outline=new Path2D(d.outline);
-  ctx.save();ctx.translate(0,12);ctx.fillStyle='rgba(11,16,32,.45)';ctx.fill(outline);ctx.restore();
-  const rim=ctx.createLinearGradient(64,64,448,448);rim.addColorStop(0,'#FFF2C4');rim.addColorStop(.32,'#D6B16B');rim.addColorStop(.7,'#684B35');rim.addColorStop(1,'#F2D595');
-  ctx.fillStyle=rim;ctx.strokeStyle='#211D29';ctx.lineWidth=9;ctx.lineJoin='round';ctx.fill(outline);ctx.stroke(outline);
-  ctx.save();ctx.translate(256,256);ctx.scale(.91,.91);ctx.translate(-256,-256);
-  const body=ctx.createLinearGradient(64,64,180,448);body.addColorStop(0,d.hi);body.addColorStop(.42,d.mid);body.addColorStop(1,d.lo);
-  ctx.fillStyle=body;ctx.strokeStyle=d.lo;ctx.lineWidth=5;ctx.fill(outline);ctx.stroke(outline);ctx.restore();
-  const color={paper:'#FFF3D7',ink:d.lo,accent:d.hi,none:'transparent'};
-  ctx.lineCap='round';ctx.lineJoin='round';
-  for(const mark of d.marks){const path=new Path2D(mark.d);if(mark.fill&&mark.fill!=='none'){ctx.fillStyle=color[mark.fill];ctx.fill(path);}if(mark.stroke){ctx.strokeStyle=color[mark.stroke];ctx.lineWidth=mark.width??10;ctx.stroke(path);}}
-  ctx.restore();
+ let surface=fallbackCache.get(kind);
+ if(!surface){
+  surface=document.createElement('canvas');surface.width=surface.height=512;
+  const p=surface.getContext('2d');if(!p)return;
+  const d=CIVIC_DESIGNS[kind],{paints,layers}=civicMaterial(d);const fills:Record<string,CanvasGradient>={};
+  for(const [id,paint] of Object.entries(paints)){
+   const a=paint.xy;const g=paint.type==='linear'?p.createLinearGradient(a[0]!,a[1]!,a[2]!,a[3]!):p.createRadialGradient(a[0]!,a[1]!,a[2]!,a[3]!,a[4]!,a[5]!);
+   for(const [n,c] of paint.stops)g.addColorStop(n,c);fills[id]=g;
+  }
+  for(const l of layers){
+   p.save();if(l.clip)p.clip(new Path2D(d.outline));if(l.matrix)p.transform(l.matrix[0]!,l.matrix[1]!,l.matrix[2]!,l.matrix[3]!,l.matrix[4]!,l.matrix[5]!);
+   p.globalAlpha=l.opacity??1;p.lineJoin='round';p.lineCap='round';const path=new Path2D(l.d);
+   if(l.fill&&l.fill!=='none'){p.fillStyle=fills[l.fill]??l.fill;p.fill(path);}
+   if(l.stroke){p.strokeStyle=fills[l.stroke]??l.stroke;p.lineWidth=l.width??1;p.stroke(path);}p.restore();
+  }
+  fallbackCache.set(kind,surface);
+ }
+ ctx.drawImage(surface,x-radius,y-radius,radius*2,radius*2);
 }
 export function drawOrbShape(ctx:CanvasRenderingContext2D,kind:OrbKind,x:number,y:number,radius:number):void {
   if(kind==='OBSTACLE') {

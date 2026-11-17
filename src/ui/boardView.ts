@@ -156,7 +156,7 @@ export function mountBoardView(host: HTMLElement): void {
     look: new URLSearchParams(window.location.search).get('look') === 'baseline' ? 'baseline' : new URLSearchParams(window.location.search).get('look') === 'crisp' ? 'crisp' : 'balanced',
     plaque: load("/draft/ui/laurel-plaque-candidate-v3.png"),
     background: load("/draft/scenes/press-storm-candidate-v3.png"),
-    reference: load("/assets/ui/team-and-rail-atlas.png"),
+    reference: load("/assets/ui/team-and-rail-atlas-v2.png"),
     expression: "idle",
     portraits: {
       idle: load(new URL('../../art/approved/bosses/xu-qiaoxin/C001-expression-idle-master-v001.png', import.meta.url).href),
@@ -674,8 +674,9 @@ function paintBoard(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number
     for (let col = 0; col < COLS; col += 1) {
       const cx = BOARD_LEFT + col * CELL;
       const cy = BOARD_TOP + row * CELL;
-      ctx.fillStyle = (col + row) % 2 === 0 ? "#24140c" : "#1a0e08";
-      ctx.fillRect(cx + 1, cy + 1, CELL - 2, CELL - 2);
+      ctx.fillStyle = (col + row) % 2 === 0 ? "#1c192b" : "#111422";
+      ctx.beginPath();ctx.roundRect(cx+2,cy+2,CELL-4,CELL-4,7);ctx.fill();
+      ctx.strokeStyle='rgba(195,187,231,.12)';ctx.lineWidth=.6;ctx.stroke();
       const matched = Boolean(matchMask?.[row]?.[col]);
       if (matched) {
         ctx.fillStyle = "rgba(255, 220, 90, 0.22)";
