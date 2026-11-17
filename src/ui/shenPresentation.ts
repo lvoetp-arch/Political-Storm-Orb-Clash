@@ -1,10 +1,11 @@
 import {keyedSprite} from './keyedSprite';
 import type {EnemyAction} from '../core/battle/round';
 /** Original rally staging; no Chiang props or shadow figure. */
-export function paintShenPortrait(ctx:CanvasRenderingContext2D,image:HTMLImageElement,amount=.2):void {
+export function paintShenPortrait(ctx:CanvasRenderingContext2D,image:HTMLImageElement,amount=.2,phase:1|2=2):void {
  const sprite=keyedSprite(image,amount);if(!sprite)return;
  ctx.save();ctx.beginPath();ctx.rect(0,0,390,322);ctx.clip();
- ctx.drawImage(sprite,83,34,278,sprite.height/sprite.width*278);ctx.restore();
+ const width=phase===1?282:278,x=phase===1?66:83,y=phase===1?6:34;
+ ctx.drawImage(sprite,x,y,width,sprite.height/sprite.width*width);ctx.restore();
 }
 export function paintShenSkill(ctx:CanvasRenderingContext2D,action:EnemyAction,p:number,reduced:boolean,phase:'windup'|'impact',oceanArt?:HTMLImageElement):void {
  p=reduced?.65:Math.max(0,Math.min(1,p));ctx.save();ctx.beginPath();ctx.rect(0,65,390,239);ctx.clip();ctx.textAlign='center';ctx.lineJoin='round';

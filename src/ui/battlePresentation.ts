@@ -128,7 +128,7 @@ export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
   energy(ctx);
   const portrait=art.portraits[art.expression];
   if(art.battle.stage==='shen') {
-    paintShenPortrait(ctx,art.battle.phase===1?art.shenSuitPortrait:art.shenPortrait,art.look==='baseline'?0:.2);
+    paintShenPortrait(ctx,art.battle.phase===1?art.shenSuitPortrait:art.shenPortrait,art.look==='baseline'?0:.2,art.battle.phase);
   } else if(art.battle.stage==='chiang') {
     if(art.battle.phase===2)paintCityAdvisor(ctx,art.cityAdvisor);
     paintCityPortrait(ctx,art.cityBodies[art.battle.phase===1?'suit':'crown'],art.battle.phase,art.look==='baseline'?0:.2);
@@ -279,7 +279,7 @@ export function paintBattleBanner(ctx: Ctx,art: BattleArt): void {
   const cityAvatar=art.battle.stage==='shen'?keyedSprite(art.battle.phase===1?art.shenSuitPortrait:art.shenPortrait):art.battle.stage==='chiang'?keyedSprite(art.cityBodies[art.battle.phase===1?'suit':'crown']):null;
   if(cityAvatar||ready(avatar)) {
     ctx.save();ctx.beginPath();ctx.moveTo(12,745);ctx.lineTo(98,745);ctx.lineTo(80,824);ctx.lineTo(12,824);ctx.closePath();ctx.clip();
-    if(cityAvatar&&art.battle.stage==='shen')ctx.drawImage(cityAvatar,cityAvatar.width*.15,0,cityAvatar.width*.64,cityAvatar.height*.55,7,738,93,104);else if(cityAvatar)ctx.drawImage(cityAvatar,cityAvatar.width*(art.battle.phase===1?.34:.26),cityAvatar.height*(art.battle.phase===1?0:.04),cityAvatar.width*.43,cityAvatar.height*.48,7,738,93,104);else ctx.drawImage(avatar,460,65,650,780,7,738,93,104);ctx.restore();
+    if(cityAvatar&&art.battle.stage==='shen')ctx.drawImage(cityAvatar,cityAvatar.width*(art.battle.phase===1?.12:.15),cityAvatar.height*(art.battle.phase===1?.04:0),cityAvatar.width*(art.battle.phase===1?.76:.64),cityAvatar.height*(art.battle.phase===1?.77:.55),7,738,93,104);else if(cityAvatar)ctx.drawImage(cityAvatar,cityAvatar.width*(art.battle.phase===1?.34:.26),cityAvatar.height*(art.battle.phase===1?0:.04),cityAvatar.width*.43,cityAvatar.height*.48,7,738,93,104);else ctx.drawImage(avatar,460,65,650,780,7,738,93,104);ctx.restore();
   }
   ctx.save();ctx.translate(103,755);ctx.transform(1,0,-.15,1,0,0);
   text(ctx,art.battle.outcome!=='playing'?'再戰一次':'敵 人 預 告',0,17,24,'','left',true);ctx.restore();

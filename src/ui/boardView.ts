@@ -405,7 +405,7 @@ function load(src: string): HTMLImageElement {
 function deal(runtime: Runtime): void {
   if(runtime.stageId==='chiang'&&!runtime.cityAdvisor.src)runtime.cityAdvisor.src='/draft/chiang-wanan/mysterious-advisor-v1.png';
   // Decode Shen's large artwork only when this character is selected.
-  if(runtime.stageId==='shen'&&!runtime.shenPortrait.src){runtime.shenPortrait.src='/draft/shen-boyang/rally-speaker-v1.png';runtime.shenBackground.src='/draft/shen-boyang/rally-plaza-v1.png';runtime.shenOcean.src='/draft/shen-boyang/civic-ocean-v2.png';runtime.shenSuitPortrait.src='/draft/shen-boyang/legislature-speaker-v1.png';runtime.shenChamber.src='/draft/shen-boyang/legislature-chamber-v1.png';}
+  if(runtime.stageId==='shen'&&!runtime.shenPortrait.src){runtime.shenPortrait.src='/draft/shen-boyang/rally-speaker-v1.png';runtime.shenBackground.src='/draft/shen-boyang/rally-plaza-v1.png';runtime.shenOcean.src='/draft/shen-boyang/civic-ocean-v2.png';runtime.shenSuitPortrait.src='/draft/shen-boyang/legislature-professional-closeup-v2.png';runtime.shenChamber.src='/draft/shen-boyang/legislature-chamber-v1.png';}
   runtime.audio.stop();
   endingCache=null;
   runtime.endingStats={bestCombo:0,healing:0};

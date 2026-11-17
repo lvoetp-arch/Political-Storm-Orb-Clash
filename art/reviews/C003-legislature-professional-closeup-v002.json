@@ -1,0 +1,45 @@
+{
+  "id": "C003-legislature-professional-closeup-v002",
+  "date": "2026-11-17",
+  "timezone": "Asia/Taipei",
+  "status": "integration-preview-for-local-testing",
+  "tool": "image_gen.imagegen",
+  "generation_count": 1,
+  "prompt": "Create ONE transparent-background CLOSE-UP chest-up portrait for the fictional Taiwanese legislative RPG character 小洋洋. The FIRST supplied original game reference is the authoritative identity reference: retain that specific recognizable long face, naturally narrow focused eyes, expressive but restrained brows, distinctive loose curly brown hair silhouette and fine dark rectangular glasses. The SECOND reference is only a focused speaking-expression guide. Preserve the original character's charisma and facial proportions; do not invent a generic anime handsome man, stretched grin, huge teeth, oversized chin or extra-puffy hair. Legislative professional questioning image: composed, intelligent, attentive and serious-but-not-angry, eyebrows gently engaged, mouth only slightly parted as if calmly explaining a pointed question; absolutely NO broad smile, no laughing and no visible full row of teeth. Deep navy tailored suit, white shirt, subdued purple tie. Close eye-level camera, three-quarter turn very slightly toward viewer left, eye contact directed slightly left of camera. Crop tightly from complete hair to upper chest/sternum, NOT waist-up: hair/head should occupy roughly 65-70 percent of the image height and the head/shoulders should fill the width. A black handheld microphone partly visible beside the lower right chest edge, never crossing the face; no folder, no full arms or reaching hand. Crisp polished dimensional 2D Japanese comic mobile RPG paint matching the original reference, detailed glasses and hair, warm lifelike skin tones, restrained violet edge light, confident professional atmosphere. Entire hair and head inside canvas with small transparent margin. Transparent background, no UI, labels, words, text, emblems, flags, frame, shadow character, computer or scenery. Output a single independent high-resolution near-square bust layer. Do not include any other part of the source screenshot.",
+  "references": [
+    "art/references/bosses/shen-boyang/資訊防衛戰：沈伯洋 Boss戰.png",
+    "art/working/bosses/shen-boyang/suit/expression_03.png"
+  ],
+  "master": "art/working/bosses/shen-boyang/legislature/C003-legislature-professional-closeup-v002.png",
+  "runtime": "public/draft/shen-boyang/legislature-professional-closeup-v2.png",
+  "composition_attempts": [
+    {
+      "x": 47,
+      "y": 16,
+      "width": 344,
+      "result": "user rejected: 太近了啦，遊戲畫面只剩脖子"
+    },
+    {
+      "x": 66,
+      "y": 6,
+      "width": 282,
+      "result": "balanced head/shoulders/upper chest, tie and microphone visible; awaiting user review"
+    }
+  ],
+  "phase2": {
+    "x": 83,
+    "y": 34,
+    "width": 278,
+    "changed": false
+  },
+  "core_changes": false,
+  "human_approval": false,
+  "netlify_deployed": false,
+  "evidence": "docs/acceptance/shen-professional-v2/closeup-mobile.png",
+  "cost": "Image tool did not report cost; no external paid API configured",
+  "delivery": "GitHub test branch for local review; no Netlify deployment",
+  "sha256": {
+    "master": "e5026c47085892d4f27b44011b132d24726db30257adecbfe953e8c2a25d01cd",
+    "runtime": "e5026c47085892d4f27b44011b132d24726db30257adecbfe953e8c2a25d01cd"
+  }
+}
