@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>許小心｜強力發言候選</title><style>
+*{box-sizing:border-box}body{margin:0;background:#100d18;color:#f7eddf;font:16px/1.65 "Microsoft JhengHei",sans-serif}main{max-width:1220px;margin:auto;padding:24px}h1{font-size:26px;margin:0 0 8px}p{margin:8px 0 16px;color:#cfbfdb}.tag{color:#ffd886;font-size:13px}nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}button{border:1px solid #79637f;border-radius:7px;background:#2c2039;color:#fff;padding:8px 16px;font:inherit;cursor:pointer}button[aria-pressed=true]{border-color:#f2cf81;color:#ffe8aa}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{min-width:0;border:1px solid #4d3b59;border-radius:10px;overflow:hidden;background:#191320}h2{font-size:18px;margin:12px 15px}canvas{display:block;width:100%;height:auto;aspect-ratio:5/6}article p{margin:12px 15px;font-size:14px;min-height:70px}a{color:#f1cb83}section{margin-top:22px;border-top:1px solid #4d3b59;padding-top:15px}li{margin:5px 0}.note{color:#e7c87c}.error{color:#ff9f9f}body[data-surface=light] canvas{background:#e8e6e9}body[data-surface=dark] canvas{background:#21182e}body[data-surface=check] canvas{background:conic-gradient(#ddd 25%,#fff 0 50%,#ddd 0 75%,#fff 0) 0/20px 20px}
+@media(max-width:700px){main{padding:16px}.grid{grid-template-columns:1fr}article p{min-height:0}h1{font-size:22px}}
+</style></head>
+<body data-surface="dark"><main><div class="tag">C001 · 三段神態已確認，已進入遊戲預覽</div><h1>待機／一般出招／強力發言</h1>
+<p>三張使用相同取景座標與比例。第三欄可切換，觀察從待機到強力發言時的鼻子、下巴與衣領是否跳動；已接入遊戲預覽；完整立繪與接縫仍待驗收。</p>
+<nav aria-label="檢查底色"><button data-surface="dark" aria-pressed="true">深紫底</button><button data-surface="light" aria-pressed="false">淺灰底</button><button data-surface="check" aria-pressed="false">透明棋盤</button></nav>
+<div class="grid">
+<article><h2>① 已核准待機</h2><canvas id="idle" width="700" height="840" aria-label="已核准待機神態"></canvas><p>人物辨識與待機神態母版。原圖保留。</p></article>
+<article><h2>② 已核准一般出招</h2><canvas id="attack" width="700" height="840" aria-label="已核准一般出招"></canvas><p>中度張嘴，作為目前出招力度的比較基準。</p></article>
+<article><h2 id="mode-title">③ 強力發言候選</h2><canvas id="switch" width="700" height="840" aria-label="強力發言與固定座標切換"></canvas><p id="mode-label">嘴形開口更大、露齒更清楚。神態已確認；完整立繪對位仍待驗收。</p></article>
+</div>
+<nav aria-label="固定座標切換"><button data-mode="idle" aria-pressed="false">切換待機</button><button data-mode="attack" aria-pressed="false">切換一般出招</button><button data-mode="forceful" aria-pressed="true">切換強力發言</button><button data-mode="overlay" aria-pressed="false">一般／強力 50% 疊合</button></nav>
+<p id="status" role="status">正在載入原檔…</p>
+<section><h2>本輪參考與範圍</h2><p>嘴形動作參考 XU-PHOTO-03：KOKUYO，2025-04-18，<a href="https://commons.wikimedia.org/wiki/File:2025.04.18_%E3%80%8C%E6%88%B0%E7%8D%A8%E8%A3%81%EF%BC%8E%E7%AB%99%E5%87%BA%E4%BE%86%E3%80%8D_24.jpg">Wikimedia Commons 原攝影檔案頁</a>，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>。只研究張嘴與露齒的可見特徵，不複製照片的其他人物、背景、服裝或手勢。</p>
+<p class="note">這是既有 attack 狀態下的強度差分，不是新增技能。頭肩神態、透明邊、全身對位與正式遊戲素材分開驗收；遊戲 B 參數與操作維持原樣。</p></section></main>
+<script type="module">
+const images={},crop=[460,65,650,780];
+function draw(id,image,alpha=1,clear=true){const ctx=document.getElementById(id).getContext('2d');if(clear)ctx.clearRect(0,0,700,840);ctx.globalAlpha=alpha;ctx.imageSmoothingQuality='high';ctx.drawImage(image,...crop,0,0,700,840);ctx.globalAlpha=1;}
+function show(mode){if(Object.keys(images).length!==3)return;const canvas=document.getElementById('switch');if(mode==='overlay'){draw('switch',images.attack);draw('switch',images.forceful,.5,false);}else draw('switch',images[mode]);canvas.dataset.mode=mode;
+const labels={idle:['③ 固定座標：待機','與①完全相同座標，檢查切換前的五官與輪廓。'],attack:['③ 固定座標：一般出招','與②完全相同座標，觀察一般發言的嘴形。'],forceful:['③ 強力發言候選','嘴形開口更大、露齒更清楚。神態已確認；完整立繪對位仍待驗收。'],overlay:['③ 一般／強力 50% 疊合','嘴部重影是表情差異；鼻子、下巴、髮型與衣領重影則需檢查是否位移。']};document.getElementById('mode-title').textContent=labels[mode][0];document.getElementById('mode-label').textContent=labels[mode][1];for(const b of document.querySelectorAll('button[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode));}
+try{await Promise.all([
+['idle','/art/approved/bosses/xu-qiaoxin/C001-expression-idle-master-v001.png'],
+['attack','/art/approved/bosses/xu-qiaoxin/C001-expression-attack-master-v001.png'],
+['forceful','/art/concepts/bosses/xu-qiaoxin/C001-expression-forceful-candidate-v001.png']
+].map(async([id,src])=>{const image=new Image;image.src=src;await image.decode();images[id]=image;if(id!=='forceful')draw(id,image);}));show('forceful');document.body.dataset.loaded='true';document.getElementById('status').textContent='原檔尺寸：'+Object.entries(images).map(([id,img])=>id+' '+img.naturalWidth+'×'+img.naturalHeight).join('／')+'。未獨立調整各圖取景或平移來掩蓋差異，對位仍待驗收。';}catch(e){document.getElementById('status').textContent='載入失敗：'+e.message;document.getElementById('status').className='error';}
+for(const b of document.querySelectorAll('button[data-mode]'))b.addEventListener('click',()=>show(b.dataset.mode));
+for(const b of document.querySelectorAll('button[data-surface]'))b.addEventListener('click',()=>{document.body.dataset.surface=b.dataset.surface;for(const item of document.querySelectorAll('button[data-surface]'))item.setAttribute('aria-pressed',String(item===b));});
+</script></body></html>

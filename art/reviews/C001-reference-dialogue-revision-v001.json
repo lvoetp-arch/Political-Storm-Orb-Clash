@@ -1,0 +1,19 @@
+{
+  "asset_id": "C001-reference-dialogue-revision-v001",
+  "status": "reference-text-revision-for-review",
+  "tool": "image_gen",
+  "model": null,
+  "generated_images_this_round": 1,
+  "source": "art/references/style/立院攻防戰：揭弊戰神徐巧芯.png",
+  "source_sha256": "73e07b072bd908ae37bce8d4db35ba8f1334a698a83645849457339a75868c03",
+  "path": "art/references/style/立院攻防戰：揭弊戰神徐巧芯-台詞修正版.png",
+  "sha256": "48f9d97bc51c4657f629dd04060b1ac0fe832eb8b84539f9bea8a004b584290f",
+  "dimensions": [
+    941,
+    1670
+  ],
+  "dialogue": "照片牌發動！輿論風暴開場！",
+  "content_type": "fictional_dialogue",
+  "scope": "Only the requested speech balloon wording; separate reference copy. Runtime dialogue synchronized, gameplay skills unchanged.",
+  "prompt": "Edit this supplied existing game reference image. Make ONLY ONE targeted change: replace the Chinese text inside the white jagged speech balloon at the UPPER LEFT beside the woman's face. Remove the old text 請別再傳這張照片！我才沒有…！ and replace it with exactly: 照片牌發動！輿論風暴開場！ . Arrange the replacement naturally on three bold black Traditional Chinese lines inside the SAME balloon: first line 照片牌發動！ second line 輿論風暴 third line 開場！ . Keep the balloon's position, white fill, jagged shape and border. Preserve the original woman's face, expression, hands, pose, clothes, hair, all scenery, lighting, colors and sharpness. Preserve ALL other writing, the nameplate, buttons, HP bars, five party cards, the exact 6-by-5 orb board layout, and bottom skill banner unchanged. Do not redraw or redesign any other element. Do not change the bottom skill name 傳照風暴 or its wording. Keep the same portrait aspect ratio and overall framing. This is a text-only correction of a user-supplied fictional game mockup, not a new scene."
+}

@@ -1,0 +1,199 @@
+{
+  "method": "Deterministic exact-asset compositing in Chromium Canvas; no image-model redraw",
+  "orb_geometry_sources": [
+    "src/orbs/civicDesign.ts"
+  ],
+  "character_scene_sources": [],
+  "replacements": "30 board tokens, 5 team element badges, player-care marker and boss element marker; old board pixels fully covered before drawing new assets",
+  "source_hashes": {
+    "art/references/style/許小心-標準參考圖-修正版.png": "214f9b9d50bcccad5cc72e8ef2990277238caed4254d1ffd874a07baedb2573a",
+    "art/references/bosses/chiang-wanan/臺北市政攻防戰.png": "246880a4d95f54a99c9a7a3e5fa1fda2d4edb7053afec8e1f6efa5dc6a33ae38",
+    "art/references/bosses/chiang-wanan/紫晶王座與神秘幕僚之戰.png": "b56ca371e5069e1f8ec90e81fa5b979f5af31c34b4aabad7225bd5a715ceec04",
+    "art/references/bosses/shen-boyang/資訊防衛戰：沈伯洋 Boss戰.png": "42dab9712c421657394a165226dcc17d57f525561f389b8cfc2eaf11d796babe",
+    "art/references/bosses/shen-boyang/沈伯洋：資訊攻防戰.png": "8fd833006381749f665e3c0b77d1d8b0687fd103c72f76d888c625453177a49c"
+  },
+  "outputs": [
+    {
+      "id": "xu",
+      "label": "許小心・議場版",
+      "path": "public/showcase/xu-civic-v1.png",
+      "sha256": "345a6898fe6ee2891454962887b51f44bd57cb688884eecb768a3f38a73ae3a8",
+      "layout": {
+        "id": "xu",
+        "label": "許小心・議場版",
+        "source": "art/references/style/許小心-標準參考圖-修正版.png",
+        "board": [
+          41,
+          990,
+          857,
+          453
+        ],
+        "team": [
+          38,
+          785,
+          850,
+          145
+        ],
+        "heart": [
+          22,
+          942,
+          72,
+          53
+        ],
+        "boss": [
+          300,
+          652,
+          73,
+          73
+        ]
+      }
+    },
+    {
+      "id": "chiang-suit",
+      "label": "講灣灣・西裝版",
+      "path": "public/showcase/chiang-suit-civic-v1.png",
+      "sha256": "1aa221227c2c1b5e450455f5e902abf0b0dccb90aeafc30bab58ff3ca1d863dc",
+      "layout": {
+        "id": "chiang-suit",
+        "label": "講灣灣・西裝版",
+        "source": "art/references/bosses/chiang-wanan/臺北市政攻防戰.png",
+        "board": [
+          40,
+          973,
+          855,
+          478
+        ],
+        "team": [
+          38,
+          741,
+          850,
+          149
+        ],
+        "heart": [
+          23,
+          915,
+          75,
+          55
+        ],
+        "boss": [
+          297,
+          602,
+          75,
+          74
+        ]
+      }
+    },
+    {
+      "id": "chiang-crown",
+      "label": "講灣灣・皇冠版",
+      "path": "public/showcase/chiang-crown-civic-v1.png",
+      "sha256": "0b49a13d00d46a2ac8bdc25748c65e5536df4c0a921e86ef3da266782113e352",
+      "layout": {
+        "id": "chiang-crown",
+        "label": "講灣灣・皇冠版",
+        "source": "art/references/bosses/chiang-wanan/紫晶王座與神秘幕僚之戰.png",
+        "board": [
+          40,
+          961,
+          855,
+          453
+        ],
+        "team": [
+          38,
+          737,
+          850,
+          153
+        ],
+        "heart": [
+          24,
+          909,
+          72,
+          53
+        ],
+        "boss": [
+          274,
+          612,
+          75,
+          75
+        ]
+      }
+    },
+    {
+      "id": "shen-suit",
+      "label": "沉波羊・西裝概念",
+      "path": "public/showcase/shen-suit-civic-v1.png",
+      "sha256": "086dfe130c5fb0b1e8eadbd3fa054f177661a95a7be118fbfc11ce7f3d7fa1ae",
+      "layout": {
+        "id": "shen-suit",
+        "label": "沉波羊・西裝概念",
+        "source": "art/references/bosses/shen-boyang/資訊防衛戰：沈伯洋 Boss戰.png",
+        "board": [
+          42,
+          999,
+          855,
+          423
+        ],
+        "team": [
+          45,
+          789,
+          842,
+          145
+        ],
+        "heart": [
+          24,
+          950,
+          72,
+          50
+        ],
+        "boss": [
+          318,
+          683,
+          75,
+          75
+        ]
+      }
+    },
+    {
+      "id": "shen-casual",
+      "label": "沉波羊・休閒概念",
+      "path": "public/showcase/shen-casual-civic-v1.png",
+      "sha256": "51b7f276bf29d34719e605e7d9ac21ee97a56f7a03a50b40fcc928171b87b3a6",
+      "layout": {
+        "id": "shen-casual",
+        "label": "沉波羊・休閒概念",
+        "source": "art/references/bosses/shen-boyang/沈伯洋：資訊攻防戰.png",
+        "board": [
+          42,
+          1034,
+          855,
+          401
+        ],
+        "team": [
+          45,
+          823,
+          842,
+          146
+        ],
+        "heart": [
+          24,
+          982,
+          72,
+          53
+        ],
+        "boss": [
+          390,
+          716,
+          76,
+          76
+        ]
+      }
+    }
+  ],
+  "ui_atlas": {
+    "path": "public/assets/ui/team-and-rail-atlas.png",
+    "sha256": "c5061dd88e168c283dad04456b78bc51d4fbd98fdfc30b25968109d1a6577440",
+    "source": "art/archives/legacy-runes/hall.png",
+    "source_sha256": "73e07b072bd908ae37bce8d4db35ba8f1334a698a83645849457339a75868c03",
+    "copied_regions": "five portrait panels at y788,137px high; corner symbols fully replaced; 8px rail at x25,y1050; all other pixels transparent"
+  }
+}

@@ -1,19 +1,27 @@
+import {CHARACTER_NAMES} from '../content/characterNames';
+import {paintShenSkill} from './shenPresentation';
+import { paintBattleEnding, type EndingStats } from './battleEnding';
+import { BattleAudio } from '../audio/battleAudio';
+import { paintSkillEffect } from './skillEffects';
+import { createBattle, playerRound, enemyAction, spawnObstacles, moveDuration, enterNextPhase, convertCityOrbs, shuffleCrowdBoard, bossName, sceneName, actionName, TUNING, type StageId, type Battle, type Round } from '../core/battle/round';
+import { nextExpression, type Expression, type Portraits } from "./portraitRig";
+import { renderScale } from "./renderScale";
+import { paintBattleStage, paintBattleControls, paintBattleIdentity, paintBattleTitle, paintBattleTeam, paintBattlePlayerHp, paintVitalBar, paintBoardTrim, paintBattleBanner } from "./battlePresentation";
+import { beginGesture, moveGesture, type Gesture } from "../core/board/gesture";
 import {
   COLS,
   MOVE_TIME_MS,
   ROWS,
-  applyDragStep,
   findMatchedMask,
   generateOpeningBoard,
   getOrb,
   resolveBoard,
-  walkAdjacentPath,
   type Board,
   type Cell,
   type OrbKind,
   type ResolveWave,
 } from "../core/board";
-import { createMulberry32, hashSeed } from "../core/rng";
+import { createMulberry32 } from "../core/rng";
 import { drawOrbShape } from "../orbs/drawOrb";
 
 const GAME_W = 390;
@@ -23,9 +31,9 @@ const BOARD_LEFT = (GAME_W - COLS * CELL) / 2;
 const BOARD_TOP = 428;
 const SLIDE_MS = 110;
 const PHASE_MS = {
-  flash: 340,
-  holes: 200,
-  fallen: 240,
+  flash: 260,
+  holes: 20,
+  fallen: 200,
   filled: 180,
 } as const;
 
@@ -49,16 +57,32 @@ type Slide = {
   startedAt: number;
 };
 
+type CombatPlay = { round: Round; phase: 'player' | 'counter' | 'windup' | 'impact'; endsAt: number; duration: number; damage: number };
+
 type Runtime = {
+  stageId:StageId;
+  shenSuitPortrait:HTMLImageElement;
+  shenChamber:HTMLImageElement;
+  shenOcean:HTMLImageElement;
+  shenBackground:HTMLImageElement;
+  shenPortrait:HTMLImageElement;
+  cityAdvisor:HTMLImageElement;
+  cityBackground:HTMLImageElement;
+  cityBodies:{suit:HTMLImageElement;crown:HTMLImageElement};
+  phaseTransition:{endsAt:number}|null;
+  audio: BattleAudio;
+  endingStats: EndingStats;
+  battle: Battle;
+  combat: CombatPlay | null;
+  debug: boolean;
   board: Board;
+  renderScale: number;
   seed: number;
   dragging: boolean;
   lastCell: Cell | null;
   swapped: boolean;
   moveEndsAt: number;
   locked: boolean;
-  muted: boolean;
-  auto: boolean;
   status: string;
   lastCombo: number;
   reducedMotion: boolean;
@@ -68,18 +92,30 @@ type Runtime = {
   resolvePlay: ResolvePlay | null;
   hint: string;
   hintUntil: number;
+  gesture: Gesture | null;
+  turn: number;
+  paused: boolean;
+  pausedAt: number;
+  look: 'baseline' | 'balanced' | 'crisp';
+  plaque: HTMLImageElement;
+  background: HTMLImageElement;
+  reference: HTMLImageElement;
+  expression: Expression;
+  portraits: Portraits;
   boss: HTMLImageElement;
-  face: HTMLImageElement;
+  previewStartedAt: number | null;
 };
 
 export function mountBoardView(host: HTMLElement): void {
   const canvas = document.createElement("canvas");
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const dpr = renderScale(GAME_W, GAME_W, window.devicePixelRatio || 1);
   canvas.width = Math.round(GAME_W * dpr);
   canvas.height = Math.round(GAME_H * dpr);
   canvas.style.maxWidth = "100%";
   canvas.style.maxHeight = "100%";
   canvas.style.touchAction = "none";
+  canvas.setAttribute("aria-label", `角色戰鬥預覽，六乘五符石盤，按住拖曳交換，第一次交換後五秒結算`);
+  canvas.setAttribute("role", "img");
   host.appendChild(canvas);
   const ctx = canvas.getContext("2d");
   if (!ctx) {
@@ -88,15 +124,28 @@ export function mountBoardView(host: HTMLElement): void {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   const runtime: Runtime = {
+    stageId:(['chiang','shen'].includes(new URLSearchParams(location.search).get('stage')??'')?new URLSearchParams(location.search).get('stage'):'xu') as StageId,
+    shenSuitPortrait:new Image(),
+    shenChamber:new Image(),
+    shenOcean:new Image(),
+    shenBackground:new Image(),
+    shenPortrait:new Image(),
+    cityAdvisor:new Image(),
+    cityBackground:load('/draft/chiang-wanan/civic-press-preview.png'),
+    cityBodies:{suit:load('/draft/chiang-wanan/suit-upper-preview.png'),crown:load('/draft/chiang-wanan/crown-upper-preview.png')},
+    phaseTransition:null,
+    audio: new BattleAudio(),
+    endingStats: {bestCombo:0,healing:0},
+    battle: createBattle(), combat: null,
+    debug: import.meta.env.DEV && new URLSearchParams(location.search).get('debug') === '1',
     board: generateOpeningBoard(createMulberry32(1)).board,
+    renderScale: dpr,
     seed: 1,
     dragging: false,
     lastCell: null,
     swapped: false,
     moveEndsAt: 0,
     locked: false,
-    muted: false,
-    auto: false,
     status: "拖曳符石",
     lastCombo: 0,
     reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -106,10 +155,71 @@ export function mountBoardView(host: HTMLElement): void {
     resolvePlay: null,
     hint: "",
     hintUntil: 0,
+    gesture: null,
+    turn: 0,
+    paused: false,
+    pausedAt: 0,
+    look: new URLSearchParams(window.location.search).get('look') === 'baseline' ? 'baseline' : new URLSearchParams(window.location.search).get('look') === 'crisp' ? 'crisp' : 'balanced',
+    plaque: load("/draft/ui/laurel-plaque-candidate-v3.png"),
+    background: load("/draft/scenes/press-storm-candidate-v3.png"),
+    reference: load("/assets/ui/team-and-rail-atlas-v2.png"),
+    expression: "idle",
+    portraits: {
+      idle: load(new URL('../../art/approved/bosses/xu-qiaoxin/C001-expression-idle-master-v001.png', import.meta.url).href),
+      attack: load(new URL('../../art/approved/bosses/xu-qiaoxin/C001-expression-attack-master-v001.png', import.meta.url).href),
+      forceful: load(new URL('../../art/approved/bosses/xu-qiaoxin/C001-expression-forceful-master-v001.png', import.meta.url).href),
+    },
+    previewStartedAt: null,
     boss: load("/draft/xu-qiaoxin/idle.png"),
-    face: load("/draft/xu-qiaoxin/face.png"),
   };
   deal(runtime);
+  // An actual button supports keyboard and assistive technology independently of canvas.
+  const muteButton=document.createElement('button');muteButton.type='button';
+  Object.assign(muteButton.style,{position:'fixed',zIndex:'2',padding:'0',border:'2px solid #dfb65b',borderRadius:'8px',background:'linear-gradient(#452951,#160d25)',color:'#fff1bc',fontWeight:'900',cursor:'pointer',touchAction:'manipulation'});
+  const updateMute=()=>{
+    muteButton.textContent=runtime.audio.muted?'靜音':'音效';
+    muteButton.setAttribute('aria-label',runtime.audio.muted?'開啟音效':'關閉音效');
+    muteButton.setAttribute('aria-pressed',String(runtime.audio.muted));
+    muteButton.title=runtime.audio.muted?'開啟音效':'關閉音效';
+  };
+  updateMute();host.appendChild(muteButton);
+  muteButton.addEventListener('click',()=>{runtime.audio.setMuted(!runtime.audio.muted);updateMute();});
+  const retryButton=document.createElement('button');retryButton.type='button';retryButton.textContent='再戰同一局';
+  const freshButton=document.createElement('button');freshButton.type='button';freshButton.textContent='換個盤面再戰';
+  for(const button of [retryButton,freshButton]) {
+    button.hidden=true;
+    Object.assign(button.style,{position:'fixed',zIndex:'2',padding:'0',border:'2px solid #dfb65b',borderRadius:'10px',background:'linear-gradient(#78502d,#30203c)',color:'#fff1bc',fontWeight:'900',cursor:'pointer',touchAction:'manipulation'});
+    host.appendChild(button);
+  }
+  retryButton.addEventListener('click',()=>{if(isEnding(runtime)){deal(runtime);}});
+  freshButton.addEventListener('click',()=>{if(isEnding(runtime)){runtime.seed++;deal(runtime);}});
+  const stageSelect=document.createElement('select');stageSelect.setAttribute('aria-label','選擇關卡');stageSelect.title='選擇挑戰人物';
+  stageSelect.innerHTML=Object.entries(CHARACTER_NAMES).map(([id,name])=>`<option value="${id}">${name}</option>`).join('');stageSelect.value=runtime.stageId;
+  Object.assign(stageSelect.style,{position:'fixed',zIndex:'2',padding:'0',border:'1px solid #d9b761',borderRadius:'7px',background:'#291b38',color:'#ffefbe',fontWeight:'900'});
+  host.appendChild(stageSelect);
+  stageSelect.addEventListener('change',()=>{
+    runtime.stageId=stageSelect.value==='shen'?'shen':stageSelect.value==='chiang'?'chiang':'xu';runtime.seed=1;deal(runtime);
+    const url=new URL(location.href);if(runtime.stageId==='xu')url.searchParams.delete('stage');else url.searchParams.set('stage',runtime.stageId);history.replaceState(null,'',url);
+  });
+  const resize = () => {
+    const rect=canvas.getBoundingClientRect();const cssScale=rect.width/GAME_W;
+    Object.assign(muteButton.style,{left:`${rect.left+134*cssScale}px`,top:`${rect.top+8*cssScale}px`,width:`${44*cssScale}px`,height:`${28*cssScale}px`,fontSize:`${11*cssScale}px`});
+    for(const [button,y,h] of [[retryButton,708,46],[freshButton,767,42]] as const) {
+      Object.assign(button.style,{left:`${rect.left+42*cssScale}px`,top:`${rect.top+y*cssScale}px`,width:`${306*cssScale}px`,height:`${h*cssScale}px`,fontSize:`${16*cssScale}px`});
+    }
+    Object.assign(stageSelect.style,{left:`${rect.left+183*cssScale}px`,top:`${rect.top+8*cssScale}px`,width:`${59*cssScale}px`,height:`${28*cssScale}px`,fontSize:`${10*cssScale}px`});
+    const scale = renderScale(rect.width, GAME_W, window.devicePixelRatio || 1);
+    const width = Math.round(GAME_W * scale);
+    const height = Math.round(GAME_H * scale);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width; canvas.height = height;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      runtime.renderScale = scale;
+    }
+  };
+  resize();
+  new ResizeObserver(resize).observe(canvas);
+  window.addEventListener("resize", resize);
 
   const toLocal = (event: PointerEvent): { x: number; y: number } => {
     const rect = canvas.getBoundingClientRect();
@@ -139,82 +249,148 @@ export function mountBoardView(host: HTMLElement): void {
     };
   };
 
+  const point = (x: number, y: number) => ({ x: (x - BOARD_LEFT) / CELL, y: (y - BOARD_TOP) / CELL });
+  const togglePause = () => {
+    const now = performance.now();
+    if (!runtime.paused) { runtime.pausedAt = now; runtime.paused = true; runtime.audio.setPaused(true); }
+    else {
+      const elapsed = now - runtime.pausedAt;
+      if (runtime.gesture?.deadline != null) runtime.gesture.deadline += elapsed;
+      if (runtime.moveEndsAt) runtime.moveEndsAt += elapsed;
+      if (runtime.resolvePlay) runtime.resolvePlay.phaseEndsAt += elapsed;
+      if (runtime.combat) runtime.combat.endsAt += elapsed;
+      if(runtime.phaseTransition)runtime.phaseTransition.endsAt+=elapsed;
+      if (runtime.previewStartedAt !== null) runtime.previewStartedAt += elapsed;
+      runtime.slides.forEach(slide => { slide.startedAt += elapsed; });
+      runtime.paused = false;runtime.audio.setPaused(false);
+    }
+  };
   canvas.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || runtime.gesture) return;
     event.preventDefault();
-    try {
-      canvas.setPointerCapture(event.pointerId);
-    } catch {
-      /* ignore */
-    }
-    if (runtime.locked || runtime.dragging) return;
+    runtime.audio.unlock();
+    if(isEnding(runtime)) return;
     const { x, y } = toLocal(event);
-    if (hit(x, y, 86, 8, 40, 24)) {
-      runtime.seed += 1;
-      deal(runtime);
-      return;
-    }
-    if (hit(x, y, 248, 6, 46, 26)) {
-      runtime.auto = !runtime.auto;
-      return;
-    }
-    if (hit(x, y, 336, 6, 46, 26)) {
-      runtime.muted = !runtime.muted;
-      return;
-    }
+    if (hit(x, y, 336, 6, 46, 30)) { togglePause(); return; }
+    if (runtime.paused) return;
+    if (hit(x,y,86,8,44,28) && !runtime.locked) { runtime.seed++; deal(runtime); return; }
+    if (runtime.battle.outcome !== 'playing') return;
+    if (runtime.locked) return;
+    if (runtime.debug && hit(x,y,248,6,84,30)) { runtime.previewStartedAt = null; runtime.expression = nextExpression(runtime.expression); return; }
+    if (runtime.debug && hit(x,y,8,735,374,102)) { runtime.previewStartedAt = performance.now(); runtime.expression = 'idle'; return; }
+    if (runtime.previewStartedAt !== null) return;
     const cell = cellAt(x, y);
     if (!cell) return;
+    canvas.setPointerCapture(event.pointerId);
+    runtime.gesture = beginGesture(event.pointerId, point(x, y), moveDuration(runtime.battle));
     runtime.dragging = true;
     runtime.lastCell = cell;
     runtime.swapped = false;
     runtime.pointerX = x;
     runtime.pointerY = y;
     runtime.slides = [];
-    runtime.moveEndsAt = performance.now() + MOVE_TIME_MS;
-    runtime.status = "轉珠中";
+    runtime.moveEndsAt = 0;
+    runtime.status = "移動後開始計時";
   });
 
-  canvas.addEventListener("pointermove", (event) => {
-    if (!runtime.dragging || runtime.locked || !runtime.lastCell) return;
+  const movePointer = (event: PointerEvent) => {
+    const gesture = runtime.gesture;
+    if (!gesture || gesture.pointerId !== event.pointerId || runtime.paused || runtime.locked) return;
     const { x, y } = toLocal(event);
-    runtime.pointerX = x;
-    runtime.pointerY = y;
-    const cell = cellAt(x, y, true);
-    if (!cell || (cell.col === runtime.lastCell.col && cell.row === runtime.lastCell.row)) return;
-    const path = walkAdjacentPath(runtime.lastCell, cell);
     const now = performance.now();
-    for (const next of path) {
-      const displaced = getOrb(runtime.board, next.col, next.row);
-      const step = applyDragStep(runtime.board, runtime.lastCell, next);
-      if (!step.swapped || !runtime.lastCell) break;
-      if (displaced && !runtime.reducedMotion) {
-        runtime.slides.push({
-          kind: displaced,
-          fromCol: next.col,
-          fromRow: next.row,
-          toCol: runtime.lastCell.col,
-          toRow: runtime.lastCell.row,
-          startedAt: now,
-        });
+    const result = moveGesture(runtime.board, gesture, point(x, y), now);
+    if (result.expired) { finishMove(runtime, now); return; }
+    let previous = gesture.cell;
+    // Retire any old destination animation touched by this move, including reversals.
+    for (const next of result.path) {
+      runtime.slides = runtime.slides.filter(slide =>
+        !(slide.toCol === next.col && slide.toRow === next.row) &&
+        !(slide.toCol === previous.col && slide.toRow === previous.row));
+      const displaced = getOrb(result.board, previous.col, previous.row);
+      if (displaced && !runtime.reducedMotion && result.path.length === 1) {
+        runtime.slides.push({kind: displaced, fromCol: next.col, fromRow: next.row,
+          toCol: previous.col, toRow: previous.row, startedAt: now});
       }
-      runtime.board = step.board;
-      runtime.lastCell = next;
-      runtime.swapped = true;
+      previous = next;
     }
+    runtime.board = result.board;
+    runtime.gesture = result.gesture;
+    runtime.lastCell = result.gesture.cell;
+    runtime.swapped = result.gesture.swaps > 0;
+    runtime.moveEndsAt = result.gesture.deadline ?? 0;
+    runtime.pointerX = BOARD_LEFT + result.gesture.point.x * CELL;
+    runtime.pointerY = BOARD_TOP + result.gesture.point.y * CELL;
+    runtime.status = runtime.swapped ? "轉珠中" : "移動後開始計時";
+  };
+  canvas.addEventListener("pointermove", event => {
+    const samples = event.getCoalescedEvents?.() ?? [];
+    for (const sample of samples) movePointer(sample);
+    movePointer(event);
   });
-
-  const endDrag = (): void => {
-    if (!runtime.dragging || runtime.locked) return;
-    finishMove(runtime);
+  const endDrag = (event: PointerEvent): void => {
+    if (runtime.gesture?.pointerId !== event.pointerId) return;
+    if (!runtime.paused && event.type === "pointerup") movePointer(event);
+    if (runtime.dragging) finishMove(runtime, runtime.paused ? runtime.pausedAt : performance.now());
+    if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
   };
   canvas.addEventListener("pointerup", endDrag);
   canvas.addEventListener("pointercancel", endDrag);
+  canvas.addEventListener("lostpointercapture", endDrag);
+  window.addEventListener("blur", () => { if (runtime.dragging) finishMove(runtime); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && !runtime.paused) togglePause();
+  });
+  // Development-only snapshot for repeatable browser acceptance, never exposed in production.
+  if (import.meta.env.DEV) Object.defineProperty(canvas, "__boardSnapshot", { value: () => ({
+    cells: runtime.board.cells.map(row => row.slice()), turn: runtime.turn,
+    dragging: runtime.dragging, deadline: runtime.moveEndsAt, locked: runtime.locked,
+    paused: runtime.paused, combo: runtime.lastCombo, cell: runtime.lastCell,
+    transitioning:runtime.phaseTransition!==null,
+    ending: isEnding(runtime), endingStats: {...runtime.endingStats}, seed: runtime.seed,
+    audio: runtime.audio.snapshot(),
+    moveDuration: moveDuration(runtime.battle), obstacles: runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length,
+    combatAction: runtime.combat?.round.action ?? null, battle: {...runtime.battle}, combatPhase: runtime.combat?.phase ?? null, debug: runtime.debug,
+    expression: runtime.expression, previewing: runtime.previewStartedAt !== null,
+    artReady: (runtime.stageId==='shen'?[runtime.plaque,runtime.shenBackground,runtime.shenPortrait,runtime.shenSuitPortrait,runtime.shenChamber,runtime.shenOcean,runtime.reference]:runtime.stageId==='chiang'?[runtime.plaque,runtime.cityBackground,runtime.reference,runtime.cityAdvisor,...Object.values(runtime.cityBodies)]:[runtime.plaque, runtime.background, runtime.reference, runtime.boss, ...Object.values(runtime.portraits)]).every(ready),
+  }) });
 
   const loop = (now: number): void => {
-    if (runtime.dragging && !runtime.locked && runtime.moveEndsAt > 0 && now >= runtime.moveEndsAt) {
+    if (!runtime.paused && runtime.dragging && !runtime.locked && runtime.moveEndsAt > 0 && now >= runtime.moveEndsAt) {
       finishMove(runtime, now);
     }
-    tickResolve(runtime, now);
-    paint(ctx, runtime, now);
+    if (!runtime.paused) {
+      tickResolve(runtime, now);
+      tickCombat(runtime, now);
+      if(runtime.phaseTransition && now>=runtime.phaseTransition.endsAt) {
+        const before=runtime.battle.playerHp;runtime.battle=enterNextPhase(runtime.battle);
+        runtime.endingStats.healing+=runtime.battle.playerHp-before;
+        runtime.phaseTransition=null;runtime.locked=false;runtime.expression='idle';runtime.audio.play('heal');
+      }
+      if (runtime.previewStartedAt !== null) {
+        const elapsed = now - runtime.previewStartedAt;
+        runtime.expression = elapsed < 300 ? 'idle' : elapsed < 1000 ? 'attack' : elapsed < 1800 ? 'forceful' : 'idle';
+        if (elapsed >= 1800) runtime.previewStartedAt = null;
+      }
+    }
+    stageSelect.disabled=runtime.locked||runtime.dragging||runtime.paused;
+    const showEnding=isEnding(runtime)&&!runtime.paused;
+    if(retryButton.hidden===showEnding) {
+      retryButton.hidden=!showEnding;freshButton.hidden=!showEnding;
+
+      const buttonColor=runtime.battle.outcome==='won'?'linear-gradient(#78502d,#30203c)':'linear-gradient(#613266,#25152f)';
+      retryButton.style.background=buttonColor;freshButton.style.background=buttonColor;
+    }
+    const accessibleLabel=showEnding?`${runtime.battle.outcome==='won'?'戰鬥勝利':'挑戰失敗'}，${bossName(runtime.battle)}，戰鬥 ${runtime.battle.turn} 回合，最高 ${runtime.endingStats.bestCombo} Combo。可選再戰同一局或換個盤面再戰。`:`${bossName(runtime.battle)}，${sceneName(runtime.battle)}，六乘五符石盤，按住拖曳交換，第一次交換後開始計時${runtime.battle.englishTurns?'。英文遮蔽一回合，八格仍顯示公民屬性標籤':''}`;
+    if(canvas.getAttribute('aria-label')!==accessibleLabel)canvas.setAttribute('aria-label',accessibleLabel);
+    paint(ctx, runtime, runtime.paused ? runtime.pausedAt : now);
+    if(runtime.phaseTransition)paintPhaseTransition(ctx,runtime,runtime.paused?runtime.pausedAt:now);
+    if (runtime.paused) {
+      ctx.fillStyle = "rgba(7,3,18,.8)"; ctx.fillRect(0, 48, GAME_W, GAME_H - 48);
+      ctx.fillStyle = "#ffe7a0"; ctx.font = "bold 26px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("已暫停", GAME_W / 2, GAME_H / 2);
+      ctx.font = "14px sans-serif"; ctx.fillText("點右上角繼續", GAME_W / 2, GAME_H / 2 + 32);
+      ctx.textAlign = "left";
+    }
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
@@ -227,13 +403,23 @@ function load(src: string): HTMLImageElement {
 }
 
 function deal(runtime: Runtime): void {
+  if(runtime.stageId==='chiang'&&!runtime.cityAdvisor.src)runtime.cityAdvisor.src='/draft/chiang-wanan/mysterious-advisor-v1.png';
+  // Decode Shen's large artwork only when this character is selected.
+  if(runtime.stageId==='shen'&&!runtime.shenPortrait.src){runtime.shenPortrait.src='/draft/shen-boyang/rally-speaker-v1.png';runtime.shenBackground.src='/draft/shen-boyang/rally-plaza-v1.png';runtime.shenOcean.src='/draft/shen-boyang/civic-ocean-v2.png';runtime.shenSuitPortrait.src='/draft/shen-boyang/legislature-professional-closeup-v2.png';runtime.shenChamber.src='/draft/shen-boyang/legislature-chamber-v1.png';}
+  runtime.audio.stop();
+  endingCache=null;
+  runtime.endingStats={bestCombo:0,healing:0};
   const generated = generateOpeningBoard(createMulberry32(runtime.seed));
   runtime.board = generated.board;
+  runtime.battle = createBattle(runtime.stageId); runtime.phaseTransition=null;runtime.combat = null; runtime.expression = 'idle';
+  runtime.gesture = null;
   runtime.dragging = false;
   runtime.lastCell = null;
   runtime.swapped = false;
   runtime.moveEndsAt = 0;
   runtime.locked = false;
+  runtime.previewStartedAt = null;
+  runtime.turn = 0;
   runtime.lastCombo = 0;
   runtime.slides = [];
   runtime.resolvePlay = null;
@@ -243,6 +429,7 @@ function deal(runtime: Runtime): void {
 }
 
 function finishMove(runtime: Runtime, now = performance.now()): void {
+  runtime.gesture = null;
   runtime.dragging = false;
   runtime.moveEndsAt = 0;
   runtime.slides = [];
@@ -254,19 +441,22 @@ function finishMove(runtime: Runtime, now = performance.now()): void {
     return;
   }
   runtime.swapped = false;
+  runtime.turn++;
   const result = resolveBoard(
     runtime.board,
-    createMulberry32(`r-${runtime.seed}-${hashSeed(Math.floor(now))}`),
+    createMulberry32(`r-${runtime.seed}-${runtime.turn}`),
   );
   runtime.lastCombo = result.totalCombo;
+  runtime.endingStats.bestCombo=Math.max(runtime.endingStats.bestCombo,result.totalCombo);
   if (result.waves.length === 0) {
     runtime.board = result.board;
-    runtime.locked = false;
+    beginCombat(runtime, [], now);
     runtime.status = "沒有消除";
-    runtime.hint = "沒有消除（至少橫或直連 3 顆，越多越好）";
+    runtime.hint = "沒有消除：橫／直連 3 顆以上";
     runtime.hintUntil = now + 1600;
     return;
   }
+  runtime.audio.play('match');
   runtime.locked = true;
   runtime.status = `Combo ${result.totalCombo}`;
   runtime.board = result.waves[0]?.before ?? result.board;
@@ -303,7 +493,7 @@ function tickResolve(runtime: Runtime, now: number): void {
   if (!wave) {
     runtime.board = play.finalBoard;
     runtime.resolvePlay = null;
-    runtime.locked = false;
+    beginCombat(runtime, play.waves, now);
     runtime.hint = summarizeCombos(play.waves, play.totalCombo);
     runtime.hintUntil = now + 1400;
     return;
@@ -331,284 +521,116 @@ function tickResolve(runtime: Runtime, now: number): void {
   if (!nextWave) {
     runtime.board = play.finalBoard;
     runtime.resolvePlay = null;
-    runtime.locked = false;
+    beginCombat(runtime, play.waves, now);
     runtime.hint = summarizeCombos(play.waves, play.totalCombo);
     runtime.hintUntil = now + 1400;
     return;
   }
+  runtime.audio.play('match');
   play.waveIndex = nextIndex;
   play.phase = "flash";
   play.phaseEndsAt = now + phaseMs(runtime, "flash");
   runtime.board = nextWave.before;
 }
 
+function beginCombat(runtime: Runtime, waves: ResolveWave[], now: number): void {
+  const round = playerRound(runtime.battle, waves);
+  runtime.battle = round.battle;
+  runtime.endingStats.healing+=round.healing;
+  if(round.damage>0) runtime.audio.play('player-hit');
+  if(round.healing>0) runtime.audio.play('heal');
+  runtime.expression = 'idle'; runtime.locked = true;
+  runtime.combat = {round,phase:'player',endsAt:now+420,duration:420,damage:round.damage};
+}
+function tickCombat(runtime: Runtime, now: number): void {
+  const play=runtime.combat;
+  if(!play || now<play.endsAt) return;
+  if(play.phase==='player'&&play.round.counterDamage>0) {
+    play.phase='counter';play.duration=650;play.endsAt=now+650;runtime.audio.play('counter-impact');return;
+  }
+  if(play.phase==='player'||play.phase==='counter') {
+    if(runtime.battle.transitionPending) {
+      runtime.combat=null;runtime.phaseTransition={endsAt:now+2200};runtime.audio.play('charge-windup');return;
+    }
+    if(runtime.battle.outcome!=='playing') {runtime.audio.play(runtime.battle.outcome==='won'?'won':'lost'); runtime.combat=null; runtime.locked=false; return; }
+    play.phase='windup';play.duration=play.round.action==='ultimate'||play.round.action==='charge'||play.round.action==='alarm'?1000:play.round.action==='ocean'?1600:play.round.action==='shock'||play.round.action==='convert'?700:500;play.endsAt=now+play.duration;
+    runtime.expression=play.round.action==='normal'?'attack':'forceful';
+    if(play.round.action!=='none')runtime.audio.play(`${play.round.action}-windup`);
+  } else if(play.phase==='windup') {
+    const result=enemyAction(runtime.battle,play.round.action);
+    if(play.round.action!=='none')runtime.audio.play(`${play.round.action}-impact`);
+    runtime.battle=result.battle;play.damage=result.damage;play.phase='impact';
+    if(play.round.action==='ocean'&&runtime.battle.outcome==='playing')runtime.board=shuffleCrowdBoard(runtime.board,createMulberry32(`ocean-${runtime.seed}-${runtime.turn}`));
+    if(play.round.action==='convert'&&runtime.battle.outcome==='playing')runtime.board=convertCityOrbs(runtime.board);
+    play.duration=play.round.action==='shock'||play.round.action==='ultimate'?600:play.round.action==='ocean'?900:330;play.endsAt=now+play.duration;
+    if(play.round.action==='shock' && result.battle.outcome==='playing') {
+      runtime.board=spawnObstacles(runtime.board,createMulberry32(`skill-${runtime.seed}-${runtime.turn}`)).board;
+    }
+  } else {
+    if(runtime.battle.outcome!=='playing')runtime.audio.play(runtime.battle.outcome==='won'?'won':'lost');
+    runtime.combat=null;runtime.locked=false;runtime.expression='idle';
+  }
+}
+
 function hit(x: number, y: number, bx: number, by: number, bw: number, bh: number): boolean {
   return x >= bx && x <= bx + bw && y >= by && y <= by + bh;
 }
 
+const hudCache = new Map<string, HTMLCanvasElement>();
+let endingCache:{key:string;surface:HTMLCanvasElement}|null=null;
+function isEnding(runtime:Runtime):boolean {return runtime.battle.outcome!=='playing'&&runtime.combat===null&&runtime.resolvePlay===null&&runtime.phaseTransition===null;}
 function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): void {
-  paintStage(ctx, runtime);
-  paintTopBar(ctx, runtime);
-  paintSpeech(ctx);
-  paintTitleAndHp(ctx);
-  paintTeam(ctx);
-  paintPlayerHp(ctx);
+  if(isEnding(runtime)) {
+    const key=[runtime.stageId,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,...Object.values(runtime.cityBodies).map(ready),runtime.renderScale,runtime.battle.outcome,runtime.battle.turn,runtime.battle.bossHp,runtime.endingStats.bestCombo,runtime.endingStats.healing,ready(runtime.background),...Object.values(runtime.portraits).map(ready)].join(':');
+    if(endingCache?.key!==key) {
+      const surface=document.createElement('canvas');surface.width=Math.round(GAME_W*runtime.renderScale);surface.height=Math.round(GAME_H*runtime.renderScale);
+      const painter=surface.getContext('2d');
+      if(painter) {painter.scale(runtime.renderScale,runtime.renderScale);paintBattleEnding(painter,runtime.battle,runtime.endingStats,runtime.portraits,runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenChamber:runtime.shenBackground):runtime.stageId==='chiang'?runtime.cityBackground:runtime.background,runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenSuitPortrait:runtime.shenPortrait):runtime.stageId==='chiang'?runtime.cityBodies[runtime.battle.phase===1?'suit':'crown']:undefined);endingCache={key,surface};}
+    }
+    if(endingCache)ctx.drawImage(endingCache.surface,0,0,GAME_W,GAME_H);
+    return;
+  }
+  ctx.save();
+  if(runtime.combat && !runtime.reducedMotion && runtime.combat.phase==='player' && runtime.combat.damage>0) {
+    const t=Math.max(0,(runtime.combat.endsAt-now)/420);
+    ctx.translate(Math.sin(now*.09)*2*t,0);
+  }
+  paintStage(ctx, runtime);ctx.restore();
+  const key = [runtime.stageId,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,runtime.battle.phaseTurn,runtime.battle.charging,...Object.values(runtime.cityBodies).map(ready),runtime.renderScale, runtime.expression, runtime.paused, runtime.lastCombo, runtime.debug, runtime.battle.turn, runtime.battle.shield, runtime.battle.outcome, runtime.battle.shortMoveTurns, runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length, ready(runtime.plaque), ready(runtime.reference), ...Object.values(runtime.portraits).map(ready)].join(":");
+  let hud = hudCache.get(key);
+  if (!hud) {
+    hud = document.createElement("canvas"); hud.width = Math.round(GAME_W * runtime.renderScale); hud.height = Math.round(GAME_H * runtime.renderScale);
+    const painter = hud.getContext("2d");
+    if (!painter) return;
+    painter.scale(runtime.renderScale, runtime.renderScale);
+    paintBattleControls(painter, runtime);
+    paintBattleIdentity(painter, runtime);
+    paintBattleTitle(painter, runtime);
+    paintBattleTeam(painter, runtime);
+
+    paintBoardTrim(painter, runtime);
+    paintBattleBanner(painter, runtime);
+    if (hudCache.size >= 3) hudCache.clear();
+    hudCache.set(key, hud);
+  }
+  ctx.drawImage(hud, 0, 0, GAME_W, GAME_H);
   paintBoard(ctx, runtime, now);
-  paintBanner(ctx, runtime);
+  paintCombat(ctx, runtime, now);
 }
 
-function paintCapitol(ctx: CanvasRenderingContext2D): void {
-  ctx.save();
-  ctx.fillStyle = "rgba(210,190,255,0.18)";
-  ctx.beginPath();
-  ctx.ellipse(78, 168, 72, 28, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = "rgba(236,220,255,0.55)";
-  ctx.beginPath();
-  ctx.arc(78, 118, 42, Math.PI, 0);
-  ctx.fill();
-  ctx.fillRect(48, 118, 60, 58);
-  for (let i = 0; i < 5; i += 1) {
-    ctx.fillRect(52 + i * 11, 126, 6, 48);
-  }
-  ctx.fillRect(40, 174, 76, 10);
-  ctx.restore();
-}
-
-function paintLightning(ctx: CanvasRenderingContext2D): void {
-  ctx.save();
-  ctx.strokeStyle = "rgba(220,190,255,0.55)";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(310, 8);
-  ctx.lineTo(292, 48);
-  ctx.lineTo(318, 52);
-  ctx.lineTo(286, 118);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(40, 20);
-  ctx.lineTo(62, 58);
-  ctx.lineTo(44, 64);
-  ctx.lineTo(78, 112);
-  ctx.stroke();
-  ctx.restore();
-}
-
-function paintCameras(ctx: CanvasRenderingContext2D): void {
-  const cams = [
-    { x: 318, y: 168, s: 0.9 },
-    { x: 348, y: 196, s: 1.1 },
-    { x: 300, y: 214, s: 0.8 },
-  ];
-  for (const cam of cams) {
-    ctx.save();
-    ctx.translate(cam.x, cam.y);
-    ctx.scale(cam.s, cam.s);
-    ctx.fillStyle = "rgba(18,12,28,0.85)";
-    round(ctx, -18, -10, 36, 22, 4);
-    ctx.fill();
-    ctx.fillStyle = "#7ec8ff";
-    ctx.beginPath();
-    ctx.arc(0, 0, 8, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#0b1a2a";
-    ctx.beginPath();
-    ctx.arc(0, 0, 4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#c9a24a";
-    ctx.fillRect(-4, -18, 8, 8);
-    ctx.restore();
-  }
-}
-
-function paintMics(ctx: CanvasRenderingContext2D): void {
-  const mics = [
-    { x: 92, y: 236, label: "新聞" },
-    { x: 138, y: 248, label: "TV" },
-    { x: 186, y: 244, label: "NEWS" },
-  ];
-  for (const mic of mics) {
-    ctx.save();
-    ctx.translate(mic.x, mic.y);
-    ctx.rotate(-0.35);
-    ctx.fillStyle = "#1a1024";
-    ctx.fillRect(-3, 8, 6, 28);
-    ctx.fillStyle = "#2a1a3a";
-    round(ctx, -16, -14, 32, 24, 8);
-    ctx.fill();
-    ctx.strokeStyle = "#e8c45a";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-    ctx.fillStyle = "#ffe38a";
-    ctx.font = "bold 8px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(mic.label, 0, 2);
-    ctx.restore();
-  }
-}
-
+const stageCache = new Map<string, HTMLCanvasElement>();
 function paintStage(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
-  ctx.fillStyle = "#12051a";
-  ctx.fillRect(0, 0, GAME_W, GAME_H);
-
-  const sky = ctx.createLinearGradient(0, 0, 0, 340);
-  sky.addColorStop(0, "#6a2bb8");
-  sky.addColorStop(0.45, "#3a1478");
-  sky.addColorStop(1, "#14061c");
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, GAME_W, 340);
-
-  const glow = ctx.createRadialGradient(230, 150, 20, 230, 160, 220);
-  glow.addColorStop(0, "rgba(255,210,120,0.35)");
-  glow.addColorStop(0.45, "rgba(180,70,255,0.18)");
-  glow.addColorStop(1, "rgba(20,6,28,0)");
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, GAME_W, 340);
-
-  paintCapitol(ctx);
-  paintLightning(ctx);
-  paintCameras(ctx);
-
-  const boss = runtime.boss;
-  if (ready(boss)) {
-    const srcH = boss.naturalHeight * 0.55;
-    const destH = 318;
-    const scale = destH / srcH;
-    const destW = boss.naturalWidth * scale;
-    ctx.drawImage(boss, 0, 0, boss.naturalWidth, srcH, 42, 8, destW, destH);
+  const key = [runtime.stageId,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,ready(runtime.cityAdvisor),ready(runtime.cityBackground),...Object.values(runtime.cityBodies).map(ready),runtime.look, runtime.renderScale, runtime.expression, ready(runtime.background), ready(runtime.boss), ...Object.values(runtime.portraits).map(ready)].join(":");
+  let surface = stageCache.get(key);
+  if (!surface) {
+    surface = document.createElement("canvas"); surface.width = Math.round(GAME_W * runtime.renderScale); surface.height = Math.round(GAME_H * runtime.renderScale);
+    const painter = surface.getContext("2d");
+    if (!painter) return;
+    painter.scale(runtime.renderScale, runtime.renderScale); paintBattleStage(painter, runtime);
+    if (stageCache.size >= 3) stageCache.clear();
+    stageCache.set(key, surface);
   }
-
-  paintMics(ctx);
-
-  const fade = ctx.createLinearGradient(0, 250, 0, 348);
-  fade.addColorStop(0, "rgba(18,5,26,0)");
-  fade.addColorStop(1, "#12051a");
-  ctx.fillStyle = fade;
-  ctx.fillRect(0, 250, GAME_W, 98);
-}
-
-function paintTopBar(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
-  pill(ctx, 8, 8, 72, 36, "rgba(12,6,24,0.78)", "");
-  ctx.fillStyle = "#ffe38a";
-  ctx.font = "bold 13px sans-serif";
-  ctx.textAlign = "left";
-  ctx.fillText("關卡 1-1", 16, 23);
-  ctx.fillStyle = "#ff8b9a";
-  ctx.font = "11px sans-serif";
-  ctx.fillText("戰鬥議場", 16, 37);
-  pill(ctx, 86, 8, 40, 24, "#5b2d9a", "新盤");
-  pill(ctx, 248, 8, 46, 24, runtime.auto ? "#d4b24a" : "rgba(20,12,40,0.72)", "AUTO");
-  pill(ctx, 298, 8, 34, 24, "rgba(20,12,40,0.72)", "x2");
-  pill(ctx, 336, 8, 46, 24, "rgba(20,12,40,0.72)", runtime.muted ? "靜音" : "❚❚");
-}
-
-function paintSpeech(ctx: CanvasRenderingContext2D): void {
-  ctx.fillStyle = "rgba(255,255,255,0.94)";
-  round(ctx, 12, 78, 158, 76, 10);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.moveTo(138, 154);
-  ctx.lineTo(162, 154);
-  ctx.lineTo(186, 176);
-  ctx.fill();
-  ctx.fillStyle = "#4a1d86";
-  ctx.font = "bold 15px sans-serif";
-  ctx.fillText("請別再傳", 24, 104);
-  ctx.fillText("這張照片！", 24, 124);
-  ctx.fillText("我才沒有…！", 24, 144);
-
-  ctx.save();
-  ctx.translate(302, 58);
-  ctx.fillStyle = "rgba(12,8,28,0.72)";
-  round(ctx, -68, 0, 136, 70, 12);
-  ctx.fill();
-  ctx.strokeStyle = "#e8c45a";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.fillStyle = "#ffe38a";
-  ctx.font = "bold 18px sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText("許小心", 0, 28);
-  ctx.font = "12px sans-serif";
-  ctx.fillText("立法戰將  ★★★★★", 0, 48);
-  ctx.restore();
-
-  ctx.fillStyle = "rgba(10,6,24,0.72)";
-  round(ctx, 12, 172, 128, 72, 8);
-  ctx.fill();
-  ctx.fillStyle = "#d8ecff";
-  ctx.font = "11px sans-serif";
-  ctx.fillText("剩餘回合", 22, 192);
-  ctx.fillStyle = "#fff";
-  ctx.font = "bold 22px sans-serif";
-  ctx.fillText("10", 86, 196);
-  ctx.fillStyle = "#ffd36a";
-  ctx.font = "11px sans-serif";
-  ctx.fillText("轉珠時間 5 秒", 22, 214);
-  ctx.fillStyle = "#b8ffc4";
-  ctx.fillText("示意狀態 · 草稿", 22, 232);
-}
-
-function paintTitleAndHp(ctx: CanvasRenderingContext2D): void {
-  ctx.fillStyle = "rgba(18,8,32,0.9)";
-  round(ctx, 58, 252, 274, 40, 20);
-  ctx.fill();
-  ctx.strokeStyle = "#e4c056";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.fillStyle = "#ffe9a6";
-  ctx.font = "bold 18px sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText("★  戰鬥議場  ★", GAME_W / 2, 278);
-  ctx.textAlign = "left";
-
-  drawHp(ctx, 24, 300, 342, 18, 0.92, "#e23b48", "1,250,000 / 1,250,000");
-}
-
-function paintTeam(ctx: CanvasRenderingContext2D): void {
-  const pals = ["#c45c4a", "#7f8cff", "#c17a3a", "#6b3a2a", "#4aa0d8"];
-  const hairs = ["#2b1a14", "#c9d4ff", "#5a2a18", "#1a0e0c", "#6ec7ff"];
-  const size = 62;
-  const gap = 6;
-  const total = 5 * size + 4 * gap;
-  let x = (GAME_W - total) / 2;
-  for (let i = 0; i < 5; i += 1) {
-    const y = 328;
-    ctx.fillStyle = "#1a1028";
-    round(ctx, x, y, size, size, 8);
-    ctx.fill();
-    ctx.save();
-    round(ctx, x + 3, y + 3, size - 6, size - 18, 6);
-    ctx.clip();
-    ctx.fillStyle = pals[i] ?? "#444";
-    ctx.fillRect(x, y, size, size);
-    ctx.fillStyle = hairs[i] ?? "#222";
-    ctx.beginPath();
-    ctx.ellipse(x + size / 2, y + 16, 18, 14, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#f3d2b8";
-    ctx.beginPath();
-    ctx.ellipse(x + size / 2, y + 28, 13, 14, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-    ctx.strokeStyle = "#e6c25a";
-    ctx.lineWidth = 2.5;
-    round(ctx, x, y, size, size, 8);
-    ctx.stroke();
-    ctx.fillStyle = "#ffe38a";
-    ctx.font = "9px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("★★★", x + size / 2, y + size - 5);
-    ctx.textAlign = "left";
-    x += size + gap;
-  }
-}
-
-function paintPlayerHp(ctx: CanvasRenderingContext2D): void {
-  ctx.fillStyle = "#ff6b9d";
-  ctx.font = "16px sans-serif";
-  ctx.fillText("♥", 16, 414);
-  drawHp(ctx, 40, 400, 334, 16, 0.86, "#3ad07a", "238,560 / 238,560");
+  ctx.drawImage(surface, 0, 0, GAME_W, GAME_H);
 }
 
 function cellCenter(col: number, row: number): { x: number; y: number } {
@@ -638,19 +660,6 @@ function arcPoint(
 }
 
 function paintBoard(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): void {
-  const pad = 7;
-  ctx.save();
-  ctx.fillStyle = "#3a220c";
-  round(ctx, BOARD_LEFT - pad, BOARD_TOP - pad, COLS * CELL + pad * 2, ROWS * CELL + pad * 2, 10);
-  ctx.fill();
-  ctx.strokeStyle = "#e8c45a";
-  ctx.lineWidth = 4;
-  ctx.stroke();
-  ctx.strokeStyle = "#8a5a18";
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-  ctx.restore();
-
   runtime.slides = runtime.slides.filter((slide) => now - slide.startedAt < SLIDE_MS);
   const slidingTo = new Set(
     runtime.slides.map((slide) => `${slide.toCol},${slide.toRow}`),
@@ -658,7 +667,7 @@ function paintBoard(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number
   const held = runtime.dragging ? runtime.lastCell : null;
   const heldKind = held ? getOrb(runtime.board, held.col, held.row) : null;
   const matchMask =
-    runtime.dragging || runtime.resolvePlay?.phase === "flash"
+    runtime.resolvePlay?.phase === "flash"
       ? findMatchedMask(runtime.board)
       : null;
   const flashGroups = runtime.resolvePlay?.phase === "flash"
@@ -672,8 +681,9 @@ function paintBoard(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number
     for (let col = 0; col < COLS; col += 1) {
       const cx = BOARD_LEFT + col * CELL;
       const cy = BOARD_TOP + row * CELL;
-      ctx.fillStyle = (col + row) % 2 === 0 ? "#24140c" : "#1a0e08";
-      ctx.fillRect(cx + 1, cy + 1, CELL - 2, CELL - 2);
+      ctx.fillStyle = (col + row) % 2 === 0 ? "#1c192b" : "#111422";
+      ctx.beginPath();ctx.roundRect(cx+2,cy+2,CELL-4,CELL-4,7);ctx.fill();
+      ctx.strokeStyle='rgba(195,187,231,.12)';ctx.lineWidth=.6;ctx.stroke();
       const matched = Boolean(matchMask?.[row]?.[col]);
       if (matched) {
         ctx.fillStyle = "rgba(255, 220, 90, 0.22)";
@@ -682,20 +692,52 @@ function paintBoard(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number
       if (held && col === held.col && row === held.row) {
         if (heldKind) {
           ctx.globalAlpha = 0.32;
-          drawOrbShape(ctx, heldKind, cx + CELL / 2, cy + CELL / 2, 25);
+          drawOrbShape(ctx, heldKind, cx + CELL / 2, cy + CELL / 2, 27);
           ctx.globalAlpha = 1;
         }
         continue;
       }
       if (slidingTo.has(`${col},${row}`)) continue;
+      const phase = runtime.resolvePlay?.phase;
+      if (phase === "fallen" || phase === "filled") continue;
       const kind = getOrb(runtime.board, col, row);
       if (!kind) continue;
       const flashing = flashCells.has(`${col},${row}`);
-      const radius = flashing ? 25 + Math.sin(now / 45) * 3 : 25;
+      const radius = flashing ? 25 + Math.sin(now / 45) * 3 : 27;
       if (flashing) ctx.globalAlpha = 0.55 + 0.45 * Math.abs(Math.sin(now / 70));
       drawOrbShape(ctx, kind, cx + CELL / 2, cy + CELL / 2, radius);
       ctx.globalAlpha = 1;
     }
+  }
+
+  const animation = runtime.resolvePlay;
+  const wave = animation?.waves[animation.waveIndex];
+  if (animation && wave && (animation.phase === "fallen" || animation.phase === "filled")) {
+    const duration = phaseMs(runtime, animation.phase);
+    const progress = Math.max(0, Math.min(1, 1 - (animation.phaseEndsAt - now) / duration));
+    const eased = runtime.reducedMotion ? 1 : 1 - (1 - progress) ** 3;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(BOARD_LEFT, BOARD_TOP, COLS * CELL, ROWS * CELL); ctx.clip();
+    for (let col = 0; col < COLS; col++) {
+      const survivors: {kind: OrbKind; row: number}[] = [];
+      for (let row = 0; row < ROWS; row++) {
+        const kind = getOrb(wave.cleared, col, row);
+        if (kind) survivors.push({kind, row});
+      }
+      const empty = ROWS - survivors.length;
+      survivors.forEach((orb, i) => {
+        const target = empty + i;
+        const row = animation.phase === "fallen" ? orb.row + (target - orb.row) * eased : target;
+        const center = cellCenter(col, row); drawOrbShape(ctx, orb.kind, center.x, center.y, 27);
+      });
+      if (animation.phase === "filled") for (let row = 0; row < empty; row++) {
+        const kind = getOrb(wave.filled, col, row);
+        if (!kind) continue;
+        const center = cellCenter(col, row - empty * (1 - eased));
+        drawOrbShape(ctx, kind, center.x, center.y, 27);
+      }
+    }
+    ctx.restore();
   }
 
   for (const slide of runtime.slides) {
@@ -706,6 +748,15 @@ function paintBoard(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number
 
   if (held && heldKind) {
     drawOrbShape(ctx, heldKind, runtime.pointerX, runtime.pointerY, 28);
+  }
+
+  if(runtime.stageId==='shen'&&runtime.battle.englishTurns>0&&!runtime.resolvePlay) {
+    const labels:Record<string,string>={FIRE:'發聲',WATER:'知情',WOOD:'參與',LIGHT:'問責',DARK:'監督',HEART:'照護',OBSTACLE:'障礙'};
+    ctx.save();ctx.textAlign='center';ctx.textBaseline='alphabetic';
+    for(const [i,[col,row]] of [[0,0],[2,0],[4,1],[1,2],[3,3],[5,4],[0,4],[5,2]].entries()){
+      const kind=getOrb(runtime.board,col!,row!);if(!kind)continue;const x=BOARD_LEFT+(col!+.5)*CELL,y=BOARD_TOP+(row!+.5)*CELL;
+      ctx.fillStyle='#192436';ctx.fillRect(x-17,y-18,34,34);ctx.font='900 23px sans-serif';ctx.fillStyle='#ecfbff';ctx.fillText(['A','B','C','D'][i%4]!,x,y+4);ctx.fillStyle='#192436';ctx.fillRect(x-21,y+12,42,15);ctx.font='900 10px sans-serif';ctx.fillStyle='#fff5d5';ctx.fillText(labels[kind]!,x,y+24);
+    }ctx.restore();
   }
 
   if (flashGroups) {
@@ -731,7 +782,7 @@ function paintBoard(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number
   }
 
   if (runtime.dragging && runtime.moveEndsAt > now) {
-    const remain = Math.max(0, runtime.moveEndsAt - now) / MOVE_TIME_MS;
+    const remain = Math.max(0, runtime.moveEndsAt - now) / (runtime.gesture?.durationMs ?? MOVE_TIME_MS);
     ctx.fillStyle = "rgba(0,0,0,0.55)";
     ctx.fillRect(BOARD_LEFT, BOARD_TOP - 18, COLS * CELL, 14);
     ctx.fillStyle = "#ffd24a";
@@ -773,89 +824,6 @@ function paintBoard(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number
   }
 }
 
-function paintBanner(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
-  ctx.fillStyle = "rgba(16,6,28,0.94)";
-  round(ctx, 8, 736, GAME_W - 16, 96, 8);
-  ctx.fill();
-  ctx.strokeStyle = "#c9a24a";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  if (ready(runtime.face)) {
-    ctx.save();
-    round(ctx, 16, 748, 72, 72, 8);
-    ctx.clip();
-    ctx.drawImage(runtime.face, 16, 748, 72, 72);
-    ctx.restore();
-    ctx.strokeStyle = "#e6c25a";
-    round(ctx, 16, 748, 72, 72, 8);
-    ctx.stroke();
-  }
-  ctx.fillStyle = "#ffe9a6";
-  ctx.font = "bold 18px sans-serif";
-  ctx.fillText("言語攻擊", 100, 776);
-  ctx.fillStyle = "#d7c9f2";
-  ctx.font = "13px sans-serif";
-  const line =
-    runtime.lastCombo > 0
-      ? `上一回合 Combo ${runtime.lastCombo}`
-      : "對全場放話，造成示意傷害";
-  ctx.fillText(line, 100, 798);
-  ctx.fillStyle = "#9a86b8";
-  ctx.font = "11px sans-serif";
-  ctx.fillText("草稿立繪 · 戰鬥數值尚未接上", 100, 818);
-}
-
-function drawHp(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  ratio: number,
-  fill: string,
-  label: string,
-): void {
-  ctx.fillStyle = "#3a1218";
-  round(ctx, x, y, w, h, 8);
-  ctx.fill();
-  ctx.save();
-  round(ctx, x, y, w, h, 8);
-  ctx.clip();
-  ctx.fillStyle = fill;
-  ctx.fillRect(x, y, w * ratio, h);
-  ctx.restore();
-  ctx.strokeStyle = "#f0d78a";
-  ctx.lineWidth = 1.5;
-  round(ctx, x, y, w, h, 8);
-  ctx.stroke();
-  ctx.fillStyle = "#fff";
-  ctx.font = "bold 11px sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText(label, x + w / 2, y + h - 4);
-  ctx.textAlign = "left";
-}
-
-function pill(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  fill: string,
-  label: string,
-): void {
-  ctx.fillStyle = fill;
-  round(ctx, x, y, w, h, 11);
-  ctx.fill();
-  ctx.fillStyle = "#fff";
-  ctx.font = "bold 11px sans-serif";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(label, x + w / 2, y + h / 2 + 1);
-  ctx.textAlign = "left";
-  ctx.textBaseline = "alphabetic";
-}
-
 function round(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -870,4 +838,64 @@ function round(
 
 function ready(img: HTMLImageElement): boolean {
   return img.complete && img.naturalWidth > 0;
+}
+
+function paintCombat(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): void {
+  const {battle,combat}=runtime;
+  let shownBoss=battle.bossHp, shownPlayer=battle.playerHp;
+  if(combat && !runtime.reducedMotion) {
+    if(combat.phase==='player') {
+      const remain=Math.max(0,Math.min(1,(combat.endsAt-now)/420));
+      shownBoss+=Math.round(combat.round.damage*remain);
+      shownPlayer-=Math.round(combat.round.healing*remain);
+      shownPlayer+=combat.round.counterDamage;
+    } else if(combat.phase==='counter') shownPlayer+=Math.round(combat.round.counterDamage*Math.max(0,Math.min(1,(combat.endsAt-now)/combat.duration)));
+    else if(combat.phase==='impact') shownPlayer+=Math.round(combat.damage*Math.max(0,Math.min(1,(combat.endsAt-now)/combat.duration)));
+  }
+  paintVitalBar(ctx,22,305,346,14,'#f82435',`${battle.bossHp.toLocaleString('en-US')} / ${battle.bossMaxHp.toLocaleString('en-US')}`,shownBoss/battle.bossMaxHp);
+  paintBattlePlayerHp(ctx,battle.playerHp,TUNING.playerHp,shownPlayer/TUNING.playerHp);
+  if(battle.shield || (combat?.round.action==='defense' && combat.phase!=='player')) {
+    ctx.save();ctx.strokeStyle='#69d7ff';ctx.lineWidth=2;
+    ctx.shadowColor='#167dff';ctx.shadowBlur=runtime.reducedMotion?0:12;
+    ctx.beginPath();ctx.moveTo(25,191);ctx.bezierCurveTo(12,278,98,302,195,303);
+    ctx.bezierCurveTo(292,302,378,278,365,191);ctx.stroke();ctx.restore();
+  }
+  if(combat) {
+    const defense=combat.round.action==='defense';
+    if(combat.phase!=='player'&&combat.phase!=='counter') {
+      if(battle.stage==='shen')paintShenSkill(ctx,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,runtime.shenOcean);
+      else paintSkillEffect(ctx,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase);
+    }
+    if(combat.phase==='counter'){
+      paintShenSkill(ctx,'counter',1,runtime.reducedMotion,'impact');
+    }
+    const label=combat.phase==='counter'?`A+ 反擊 −${combat.round.counterDamage.toLocaleString('en-US')}`:combat.phase==='player' ? (combat.damage ? `−${combat.damage.toLocaleString('en-US')}` : '未造成傷害') : combat.round.action==='counter'?'問 A 答 A+ · 反擊待命':combat.round.action==='english'?'博士學霸・英文溜 · 遮蔽 1 回合':combat.round.action==='heal'?'生生有鮮乳 · 回復／減傷':combat.round.action==='charge'?'萬安警報 · 下回合爆發':defense ? '戰鬥藍 · 護盾／強化' : combat.phase==='windup'?actionName(battle,combat.round.action):`−${combat.damage.toLocaleString('en-US')}`;
+    const y=combat.phase==='player'?285:combat.phase==='windup'?350:389;
+    ctx.save();ctx.textAlign='center';ctx.font=`900 ${label.length>10?17:21}px sans-serif`;ctx.lineWidth=4;ctx.strokeStyle='#200f32';ctx.fillStyle=defense?'#79dcff':'#fff0ac';
+    ctx.strokeText(label,195,y);ctx.fillText(label,195,y);
+    if(combat.phase==='player' && combat.round.healing>0) {ctx.fillStyle='#7affaa';ctx.font='bold 15px sans-serif';ctx.fillText(`回復 +${combat.round.healing.toLocaleString('en-US')}`,195,378);}
+    if(combat.phase==='impact' && !runtime.reducedMotion) {
+      const t=Math.max(0,(combat.endsAt-now)/combat.duration);ctx.globalAlpha=t*.3;
+      ctx.fillStyle=defense?'#33aaff':'#ff497e';ctx.fillRect(16,395,360,25);
+      ctx.globalAlpha=t;ctx.strokeStyle=defense?'#79dcff':'#fff0ac';ctx.lineWidth=2;
+      for(let i=0;i<9;i++) {const a=i*Math.PI*2/9;ctx.beginPath();ctx.moveTo(195+Math.cos(a)*35,365+Math.sin(a)*16);ctx.lineTo(195+Math.cos(a)*(80+(1-t)*50),365+Math.sin(a)*40);ctx.stroke();}
+    }
+    ctx.restore();
+  }
+
+}
+
+function paintPhaseTransition(ctx:CanvasRenderingContext2D,runtime:Runtime,now:number):void {
+  const p=runtime.reducedMotion?1:Math.max(0,Math.min(1,1-(runtime.phaseTransition!.endsAt-now)/2200));
+  ctx.save();ctx.fillStyle='rgba(17,4,35,.94)';ctx.fillRect(0,0,390,844);
+  ctx.fillStyle='#ffe5aa';ctx.font='bold 12px sans-serif';ctx.textAlign='right';ctx.fillText(runtime.paused?'繼續 ▶':'暫停 Ⅱ',374,28);
+  ctx.strokeStyle='#d6a44d';ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(195,310,85+20*p,0,Math.PI*2);ctx.stroke();
+  ctx.font='900 68px serif';ctx.textAlign='center';ctx.fillStyle='#ffe39b';ctx.fillText(runtime.stageId==='shen'?'A+':'♛',195,337);
+  ctx.font='900 30px sans-serif';ctx.fillText(runtime.stageId==='shen'?'從議場到廣場':'真正的主場',195,424);
+  ctx.font='900 18px sans-serif';ctx.fillStyle='#e8bbff';ctx.fillText(runtime.stageId==='shen'?'西裝立院篇 → 便服群眾篇':'西裝退場 · 王冠登場',195,468);
+  ctx.font='14px sans-serif';ctx.fillStyle='#fff0dc';ctx.fillText(runtime.stageId==='shen'?'「下一題，讓大家一起回答！」':'「市長的主場，現在才開始。」',195,514);
+  ctx.fillText(runtime.stageId==='shen'?'保留盤面與目前 HP':'保留盤面與 HP · 回復最多 15% HP',195,564);
+  ctx.fillText(runtime.stageId==='shen'?'清除狀態 · 群眾階段即將開始':'清除負面狀態 · 皇冠階段即將開始',195,590);
+  ctx.restore();
 }

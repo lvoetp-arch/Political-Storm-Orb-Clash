@@ -1,0 +1,47 @@
+{
+  "id": "C002-mysterious-advisor-preview-v001",
+  "date": "2026-11-17",
+  "timezone": "Asia/Taipei",
+  "status": "integration-preview-awaiting-user-art-review",
+  "task": "Restore missing mysterious advisor in Chiang crown phase",
+  "source_reference": "art/references/bosses/chiang-wanan/紫晶王座與神秘幕僚之戰.png",
+  "tool": "image_gen.imagegen",
+  "model_version": "not exposed by tool",
+  "generation_count": 1,
+  "prompt": "Extract/recreate ONLY the fictional anonymous purple shadow advisor character from the upper middle-right of the supplied comic game reference, as ONE standalone transparent-background asset. Do not include any other part of the reference. Waist-up three-quarter silhouette of an anonymous adult male advisor facing slightly left, dark indigo suit, one arm folded and other hand thoughtfully at chin. Body and face almost entirely deep black-purple, anonymous and unidentifiable; luminous lavender eyeglass rims and lenses, subtle rim-lit generic hair outline, violet shoulder edges. Polished 2D manga RPG shading, restrained bright purple aura close to silhouette, crisp edges, no opaque green/white/black rectangle. Head occupies upper central area with generous transparent margins and complete hair/shoulders. Maintain the original's mysterious thoughtful supporting-character mood. NO identifiable real person, NO face detail, NO text, NO placard, NO name tag, NO crown, NO main character, NO UI, NO orbs, no background. One isolated upper-body shadow adviser only. Transparent background.",
+  "master": "art/working/bosses/chiang-wanan/advisor/C002-mysterious-advisor-preview-v001.png",
+  "runtime": "public/draft/chiang-wanan/mysterious-advisor-v1.png",
+  "transparent_background": true,
+  "role": "Fictional anonymous supporting character; no real person identification or factual claim of hidden influence",
+  "placement": {
+    "stage": "chiang",
+    "phase": 2,
+    "image": [
+      239,
+      111,
+      166
+    ],
+    "tag": [
+      333,
+      186
+    ],
+    "layer_order": [
+      "background",
+      "advisor",
+      "crown protagonist",
+      "advisor live tag",
+      "foreground microphones",
+      "HUD"
+    ]
+  },
+  "verification": "tests/e2e/chiang.mjs: absent in phase 1; actual image draw and live tag present after real transition; classic dialogue retained; screenshot docs/acceptance/chiang-advisor/crown-restored.png",
+  "core_changes": false,
+  "netlify_deployment": false,
+  "cost": "Tool did not report monetary cost; no external paid API configured",
+  "human_art_approval": false,
+  "sha256": {
+    "master": "0f25a8673c5cf9a2f12ca9ebdc3e43cd846b3e20912e7dc9c99220f5ab4f0ea4",
+    "runtime": "0f25a8673c5cf9a2f12ca9ebdc3e43cd846b3e20912e7dc9c99220f5ab4f0ea4",
+    "source_reference": "b56ca371e5069e1f8ec90e81fa5b979f5af31c34b4aabad7225bd5a715ceec04"
+  }
+}

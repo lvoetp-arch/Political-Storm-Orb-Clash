@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>許小心｜待機神態比較</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100d18;color:#f7eddf;font:16px/1.65 "Microsoft JhengHei",sans-serif}main{max-width:1220px;margin:auto;padding:24px}h1{font-size:26px;margin:0 0 8px}p{margin:8px 0 16px;color:#cfbfdb}.tag{color:#ffd886;font-size:13px}nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}button{border:1px solid #79637f;border-radius:7px;background:#2c2039;color:#fff;padding:8px 16px;font:inherit;cursor:pointer}button[aria-pressed=true]{border-color:#f2cf81;color:#ffe8aa}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{min-width:0;border:1px solid #4d3b59;border-radius:10px;overflow:hidden;background:#191320}h2{font-size:18px;margin:12px 15px}canvas{display:block;width:100%;height:auto;aspect-ratio:5/6}article p{margin:12px 15px;font-size:14px;min-height:70px}a{color:#f1cb83}section{margin-top:22px;border-top:1px solid #4d3b59;padding-top:15px}li{margin:5px 0}.note{color:#e7c87c}.error{color:#ff9f9f}body[data-surface=light] canvas{background:#e8e6e9}body[data-surface=dark] canvas{background:#21182e}body[data-surface=check] canvas{background:conic-gradient(#ddd 25%,#fff 0 50%,#ddd 0 75%,#fff 0) 0/20px 20px}
+@media(max-width:700px){main{padding:16px}.grid{grid-template-columns:1fr}article p{min-height:0}h1{font-size:22px}}
+</style>
+</head>
+<body data-surface="dark"><main>
+<div class="tag">C001 · 待機神態已核准 · 遊戲對位尚未驗收</div>
+<h1>範例／現版／新候選</h1>
+<p>先判斷是不是同一個人、神態是否貼近範例，再檢查細節。這張是頭肩研究圖，尚未製作身體對位，也未替換遊戲素材。</p>
+<nav aria-label="透明邊緣檢查底色"><button data-surface="dark" aria-pressed="true">深紫底</button><button data-surface="light" aria-pressed="false">淺灰底</button><button data-surface="check" aria-pressed="false">透明棋盤</button></nav>
+<div class="grid">
+<article><h2>① 你選定的表情範例</h2><canvas id="reference" width="700" height="840" aria-label="範例臉部取景"></canvas><p>保留範例原本的眼神、眉形與閉唇。來源含背景，因此切換底色不會改變這欄。</p></article>
+<article><h2>② 目前遊戲立繪</h2><canvas id="current" width="700" height="840" aria-label="現版臉部取景"></canvas><p>本頁顯示素材原貌，沒有額外銳化；遊戲仍維持已選的 B 參數。</p></article>
+<article><h2>③ 已核准待機神態 v001</h2><canvas id="candidate" width="700" height="840" aria-label="候選臉部取景"></canvas><p>已核准作待機神態及人物辨識母版；不代表透明邊、全身對位或正式遊戲素材通過。</p></article>
+</div>
+<p id="status" role="status">正在載入三張原檔…</p>
+<section><h2>這次請確認</h2><ol><li>③ 的人物辨識與神態是否接近 ①？特別看眼神、眉心、嘴角與下巴。</li><li>是否偏得太寫實，或嘴唇、眼睛比例不符合你要的風格？</li><li>切換底色後，髮緣有沒有不自然的彩邊或白邊？</li></ol><p class="note">使用者已核准待機神態。出招差分在另一審閱頁比較；此圖尚未完成全身對位或正式素材驗收。</p></section>
+</main>
+<script type="module">
+const sources=[
+ ['reference','/art/references/style/立院攻防戰：揭弊戰神徐巧芯.png',[290,20,350,420]],
+ ['current','/draft/xu-qiaoxin/idle.png',[430,60,600,720]],
+ ['candidate','/art/concepts/bosses/xu-qiaoxin/C001-expression-idle-candidate-v001.png',[460,65,650,780]],
+];
+try {
+ await Promise.all(sources.map(async([id,src,crop])=>{
+   const image=new Image();image.src=src;await image.decode();
+   const canvas=document.getElementById(id),ctx=canvas.getContext('2d');
+   ctx.imageSmoothingQuality='high';ctx.drawImage(image,...crop,0,0,700,840);
+   canvas.dataset.loaded='true';
+ }));
+ document.getElementById('status').textContent='三張原檔已載入。取景以臉部大小近似呈現，沒有改寫或拉伸來源原圖。';
+} catch(error) {document.getElementById('status').textContent='圖片載入失敗：'+error.message;document.getElementById('status').className='error';}
+for(const button of document.querySelectorAll('button[data-surface]'))button.addEventListener('click',()=>{
+ document.body.dataset.surface=button.dataset.surface;
+ for(const item of document.querySelectorAll('button[data-surface]'))item.setAttribute('aria-pressed',String(item===button));
+});
+</script>
+</body></html>

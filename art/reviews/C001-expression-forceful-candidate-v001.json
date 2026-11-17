@@ -1,0 +1,89 @@
+{
+  "asset_id": "C001-expression-forceful-candidate-v001",
+  "path": "art/concepts/bosses/xu-qiaoxin/C001-expression-forceful-candidate-v001.png",
+  "sha256": "3f1f6dfc846d1888456cf6668575f0c987874b03a8de5d93e82b62c4ae3992b7",
+  "dimensions": [
+    1325,
+    1187
+  ],
+  "mode": "RGBA",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "alpha_bbox": [
+    0,
+    0,
+    1325,
+    1187
+  ],
+  "references": [
+    {
+      "role": "identity",
+      "path": "art/approved/bosses/xu-qiaoxin/C001-expression-idle-master-v001.png",
+      "source_id": null,
+      "sha256": "8defe2f280ea6a73085167a63cdcc3b3a572a4fcc5002232e9a80fbd7533d3f7"
+    },
+    {
+      "role": "moderate_attack_comparison",
+      "path": "art/approved/bosses/xu-qiaoxin/C001-expression-attack-master-v001.png",
+      "source_id": null,
+      "sha256": "923e0ec78b4c09b0a58788e24753f977ef8a580da595c7d334e0d51ca3840386"
+    },
+    {
+      "role": "mouth_motion_only",
+      "path": null,
+      "source_id": "XU-PHOTO-03",
+      "sha256": "dbce7bb2e6764228678b8e91e2b21a702b510d219e8ee15bc6708b284219ae74"
+    }
+  ],
+  "matches_idle_dimensions": true,
+  "mean_abs_rgba_difference_from_idle": [
+    9.570433151595111,
+    9.067740140833877,
+    8.769375149020044,
+    1.8500790004927596
+  ],
+  "mean_abs_rgba_difference_from_moderate_attack": [
+    5.458852664875777,
+    4.932303730667133,
+    4.7841229673665975,
+    0.8408996836801196
+  ],
+  "tool": "image_gen",
+  "model": null,
+  "generated_date": "2026-11-16",
+  "prompt": "Make ONE constrained expression-difference edit of the FIRST attached APPROVED portrait of the fictional manga game woman 許小心. FIRST image is authoritative for identity, head angle, canvas dimensions (1325 by 1187), size and exact registration of head, cheek mole, nose, ears, jaw outline, neck, hair, white jacket, navy collar, zipper, shoulders, lighting and crisp high-resolution rendering. Preserve ALL of those. SECOND image is an approved moderate speaking expression only for comparison: the new expression must be visibly stronger, not a near-duplicate. THIRD image is a public-photo motion reference (KOKUYO, 2025-04-18, CC BY-SA 4.0, Wikimedia Commons photo 163968628): use ONLY the visible speech articulation (mouth opening, upper/lower teeth visibility and cheek tension) of the foreground woman holding a microphone. Do NOT copy that photograph's head angle, gaze direction, hairstyle, clothes, microphone, hand, other people, setting or lettering, and do NOT change the first image's identity to match a photo. NEW expression: emphatic forceful speaking, the mouth opens noticeably taller than in image two, natural upper teeth clearly visible and a subtle lower-teeth suggestion, inner-mouth shadow, recognizable lips, modest lower-lip descent without excessive jaw displacement; eyebrows slightly lowered toward the middle, eyes intent with upper lids more focused. Maintain composed confidence and specific character identity; this is a powerful spoken line, not a scream, not smiling, not fear, not a grotesque angry face. Keep chin contour, nose, cheek mole and head position fixed as much as possible. Concentrate editing in mouth, eyebrows and eyelids only. Do not retouch or redesign the rest of the face or body. Exactly ONE bust portrait, same framing and transparency as first image, no props, no hands, no background, no text, no logo, no frame, no VFX, no additional heads or sprite sheet. Retain detailed skin shading, individual chestnut hair strands and jacket fabric, no blur, no green/magenta matte, no new white outline. Output a single candidate for side-by-side and same-coordinate toggling review.",
+  "transparent_background": true,
+  "generated_images_this_round": 1,
+  "status": "approved",
+  "approval": {
+    "approval_id": "USER-2026-11-16-C001-forceful-expression-v001",
+    "reviewer": "user",
+    "date": "2026-11-16",
+    "statement": "沒關係就這樣,下一步",
+    "scope": "forceful speaking expression and identity; proceed with alignment and gameplay preview",
+    "excludes": [
+      "final full-body asset approval",
+      "pixel-perfect registration",
+      "release gate approval"
+    ]
+  },
+  "scope": "One forceful-speaking variant within existing attack state; head-and-shoulders review only.",
+  "photo_motion_reference": {
+    "source_id": "XU-PHOTO-03",
+    "creator": "KOKUYO",
+    "date": "2025-04-18",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2025.04.18_%E3%80%8C%E6%88%B0%E7%8D%A8%E8%A3%81%EF%BC%8E%E7%AB%99%E5%87%BA%E4%BE%86%E3%80%8D_24.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "use": "Observation of mouth opening/visible teeth only; no photo scene, clothes, hand, text, or other people copied."
+  },
+  "notes": [
+    "Same dimensions are not proof of exact registration.",
+    "Eyes, jaw, nose, hair and jacket must be checked in fixed-coordinate toggles before any production alignment claim.",
+    "Original approved portraits and gameplay/B presentation unchanged.",
+    "No hit/defeat/victory expression or additional skill generated."
+  ],
+  "approved_master_path": "art/approved/bosses/xu-qiaoxin/C001-expression-forceful-master-v001.png"
+}

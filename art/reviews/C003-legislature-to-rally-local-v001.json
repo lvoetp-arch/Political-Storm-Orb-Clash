@@ -1,0 +1,48 @@
+{
+  "id": "C003-legislature-to-rally-local-v001",
+  "date": "2026-11-17",
+  "timezone": "Asia/Taipei",
+  "status": "local-integration-preview-awaiting-user-review",
+  "delivery": "download-only; no Git push or Netlify deployment",
+  "authorization": "立院時期（穿西裝）→ 便服＋沿用既有群眾擁戴背景",
+  "tool": "image_gen.imagegen",
+  "model_version": "not exposed by tool",
+  "generation_count": 2,
+  "assets": [
+    {
+      "id": "C003-legislature-speaker-v001",
+      "prompt": "Create one clean transparent-background waist-up character portrait for a premium Japanese comic mobile RPG. Fictional Taiwanese adult male character 小洋洋; preserve identity of supplied reference: wavy voluminous brown hair, thin dark rectangular eyeglasses, recognizable long friendly face and confident expressive eyebrows. Wearing formal dark navy suit, crisp white dress shirt, purple silk tie. Legislative debate era, scholarly confident speaking expression. RIGHT hand holds a black handheld microphone near chest/mouth, LEFT hand holds a slim plain white document folder near waist with natural bent elbow. NO hand reaching at camera, no foreshortened hands, no pointing at viewer. Facing slightly to viewer left, head and upper torso prominent, entire hair, arms and hands within frame, polished dimensional comic shading, crisp detailed glasses and facial features, cool teal and subtle purple edge light, warm skin highlights. Same rendering quality as reference but cleaner high resolution. No UI, letters, text, labels, badges, emblems, background, frame, crown, confetti or shadow figure. Only one independent transparent character layer, not a character sheet.",
+      "transparent_background": true,
+      "reference": "art/working/bosses/shen-boyang/suit/main_01.png",
+      "master": "art/working/bosses/shen-boyang/legislature/C003-legislature-speaker-v001.png",
+      "runtime": "public/draft/shen-boyang/legislature-speaker-v1.png",
+      "sha256": {
+        "master": "0c7de0711e5d4bccc12176bf6f680c1403040ffc08953a131ed54d9105a34fb4",
+        "runtime": "0c7de0711e5d4bccc12176bf6f680c1403040ffc08953a131ed54d9105a34fb4"
+      }
+    },
+    {
+      "id": "C003-legislature-chamber-v001",
+      "prompt": "Create one independent premium 2D Japanese comic RPG BACKGROUND, landscape 3:2, Taiwanese-style legislative assembly interior during lively debate. Distinctive green carpet central aisle, semicircular dark walnut desks with black microphones, wine-red leather seats in rows, pale stone chamber walls and tall modern windows, a raised wooden presiding desk in far background. Some distant seated legislators in side rows as soft secondary figures, no main speaker character. Main foreground center-right has free space for overlaying a separate waist-up suited speaker. Polished anime comic rendering, crisp fine architectural detail, teal cyan parliamentary screen glow and violet edge lighting mixed with warm ivory daylight, dramatic layered perspective. No lavish fantasy palace dome, no outdoor rally, no ocean, no blue screen control room, no shadow mastermind. No real political party logos, no legible text, no UI, no frames, no orbs, no health bars. Clear enough that green carpet, desk rows and red seats identify legislative chamber at phone scale. Background only.",
+      "transparent_background": false,
+      "master": "art/working/bosses/shen-boyang/legislature/C003-legislature-chamber-v001.png",
+      "runtime": "public/draft/shen-boyang/legislature-chamber-v1.png",
+      "sha256": {
+        "master": "568d650e805db3ceb691076ab5c7a374e5d28ca7ebddae63eab5c95ed4fb3c95",
+        "runtime": "568d650e805db3ceb691076ab5c7a374e5d28ca7ebddae63eab5c95ed4fb3c95"
+      }
+    }
+  ],
+  "reused_phase2": [
+    "public/draft/shen-boyang/rally-speaker-v1.png",
+    "public/draft/shen-boyang/rally-plaza-v1.png",
+    "public/draft/shen-boyang/civic-ocean-v2.png"
+  ],
+  "review": {
+    "verified_photo_pose": false,
+    "human_art_approval": false,
+    "formal_release_gate": false
+  },
+  "cost": "Image tool did not report cost. No external paid API configured. No Netlify deployment.",
+  "evidence": "docs/acceptance/shen-two-phase-local/README.md"
+}

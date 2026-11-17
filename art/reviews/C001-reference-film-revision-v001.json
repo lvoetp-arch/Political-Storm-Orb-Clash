@@ -1,0 +1,20 @@
+{
+  "asset_id": "C001-reference-film-revision-v001",
+  "status": "reference-inset-revision-for-review",
+  "tool": "image_gen",
+  "model": null,
+  "generated_images_this_round": 1,
+  "source": "art/references/style/立院攻防戰：揭弊戰神徐巧芯-台詞修正版.png",
+  "path": "art/references/style/立院攻防戰：揭弊戰神徐巧芯-台詞底片修正版.png",
+  "request": "徐的底部紅圈的照片沒有來源佐證的話，改為底片",
+  "inset_source_review": "No independent source_id, source URL or supporting record for the original circled-person inset was found in the existing project records.",
+  "replacement": "Blank amber 35mm film strip with sprocket holes; no people, silhouettes or red annotation.",
+  "runtime_review": "The live bottom banner does not use this circled-person inset; no gameplay code change is required.",
+  "prompt": "Edit the supplied existing portrait game reference image with ONE localized change ONLY. In the BOTTOM-RIGHT corner of the bottom skill banner (beside 傳照風暴), there is currently a tilted stack of photographs containing a person and a red circle marking that person. Completely replace that stack of photographs, all human imagery in it, and its red annotation circle with a clearly recognizable stylized EMPTY 35mm FILM STRIP: a short gracefully curled dark brown/black photographic film ribbon, several blank amber-translucent rectangular frames, and neat sprocket perforations along BOTH edges. The frames must be EMPTY, with no people, no silhouettes, no buildings, no incident depiction, no news clippings, no red circles, no arrows. Give the film strip polished highlights and restrained purple/gold magical energy matching the existing bottom banner. Keep it entirely inside the SAME bottom-right illustration area, maintaining the original gold border, left portrait, skill title 傳照風暴 and all skill-description Chinese text unchanged. Preserve the upper-left revised speech EXACTLY as 照片牌發動！輿論風暴開場！ (on the existing three lines). Preserve the whole rest of the image: same face/expression/hand/clothes/background, all labels and buttons, HP bars and numbers, 5 party portraits, exact 6x5 orb colors and arrangement. Do not redesign or add any other element. Same portrait aspect ratio and framing. This is a targeted replacement of an unsupported inset photo with a neutral cinematic film prop, not a new scene.",
+  "sha256": "d9efce6a3f4a2588437f1ad0d59804eb8c4a5d915c0c90e56666b7ed44f791ec",
+  "source_sha256": "48f9d97bc51c4657f629dd04060b1ac0fe832eb8b84539f9bea8a004b584290f",
+  "dimensions": [
+    941,
+    1670
+  ]
+}

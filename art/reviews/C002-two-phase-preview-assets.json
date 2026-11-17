@@ -1,0 +1,81 @@
+{
+  "status": "draft-preview-awaiting-art-review",
+  "task": "C002 suit-to-crown same-stage integration",
+  "authorization": {
+    "statement": "好，去執行",
+    "scope": "two-phase playable preview; not formal art release approval"
+  },
+  "tool": "image_gen",
+  "model": null,
+  "model_version": null,
+  "seed": null,
+  "cost": null,
+  "generated_images_this_round": 3,
+  "generated_date": "2026-11-16",
+  "assets": [
+    {
+      "id": "C002-civic-background-preview",
+      "path": "public/draft/chiang-wanan/civic-press-preview.png",
+      "transparent_background": false,
+      "references": [
+        "art/references/bosses/chiang-wanan/臺北市政攻防戰.png"
+      ],
+      "prompt": "Create ONE clean standalone background plate for this existing 2D manga mobile RPG battle, using the attached image ONLY as a visual style/location reference. No characters, no faces, no silhouettes, no UI, no text, no signs, no logos, no flags, no health bars, no cards, no gems, no speech balloons. Scene: grand contemporary Taipei city civic press plaza, recognizable blue glass skyscraper in the left distant skyline and broad pale stone municipal building with glass civic entrance at right, steps, plaza paving, two groups of detailed broadcast cameras and press equipment at lower extreme left/right edges. High quality polished Japanese manga RPG painted environment, detailed crisp architectural linework, rich blue sky with luminous clouds, warm gold directional sunlight and restrained electric-blue energy at scene outer edges. Bright clear readable background, no blanket blur, no black haze. Central area open and visually calmer for a large foreground boss portrait. Landscape composition around 6:5 (not a full portrait game screenshot). This is one isolated environment plate, no person or interface whatsoever. Retain the supplied reference's bright blue/gold civic atmosphere; remove all lettering and political branding.",
+      "sha256": "e6b144ae3b5802dd686558634163e5a159daa31ef058974a19a55179073cde15",
+      "dimensions": [
+        1374,
+        1145
+      ],
+      "mode": "RGB",
+      "reference_hashes": {
+        "art/references/bosses/chiang-wanan/臺北市政攻防戰.png": "246880a4d95f54a99c9a7a3e5fa1fda2d4edb7053afec8e1f6efa5dc6a33ae38"
+      }
+    },
+    {
+      "id": "chiang_suit_master",
+      "path": "public/draft/chiang-wanan/suit-upper-preview.png",
+      "transparent_background": true,
+      "references": [
+        "art/references/bosses/chiang-wanan/臺北市政攻防戰.png",
+        "art/working/bosses/chiang-wanan/suit/main_fullbody.png"
+      ],
+      "prompt": "Create ONE high-resolution transparent-background UPPER-BODY portrait for an existing polished 2D Japanese manga mobile RPG boss, the fictional mayor 講灣灣. Closely preserve the FIRST supplied reference's specific recognizable male face and confident slightly mischievous expression, swept-back short black hair, strong brows, natural small focused eyes, broad jaw, gently elevated chin and gaze at viewer. The SECOND image is pose/clothing continuity only, not its low pixel sharpness. Dark navy tailored suit, crisp open-collar white shirt, one raised clenched fist at viewer's LEFT beside his head, the other arm resting down/at his side. Preserve that supplied raised-fist gesture; no outstretched pointing pose and no crown in this suit version. Crop at waist/upper hips, head and fist fully inside with safe margins, hair not cropped, no legs. Face should occupy roughly 35-40% of the portrait height with very fine eye/skin/hair detail, enough native pixels for a large mobile battle portrait. High-end detailed B2-R manga RPG illustration: clean sharp expressive linework, sophisticated rounded facial anatomy rather than generic pretty anime face, smooth precise skin shading, rich fabric folds and controlled warm highlights, navy shadow detail, consistent clear lighting and crisp alpha edges. Fully transparent background. No scenery, no microphones, no text, no nameplate, no logos, no flags, no healthbar, no interface, no green matte, no thick white halo, no character sheet, no extra heads. One complete isolated upper-body character, not a face collage. Retain the first reference's identity and pose without inheriting any baked game UI.",
+      "sha256": "bd72f842fe3f9d89559eb1c6cbc3062dc38a09eed6097768e35c4275fd6af67e",
+      "dimensions": [
+        1193,
+        1318
+      ],
+      "mode": "RGBA",
+      "reference_hashes": {
+        "art/references/bosses/chiang-wanan/臺北市政攻防戰.png": "246880a4d95f54a99c9a7a3e5fa1fda2d4edb7053afec8e1f6efa5dc6a33ae38",
+        "art/working/bosses/chiang-wanan/suit/main_fullbody.png": "83875a997e2e17ce78a5c35bb10868cfcc910c683dab2a51207a8fd1b9e7f567"
+      }
+    },
+    {
+      "id": "chiang_crown_master",
+      "path": "public/draft/chiang-wanan/crown-upper-preview.png",
+      "transparent_background": true,
+      "references": [
+        "art/references/bosses/chiang-wanan/紫晶王座與神秘幕僚之戰.png",
+        "art/working/bosses/chiang-wanan/crown/main_fullbody.png"
+      ],
+      "prompt": "Create ONE high-resolution transparent-background UPPER-BODY portrait for the second phase of the SAME existing fictional manga game mayor 講灣灣. Preserve the FIRST supplied reference's specific recognizable male facial proportions and proud smug composed expression, short swept black hair, strong brows, natural focused eyes, broad jaw and gently raised chin; do not replace with generic anime prince. Closely preserve the SECOND supplied cutout's royal clothing and gesture: ornate gold crown above his head, navy suit/waistcoat with gold chain, rich burgundy-red embroidered mantle with white fur collar, one hand extending openly toward viewer at LEFT, the other hand at RIGHT holding a small elegant white porcelain teacup. Cup must be completely plain without lettering, city logo, flag, or emblem. Include only a small ornate golden throne-back crest behind shoulders if needed for the supplied pose, transparent outside the isolated character/chair crest. Do not add any dark shadow person or new character. Crop at waist/upper hips so head, crown, cup and extended hand are complete with margins. No legs. Face about 35-40% of portrait height, preserve enough native eye/skin/hair detail for large mobile display. Very polished high-end B2-R Japanese manga RPG rendering, clean fine sharp linework, rounded mature anatomy, smooth controlled skin shading, rich detailed cloth/fur/gold facets, warm highlights and clear navy shadows, clean precise alpha edges. Transparent background. No background architecture, no text, no actual names, no UI, no nameplate, no microphones, no green matte, no white cutout halo, no sprite sheet or extra heads. One single isolated upper-body portrait. This is the supplied character's royal phase, not a new costume design.",
+      "sha256": "04090c3fd9b4bd5bafe72036b3ccebdbf3e2d27957e421d97f25c52614cabf9e",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "mode": "RGBA",
+      "reference_hashes": {
+        "art/references/bosses/chiang-wanan/紫晶王座與神秘幕僚之戰.png": "b56ca371e5069e1f8ec90e81fa5b979f5af31c34b4aabad7225bd5a715ceec04",
+        "art/working/bosses/chiang-wanan/crown/main_fullbody.png": "54fca5df2e14274f477523dae0b99dce583e8786c5e66a5336d0ae8b96610e78"
+      }
+    }
+  ],
+  "notes": [
+    "Original supplied art and approved C001 assets are preserved.",
+    "New portraits are independent phase masters; no new facial-expression variations were generated.",
+    "A real party sun copied from the crown reference is covered by a fictional purple gem in the runtime sprite, including the ending/avatar.",
+    "Source alpha edges and facial likeness remain subject to user visual review; no formal asset manifest promotion."
+  ]
+}

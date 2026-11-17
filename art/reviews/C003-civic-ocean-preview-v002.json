@@ -1,0 +1,40 @@
+{
+  "id": "C003-civic-ocean-preview-v002",
+  "date": "2026-11-17",
+  "timezone": "Asia/Taipei",
+  "status": "integration-preview-awaiting-user-art-review",
+  "authorization": "使用者要求三人新暱稱，並指出台北大洋流缺乏特色",
+  "tool": "image_gen.imagegen",
+  "model_version": "not exposed by tool",
+  "generation_count": 1,
+  "transparent_background": true,
+  "prompt": "Create ONE independent transparent-background special attack effect asset for a premium polished 2D Japanese comic mobile RPG. Landscape composition, detailed crisp painted anime comic effects matching saturated purple/cyan RPG lighting. The fictional attack is 'Taipei civic ocean current': a gigantic curling turquoise wave, shaped as a dramatic left-to-right spiral with a towering white foamy crest sweeping toward viewer. Its source is COLLECTIVE CIVIC ENERGY: across the bottom, a clearly readable varied crowd of many luminous violet-blue people with raised arms and blank rectangular placards transforms gradually into ribbons of cyan water, then spirals upward into the wave. Include a small stylized distinctive Taipei 101 tower and Taipei city rooftops nestled in the wave's base, as a visual metaphor, not realistic destruction. Three streams of cyan, deep royal blue, violet feed the curl; golden sparks mark the crest; a few tiny blank placards carried like confetti. Strong silhouette, sharp white foam, strong depth, elegant spiral dynamics. Leave upper-left part mostly transparent so a separate character can remain visible beneath. No main character, no face portrait, no letters, no text, no UI, no border, no gems or orb symbols, no political party logos. Entire curling wave and crowd must fit canvas with transparent margins, NO rectangular blue background. This is a high quality independent VFX layer to animate, not a full game screenshot.",
+  "source_output": "/workspace/generated_images/exec-dfeecc01-0ce7-4909-bd1e-4db01e9fef67.png",
+  "master": "art/working/bosses/shen-boyang/rally/C003-civic-ocean-preview-v002.png",
+  "runtime": "public/draft/shen-boyang/civic-ocean-v2.png",
+  "animation": "crowd/placards → cyan-blue-violet convergence → Taipei skyline curling crest → radial foam impact → fade; deterministic Canvas transforms, no baked UI",
+  "rules_preserved": [
+    "Shen single phase",
+    "Chiang suit→crown two phases",
+    "42000 ocean damage",
+    "30 existing tokens reshuffled at impact",
+    "1600ms windup and 900ms impact",
+    "pause/reduced motion",
+    "stage/asset IDs"
+  ],
+  "display_names": {
+    "C001": "小心心",
+    "C002": "小灣灣",
+    "C003": "小洋洋"
+  },
+  "review": {
+    "human_art_approval": false,
+    "formal_release_gate": false,
+    "evidence": "docs/acceptance/names-ocean-v2/README.md"
+  },
+  "cost": "Image tool did not report monetary cost; no external paid API configured",
+  "sha256": {
+    "master": "4b074cd0dc2a10bf946982886b3da99600d65041444a46eaccb95d16b51aa5aa",
+    "runtime": "4b074cd0dc2a10bf946982886b3da99600d65041444a46eaccb95d16b51aa5aa"
+  }
+}

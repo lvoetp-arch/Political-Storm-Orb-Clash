@@ -1,0 +1,38 @@
+{
+  "assets": [
+    {
+      "path": "public/draft/scenes/press-storm-candidate-v3.png",
+      "tool": "image_gen",
+      "model": null,
+      "date": "2026-11-16",
+      "status": "candidate",
+      "approval": null,
+      "scope": "user-authorized development preview only",
+      "sha256": "b3813b03a372b09c61fc700559a28a03db6303c17b95601f92b82ca90200eee9",
+      "dimensions": [
+        1402,
+        1122
+      ],
+      "mode": "RGB",
+      "transparent_background": false,
+      "prompt": "Create ONE premium Japanese mobile RPG battle BACKGROUND illustration, landscape 5:4 aspect ratio. This is a dramatic satirical parliamentary press battle stage, NOT a peaceful palace interior. Low-angle heroic composition: on the upper left a recognizable large white neoclassical parliamentary dome, flanked by buildings, huge turbulent cobalt violet sunset clouds, magenta lightning and golden explosive light streaks bursting from lower center, confetti and flying paper small in distance, dark richly detailed broadcast cameras on left and right edges aimed inward. Strong layered perspective, intense theatrical atmosphere, intricate polished manga linework and luminous painted shading, ultra-rich jewel colors, hard cinematic rimlight, sophisticated game key-art quality. Composition purpose: a large separately composited HALF-BODY woman will occupy middle 65 percent, so keep center comparatively clear and put visible architectural detail and cameras around the EDGES. The scene fills the frame, no blank margins. NO people or human figures, NO character, NO readable text, NO flags or real logos, NO interface, NO buttons, NO frames, NO gemstones board. Must be spectacular even as a mobile battle upper-screen background. Show the dome against the SKY prominently, NOT enclosed interior architecture."
+    },
+    {
+      "path": "public/draft/ui/laurel-plaque-candidate-v3.png",
+      "tool": "image_gen",
+      "model": null,
+      "date": "2026-11-16",
+      "status": "candidate",
+      "approval": null,
+      "scope": "user-authorized development preview only",
+      "sha256": "419b174d4a7dc1d38c12b3ad692a07d9e65a9d104ce9f13ce0397f48659977f9",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "transparent_background": true,
+      "prompt": "ONE isolated premium Japanese mobile RPG ornate nameplate frame asset on fully transparent background, wide horizontal 3:1 aspect ratio. Extremely polished detailed solid GOLD metal laurel leaves curling around the LEFT and RIGHT ends of a broad BLACK OBSIDIAN and dark violet enamel plaque, layered swept sculpted gold rims with beautiful filigree, exquisite engraved curls and gleaming sharp specular highlights, thick dimensional bevels, some small faceted amethyst accents. Powerful luxurious highest-rarity boss crest, dramatic rich contrast. CENTRAL 65% MUST BE CLEAR flat deep black purple enamel with plenty of blank room where code will later draw Chinese text. The plaque should occupy almost all the canvas, minimal transparent margin. All leaves and scrollwork fully inside the canvas, nothing cropped. Elegant curved silhouette with tapered ends and a slight curved upper crest, NOT a generic angular hexagonal button, NOT a simple rectangle, NOT a shield. No text of any kind, no numbers, no letters, no stars, no characters, no background scene, no glows filling the transparent corners. ONE single empty decorative plaque only. High detail 2D hand-painted game UI material, ready for transparent compositing."
+    }
+  ]
+}

@@ -13,7 +13,7 @@ export const ORB_KINDS = [
   "HEART",
 ] as const;
 
-export type OrbKind = (typeof ORB_KINDS)[number];
+export type OrbKind = (typeof ORB_KINDS)[number] | 'OBSTACLE';
 
 export type Cell = {
   col: number;

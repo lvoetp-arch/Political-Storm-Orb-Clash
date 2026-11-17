@@ -18,7 +18,7 @@ export function findMatchedMask(board: Board): boolean[][] {
     let col = 0;
     while (col < COLS) {
       const kind = getOrb(board, col, row);
-      if (!kind) {
+      if (!kind || kind === 'OBSTACLE') {
         col += 1;
         continue;
       }
@@ -42,7 +42,7 @@ export function findMatchedMask(board: Board): boolean[][] {
     let row = 0;
     while (row < ROWS) {
       const kind = getOrb(board, col, row);
-      if (!kind) {
+      if (!kind || kind === 'OBSTACLE') {
         row += 1;
         continue;
       }
@@ -83,7 +83,7 @@ export function findMatchGroups(board: Board): MatchGroup[] {
         continue;
       }
       const kind = getOrb(board, col, row);
-      if (!kind) {
+      if (!kind || kind === 'OBSTACLE') {
         continue;
       }
       const cells = flood(board, mask, visited, col, row, kind);

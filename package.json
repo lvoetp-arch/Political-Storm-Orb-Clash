@@ -11,11 +11,16 @@
     "lint": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "echo \"P1: Playwright E2E not wired yet\" && exit 1",
-    "validate:assets": "node scripts/validate-assets.mjs"
+    "test:e2e": "node tests/e2e/board.mjs",
+    "validate:assets": "node scripts/validate-assets.mjs",
+    "build:civic-assets": "node scripts/build-civic-assets.mjs && node scripts/render-civic-showcase.mjs",
+    "test:civic-assets": "node tests/e2e/civic-orbs.mjs",
+    "test:shen": "node tests/e2e/shen.mjs",
+    "package:local": "node scripts/package-local.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
+    "playwright": "1.65.1",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
     "vitest": "^5.1.0"

@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>許小心｜待機與出招差分審閱</title><style>
+*{box-sizing:border-box}body{margin:0;background:#100d18;color:#f7eddf;font:16px/1.65 "Microsoft JhengHei",sans-serif}main{max-width:1220px;margin:auto;padding:24px}h1{font-size:26px;margin:0 0 8px}p{margin:8px 0 16px;color:#cfbfdb}.tag{color:#ffd886;font-size:13px}nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}button{border:1px solid #79637f;border-radius:7px;background:#2c2039;color:#fff;padding:8px 16px;font:inherit;cursor:pointer}button[aria-pressed=true]{border-color:#f2cf81;color:#ffe8aa}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{min-width:0;border:1px solid #4d3b59;border-radius:10px;overflow:hidden;background:#191320}h2{font-size:18px;margin:12px 15px}canvas{display:block;width:100%;height:auto;aspect-ratio:5/6}article p{margin:12px 15px;font-size:14px;min-height:70px}a{color:#f1cb83}section{margin-top:22px;border-top:1px solid #4d3b59;padding-top:15px}li{margin:5px 0}.note{color:#e7c87c}.error{color:#ff9f9f}body[data-surface=light] canvas{background:#e8e6e9}body[data-surface=dark] canvas{background:#21182e}body[data-surface=check] canvas{background:conic-gradient(#ddd 25%,#fff 0 50%,#ddd 0 75%,#fff 0) 0/20px 20px}
+@media(max-width:700px){main{padding:16px}.grid{grid-template-columns:1fr}article p{min-height:0}h1{font-size:22px}}
+</style></head>
+<body data-surface="dark"><main>
+<div class="tag">C001 · 待機神態已核准／出招候選待驗收</div><h1>待機／出招／固定座標切換</h1>
+<p>左右兩張使用相同取景座標與比例。第三欄可切換或疊合，檢查人物辨識、下巴、鼻子與衣領是否跳動。這是頭肩研究，尚未接進遊戲。</p>
+<nav aria-label="檢查底色"><button data-surface="dark" aria-pressed="true">深紫底</button><button data-surface="light" aria-pressed="false">淺灰底</button><button data-surface="check" aria-pressed="false">透明棋盤</button></nav>
+<div class="grid">
+<article><h2>① 已核准待機神態</h2><canvas id="idle" width="700" height="840" aria-label="待機神態"></canvas><p>以使用者已確認的頭肩母版作參考，原圖保留。<a href="../approved/bosses/xu-qiaoxin/C001-expression-idle-master-v001.png">完整原圖</a></p></article>
+<article><h2>② 出招候選 v001</h2><canvas id="attack" width="700" height="840" aria-label="出招候選"></canvas><p>中度張嘴發言，眉眼加強。請確認是否同一個人、嘴形是否自然。<a href="../concepts/bosses/xu-qiaoxin/C001-expression-attack-candidate-v001.png">完整原圖</a></p></article>
+<article><h2>③ 固定座標檢查</h2><canvas id="overlay" width="700" height="840" aria-label="固定座標切換及疊合"></canvas><p id="mode-label">待機＋出招 50% 疊合：重影代表位置或輪廓差異，並非已對位通過。</p></article>
+</div>
+<nav aria-label="固定座標檢查模式"><button data-mode="idle" aria-pressed="false">顯示待機</button><button data-mode="attack" aria-pressed="false">顯示出招</button><button data-mode="overlay" aria-pressed="true">50% 疊合</button></nav>
+<p id="status" role="status">正在載入原檔…</p>
+<section><h2>這輪驗收範圍</h2><ol><li>出招的眉眼與嘴形是否自然，是否保有已核准待機圖的人物辨識？</li><li>固定座標切換時，鼻子、下巴、髮型與衣領是否有不可接受的跳動？</li><li>切換深淺底色，檢查 alpha 彩邊。相同畫布不等於逐像素一致。</li></ol><p class="note">待機僅核准神態與辨識；出招尚未核准，沒有製作全身對位、受擊或勝敗。遊戲與 B 參數維持原樣。</p></section>
+</main><script type="module">
+const images={};
+const crop=[460,65,650,780];
+function draw(id,image,alpha=1,clear=true){const ctx=document.getElementById(id).getContext('2d');if(clear)ctx.clearRect(0,0,700,840);ctx.globalAlpha=alpha;ctx.imageSmoothingQuality='high';ctx.drawImage(image,...crop,0,0,700,840);ctx.globalAlpha=1;}
+function show(mode){
+ if(!images.idle||!images.attack)return;
+ if(mode==='overlay'){draw('overlay',images.idle);draw('overlay',images.attack,.5,false);}
+ else draw('overlay',images[mode]);
+ const canvas=document.getElementById('overlay');canvas.dataset.mode=mode;
+ document.getElementById('mode-label').textContent=mode==='overlay'?'待機＋出招 50% 疊合：重影代表位置或輪廓差異，並非已對位通過。':mode==='idle'?'固定座標：待機母版':'固定座標：出招候選';
+ for(const item of document.querySelectorAll('button[data-mode]'))item.setAttribute('aria-pressed',String(item.dataset.mode===mode));
+}
+try {
+ await Promise.all([
+  ['idle','/art/approved/bosses/xu-qiaoxin/C001-expression-idle-master-v001.png'],
+  ['attack','/art/concepts/bosses/xu-qiaoxin/C001-expression-attack-candidate-v001.png']
+ ].map(async([id,src])=>{const img=new Image();img.src=src;await img.decode();images[id]=img;draw(id,img);document.getElementById(id).dataset.loaded='true';}));
+ show('overlay');document.getElementById('status').textContent=`原檔尺寸：待機 ${images.idle.naturalWidth}×${images.idle.naturalHeight}／出招 ${images.attack.naturalWidth}×${images.attack.naturalHeight}。兩者同尺寸，但非臉部區域也有像素差異，對位尚未驗收。`;
+} catch(error){document.getElementById('status').textContent='載入失敗：'+error.message;document.getElementById('status').className='error';}
+for(const button of document.querySelectorAll('button[data-surface]'))button.addEventListener('click',()=>{document.body.dataset.surface=button.dataset.surface;for(const item of document.querySelectorAll('button[data-surface]'))item.setAttribute('aria-pressed',String(item===button));});
+for(const button of document.querySelectorAll('button[data-mode]'))button.addEventListener('click',()=>show(button.dataset.mode));
+</script></body></html>
