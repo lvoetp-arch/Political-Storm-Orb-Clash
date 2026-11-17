@@ -44,7 +44,7 @@ GitHub: https://github.com/lvoetp-arch/Political-Storm-Orb-Clash
 
 - [原有開發路線與待定決策](docs/development-roadmap.md)：角色／難度直接開放、組隊人數待定，本機紀錄不作解鎖條件。
 - [初版音樂音效範圍](docs/gameplay-spec.md#初版聲音規格)：三首 BGM、共用音效、獨立音量，不含角色配音。
-- 首頁／對手與三難度選擇／戰鬥及結算返回已接入本地整合；完整組隊與聲音計畫尚未實作。GitHub 測試分支供本地測試，Netlify 發布仍須另行明確指示。
+- 首頁／大圖左右滑動選人與三難度選擇／戰鬥及結算返回已接入本地整合；完整組隊與聲音計畫尚未實作。GitHub 測試分支供本地測試，Netlify 發布仍須另行明確指示。
 
 ## 首頁與挑戰流程本地測試
 
@@ -53,3 +53,5 @@ GitHub: https://github.com/lvoetp-arch/Political-Storm-Orb-Clash
 - [首頁／選角／勝敗返回的瀏覽器驗收](docs/acceptance/game-flow/README.md)
 - [清爽版無字主視覺、Prompt 與來源紀錄](art/reviews/home-cover-light-v2.md)
 - 轉珠核心與現有戰鬥美術保留；三難度倍率仍為本地測試值。
+
+選人頁以大幅人物為主，可直接左右滑動／滑鼠拖曳換人；下方選難度並開始，不再顯示介紹或小選人卡。驗收指令：`npm run test:carousel`；[畫面與操作紀錄](docs/acceptance/opponent-carousel/README.md)。

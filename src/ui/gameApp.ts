@@ -1,14 +1,16 @@
-import { ENCOUNTERS, encounter, parseStage } from '../content/encounters';
+import { encounter, parseStage } from '../content/encounters';
 import { DIFFICULTIES, parseDifficulty, type Difficulty } from '../core/battle/difficulty';
 import type { StageId } from '../core/battle/round';
 import { mountBoardView } from './boardView';
 import { portraitLayer } from './foyerArtwork';
+import { mountOpponentCarousel } from './opponentCarousel';
 import './gameApp.css';
 import ensembleCover from '../../art/concepts/home/ensemble-cover-light-v2.png';
 
 type Screen = 'home' | 'select' | 'battle';
 export function mountGameApp(host: HTMLElement): () => void {
   let disposeBattle: (() => void) | undefined;
+  let disposeSelection: (() => void) | undefined;
   let stage: StageId = 'xu';
   let difficulty: Difficulty = 'normal';
   let activeUrl = location.href;
@@ -24,7 +26,7 @@ export function mountGameApp(host: HTMLElement): () => void {
     activeUrl=url.href;render(screen);
   };
   const render = (screen: Screen) => {
-    disposeBattle?.();disposeBattle=undefined;host.replaceChildren();host.dataset.screen=screen;
+    disposeBattle?.();disposeBattle=undefined;disposeSelection?.();disposeSelection=undefined;host.replaceChildren();host.dataset.screen=screen;
     if(screen === 'battle') {
       disposeBattle=mountBoardView(host,{stage,difficulty,onReturn:()=>navigate('select',true)});
       return;
@@ -47,29 +49,14 @@ export function mountGameApp(host: HTMLElement): () => void {
       artwork.src=ensembleCover;hero.append(artwork);
       shell.querySelector('.start-button')!.addEventListener('click',()=>navigate('select'));
     } else {
-      const selected=encounter(stage);
-      shell.style.setProperty('--accent',selected.accent);
       shell.innerHTML=`
-        <header class="select-top"><button class="text-button back-home" type="button" aria-label="返回首頁">← 首頁</button><span>CHOOSE YOUR CHALLENGE</span><span class="brand-seal">政</span></header>
-        <div class="select-heading"><p class="eyebrow">THE ENCOUNTER</p><h1>選擇你的對手<span>01 — 03</span></h1></div>
-        <div class="opponent-preview"><div class="opponent-scene"></div><div class="preview-rings" aria-hidden="true"></div><div class="opponent-number" aria-hidden="true">0${ENCOUNTERS.indexOf(selected)+1}</div><div class="opponent-name"><p>${selected.tag}</p><h2>${selected.name}</h2><span>${selected.title}</span></div></div>
-        <div class="opponent-tabs" role="group" aria-label="選擇對手"></div>
-        <section class="encounter-info" aria-label="對手介紹"><div class="phase-track">${selected.phases.map((phase,i)=>`<span>${i+1} ${phase}</span>`).join('<b aria-hidden="true">→</b>')}</div><p>${selected.intro}</p><div class="feature-list">${selected.features.map(feature=>`<span>${feature}</span>`).join('')}</div></section>
-        <section class="difficulty-section" aria-labelledby="difficulty-heading"><div class="section-label"><h2 id="difficulty-heading">挑戰難度</h2><span>全部開放</span></div><div class="difficulty-options" role="group" aria-label="選擇難度"></div><p class="difficulty-description" aria-live="polite"></p></section>
-        <div class="select-bottom"><button class="primary challenge-button" type="button">開始挑戰 <span aria-hidden="true">↗</span></button><p>按住符石沿途交換 · 首次交換開始計時 · 放手結算</p></div>`;
-      (shell.querySelector('.opponent-scene') as HTMLElement).style.backgroundImage=`url("${selected.background}")`;
-      shell.querySelector('.opponent-preview')!.append(portraitLayer(selected.portrait,`preview-portrait preview-${stage}`,selected.name));
-      for(const opponent of ENCOUNTERS) {
-        const button=document.createElement('button');button.type='button';button.className='opponent-tab';
-        button.setAttribute('aria-pressed',String(opponent.id===stage));button.setAttribute('aria-label',`挑戰${opponent.name}`);
-        button.innerHTML=`<span class="tab-index">0${ENCOUNTERS.indexOf(opponent)+1}</span><span>${opponent.name}<small>${opponent.tag}</small></span><span class="tab-dot" aria-hidden="true"></span>`;
-        button.addEventListener('click',()=>{stage=opponent.id;navigate('select',true);(host.querySelector(`[aria-label="挑戰${opponent.name}"]`) as HTMLElement).focus({preventScroll:true});});
-        shell.querySelector('.opponent-tabs')!.append(button);
-      }
+        <header class="select-top"><button class="text-button back-home" type="button" aria-label="返回首頁">← 首頁</button><h1>選擇你的對手</h1><span class="brand-seal">政</span></header>
+        <div class="opponent-picker"></div>
+        <div class="challenge-controls"><section class="difficulty-section" aria-labelledby="difficulty-heading"><h2 id="difficulty-heading" class="sr-only">挑戰難度</h2><div class="difficulty-options" role="group" aria-label="選擇難度"></div></section>
+        <div class="select-bottom"><button class="primary challenge-button" type="button">開始挑戰 <span aria-hidden="true">↗</span></button></div></div>`;
       const updateDifficulty=()=>{
         shell.querySelectorAll<HTMLButtonElement>('[data-difficulty]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.difficulty===difficulty)));
-        shell.querySelector('.difficulty-description')!.textContent=DIFFICULTIES[difficulty].description;
-        shell.querySelector('.challenge-button')!.setAttribute('aria-label',`開始挑戰${selected.name}・${DIFFICULTIES[difficulty].name}`);
+        shell.querySelector('.challenge-button')!.setAttribute('aria-label',`開始挑戰${encounter(stage).name}・${DIFFICULTIES[difficulty].name}`);
       };
       for(const [id,setting] of Object.entries(DIFFICULTIES)) {
         const button=document.createElement('button');button.type='button';button.dataset.difficulty=id;
@@ -80,6 +67,15 @@ export function mountGameApp(host: HTMLElement): () => void {
         });shell.querySelector('.difficulty-options')!.append(button);
       }
       updateDifficulty();
+      disposeSelection=mountOpponentCarousel(shell.querySelector('.opponent-picker')!,{
+        selected:stage,
+        onMoving:moving=>{(shell.querySelector('.challenge-button') as HTMLButtonElement).disabled=moving;},
+        onSelect:nextStage=>{
+          stage=nextStage;updateDifficulty();
+          const url=new URL(location.href);url.searchParams.set('stage',stage);url.searchParams.set('difficulty',difficulty);
+          history.replaceState(null,'',url);activeUrl=url.href;
+        },
+      });
       shell.querySelector('.back-home')!.addEventListener('click',()=>navigate('home'));
       shell.querySelector('.challenge-button')!.addEventListener('click',()=>navigate('battle'));
     }
@@ -106,5 +102,5 @@ export function mountGameApp(host: HTMLElement): () => void {
     readLocation();
   };
   window.addEventListener('popstate',onPopState);readLocation();
-  return ()=>{window.removeEventListener('popstate',onPopState);disposeBattle?.();host.replaceChildren();};
+  return ()=>{window.removeEventListener('popstate',onPopState);disposeBattle?.();disposeSelection?.();host.replaceChildren();};
 }

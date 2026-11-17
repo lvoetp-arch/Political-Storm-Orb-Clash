@@ -15,6 +15,7 @@
     "validate:assets": "node scripts/validate-assets.mjs",
     "build:civic-assets": "node scripts/build-civic-assets.mjs && node scripts/render-civic-showcase.mjs",
     "test:civic-assets": "node tests/e2e/civic-orbs.mjs",
+    "test:carousel": "node tests/e2e/opponent-carousel.mjs",
     "test:flow": "node tests/e2e/game-flow.mjs",
     "test:shen": "node tests/e2e/shen.mjs",
     "package:local": "node scripts/package-local.mjs"

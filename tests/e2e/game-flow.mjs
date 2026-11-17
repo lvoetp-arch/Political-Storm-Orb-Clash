@@ -68,8 +68,8 @@ try {
     }
   }
   console.log(production?'PASS all 9 built opponent/difficulty choices, leave and repeated entry':'PASS all 9 opponent/difficulty choices, no in-battle selector, cancel/leave, disposed RAF/audio and repeated entry');
-  await page.getByRole('button',{name:'挑戰小灣灣',exact:true}).click();await page.locator('.preview-portrait[data-ready=true]').waitFor();
-  assert.match(await page.locator('.encounter-info').innerText(),/問 A 答 B/);await page.screenshot({path:`${evidence}/selection-390.png`});
+  await page.getByRole('button',{name:'挑戰小灣灣',exact:true}).click();await page.locator('.opponent-picker[data-selected=chiang][data-moving=false]').waitFor();
+  assert.equal(await page.locator('.encounter-info,.feature-list,.opponent-tabs').count(),0);await page.screenshot({path:`${evidence}/selection-390.png`});
   // Scrolling keeps every control reachable in small and landscape layouts.
   for(const size of [{width:360,height:640},{width:844,height:390},{width:390,height:844}]){
     await page.setViewportSize(size);await page.getByRole('button',{name:/開始挑戰/}).scrollIntoViewIfNeeded();
