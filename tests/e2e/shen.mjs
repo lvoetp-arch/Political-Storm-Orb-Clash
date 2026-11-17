@@ -10,8 +10,8 @@ try{
  await mkdir('docs/acceptance/shen',{recursive:true});
  await page.goto('http://127.0.0.1:5184/?stage=shen');await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);
  const state=()=>page.locator('canvas').evaluate(c=>c.__boardSnapshot());
- assert.equal((await state()).battle.stage,'shen');assert.equal((await state()).battle.bossHp,1350000);assert.match(await page.locator('canvas').getAttribute('aria-label'),/沉波羊/);
- const select=page.getByRole('combobox',{name:'選擇關卡'});assert.deepEqual(await select.locator('option').allTextContents(),['許小心','講灣灣','沉波羊']);
+ assert.equal((await state()).battle.stage,'shen');assert.equal((await state()).battle.bossHp,1350000);assert.match(await page.locator('canvas').getAttribute('aria-label'),/小洋洋/);
+ const select=page.getByRole('combobox',{name:'選擇關卡'});assert.deepEqual(await select.locator('option').allTextContents(),['小心心','小灣灣','小洋洋']);
  await page.screenshot({path:'docs/acceptance/shen/rally-390.png'});
  const miss=async()=>{await page.mouse.move(45,458);await page.mouse.down();await page.mouse.move(105,458);await page.mouse.move(45,458);await page.mouse.up();};
  const idle=()=>page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked,{},{timeout:20000});

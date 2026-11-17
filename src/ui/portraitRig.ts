@@ -1,3 +1,4 @@
+import {CHARACTER_NAMES} from '../content/characterNames';
 /** Upper-body preview rig: a common bust transform plus the existing pose's foreground hands. */
 export type Expression = 'idle' | 'attack' | 'forceful';
 export type Portraits = Record<Expression, HTMLImageElement>;
@@ -24,7 +25,7 @@ export function paintPortraitRig(
   ctx.drawImage(portrait, -25, 3, portrait.naturalWidth * .275, portrait.naturalHeight * .275);
   // Clothing name is a live layer rather than baked into the approved face study.
   ctx.save();ctx.translate(172,239);ctx.rotate(.12);ctx.fillStyle='#142a56';
-  ctx.font='900 17px sans-serif';ctx.fillText('許小心',0,0);ctx.restore();
+  ctx.font='900 17px sans-serif';ctx.fillText(CHARACTER_NAMES.xu,0,0);ctx.restore();
   if (!body.complete || !body.naturalWidth) return;
   const poseScale=458/(body.naturalHeight*.55);
   // Restore the original raised-hand silhouette as an independent foreground part.

@@ -28,6 +28,8 @@ GitHub: https://github.com/lvoetp-arch/Political-Storm-Orb-Clash
 
 ## 三人挑戰預覽
 
-遊戲上方人物下拉可選許小心、講灣灣（西裝→皇冠）、沉波羊（群眾集會・洋流廣場）。直接入口分別為 `/`、`/?stage=chiang`、`/?stage=shen`；選人會重開戰鬥，保留既有轉珠規則。
+遊戲上方人物下拉可選小心心、小灣灣（西裝→皇冠）、小洋洋（群眾集會・洋流廣場）。直接入口分別為 `/`、`/?stage=chiang`、`/?stage=shen`；選人會重開戰鬥，保留既有轉珠規則。
 
-[沉波羊玩法與實機證據](docs/acceptance/shen/README.md)。
+[小洋洋玩法與實機證據](docs/acceptance/shen/README.md)。
+
+2026-11-17：遊戲顯示名統一為小心心／小灣灣／小洋洋。小洋洋「台北大洋流」升級為群眾三流匯聚、城市捲浪與浪花爆散；[新版畫面與驗證](docs/acceptance/names-ocean-v2/README.md)。

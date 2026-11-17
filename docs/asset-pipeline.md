@@ -1,5 +1,5 @@
 # Asset Pipeline — AI 美術資產生產與治理
-版本：P0 v1.1｜上位依據：`docs/north-star.md` v1.3｜狀態：流程規格，未宣稱已取得素材授權或生成正式圖
+版本：P0 v1.1｜上位依據：`docs/north-star.md` v1.4｜狀態：流程規格，未宣稱已取得素材授權或生成正式圖
 
 ## 1. 產線七站與 Gate
 | 站 | 輸入 | 產出 | 不能跳過的檢查 |
@@ -13,7 +13,7 @@
 | G 整合 | 核准輸出 | asset-manifest.json | 正式包只允許 approved |
 
 ## 2. ID 與檔名
-- 角色：`C001` 許小心（原型徐巧芯）、`C002` 講灣灣（原型蔣萬安）、`C003` 沉波羊（原型沈伯洋）（僅專案內部 ID，日後不得重用）。與資料夾 slug、目標 ID 的對照以 `docs/G0-03-Fictional-Names-v1.0.md` 為準。
+- 角色：`C001` 小心心（原型徐巧芯）、`C002` 小灣灣（原型蔣萬安）、`C003` 小洋洋（原型沈伯洋）（僅專案內部 ID，日後不得重用）。與資料夾 slug、目標 ID 的對照以 `docs/G0-03-Fictional-Names-v1.0.md` 為準。
 - 時期：`ERA01`；事件：`EVENT001`；狀態：`idle`, `attack`, `hit`, `boss_win`, `boss_lose`。
 - 資產 ID：`C002-ERA01-EVENT001-idle-v001`。
 - 檔名：`idle_v001.webp`；版本不可覆寫已發行的同名 hash。

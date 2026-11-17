@@ -1,3 +1,4 @@
+import {CHARACTER_NAMES} from '../../content/characterNames';
 import { cloneBoard, hasMatch, findOneMatchingMove, MOVE_TIME_MS, type Board, type ResolveWave } from '../board';
 import type { Rng } from '../rng/mulberry32';
 
@@ -15,7 +16,7 @@ export function actionForTurn(turn: number): EnemyAction {
 export function moveDuration(battle: Battle): number {return battle.shortMoveTurns>0?TUNING.shortenedMoveMs:MOVE_TIME_MS;}
 export type Round = { battle: Battle; damage: number; healing: number; counterDamage:number; action: EnemyAction };
 export const CHIANG_TUNING={suitHp:600_000,crownHp:750_000,transitionHeal:.15} as const;
-export function bossName(battle:Battle):string {return battle.stage==='shen'?'沉波羊':battle.stage==='chiang'?'講灣灣':'許小心';}
+export function bossName(battle:Battle):string {return CHARACTER_NAMES[battle.stage];}
 export function actionName(battle:Battle,action:EnemyAction):string {return action==='normal'?(battle.stage==='shen'?'學霸論述':battle.stage==='chiang'?'市長發言':ACTION_NAMES.normal):ACTION_NAMES[action];}
 export function sceneName(battle:Battle):string {return battle.stage==='shen'?'群眾集會・洋流廣場':battle.stage==='chiang'?(battle.phase===1?'市政發布中心':'王冠主場'):'戰鬥議場';}
 export function actionForBattle(battle:Battle):EnemyAction {

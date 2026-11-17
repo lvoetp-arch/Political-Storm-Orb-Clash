@@ -1,6 +1,6 @@
 # AI Execution Protocol｜AI 分站執行規範 v1.3
 
-> 上位依據：`docs/north-star.md` v1.3。
+> 上位依據：`docs/north-star.md` v1.4。
 
 ## 工作模式
 AI 是分站執行者，不是產品負責人。每次只領一張任務卡；先讀 north-star、AGENTS、art-bible、asset-pipeline 及當站規格；美術或 Boss 任務另讀 A0 治理文件、虛構命名文件與 Boss 規格 v1.2。文件衝突以 north-star 為準。Codex 美術任務須依 A0 治理文件 §4 的解凍任務單逐任務授權。不能因任務困難擅自降畫風、替換人物姿勢或擴大功能。

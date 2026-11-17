@@ -33,7 +33,7 @@ export function paintBattleEnding(ctx:CanvasRenderingContext2D,battle:Battle,sta
     const fade=ctx.createLinearGradient(0,340,0,432);fade.addColorStop(0,'transparent');fade.addColorStop(1,won?'#211620':'#1a102b');ctx.fillStyle=fade;ctx.fillRect(28,340,334,92);ctx.restore();
   }
   metalFrame(ctx,48,380,294,45,won?'#f4b442':'#be70e5',10);
-  ctx.fillStyle=accent;ctx.font='900 21px sans-serif';ctx.fillText(battle.stage==='shen'?(won?'洋流平息 · 本局通關':'沉波羊 · 守住洋流廣場'):battle.stage==='chiang'?(won?'王冠落幕 · 兩階段通關':`講灣灣 · ${battle.phase===1?'西裝':'皇冠'}守關`):won?'議場攻防 · 本局通關':'許小心 · 守住議場',195,409);
+  ctx.fillStyle=accent;ctx.font='900 21px sans-serif';ctx.fillText(battle.stage==='shen'?(won?'洋流平息 · 本局通關':`${bossName(battle)} · 守住洋流廣場`):battle.stage==='chiang'?(won?'王冠落幕 · 兩階段通關':`${bossName(battle)} · ${battle.phase===1?'西裝':'皇冠'}守關`):won?'議場攻防 · 本局通關':`${bossName(battle)} · 守住議場`,195,409);
   ctx.font='900 15px sans-serif';ctx.fillStyle='#fff3de';
   ctx.fillText(battle.stage==='shen'?(won?'「這一題，你答得更好。」':'「問 A 答 A+，下一題再來！」'):won?'「這回合，你的攻勢贏了。」':'「發言還沒結束，再來一局？」',195,458);
   ctx.font='12px sans-serif';ctx.fillStyle='#d8c5df';ctx.fillText(won?'攻防告一段落，下一次再分高下。':'整理節奏、消除障礙，下一局扳回來。',195,482);

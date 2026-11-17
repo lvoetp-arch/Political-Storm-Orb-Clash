@@ -1,3 +1,4 @@
+import {CHARACTER_NAMES} from '../content/characterNames';
 import {paintShenSkill} from './shenPresentation';
 import { paintBattleEnding, type EndingStats } from './battleEnding';
 import { BattleAudio } from '../audio/battleAudio';
@@ -60,6 +61,7 @@ type CombatPlay = { round: Round; phase: 'player' | 'counter' | 'windup' | 'impa
 
 type Runtime = {
   stageId:StageId;
+  shenOcean:HTMLImageElement;
   shenBackground:HTMLImageElement;
   shenPortrait:HTMLImageElement;
   cityBackground:HTMLImageElement;
@@ -109,7 +111,7 @@ export function mountBoardView(host: HTMLElement): void {
   canvas.style.maxWidth = "100%";
   canvas.style.maxHeight = "100%";
   canvas.style.touchAction = "none";
-  canvas.setAttribute("aria-label", "許小心戰鬥開發預覽，六乘五符石盤，按住拖曳交換，第一次交換後五秒結算");
+  canvas.setAttribute("aria-label", `角色戰鬥預覽，六乘五符石盤，按住拖曳交換，第一次交換後五秒結算`);
   canvas.setAttribute("role", "img");
   host.appendChild(canvas);
   const ctx = canvas.getContext("2d");
@@ -120,6 +122,7 @@ export function mountBoardView(host: HTMLElement): void {
 
   const runtime: Runtime = {
     stageId:(['chiang','shen'].includes(new URLSearchParams(location.search).get('stage')??'')?new URLSearchParams(location.search).get('stage'):'xu') as StageId,
+    shenOcean:new Image(),
     shenBackground:new Image(),
     shenPortrait:new Image(),
     cityBackground:load('/draft/chiang-wanan/civic-press-preview.png'),
@@ -185,7 +188,7 @@ export function mountBoardView(host: HTMLElement): void {
   retryButton.addEventListener('click',()=>{if(isEnding(runtime)){deal(runtime);}});
   freshButton.addEventListener('click',()=>{if(isEnding(runtime)){runtime.seed++;deal(runtime);}});
   const stageSelect=document.createElement('select');stageSelect.setAttribute('aria-label','選擇關卡');stageSelect.title='選擇挑戰人物';
-  stageSelect.innerHTML='<option value="xu">許小心</option><option value="chiang">講灣灣</option><option value="shen">沉波羊</option>';stageSelect.value=runtime.stageId;
+  stageSelect.innerHTML=Object.entries(CHARACTER_NAMES).map(([id,name])=>`<option value="${id}">${name}</option>`).join('');stageSelect.value=runtime.stageId;
   Object.assign(stageSelect.style,{position:'fixed',zIndex:'2',padding:'0',border:'1px solid #d9b761',borderRadius:'7px',background:'#291b38',color:'#ffefbe',fontWeight:'900'});
   host.appendChild(stageSelect);
   stageSelect.addEventListener('change',()=>{
@@ -342,7 +345,7 @@ export function mountBoardView(host: HTMLElement): void {
     moveDuration: moveDuration(runtime.battle), obstacles: runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length,
     combatAction: runtime.combat?.round.action ?? null, battle: {...runtime.battle}, combatPhase: runtime.combat?.phase ?? null, debug: runtime.debug,
     expression: runtime.expression, previewing: runtime.previewStartedAt !== null,
-    artReady: (runtime.stageId==='shen'?[runtime.plaque,runtime.shenBackground,runtime.shenPortrait,runtime.reference]:runtime.stageId==='chiang'?[runtime.plaque,runtime.cityBackground,runtime.reference,...Object.values(runtime.cityBodies)]:[runtime.plaque, runtime.background, runtime.reference, runtime.boss, ...Object.values(runtime.portraits)]).every(ready),
+    artReady: (runtime.stageId==='shen'?[runtime.plaque,runtime.shenBackground,runtime.shenPortrait,runtime.shenOcean,runtime.reference]:runtime.stageId==='chiang'?[runtime.plaque,runtime.cityBackground,runtime.reference,...Object.values(runtime.cityBodies)]:[runtime.plaque, runtime.background, runtime.reference, runtime.boss, ...Object.values(runtime.portraits)]).every(ready),
   }) });
 
   const loop = (now: number): void => {
@@ -395,7 +398,7 @@ function load(src: string): HTMLImageElement {
 
 function deal(runtime: Runtime): void {
   // Decode Shen's large artwork only when this character is selected.
-  if(runtime.stageId==='shen'&&!runtime.shenPortrait.src){runtime.shenPortrait.src='/draft/shen-boyang/rally-speaker-v1.png';runtime.shenBackground.src='/draft/shen-boyang/rally-plaza-v1.png';}
+  if(runtime.stageId==='shen'&&!runtime.shenPortrait.src){runtime.shenPortrait.src='/draft/shen-boyang/rally-speaker-v1.png';runtime.shenBackground.src='/draft/shen-boyang/rally-plaza-v1.png';runtime.shenOcean.src='/draft/shen-boyang/civic-ocean-v2.png';}
   runtime.audio.stop();
   endingCache=null;
   runtime.endingStats={bestCombo:0,healing:0};
@@ -852,7 +855,7 @@ function paintCombat(ctx: CanvasRenderingContext2D, runtime: Runtime, now: numbe
   if(combat) {
     const defense=combat.round.action==='defense';
     if(combat.phase!=='player'&&combat.phase!=='counter') {
-      if(battle.stage==='shen')paintShenSkill(ctx,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase);
+      if(battle.stage==='shen')paintShenSkill(ctx,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,runtime.shenOcean);
       else paintSkillEffect(ctx,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase);
     }
     if(combat.phase==='counter'){

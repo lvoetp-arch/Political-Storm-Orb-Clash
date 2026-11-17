@@ -71,7 +71,7 @@ try {
   console.log('PASS built Chiang deep link, draft assets and stage selection');
   await page.goto('http://127.0.0.1:5178/?stage=shen');await page.waitForLoadState('networkidle');
   assert.equal(await page.getByRole('combobox',{name:'選擇關卡'}).inputValue(),'shen');
-  assert.match(await page.locator('canvas').getAttribute('aria-label'),/沉波羊/);
+  assert.match(await page.locator('canvas').getAttribute('aria-label'),/小洋洋/);
   await page.screenshot({path:'test-results/shen-production.png'});
   for(const stage of ['xu','chiang','shen']){await page.getByRole('combobox',{name:'選擇關卡'}).selectOption(stage);assert.equal(await page.getByRole('combobox',{name:'選擇關卡'}).inputValue(),stage);}
   const shenPhone=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
