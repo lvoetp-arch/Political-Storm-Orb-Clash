@@ -1,6 +1,6 @@
 # Testing Strategy｜逐站測試與證據 v1.3
 
-> 上位依據：`docs/north-star.md` v1.4；必測盤面與技能案例同 `docs/gameplay-spec.md` §8。
+> 上位依據：`docs/north-star.md` v1.5；必測盤面與技能案例同 `docs/gameplay-spec.md` §8。
 
 ## 分層測試
 - **單元**：棋盤、RNG、消除連通組、落珠、Combo、公式、技能衝突、勝敗優先序。

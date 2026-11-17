@@ -4,7 +4,7 @@ import type { Rng } from '../rng/mulberry32';
 
 /** Prototype tuning, deliberately separate from the approved skill design. */
 export const TUNING = { bossHp: 1_250_000, playerHp: 238_560, memberAttack: 33_000, teamRecovery: 12_000, enemyDamage: 24_000, shockDamage: 28_000, ultimateDamage: 32_000, shortenedMoveMs: 3000, obstacleCount: 3, maxObstacles: 6 } as const;
-export const SHEN_TUNING={bossHp:1_350_000,normalDamage:22_000,counterDamage:18_000,oceanDamage:42_000} as const;
+export const SHEN_TUNING={suitHp:600_000,rallyHp:750_000,normalDamage:22_000,counterDamage:18_000,oceanDamage:42_000} as const;
 export type StageId = 'xu' | 'chiang' | 'shen';
 export type Battle = { stage:StageId; phase:1|2; phaseTurn:number; bossMaxHp:number; damageDealt:number; transitionPending:boolean; charging:boolean; counterReady:boolean; englishTurns:number; bossHp: number; playerHp: number; turn: number; shield: boolean; boosted: boolean; shortMoveTurns: number; outcome: 'playing' | 'won' | 'lost' };
 export type EnemyAction = 'normal' | 'defense' | 'shock' | 'ultimate' | 'heal' | 'convert' | 'charge' | 'alarm' | 'counter' | 'english' | 'ocean' | 'none';
@@ -18,10 +18,10 @@ export type Round = { battle: Battle; damage: number; healing: number; counterDa
 export const CHIANG_TUNING={suitHp:600_000,crownHp:750_000,transitionHeal:.15} as const;
 export function bossName(battle:Battle):string {return CHARACTER_NAMES[battle.stage];}
 export function actionName(battle:Battle,action:EnemyAction):string {return action==='normal'?(battle.stage==='shen'?'學霸論述':battle.stage==='chiang'?'市長發言':ACTION_NAMES.normal):ACTION_NAMES[action];}
-export function sceneName(battle:Battle):string {return battle.stage==='shen'?'群眾集會・洋流廣場':battle.stage==='chiang'?(battle.phase===1?'市政發布中心':'王冠主場'):'戰鬥議場';}
+export function sceneName(battle:Battle):string {return battle.stage==='shen'?(battle.phase===1?'立院攻防・學霸質詢':'群眾集會・洋流廣場'):battle.stage==='chiang'?(battle.phase===1?'市政發布中心':'王冠主場'):'戰鬥議場';}
 export function actionForBattle(battle:Battle):EnemyAction {
   if(battle.stage==='xu')return actionForTurn(battle.turn);
-  if(battle.stage==='shen')return (['normal','counter','normal','english','normal','ocean'] as const)[(battle.turn-1)%6]??'normal';
+  if(battle.stage==='shen')return (battle.phase===1?(['normal','counter','normal','english','normal','counter'] as const):(['normal','counter','normal','english','normal','ocean'] as const))[(battle.phaseTurn-1)%6]??'normal';
   if(battle.charging)return 'alarm';
   const pattern:EnemyAction[]=battle.phase===1?['normal','heal','convert','charge','alarm']:['normal','convert','heal','charge','alarm'];
   const action=pattern[(battle.phaseTurn-1)%pattern.length]??'normal';
@@ -32,8 +32,13 @@ export function enterCrownPhase(previous:Battle):Battle {
   if(previous.stage!=='chiang'||previous.phase!==1||!previous.transitionPending||previous.outcome!=='playing'||previous.playerHp<=0)return previous;
   return {...previous,phase:2,phaseTurn:0,bossHp:CHIANG_TUNING.crownHp,bossMaxHp:CHIANG_TUNING.crownHp,playerHp:Math.min(TUNING.playerHp,previous.playerHp+Math.floor(TUNING.playerHp*CHIANG_TUNING.transitionHeal)),transitionPending:false,shield:false,boosted:false,charging:false,shortMoveTurns:0};
 }
+export function enterRallyPhase(previous:Battle):Battle {
+  if(previous.stage!=='shen'||previous.phase!==1||!previous.transitionPending||previous.outcome!=='playing'||previous.playerHp<=0)return previous;
+  return {...previous,phase:2,phaseTurn:0,bossHp:SHEN_TUNING.rallyHp,bossMaxHp:SHEN_TUNING.rallyHp,transitionPending:false,shield:false,boosted:false,charging:false,counterReady:false,englishTurns:0,shortMoveTurns:0};
+}
+export function enterNextPhase(previous:Battle):Battle {return previous.stage==='shen'?enterRallyPhase(previous):enterCrownPhase(previous);}
 export function createBattle(stage:StageId='xu'): Battle {
-  const bossHp=stage==='shen'?SHEN_TUNING.bossHp:stage==='chiang'?CHIANG_TUNING.suitHp:TUNING.bossHp;
+  const bossHp=stage==='shen'?SHEN_TUNING.suitHp:stage==='chiang'?CHIANG_TUNING.suitHp:TUNING.bossHp;
   return {stage,phase:1,phaseTurn:0,bossMaxHp:bossHp,damageDealt:0,transitionPending:false,charging:false,counterReady:false,englishTurns:0,bossHp,playerHp:TUNING.playerHp,turn:0,shield:false,boosted:false,shortMoveTurns:0,outcome:'playing'};
 }
 export function playerRound(previous: Battle, waves: ResolveWave[]): Round {
@@ -49,7 +54,7 @@ export function playerRound(previous: Battle, waves: ResolveWave[]): Round {
   // Counter is reactive: no damage on activation, only after a surviving boss is hit.
   const counterDamage=previous.stage==='shen'&&previous.counterReady&&damage>0&&bossHp>0?Math.min(previous.playerHp+healing,SHEN_TUNING.counterDamage):0;
   const playerHp=previous.playerHp+healing-counterDamage;
-  const transitionPending=bossHp===0&&previous.stage==='chiang'&&previous.phase===1;
+  const transitionPending=bossHp===0&&(previous.stage==='chiang'||previous.stage==='shen')&&previous.phase===1;
   const battle:Battle={...previous,bossHp,transitionPending,damageDealt:previous.damageDealt+damage,phaseTurn:previous.phaseTurn+1,playerHp,counterReady:previous.counterReady&&damage===0,englishTurns:Math.max(0,previous.englishTurns-1),turn:previous.turn+1,shield:false,shortMoveTurns:Math.max(0,previous.shortMoveTurns-1),outcome:bossHp===0&&!transitionPending?'won':playerHp===0?'lost':'playing'};
   return {battle,damage,healing,counterDamage,action:bossHp===0?'none':actionForBattle(battle)};
 }
@@ -61,7 +66,7 @@ export function enemyAction(previous: Battle, action: Round['action']): {battle:
   if(action==='charge')return {battle:{...previous,charging:true},damage:0};
   if(action==='heal')return {battle:{...previous,bossHp:Math.min(previous.bossMaxHp,previous.bossHp+Math.floor(previous.bossMaxHp*(previous.phase===1?.08:.1))),shield:true},damage:0};
   if(action==='defense') return {battle:{...previous,shield:true,boosted:true},damage:0};
-  const base=previous.stage==='shen'?(action==='ocean'?SHEN_TUNING.oceanDamage:SHEN_TUNING.normalDamage):previous.stage==='chiang'?(action==='alarm'?(previous.phase===1?54000:68000):action==='convert'?(previous.phase===1?12000:18000):(previous.phase===1?20000:28000)):action==='shock'?TUNING.shockDamage:action==='ultimate'?TUNING.ultimateDamage:TUNING.enemyDamage;
+  const base=previous.stage==='shen'?(action==='ocean'?SHEN_TUNING.oceanDamage:previous.phase===1?18_000:SHEN_TUNING.normalDamage):previous.stage==='chiang'?(action==='alarm'?(previous.phase===1?54000:68000):action==='convert'?(previous.phase===1?12000:18000):(previous.phase===1?20000:28000)):action==='shock'?TUNING.shockDamage:action==='ultimate'?TUNING.ultimateDamage:TUNING.enemyDamage;
   const damage=Math.min(previous.playerHp,base*(action==='normal'&&previous.boosted?1.5:1));
   const playerHp=previous.playerHp-damage;
   return {battle:{...previous,playerHp,charging:action==='alarm'?false:previous.charging,boosted:action==='normal'?false:previous.boosted,shortMoveTurns:action==='ultimate'?1:previous.shortMoveTurns,outcome:playerHp===0?'lost':'playing'},damage};

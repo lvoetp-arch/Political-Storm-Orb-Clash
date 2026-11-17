@@ -1,6 +1,6 @@
 # Character System｜角色、時期與事件資料 v1.3
 
-> 上位依據：`docs/north-star.md` v1.4；名稱與 ID 對照以 `docs/G0-03-Fictional-Names-v1.0.md` 為準；技能以 Boss 規格 v1.3 §1 為準。
+> 上位依據：`docs/north-star.md` v1.5；名稱與 ID 對照以 `docs/G0-03-Fictional-Names-v1.0.md` 為準；技能以 Boss 規格 v1.3 §1 為準。
 
 ## 資料關聯
 `character → variant(era) → event → state`，並關聯 `skills[]`, `dialogues[]`, `asset_ids[]`, `source_ids[]`。同一政治人物可有多時期，MVP 每人一個首期關卡；C002 經使用者批准，在同一關內由西裝階段切換皇冠階段，並非另開兩個時期／關卡。其他多時期及變身仍保留 P7。

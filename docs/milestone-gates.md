@@ -1,6 +1,6 @@
 # Milestone Gates｜禁止跳站與驗收表 v1.3
 
-> 上位依據：`docs/north-star.md` v1.4。G0-03 美術階段 A0–A6 與本表的對應見 north-star「美術軌與開發 Gate 對應」。
+> 上位依據：`docs/north-star.md` v1.5。G0-03 美術階段 A0–A6 與本表的對應見 north-star「美術軌與開發 Gate 對應」。
 
 ## Gate 的定義
 **規格完成 ≠ 程式完成 ≠ 美術核准 ≠ 可公開發行。** Gate 必須有可查證的交付物、測試證據和負責人簽核；AI 只能提出建議，不能替負責人勾選人工批准。

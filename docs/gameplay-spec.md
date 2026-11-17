@@ -1,6 +1,6 @@
 # Gameplay Specification｜轉珠與戰鬥詳細規格 v1.3
 
-> 上位依據：`docs/north-star.md` v1.4；Boss 技能定義以 `docs/bosses/G0-03-Boss-Art-Production-Spec-v1.3.md` §1 為準。
+> 上位依據：`docs/north-star.md` v1.5；Boss 技能定義以 `docs/bosses/G0-03-Boss-Art-Production-Spec-v1.3.md` §1 為準。
 > 此處將原企劃中的模糊項目轉成**可實作的初始規格**。標示「暫定」者需在 P1/P2 測試後由負責人簽核，不可當作已驗證平衡值。
 
 ## 1. 棋盤

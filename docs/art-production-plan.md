@@ -1,6 +1,6 @@
 # Art Production Plan｜逐站素材與 Prompt 工作 v1.3
 
-> 上位依據：`docs/north-star.md` v1.4；美術階段、權限與生成上限以 `docs/G0-03-A0-Art-Governance-and-Unfreeze-Gate-v1.0.md` 為準。
+> 上位依據：`docs/north-star.md` v1.5；美術階段、權限與生成上限以 `docs/G0-03-A0-Art-Governance-and-Unfreeze-Gate-v1.0.md` 為準。
 
 ## 生產原則
 **一角一時期一張高品質主立繪＋最多 2–3 必要差分**；待機/攻擊/受擊/勝敗盡量用核准素材與程式特效完成。B2-R 風格共用，但角色專屬姿勢、表情、背景、政治梗與技能演出絕不直接複用。
