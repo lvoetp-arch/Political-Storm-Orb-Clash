@@ -50,7 +50,7 @@ export function mountGameApp(host: HTMLElement): () => void {
       shell.querySelector('.start-button')!.addEventListener('click',()=>navigate('select'));
     } else {
       shell.innerHTML=`
-        <header class="select-top"><button class="text-button back-home" type="button" aria-label="返回首頁">← 首頁</button><h1>選擇你的對手</h1><span class="brand-seal">政</span></header>
+        <header class="select-top"><button class="back-home" type="button" aria-label="返回首頁"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg><span>首頁</span></button><h1 class="sr-only">選擇你的對手</h1></header>
         <div class="opponent-picker"></div>
         <div class="challenge-controls"><section class="difficulty-section" aria-labelledby="difficulty-heading"><h2 id="difficulty-heading" class="sr-only">挑戰難度</h2><div class="difficulty-options" role="group" aria-label="選擇難度"></div></section>
         <div class="select-bottom"><button class="primary challenge-button" type="button">開始挑戰 <span aria-hidden="true">↗</span></button></div></div>`;
@@ -60,7 +60,7 @@ export function mountGameApp(host: HTMLElement): () => void {
       };
       for(const [id,setting] of Object.entries(DIFFICULTIES)) {
         const button=document.createElement('button');button.type='button';button.dataset.difficulty=id;
-        button.innerHTML=`<span class="difficulty-pips" aria-hidden="true">${'◆'.repeat(id==='easy'?1:id==='normal'?2:3)}</span>${setting.name}`;
+        button.innerHTML=`<span class="difficulty-pips" aria-hidden="true">${'◆'.repeat(id==='easy'?1:id==='normal'?2:3)}</span><span class="difficulty-word">${setting.name}</span>`;
         button.addEventListener('click',()=>{
           difficulty=parseDifficulty(id);updateDifficulty();
           const url=new URL(location.href);url.searchParams.set('difficulty',difficulty);history.replaceState(null,'',url);

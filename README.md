@@ -55,3 +55,5 @@ GitHub: https://github.com/lvoetp-arch/Political-Storm-Orb-Clash
 - 轉珠核心與現有戰鬥美術保留；三難度倍率仍為本地測試值。
 
 選人頁以大幅人物為主，可直接左右滑動／滑鼠拖曳換人；下方選難度並開始，不再顯示介紹或小選人卡。驗收指令：`npm run test:carousel`；[畫面與操作紀錄](docs/acceptance/opponent-carousel/README.md)。
+
+紅／粉珠已拉開為暖朱紅與明亮冷粉；選人畫面延伸到頂並以浮動首頁鈕導覽，難度／開始鍵採珠光、琺瑯與細金框。[本輪視覺驗收](docs/acceptance/visual-polish/README.md)。

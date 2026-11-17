@@ -4,7 +4,7 @@ type Mark={d:string;fill?:'paper'|'ink'|'accent'|'none';stroke?:'paper'|'ink';wi
 export type CivicDesign={file:string;label:string;meaning:string;hi:string;mid:string;lo:string;outline:string;marks:readonly Mark[]};
 /** Original vector paths, drawn from a civic-symbol brief. No game/reference-image tracing. */
 export const CIVIC_DESIGNS:Record<CivicKind,CivicDesign>={
- FIRE:{file:'voice',label:'公共發聲',meaning:'擴音器',hi:'#FFB86C',mid:'#F23C59',lo:'#782833',outline:'M255 51 C362 51 447 125 447 231 C447 335 373 403 268 407 L169 455 Q151 462 158 441 L171 389 C97 360 57 305 57 231 C57 125 145 51 255 51Z',marks:[
+ FIRE:{file:'voice',label:'公共發聲',meaning:'擴音器',hi:'#FFB46B',mid:'#EC4317',lo:'#96250E',outline:'M255 51 C362 51 447 125 447 231 C447 335 373 403 268 407 L169 455 Q151 462 158 441 L171 389 C97 360 57 305 57 231 C57 125 145 51 255 51Z',marks:[
   {d:'M139 210 H216 L331 151 V319 L216 264 H139 Q121 264 121 245 V229 Q121 210 139 210Z',fill:'paper',stroke:'ink',width:9},
   {d:'M164 271 H215 L232 340 Q211 358 187 347Z',fill:'paper',stroke:'ink',width:9},
   {d:'M218 212 V263 M359 193 L386 179 M364 232 H397 M359 275 L386 290',fill:'none',stroke:'paper',width:17}
@@ -32,7 +32,7 @@ export const CIVIC_DESIGNS:Record<CivicKind,CivicDesign>={
   {d:'M262 234 A12 12 0 1 1 238 234 A12 12 0 1 1 262 234Z',fill:'paper'},
   {d:'M256 116 V139 M138 148 L155 167 M374 148 L357 167 M256 371 V394',fill:'none',stroke:'paper',width:13}
  ]},
- HEART:{file:'solidarity',label:'互助照護',meaning:'雙手托十字',hi:'#F9BCCD',mid:'#EA4C99',lo:'#712F58',outline:'M256 64 C328 36 409 73 430 144 Q447 198 426 268 L401 362 Q394 399 358 422 L286 467 Q256 485 226 467 L154 422 Q118 399 111 362 L86 268 Q65 198 82 144 C103 73 184 36 256 64Z',marks:[
+ HEART:{file:'solidarity',label:'互助照護',meaning:'雙手托十字',hi:'#FFE0F5',mid:'#F281CB',lo:'#A64286',outline:'M256 64 C328 36 409 73 430 144 Q447 198 426 268 L401 362 Q394 399 358 422 L286 467 Q256 485 226 467 L154 422 Q118 399 111 362 L86 268 Q65 198 82 144 C103 73 184 36 256 64Z',marks:[
   {d:'M230 122 H281 V168 H328 V218 H281 V266 H230 V218 H183 V168 H230Z',fill:'paper',stroke:'ink',width:8},
   {d:'M125 280 Q141 271 153 288 L196 329 L222 329 L188 294 Q175 276 191 263 Q205 253 219 267 L256 302 L294 267 Q309 253 322 263 Q339 276 324 294 L291 329 H316 L358 288 Q371 271 387 280 L354 359 Q348 376 329 384 L274 411 Q255 419 236 411 L182 384 Q163 376 156 359Z',fill:'paper',stroke:'ink',width:10},
   {d:'M256 306 V388',fill:'none',stroke:'ink',width:9}
@@ -40,6 +40,7 @@ export const CIVIC_DESIGNS:Record<CivicKind,CivicDesign>={
 };
 export const CIVIC_KINDS=Object.keys(CIVIC_DESIGNS) as CivicKind[];
 export const CIVIC_STYLE_VERSION='civic-v2';
+export const CIVIC_PALETTE_REVISION='warm-red-light-pink-20261117';
 export function civicSvg(kind:CivicKind):string {return civicMarkup(CIVIC_DESIGNS[kind]);}
 
 export type Paint={type:'linear'|'radial';xy:number[];stops:readonly [number,string][]};

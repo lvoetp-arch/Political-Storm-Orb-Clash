@@ -1,10 +1,10 @@
 import type { OrbKind } from '../core/board';
-import {civicMaterial,CIVIC_DESIGNS,CIVIC_STYLE_VERSION,type CivicKind} from './civicDesign';
+import {civicMaterial,CIVIC_DESIGNS,CIVIC_STYLE_VERSION,CIVIC_PALETTE_REVISION,type CivicKind} from './civicDesign';
 const sprites=new Map<CivicKind,HTMLImageElement>();
 function spriteFor(kind:CivicKind):HTMLImageElement|null {
   if(typeof Image==='undefined')return null;
   let image=sprites.get(kind);
-  if(!image){image=new Image();image.decoding='async';image.src=`/assets/orbs/${CIVIC_STYLE_VERSION}/${CIVIC_DESIGNS[kind].file}.svg`;sprites.set(kind,image);}
+  if(!image){image=new Image();image.decoding='async';image.src=`/assets/orbs/${CIVIC_STYLE_VERSION}/${CIVIC_DESIGNS[kind].file}.svg?palette=${CIVIC_PALETTE_REVISION}`;sprites.set(kind,image);}
   return image.complete&&image.naturalWidth>0?image:null;
 }
 const fallbackCache=new Map<CivicKind,HTMLCanvasElement>();

@@ -1,5 +1,6 @@
 {
   "version": "civic-v2",
+  "palette_revision": "warm-red-light-pink-20261117",
   "status": "design-and-integration-preview",
   "origin": "Original civic paths with a shared enamel/optical-metal material",
   "geometry_references": [],
@@ -13,15 +14,15 @@
       "label": "公共發聲",
       "symbol": "擴音器",
       "palette": [
-        "#FFB86C",
-        "#F23C59",
-        "#782833"
+        "#FFB46B",
+        "#EC4317",
+        "#96250E"
       ],
       "path": "public/assets/orbs/civic-v2/voice.svg",
       "url": "/assets/orbs/civic-v2/voice.svg",
-      "sha256": "350454d343c8655df7844b128c45c2cf635d941090f8f885b35cd5fd2be98abe",
+      "sha256": "b5edf4e03918e78c914741d9b07a6773ec1ef120d135ecc6e41505e2c1a8a103",
       "png": "public/assets/orbs/civic-v2/voice.png",
-      "png_sha256": "6b9b7ce45bb967882d6032170a12d15046b4ce86a45c82b98a42deef8240d6a3"
+      "png_sha256": "b46cab8ea505b8ac1806b8151bd233bfcfc0e046b39889ddc7946e51c2d9bff7"
     },
     {
       "id": "civic-v2-water",
@@ -93,15 +94,15 @@
       "label": "互助照護",
       "symbol": "雙手托十字",
       "palette": [
-        "#F9BCCD",
-        "#EA4C99",
-        "#712F58"
+        "#FFE0F5",
+        "#F281CB",
+        "#A64286"
       ],
       "path": "public/assets/orbs/civic-v2/solidarity.svg",
       "url": "/assets/orbs/civic-v2/solidarity.svg",
-      "sha256": "52d57e3bdaafb23feaf4a6d57d5f71616f92274a3bfd17bd2773530653dd8820",
+      "sha256": "faea454668a22a13278519f4af05ad06da0792e371484bd6970d256a4e312d59",
       "png": "public/assets/orbs/civic-v2/solidarity.png",
-      "png_sha256": "4d6e643f87352565e3c1d844d8ce6317caa3f6c3ef538eab0ad4281e82c22039"
+      "png_sha256": "d46848fdb731276ba08003f3b99fbd9d67a62a3185160ad123ec0d9855f9fd2a"
     }
   ]
 }
