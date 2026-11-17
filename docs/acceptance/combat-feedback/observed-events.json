@@ -1,0 +1,193 @@
+{
+  "xu": [
+    {
+      "turn": 1,
+      "phase": 1,
+      "target": "player",
+      "effect": "damage",
+      "category": "normal",
+      "source": "言語攻擊",
+      "amount": 24000,
+      "detail": "本次實際扣血",
+      "id": 1
+    },
+    {
+      "turn": 2,
+      "phase": 1,
+      "target": "player",
+      "effect": "damage",
+      "category": "normal",
+      "source": "言語攻擊",
+      "amount": 24000,
+      "detail": "本次實際扣血",
+      "id": 2
+    },
+    {
+      "turn": 3,
+      "phase": 1,
+      "target": "enemy",
+      "effect": "status",
+      "category": "status",
+      "source": "戰鬥藍",
+      "amount": 0,
+      "detail": "減傷 50%・下一次普攻強化 50%",
+      "id": 3
+    },
+    {
+      "turn": 4,
+      "phase": 1,
+      "target": "player",
+      "effect": "damage",
+      "category": "normal",
+      "source": "言語攻擊",
+      "amount": 36000,
+      "detail": "本次實際扣血",
+      "id": 4
+    },
+    {
+      "turn": 5,
+      "phase": 1,
+      "target": "player",
+      "effect": "damage",
+      "category": "skill",
+      "source": "中指衝擊波",
+      "amount": 28000,
+      "detail": "附帶障礙珠",
+      "id": 5
+    },
+    {
+      "turn": 6,
+      "phase": 1,
+      "target": "player",
+      "effect": "damage",
+      "category": "normal",
+      "source": "言語攻擊",
+      "amount": 24000,
+      "detail": "本次實際扣血",
+      "id": 6
+    },
+    {
+      "turn": 7,
+      "phase": 1,
+      "target": "player",
+      "effect": "damage",
+      "category": "skill",
+      "source": "魔音直笛・議場交響曲",
+      "amount": 32000,
+      "detail": "下次轉珠縮為 3 秒",
+      "id": 7
+    },
+    {
+      "turn": 8,
+      "phase": 1,
+      "target": "player",
+      "effect": "damage",
+      "category": "normal",
+      "source": "言語攻擊",
+      "amount": 24000,
+      "detail": "本次實際扣血",
+      "id": 8
+    },
+    {
+      "turn": 9,
+      "phase": 1,
+      "target": "player",
+      "effect": "damage",
+      "category": "normal",
+      "source": "言語攻擊",
+      "amount": 24000,
+      "detail": "本次實際扣血",
+      "id": 9
+    },
+    {
+      "turn": 10,
+      "phase": 1,
+      "target": "player",
+      "effect": "damage",
+      "category": "normal",
+      "source": "言語攻擊",
+      "amount": 22560,
+      "detail": "實際扣血・本場結束",
+      "id": 10
+    }
+  ],
+  "shen": [
+    {
+      "turn": 1,
+      "phase": 1,
+      "target": "player",
+      "effect": "damage",
+      "category": "normal",
+      "source": "學霸論述",
+      "amount": 18000,
+      "detail": "本次實際扣血",
+      "id": 1
+    },
+    {
+      "turn": 2,
+      "phase": 1,
+      "target": "enemy",
+      "effect": "status",
+      "category": "status",
+      "source": "問 A 答 A+",
+      "amount": 0,
+      "detail": "減傷 50%・受擊反擊待命（啟動不扣血）",
+      "id": 2
+    },
+    {
+      "turn": 3,
+      "phase": 1,
+      "target": "enemy",
+      "effect": "damage",
+      "category": "attack",
+      "source": "我方消珠攻擊",
+      "amount": 445500,
+      "detail": "11 Combo・敵方減傷 50%・實際傷害已扣除溢傷",
+      "id": 3
+    },
+    {
+      "turn": 3,
+      "phase": 1,
+      "target": "player",
+      "effect": "heal",
+      "category": "heart",
+      "source": "心珠消除",
+      "amount": 18000,
+      "detail": "已扣除溢出的治療量",
+      "id": 4
+    },
+    {
+      "turn": 3,
+      "phase": 1,
+      "target": "player",
+      "effect": "damage",
+      "category": "counter",
+      "source": "問 A 答 A+",
+      "amount": 18000,
+      "detail": "敵方存活且本次受傷後觸發",
+      "id": 5
+    },
+    {
+      "turn": 3,
+      "phase": 1,
+      "target": "player",
+      "effect": "damage",
+      "category": "normal",
+      "source": "學霸論述",
+      "amount": 18000,
+      "detail": "本次實際扣血",
+      "id": 6
+    },
+    {
+      "turn": 4,
+      "phase": 1,
+      "target": "enemy",
+      "effect": "status",
+      "category": "status",
+      "source": "博士學霸・英文溜",
+      "amount": 0,
+      "detail": "8 格圖案遮蔽，持續 1 次有效轉珠",
+      "id": 7
+    }
+  ]
+}

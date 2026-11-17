@@ -95,8 +95,9 @@ export function mountGameApp(host: HTMLElement): () => void {
     if(host.dataset.screen==='battle') {
       // Keep the live encounter intact while the same paused leave dialog is open.
       history.pushState(null,'',activeUrl);
-      const dialog=host.querySelector('dialog');
-      if(!dialog?.open)(host.querySelector('[aria-label="返回選擇對手"]') as HTMLButtonElement)?.click();
+      const dialog=host.querySelector<HTMLDialogElement>('dialog[open]');
+      if(dialog){if(dialog.dispatchEvent(new Event('cancel',{cancelable:true})))dialog.close();}
+      else (host.querySelector('[aria-label="返回選擇對手"]') as HTMLButtonElement)?.click();
       return;
     }
     readLocation();

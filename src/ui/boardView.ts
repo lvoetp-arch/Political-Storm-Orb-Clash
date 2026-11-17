@@ -1,3 +1,7 @@
+import { enemyForecast, type EnemyForecast } from '../core/battle/forecast';
+import { latestHealthEvent, playerEvents, counterEvent, enemyEvents, phaseHealingEvent, eventSummary, CATEGORY_NAMES, eventAmount, type BattleEvent, type PendingEvent } from '../core/battle/events';
+import { renderCombatReport } from './combatReport';
+import './combatReport.css';
 import { DIFFICULTIES, type Difficulty } from '../core/battle/difficulty';
 import {paintShenSkill} from './shenPresentation';
 import { paintBattleEnding, type EndingStats } from './battleEnding';
@@ -57,7 +61,7 @@ type Slide = {
   startedAt: number;
 };
 
-type CombatPlay = { round: Round; phase: 'player' | 'counter' | 'windup' | 'impact'; endsAt: number; duration: number; damage: number };
+type CombatPlay = { round: Round; phase: 'player' | 'counter' | 'windup' | 'impact'; healing: number; endsAt: number; duration: number; damage: number };
 
 type Runtime = {
   stageId:StageId;
@@ -72,6 +76,7 @@ type Runtime = {
   phaseTransition:{endsAt:number}|null;
   audio: BattleAudio;
   endingStats: EndingStats;
+  events: BattleEvent[];
   battle: Battle;
   combat: CombatPlay | null;
   debug: boolean;
@@ -141,6 +146,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     phaseTransition:null,
     audio: new BattleAudio(),
     endingStats: {bestCombo:0,healing:0},
+    events: [],
     battle: createBattle(options.stage, options.difficulty), combat: null,
     debug: import.meta.env.DEV && new URLSearchParams(location.search).get('debug') === '1',
     board: generateOpeningBoard(createMulberry32(1)).board,
@@ -219,6 +225,21 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     leaveDialog.showModal();
     (leaveDialog.querySelector('[data-stay]') as HTMLButtonElement).focus();
   });
+  const reportButton=document.createElement('button');reportButton.type='button';reportButton.textContent='戰況紀錄';reportButton.setAttribute('aria-label','查看本場戰況紀錄');
+  Object.assign(reportButton.style,{position:'fixed',zIndex:'2',padding:'0',border:'1px solid #d5b36f',borderRadius:'7px',background:'linear-gradient(#47304e,#1c142b)',color:'#fff1bf',fontWeight:'800',cursor:'pointer',touchAction:'manipulation'});
+  host.appendChild(reportButton);
+  const reportDialog=document.createElement('dialog');reportDialog.className='combat-report';reportDialog.setAttribute('aria-labelledby','combat-report-title');host.appendChild(reportDialog);
+  let resumeAfterReport=false;
+  const closeReport=()=>{reportDialog.close();if(resumeAfterReport&&runtime.paused)togglePause();resumeAfterReport=false;reportButton.focus();};
+  reportDialog.addEventListener('cancel',event=>{event.preventDefault();closeReport();});
+  reportButton.addEventListener('click',()=>{
+    if(runtime.dragging)finishMove(runtime,runtime.paused?runtime.pausedAt:performance.now());
+    resumeAfterReport=!runtime.paused&&!isEnding(runtime);
+    if(resumeAfterReport)togglePause();
+    renderCombatReport(reportDialog,runtime.events,forecastForRuntime(runtime));
+    reportDialog.querySelector('[data-close-report]')!.addEventListener('click',closeReport,{once:true});
+    reportDialog.showModal();(reportDialog.querySelector('[data-close-report]') as HTMLButtonElement).focus();
+  });
   const resize = () => {
     const rect=canvas.getBoundingClientRect();const cssScale=rect.width/GAME_W;
     Object.assign(muteButton.style,{left:`${rect.left+134*cssScale}px`,top:`${rect.top+8*cssScale}px`,width:`${44*cssScale}px`,height:`${28*cssScale}px`,fontSize:`${11*cssScale}px`});
@@ -226,6 +247,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
       Object.assign(button.style,{left:`${rect.left+42*cssScale}px`,top:`${rect.top+y*cssScale}px`,width:`${306*cssScale}px`,height:`${h*cssScale}px`,fontSize:`${16*cssScale}px`});
     }
     Object.assign(returnButton.style,{left:`${rect.left+(isEnding(runtime)?42:183)*cssScale}px`,top:`${rect.top+(isEnding(runtime)?788:8)*cssScale}px`,width:`${(isEnding(runtime)?306:59)*cssScale}px`,height:`${(isEnding(runtime)?34:28)*cssScale}px`,fontSize:`${(isEnding(runtime)?14:10)*cssScale}px`});
+    Object.assign(reportButton.style,{left:`${rect.left+(isEnding(runtime)?14:12)*cssScale}px`,top:`${rect.top+(isEnding(runtime)?8:802)*cssScale}px`,width:`${(isEnding(runtime)?99:78)*cssScale}px`,height:`${32*cssScale}px`,fontSize:`${11*cssScale}px`});
     const scale = renderScale(rect.width, GAME_W, window.devicePixelRatio || 1);
     const width = Math.round(GAME_W * scale);
     const height = Math.round(GAME_H * scale);
@@ -366,6 +388,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     transitioning:runtime.phaseTransition!==null,
     ending: isEnding(runtime), endingStats: {...runtime.endingStats}, seed: runtime.seed,
     audio: runtime.audio.snapshot(),
+    forecast: forecastForRuntime(runtime), events: runtime.events.map(event=>({...event})),
     moveDuration: moveDuration(runtime.battle), obstacles: runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length,
     combatAction: runtime.combat?.round.action ?? null, battle: {...runtime.battle}, combatPhase: runtime.combat?.phase ?? null, debug: runtime.debug,
     expression: runtime.expression, previewing: runtime.previewStartedAt !== null,
@@ -382,8 +405,9 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
       tickResolve(runtime, now);
       tickCombat(runtime, now);
       if(runtime.phaseTransition && now>=runtime.phaseTransition.endsAt) {
-        const before=runtime.battle.playerHp;runtime.battle=enterNextPhase(runtime.battle);
-        runtime.endingStats.healing+=runtime.battle.playerHp-before;
+        const before=runtime.battle;runtime.battle=enterNextPhase(runtime.battle);
+        runtime.endingStats.healing+=runtime.battle.playerHp-before.playerHp;
+        const recovery=phaseHealingEvent(before,runtime.battle);if(recovery)appendEvents(runtime,[recovery]);
         runtime.phaseTransition=null;runtime.locked=false;runtime.expression='idle';runtime.audio.play('heal');
       }
       if (runtime.previewStartedAt !== null) {
@@ -392,6 +416,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
         if (elapsed >= 1800) runtime.previewStartedAt = null;
       }
     }
+    reportButton.hidden=runtime.phaseTransition!==null;
     const showEnding=isEnding(runtime)&&!runtime.paused;
     if(retryButton.hidden===showEnding) {
       retryButton.hidden=!showEnding;freshButton.hidden=!showEnding;
@@ -401,7 +426,9 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
       retryButton.style.background=buttonColor;freshButton.style.background=buttonColor;
     }
     const accessibleLabel=showEnding?`${runtime.battle.outcome==='won'?'戰鬥勝利':'挑戰失敗'}，${bossName(runtime.battle)}，戰鬥 ${runtime.battle.turn} 回合，最高 ${runtime.endingStats.bestCombo} Combo。可選再戰同一局、換個盤面再戰或返回選擇對手。`:`${bossName(runtime.battle)}，${DIFFICULTIES[runtime.battle.difficulty].name}難度，${sceneName(runtime.battle)}，六乘五符石盤，按住拖曳交換，第一次交換後開始計時${runtime.battle.englishTurns?'。英文遮蔽一回合，八格仍顯示公民屬性標籤':''}`;
-    if(canvas.getAttribute('aria-label')!==accessibleLabel)canvas.setAttribute('aria-label',accessibleLabel);
+    const lastHealth=latestHealthEvent(runtime.events);
+    const readableLabel=accessibleLabel+`。敵人提示：${forecastForRuntime(runtime).name}，${forecastForRuntime(runtime).timing}`+(lastHealth?`。最近戰況：${eventSummary(lastHealth)}`:'');
+    if(canvas.getAttribute('aria-label')!==readableLabel)canvas.setAttribute('aria-label',readableLabel);
     paint(ctx, runtime, runtime.paused ? runtime.pausedAt : now);
     if(runtime.phaseTransition)paintPhaseTransition(ctx,runtime,runtime.paused?runtime.pausedAt:now);
     if (runtime.paused) {
@@ -418,9 +445,9 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     if(disposed)return;
     disposed=true;cancelAnimationFrame(frame);observer.disconnect();lifetime.abort();
     if(runtime.gesture&&canvas.hasPointerCapture(runtime.gesture.pointerId))canvas.releasePointerCapture(runtime.gesture.pointerId);
-    runtime.audio.dispose();endingCache=null;hudCache.clear();stageCache.clear();
-    if(leaveDialog.open)leaveDialog.close();
-    for(const node of [canvas,muteButton,retryButton,freshButton,returnButton,leaveDialog])node.remove();
+    runtime.audio.dispose();endingCache=null;bannerCache=null;hudCache.clear();stageCache.clear();
+    if(leaveDialog.open)leaveDialog.close();if(reportDialog.open)reportDialog.close();
+    for(const node of [canvas,muteButton,retryButton,freshButton,returnButton,leaveDialog,reportButton,reportDialog])node.remove();
   };
 }
 
@@ -436,7 +463,7 @@ function deal(runtime: Runtime): void {
   if(runtime.stageId==='shen'&&!runtime.shenPortrait.src){runtime.shenPortrait.src='/draft/shen-boyang/rally-speaker-v1.png';runtime.shenBackground.src='/draft/shen-boyang/rally-plaza-v1.png';runtime.shenOcean.src='/draft/shen-boyang/civic-ocean-v2.png';runtime.shenSuitPortrait.src='/draft/shen-boyang/legislature-professional-closeup-v2.png';runtime.shenChamber.src='/draft/shen-boyang/legislature-chamber-v1.png';}
   runtime.audio.stop();
   endingCache=null;
-  runtime.endingStats={bestCombo:0,healing:0};
+  runtime.endingStats={bestCombo:0,healing:0};runtime.events=[];
   const generated = generateOpeningBoard(createMulberry32(runtime.seed));
   runtime.board = generated.board;
   runtime.battle = createBattle(runtime.stageId, runtime.battle.difficulty); runtime.phaseTransition=null;runtime.combat = null; runtime.expression = 'idle';
@@ -562,18 +589,20 @@ function tickResolve(runtime: Runtime, now: number): void {
 }
 
 function beginCombat(runtime: Runtime, waves: ResolveWave[], now: number): void {
-  const round = playerRound(runtime.battle, waves);
+  const before=runtime.battle;
+  const round = playerRound(before, waves);
   runtime.battle = round.battle;
-  runtime.endingStats.healing+=round.healing;
+  runtime.endingStats.healing+=round.healing;appendEvents(runtime,playerEvents(round,waves,before));
   if(round.damage>0) runtime.audio.play('player-hit');
   if(round.healing>0) runtime.audio.play('heal');
   runtime.expression = 'idle'; runtime.locked = true;
-  runtime.combat = {round,phase:'player',endsAt:now+420,duration:420,damage:round.damage};
+  runtime.combat = {round,phase:'player',healing:0,endsAt:now+420,duration:420,damage:round.damage};
 }
 function tickCombat(runtime: Runtime, now: number): void {
   const play=runtime.combat;
   if(!play || now<play.endsAt) return;
   if(play.phase==='player'&&play.round.counterDamage>0) {
+    const counter=counterEvent(play.round);if(counter)appendEvents(runtime,[counter]);
     play.phase='counter';play.duration=650;play.endsAt=now+650;runtime.audio.play('counter-impact');return;
   }
   if(play.phase==='player'||play.phase==='counter') {
@@ -585,7 +614,10 @@ function tickCombat(runtime: Runtime, now: number): void {
     runtime.expression=play.round.action==='normal'?'attack':'forceful';
     if(play.round.action!=='none')runtime.audio.play(`${play.round.action}-windup`);
   } else if(play.phase==='windup') {
-    const result=enemyAction(runtime.battle,play.round.action);
+    const before=runtime.battle;
+    const result=enemyAction(before,play.round.action);
+    appendEvents(runtime,enemyEvents(before,result.battle,play.round.action,result.damage));
+    play.healing=Math.max(0,result.battle.bossHp-before.bossHp);
     if(play.round.action!=='none')runtime.audio.play(`${play.round.action}-impact`);
     runtime.battle=result.battle;play.damage=result.damage;play.phase='impact';
     if(play.round.action==='ocean'&&runtime.battle.outcome==='playing')runtime.board=shuffleCrowdBoard(runtime.board,createMulberry32(`ocean-${runtime.seed}-${runtime.turn}`));
@@ -602,6 +634,28 @@ function tickCombat(runtime: Runtime, now: number): void {
 
 function hit(x: number, y: number, bx: number, by: number, bw: number, bh: number): boolean {
   return x >= bx && x <= bx + bw && y >= by && y <= by + bh;
+}
+
+function appendEvents(runtime:Runtime,events:PendingEvent[]):void {
+  for(const event of events)runtime.events.push({...event,id:runtime.events.length+1});
+}
+function forecastForRuntime(runtime:Runtime):EnemyForecast {
+  const play=runtime.combat;
+  return enemyForecast(runtime.battle,play?{phase:play.phase,action:play.round.action,damage:play.damage,healing:play.healing,counterDamage:play.round.counterDamage}:null);
+}
+let bannerCache:{key:string;surface:HTMLCanvasElement}|null=null;
+function paintForecast(ctx:CanvasRenderingContext2D,runtime:Runtime):void {
+  const forecast=forecastForRuntime(runtime);
+  const last=latestHealthEvent(runtime.events,'player');
+  const receipt=last?`上次${CATEGORY_NAMES[last.category]} ${eventAmount(last)}`:'';
+  const key=[runtime.renderScale,runtime.stageId,runtime.battle.phase,runtime.expression,JSON.stringify(forecast),receipt,ready(runtime.plaque),ready(runtime.shenPortrait),ready(runtime.shenSuitPortrait),...Object.values(runtime.cityBodies).map(ready),...Object.values(runtime.portraits).map(ready)].join(':');
+  if(bannerCache?.key!==key){
+    const surface=document.createElement('canvas');surface.width=Math.round(390*runtime.renderScale);surface.height=Math.round(109*runtime.renderScale);
+    const painter=surface.getContext('2d');if(!painter)return;
+    painter.scale(runtime.renderScale,runtime.renderScale);painter.translate(0,-735);
+    paintBattleBanner(painter,runtime,forecast,receipt);bannerCache={key,surface};
+  }
+  ctx.drawImage(bannerCache.surface,0,735,390,109);
 }
 
 const hudCache = new Map<string, HTMLCanvasElement>();
@@ -637,13 +691,13 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
     paintBattleTeam(painter, runtime);
 
     paintBoardTrim(painter, runtime);
-    paintBattleBanner(painter, runtime);
     if (hudCache.size >= 3) hudCache.clear();
     hudCache.set(key, hud);
   }
   ctx.drawImage(hud, 0, 0, GAME_W, GAME_H);
   paintBoard(ctx, runtime, now);
   paintCombat(ctx, runtime, now);
+  paintForecast(ctx,runtime);
 }
 
 const stageCache = new Map<string, HTMLCanvasElement>();
@@ -897,11 +951,11 @@ function paintCombat(ctx: CanvasRenderingContext2D, runtime: Runtime, now: numbe
     if(combat.phase==='counter'){
       paintShenSkill(ctx,'counter',1,runtime.reducedMotion,'impact');
     }
-    const label=combat.phase==='counter'?`A+ 反擊 −${combat.round.counterDamage.toLocaleString('en-US')}`:combat.phase==='player' ? (combat.damage ? `−${combat.damage.toLocaleString('en-US')}` : '未造成傷害') : combat.round.action==='counter'?'問 A 答 A+ · 反擊待命':combat.round.action==='english'?'博士學霸・英文溜 · 遮蔽 1 回合':combat.round.action==='heal'?'生生有鮮乳 · 回復／減傷':combat.round.action==='charge'?'萬安警報 · 下回合爆發':defense ? '戰鬥藍 · 護盾／強化' : combat.phase==='windup'?actionName(battle,combat.round.action):`−${combat.damage.toLocaleString('en-US')}`;
+    const label=combat.phase==='counter'?`反擊 −${combat.round.counterDamage.toLocaleString('en-US')}・問 A 答 A+`:combat.phase==='player'?(combat.damage?`我方攻擊 −${combat.damage.toLocaleString('en-US')}`:'我方未造成傷害'):combat.phase==='windup'?actionName(battle,combat.round.action):combat.round.action==='heal'?`敵方回復 +${combat.healing.toLocaleString('en-US')}・生生有鮮乳`:combat.round.action==='counter'?'問 A 答 A+・反擊待命':combat.round.action==='english'?'英文遮蔽・持續 1 次轉珠':combat.round.action==='charge'?'蓄力完成・下次敵方行動爆發':defense?'戰鬥藍・減傷／強化':`${combat.round.action==='normal'?'普攻':'技能'} −${combat.damage.toLocaleString('en-US')}・${actionName(battle,combat.round.action)}`;
     const y=combat.phase==='player'?285:combat.phase==='windup'?350:389;
-    ctx.save();ctx.textAlign='center';ctx.font=`900 ${label.length>10?17:21}px sans-serif`;ctx.lineWidth=4;ctx.strokeStyle='#200f32';ctx.fillStyle=defense?'#79dcff':'#fff0ac';
+    ctx.save();ctx.textAlign='center';ctx.font=`900 ${label.length>20?14:label.length>10?17:21}px sans-serif`;ctx.lineWidth=4;ctx.strokeStyle='#200f32';ctx.fillStyle=defense?'#79dcff':'#fff0ac';
     ctx.strokeText(label,195,y);ctx.fillText(label,195,y);
-    if(combat.phase==='player' && combat.round.healing>0) {ctx.fillStyle='#7affaa';ctx.font='bold 15px sans-serif';ctx.fillText(`回復 +${combat.round.healing.toLocaleString('en-US')}`,195,378);}
+    if(combat.phase==='player' && combat.round.healing>0) {ctx.fillStyle='#7affaa';ctx.font='bold 15px sans-serif';ctx.fillText(`心珠回血 +${combat.round.healing.toLocaleString('en-US')}`,195,378);}
     if(combat.phase==='impact' && !runtime.reducedMotion) {
       const t=Math.max(0,(combat.endsAt-now)/combat.duration);ctx.globalAlpha=t*.3;
       ctx.fillStyle=defense?'#33aaff':'#ff497e';ctx.fillRect(16,395,360,25);

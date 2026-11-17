@@ -57,3 +57,5 @@ GitHub: https://github.com/lvoetp-arch/Political-Storm-Orb-Clash
 選人頁以大幅人物為主，可直接左右滑動／滑鼠拖曳換人；下方選難度並開始，不再顯示介紹或小選人卡。驗收指令：`npm run test:carousel`；[畫面與操作紀錄](docs/acceptance/opponent-carousel/README.md)。
 
 紅／粉珠已拉開為暖朱紅與明亮冷粉；選人畫面延伸到頂並以浮動首頁鈕導覽，難度／開始鍵採珠光、琺瑯與細金框。[本輪視覺驗收](docs/acceptance/visual-polish/README.md)。
+
+項目 5／6 已接入：底部可讀取招式、發動時機與效果；點「戰況紀錄」查看本場普攻、技能、反擊及各類回血來源。開啟會暫停，勝敗後也能查看，重試會清空；結算主要傷害來源統計仍是下一步。[本輪驗收](docs/acceptance/combat-feedback/README.md)。

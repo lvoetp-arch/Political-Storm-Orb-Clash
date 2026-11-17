@@ -53,12 +53,19 @@ export function playerRound(previous: Battle, waves: ResolveWave[]): Round {
   const healing=Math.min(TUNING.playerHp-previous.playerHp,Math.floor(groupPower(true)*TUNING.teamRecovery*multiplier));
   const bossHp=previous.bossHp-damage;
   // Counter is reactive: no damage on activation, only after a surviving boss is hit.
-  const counterDamage=previous.stage==='shen'&&previous.counterReady&&damage>0&&bossHp>0?Math.min(previous.playerHp+healing,difficultyDamage(SHEN_TUNING.counterDamage,previous.difficulty)):0;
+  const counterDamage=previous.stage==='shen'&&previous.counterReady&&damage>0&&bossHp>0?Math.min(previous.playerHp+healing,counterDamageValue(previous)):0;
   const playerHp=previous.playerHp+healing-counterDamage;
   const transitionPending=bossHp===0&&(previous.stage==='chiang'||previous.stage==='shen')&&previous.phase===1;
   const battle:Battle={...previous,bossHp,transitionPending,damageDealt:previous.damageDealt+damage,phaseTurn:previous.phaseTurn+1,playerHp,counterReady:previous.counterReady&&damage===0,englishTurns:Math.max(0,previous.englishTurns-1),turn:previous.turn+1,shield:false,shortMoveTurns:Math.max(0,previous.shortMoveTurns-1),outcome:bossHp===0&&!transitionPending?'won':playerHp===0?'lost':'playing'};
   return {battle,damage,healing,counterDamage,action:bossHp===0?'none':actionForBattle(battle)};
 }
+/** Nominal incoming damage, before clamping to remaining HP. Shared by preview and resolution. */
+export function enemyDamageValue(battle:Battle,action:EnemyAction):number {
+  if(['none','defense','heal','charge','counter','english'].includes(action)||(action==='alarm'&&!battle.charging))return 0;
+  const base=battle.stage==='shen'?(action==='ocean'?SHEN_TUNING.oceanDamage:battle.phase===1?18_000:SHEN_TUNING.normalDamage):battle.stage==='chiang'?(action==='alarm'?(battle.phase===1?54000:68000):action==='convert'?(battle.phase===1?12000:18000):(battle.phase===1?20000:28000)):action==='shock'?TUNING.shockDamage:action==='ultimate'?TUNING.ultimateDamage:TUNING.enemyDamage;
+  return difficultyDamage(base*(action==='normal'&&battle.boosted?1.5:1),battle.difficulty);
+}
+export function counterDamageValue(battle:Battle):number {return battle.stage==='shen'?difficultyDamage(SHEN_TUNING.counterDamage,battle.difficulty):0;}
 export function enemyAction(previous: Battle, action: Round['action']): {battle:Battle;damage:number} {
   if (previous.outcome!=='playing'||previous.transitionPending||action==='none') return {battle:previous,damage:0};
   if(action==='counter')return {battle:{...previous,counterReady:true,shield:true},damage:0};
@@ -67,8 +74,7 @@ export function enemyAction(previous: Battle, action: Round['action']): {battle:
   if(action==='charge')return {battle:{...previous,charging:true},damage:0};
   if(action==='heal')return {battle:{...previous,bossHp:Math.min(previous.bossMaxHp,previous.bossHp+Math.floor(previous.bossMaxHp*(previous.phase===1?.08:.1))),shield:true},damage:0};
   if(action==='defense') return {battle:{...previous,shield:true,boosted:true},damage:0};
-  const base=previous.stage==='shen'?(action==='ocean'?SHEN_TUNING.oceanDamage:previous.phase===1?18_000:SHEN_TUNING.normalDamage):previous.stage==='chiang'?(action==='alarm'?(previous.phase===1?54000:68000):action==='convert'?(previous.phase===1?12000:18000):(previous.phase===1?20000:28000)):action==='shock'?TUNING.shockDamage:action==='ultimate'?TUNING.ultimateDamage:TUNING.enemyDamage;
-  const damage=Math.min(previous.playerHp,difficultyDamage(base*(action==='normal'&&previous.boosted?1.5:1),previous.difficulty));
+  const damage=Math.min(previous.playerHp,enemyDamageValue(previous,action));
   const playerHp=previous.playerHp-damage;
   return {battle:{...previous,playerHp,charging:action==='alarm'?false:previous.charging,boosted:action==='normal'?false:previous.boosted,shortMoveTurns:action==='ultimate'?1:previous.shortMoveTurns,outcome:playerHp===0?'lost':'playing'},damage};
 }

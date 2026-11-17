@@ -1,0 +1,42 @@
+import { actionName, counterDamageValue, enemyDamageValue, forecastAction, moveDuration, type Battle, type EnemyAction } from './round';
+
+export type CombatMoment = { phase:'player'|'counter'|'windup'|'impact'; action:EnemyAction; damage:number; healing:number; counterDamage:number };
+export type EnemyForecast = { action:EnemyAction; name:string; timing:string; details:[string,string]; warnings:string[]; damage:number; danger:boolean };
+const n=(value:number)=>value.toLocaleString('en-US');
+/** UI-only forecast. Never advances a turn, consumes a shield, rolls RNG or mutates the battle. */
+export function enemyForecast(battle:Battle,moment:CombatMoment|null=null):EnemyForecast {
+  if(moment&&(moment.phase==='counter'||(moment.phase==='player'&&moment.counterDamage>0)))return {action:'counter',name:'問 A 答 A+・反擊',timing:moment.phase==='counter'?'受擊後反擊結算':'我方攻擊後・敵方存活才反擊',details:[`我方受傷 ${n(moment.counterDamage)}`,'反擊結束後，存活才繼續敵方行動'],warnings:[],damage:moment.counterDamage,danger:true};
+  if(battle.transitionPending)return {action:'none',name: battle.stage==='shen'?'立院篇 → 群眾篇':'西裝篇 → 皇冠篇',timing:'階段轉換・本次不出招',details:['保留盤面與目前 HP',battle.stage==='chiang'?'回復最多 15% HP，清除負面狀態':'清除狀態，第二階段擊倒才通關'],warnings:[],damage:0,danger:false};
+  const acting=moment?.phase==='windup'||moment?.phase==='impact';
+  if(battle.outcome!=='playing'&&!acting)return {action:'none',name:battle.outcome==='won'?'戰鬥勝利':'挑戰結束',timing:'本場已結束',details:['可查看本場戰況紀錄','重試或返回選擇對手'],warnings:[],damage:0,danger:false};
+  const action=moment?.action??forecastAction(battle);
+  const damage=moment?.phase==='impact'?moment.damage:enemyDamageValue(battle,action);
+  let details:[string,string];
+  switch(action){
+    case 'normal':details=[`普攻傷害 ${n(damage)}`,battle.boosted?'本次普攻已含強化 +50%':'敵方存活才會發動'];break;
+    case 'defense':details=['敵方減傷 50%','並強化下一次普攻傷害 +50%'];break;
+    case 'shock':details=[`傷害 ${n(damage)}・加入最多 3 顆障礙`,'鄰格消除可清除障礙'];break;
+    case 'ultimate':details=[`傷害 ${n(damage)}`,'命中後，下次轉珠縮為 3 秒'];break;
+    case 'heal':{
+      const percent=battle.phase===1?8:10;
+      details=[`敵方回復上限 ${n(Math.floor(battle.bossMaxHp*percent/100))}（${percent}%）`,'並獲得減傷 50%'];break;
+    }
+    case 'convert':details=[`傷害 ${n(damage)}・五色珠循環換色`,'位置、粉珠及障礙不變'];break;
+    case 'charge':details=['本次蓄力，不造成傷害',`下次敵方行動傷害 ${n(enemyDamageValue({...battle,charging:true},'alarm'))}`];break;
+    case 'alarm':details=[`傷害 ${n(damage)}`,'蓄力完畢，本次消除後爆發'];break;
+    case 'counter':details=['啟動減傷 50%・本次不扣血',`之後受擊反擊 ${n(counterDamageValue(battle))}，存活才觸發`];break;
+    case 'english':details=['遮蔽 8 格圖案，持續 1 次轉珠','保留屬性文字，可照常移動'];break;
+    case 'ocean':details=[`傷害 ${n(damage)}・全盤 30 珠洗牌`,'原有各色數量不變，不自動消除'];break;
+    case 'none':details=['本次沒有敵方行動',''];break;
+  }
+  if(moment?.phase==='impact') {
+    if(damage>0)details=[`本次實際扣血 ${n(moment.damage)}`,details[1]];
+    if(action==='heal')details=[`敵方實際回復 ${n(moment.healing)}`,'並獲得減傷 50%'];
+  }
+  const warnings:string[]=[];
+  if(battle.counterReady)warnings.push(`受擊反擊 ${n(counterDamageValue(battle))}`);
+  if(battle.shortMoveTurns>0)warnings.push(`本次轉珠 ${moveDuration(battle)/1000} 秒`);
+  if(battle.englishTurns>0)warnings.push('8 格英文遮蔽');
+  if(battle.shield)warnings.push('敵方減傷 50%');
+  return {action,name:actionName(battle,action),timing:moment?.phase==='windup'?'準備發動・命中時生效':moment?.phase==='impact'?'已生效・顯示本次實際結果':moment?.phase==='player'?'我方結算後・敵方存活才發動':'本次消除後・敵方存活才發動',details,warnings,damage,danger:action==='alarm'||action==='ocean'||action==='ultimate'};
+}

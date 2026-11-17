@@ -1,10 +1,11 @@
+import type { EnemyForecast } from '../core/battle/forecast';
 import { DIFFICULTIES } from '../core/battle/difficulty';
 import {paintCityAdvisor,paintCityAdvisorTag} from './cityAdvisor';
 import {paintShenPortrait} from './shenPresentation';
 import {drawOrbShape} from '../orbs/drawOrb';
 import {CIVIC_KINDS} from '../orbs/civicDesign';
 import { paintCityPortrait, keyedSprite } from './keyedSprite';
-import { forecastAction, bossName, sceneName, actionName, moveDuration } from '../core/battle/round';
+import { bossName, sceneName, moveDuration } from '../core/battle/round';
 import { cleanPortraitAlpha, paintPortraitRig, EXPRESSION_LABELS, type Expression, type Portraits } from "./portraitRig";
 import { sharpenPortrait } from "./portraitSharpen";
 /** Presentation regions follow the user's 1–8 component diagram. Coordinates are logical 390×844. */
@@ -274,7 +275,7 @@ export function paintBoardTrim(ctx: Ctx,art: BattleArt): void {
 }
 
 // Region 7: separate portrait, skill copy, scene effects and icon. Never a baked fake UI.
-export function paintBattleBanner(ctx: Ctx,art: BattleArt): void {
+export function paintBattleBanner(ctx: Ctx,art: BattleArt,forecast:EnemyForecast,receipt:string): void {
   // Wide illustrated enamel and gold scrolls; copy and portrait are separate layers.
   plaque(ctx,art,0,735,390,102);
   const avatar=art.portraits[art.expression];
@@ -283,9 +284,14 @@ export function paintBattleBanner(ctx: Ctx,art: BattleArt): void {
     ctx.save();ctx.beginPath();ctx.moveTo(12,745);ctx.lineTo(98,745);ctx.lineTo(80,824);ctx.lineTo(12,824);ctx.closePath();ctx.clip();
     if(cityAvatar&&art.battle.stage==='shen')ctx.drawImage(cityAvatar,cityAvatar.width*(art.battle.phase===1?.12:.15),cityAvatar.height*(art.battle.phase===1?.04:0),cityAvatar.width*(art.battle.phase===1?.76:.64),cityAvatar.height*(art.battle.phase===1?.77:.55),7,738,93,104);else if(cityAvatar)ctx.drawImage(cityAvatar,cityAvatar.width*(art.battle.phase===1?.34:.26),cityAvatar.height*(art.battle.phase===1?0:.04),cityAvatar.width*.43,cityAvatar.height*.48,7,738,93,104);else ctx.drawImage(avatar,460,65,650,780,7,738,93,104);ctx.restore();
   }
-  ctx.save();ctx.translate(103,755);ctx.transform(1,0,-.15,1,0,0);
-  text(ctx,art.battle.outcome!=='playing'?'再戰一次':'敵 人 預 告',0,17,24,'','left',true);ctx.restore();
-  text(ctx,art.battle.outcome!=='playing'?'點底部重試本局':`下次：${actionName(art.battle,forecastAction(art.battle))}`,104,794,10,'#fff2e0');
-  text(ctx,art.battle.outcome!=='playing'?'點此重試':art.debug?'點此預覽三段神態演出':art.battle.stage==='shen'?(art.battle.counterReady?'A+ 反擊待命 · 受擊後回擊':art.battle.englishTurns?'字母遮蔽 1 回合 · 保留屬性標籤':forecastAction(art.battle)==='counter'?'下回合架起反擊防禦':forecastAction(art.battle)==='english'?'字母將遮蔽 8 格圖案':forecastAction(art.battle)==='ocean'?'人浪→海嘯 · 全盤 30 珠重排':art.battle.phase===1?'第 1 階段 · 擊倒後便服群眾接戰':'第 2 階段 · 擊倒才正式通關'):art.battle.charging?'蓄力中！下次敵方行動將爆發':art.battle.stage==='chiang'?(art.battle.phase===1?'第 1 階段 · 擊倒後皇冠版接戰':'第 2 階段 · 擊倒才正式通關'):art.battle.shortMoveTurns?'轉珠縮為 3 秒 · 用完此回合解除':art.battle.shield?'護盾減傷 50% · 下次普攻強化':forecastAction(art.battle)==='shock'?'傷害＋3 顆障礙 · 鄰消可清除':forecastAction(art.battle)==='ultimate'?'全隊傷害 · 下回合轉珠縮為 3 秒':'按住符石，沿途連續交換',104,810,10,'#d7bfe7');
-  drawOrbShape(ctx,'DARK',340,788,19);
+  // Skill, effect and timing have their own lines; the portrait is never used as text.
+  ctx.save();
+  text(ctx,forecast.danger?'危險預告':'敵人預告',104,752,11,forecast.danger?'#ffb48e':'#dfc48a');
+  text(ctx,forecast.timing,373,752,10,'#ddd1e5','right');
+  text(ctx,forecast.name,104,774,17,forecast.danger?'#ffdf9b':'#fff0b9','left',true);
+  text(ctx,forecast.details[0],104,794,12,'#fff6e9');
+  text(ctx,forecast.details[1],104,811,11.5,'#ddd5e5');
+  const status=forecast.warnings.length?forecast.warnings.join('・'):receipt;
+  text(ctx,status,104,828,status.length>26?9.5:10.5,forecast.warnings.length?'#8ee6ff':'#e6cba1');
+  ctx.restore();
 }
