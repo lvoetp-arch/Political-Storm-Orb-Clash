@@ -66,6 +66,7 @@ type Runtime = {
   shenOcean:HTMLImageElement;
   shenBackground:HTMLImageElement;
   shenPortrait:HTMLImageElement;
+  cityAdvisor:HTMLImageElement;
   cityBackground:HTMLImageElement;
   cityBodies:{suit:HTMLImageElement;crown:HTMLImageElement};
   phaseTransition:{endsAt:number}|null;
@@ -129,6 +130,7 @@ export function mountBoardView(host: HTMLElement): void {
     shenOcean:new Image(),
     shenBackground:new Image(),
     shenPortrait:new Image(),
+    cityAdvisor:new Image(),
     cityBackground:load('/draft/chiang-wanan/civic-press-preview.png'),
     cityBodies:{suit:load('/draft/chiang-wanan/suit-upper-preview.png'),crown:load('/draft/chiang-wanan/crown-upper-preview.png')},
     phaseTransition:null,
@@ -349,7 +351,7 @@ export function mountBoardView(host: HTMLElement): void {
     moveDuration: moveDuration(runtime.battle), obstacles: runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length,
     combatAction: runtime.combat?.round.action ?? null, battle: {...runtime.battle}, combatPhase: runtime.combat?.phase ?? null, debug: runtime.debug,
     expression: runtime.expression, previewing: runtime.previewStartedAt !== null,
-    artReady: (runtime.stageId==='shen'?[runtime.plaque,runtime.shenBackground,runtime.shenPortrait,runtime.shenSuitPortrait,runtime.shenChamber,runtime.shenOcean,runtime.reference]:runtime.stageId==='chiang'?[runtime.plaque,runtime.cityBackground,runtime.reference,...Object.values(runtime.cityBodies)]:[runtime.plaque, runtime.background, runtime.reference, runtime.boss, ...Object.values(runtime.portraits)]).every(ready),
+    artReady: (runtime.stageId==='shen'?[runtime.plaque,runtime.shenBackground,runtime.shenPortrait,runtime.shenSuitPortrait,runtime.shenChamber,runtime.shenOcean,runtime.reference]:runtime.stageId==='chiang'?[runtime.plaque,runtime.cityBackground,runtime.reference,runtime.cityAdvisor,...Object.values(runtime.cityBodies)]:[runtime.plaque, runtime.background, runtime.reference, runtime.boss, ...Object.values(runtime.portraits)]).every(ready),
   }) });
 
   const loop = (now: number): void => {
@@ -401,6 +403,7 @@ function load(src: string): HTMLImageElement {
 }
 
 function deal(runtime: Runtime): void {
+  if(runtime.stageId==='chiang'&&!runtime.cityAdvisor.src)runtime.cityAdvisor.src='/draft/chiang-wanan/mysterious-advisor-v1.png';
   // Decode Shen's large artwork only when this character is selected.
   if(runtime.stageId==='shen'&&!runtime.shenPortrait.src){runtime.shenPortrait.src='/draft/shen-boyang/rally-speaker-v1.png';runtime.shenBackground.src='/draft/shen-boyang/rally-plaza-v1.png';runtime.shenOcean.src='/draft/shen-boyang/civic-ocean-v2.png';runtime.shenSuitPortrait.src='/draft/shen-boyang/legislature-speaker-v1.png';runtime.shenChamber.src='/draft/shen-boyang/legislature-chamber-v1.png';}
   runtime.audio.stop();
@@ -617,7 +620,7 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
 
 const stageCache = new Map<string, HTMLCanvasElement>();
 function paintStage(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
-  const key = [runtime.stageId,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,ready(runtime.cityBackground),...Object.values(runtime.cityBodies).map(ready),runtime.look, runtime.renderScale, runtime.expression, ready(runtime.background), ready(runtime.boss), ...Object.values(runtime.portraits).map(ready)].join(":");
+  const key = [runtime.stageId,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,ready(runtime.cityAdvisor),ready(runtime.cityBackground),...Object.values(runtime.cityBodies).map(ready),runtime.look, runtime.renderScale, runtime.expression, ready(runtime.background), ready(runtime.boss), ...Object.values(runtime.portraits).map(ready)].join(":");
   let surface = stageCache.get(key);
   if (!surface) {
     surface = document.createElement("canvas"); surface.width = Math.round(GAME_W * runtime.renderScale); surface.height = Math.round(GAME_H * runtime.renderScale);

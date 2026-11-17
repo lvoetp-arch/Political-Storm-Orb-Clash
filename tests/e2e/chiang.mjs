@@ -10,12 +10,12 @@ try {
   browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})});
   const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
-  await page.addInitScript(()=>{window.__paintedDialogue=new Set();const original=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(label,...args){window.__paintedDialogue.add(label);return original.call(this,label,...args);};});
+  await page.addInitScript(()=>{window.__advisorDraws=0;const draw=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(img,...args){if(img instanceof HTMLImageElement&&img.src.includes('mysterious-advisor-v1.png'))window.__advisorDraws++;return draw.call(this,img,...args);};window.__paintedDialogue=new Set();const original=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(label,...args){window.__paintedDialogue.add(label);return original.call(this,label,...args);};});
   await page.goto('http://127.0.0.1:5182/?stage=chiang');await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);
   const state=()=>page.locator('canvas').evaluate(c=>c.__boardSnapshot());
   const initial=await state();let bestCombo=0;let transitions=0;
   await page.waitForFunction(()=>window.__paintedDialogue.has('臺北隊！')&&window.__paintedDialogue.has('全力以赴！'));
-  assert.equal(initial.battle.stage,'chiang');
+  assert.equal(initial.battle.stage,'chiang');assert.equal(await page.evaluate(()=>window.__advisorDraws),0,'advisor must not appear in suit phase');
   await page.screenshot({path:'test-results/chiang-suit.png'});
   // Win through real pointer input, using a seeded search over legal paths. No game-state setters.
   for(let turn=0;turn<15&&(await state()).battle.outcome==='playing';turn++) {
@@ -55,6 +55,8 @@ try {
       await page.mouse.click(360,20);
       await page.waitForFunction(()=>document.querySelector('canvas').__boardSnapshot().battle.phase===2);
       await page.waitForFunction(()=>['問 A 答 B？','這是整體考量！','你們要有','更高的視野！'].every(line=>window.__paintedDialogue.has(line)));
+      await page.waitForFunction(()=>window.__advisorDraws>0&&window.__paintedDialogue.has('神秘幕僚'));
+      await mkdir('docs/acceptance/chiang-advisor',{recursive:true});await page.screenshot({path:'docs/acceptance/chiang-advisor/crown-restored.png'});
       await page.screenshot({path:'test-results/chiang-crown-classic-dialogue.png'});
       const crown=await state();assert.equal(crown.battle.bossHp,750000);assert.equal(crown.battle.phaseTurn,0);assert.equal(crown.turn,before.turn);
       assert.equal(crown.battle.playerHp,Math.min(238560,before.battle.playerHp+35784));assert.deepEqual(crown.cells,before.cells);assert.equal(crown.battle.damageDealt,before.battle.damageDealt);

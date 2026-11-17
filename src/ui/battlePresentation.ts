@@ -1,3 +1,4 @@
+import {paintCityAdvisor,paintCityAdvisorTag} from './cityAdvisor';
 import {paintShenPortrait} from './shenPresentation';
 import {drawOrbShape} from '../orbs/drawOrb';
 import {CIVIC_KINDS} from '../orbs/civicDesign';
@@ -11,6 +12,7 @@ export type BattleArt = {
   shenChamber:HTMLImageElement;
   shenBackground:HTMLImageElement;
   shenPortrait:HTMLImageElement;
+  cityAdvisor:HTMLImageElement;
   cityBackground:HTMLImageElement;
   cityBodies:{suit:HTMLImageElement;crown:HTMLImageElement};
   board: import('../core/board').Board;
@@ -128,7 +130,9 @@ export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
   if(art.battle.stage==='shen') {
     paintShenPortrait(ctx,art.battle.phase===1?art.shenSuitPortrait:art.shenPortrait,art.look==='baseline'?0:.2);
   } else if(art.battle.stage==='chiang') {
+    if(art.battle.phase===2)paintCityAdvisor(ctx,art.cityAdvisor);
     paintCityPortrait(ctx,art.cityBodies[art.battle.phase===1?'suit':'crown'],art.battle.phase,art.look==='baseline'?0:.2);
+    if(art.battle.phase===2)paintCityAdvisorTag(ctx,art.cityAdvisor);
   } else if(ready(portrait)) {
     ctx.save();ctx.beginPath();ctx.rect(0,0,390,322);ctx.clip();
     const scale=ctx.getTransform().a;
