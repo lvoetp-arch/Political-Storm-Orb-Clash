@@ -1,3 +1,4 @@
+import {startTeam} from './team-flow-helper.mjs';
 import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -52,7 +53,7 @@ try{
  }
  await page.getByRole('button',{name:'困難',exact:true}).click();
  await page.getByRole('button',{name:'挑戰小灣灣',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.opponent-picker').dataset.selected==='chiang'&&document.querySelector('.opponent-picker').dataset.moving==='false');
- await page.getByRole('button',{name:'開始挑戰小灣灣・困難',exact:true}).click();await page.locator('canvas[data-battle]').waitFor();
+ await page.getByRole('button',{name:'開始挑戰小灣灣・困難',exact:true}).click();await startTeam(page);await page.locator('canvas[data-battle]').waitFor();
  if(!production)await page.waitForFunction(()=>document.querySelector('canvas[data-battle]').__boardSnapshot().artReady);
  else await page.waitForLoadState('networkidle');
  await page.screenshot({path:`${folder}/battle-orbs-393.png`});

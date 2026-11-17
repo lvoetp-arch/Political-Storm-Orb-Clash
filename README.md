@@ -61,3 +61,5 @@ GitHub: https://github.com/lvoetp-arch/Political-Storm-Orb-Clash
 項目 5／6 已接入：底部可讀取招式、發動時機與效果；點「戰況紀錄」查看本場普攻、技能、反擊及各類回血來源。開啟會暫停，勝敗後也能查看，重試會清空；結算主要傷害來源統計仍是下一步。[本輪驗收](docs/acceptance/combat-feedback/README.md)。
 
 出招橫幅與結算受傷來源統計本地初版：[驗收紀錄](docs/acceptance/ending-feedback/README.md)。不改轉珠／技能數值；尚未部署 Netlify。
+
+三人隊伍本地初版：選對手／難度後，從五位示意隊員選三人出戰，保留最後有效隊伍；目前隊員仍共用戰力，獨立能力另做。[驗收紀錄](docs/acceptance/three-member-team/README.md)。

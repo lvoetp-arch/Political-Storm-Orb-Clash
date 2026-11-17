@@ -1,15 +1,16 @@
+import { normalizeTeam, playerMember } from '../content/playerRoster';
 import type { EnemyForecast } from '../core/battle/forecast';
 import { DIFFICULTIES } from '../core/battle/difficulty';
 import {paintCityAdvisor,paintCityAdvisorTag} from './cityAdvisor';
 import {paintShenPortrait} from './shenPresentation';
 import {drawOrbShape} from '../orbs/drawOrb';
-import {CIVIC_KINDS} from '../orbs/civicDesign';
 import { paintCityPortrait, keyedSprite } from './keyedSprite';
 import { bossName, sceneName, moveDuration } from '../core/battle/round';
 import { cleanPortraitAlpha, paintPortraitRig, EXPRESSION_LABELS, type Expression, type Portraits } from "./portraitRig";
 import { sharpenPortrait } from "./portraitSharpen";
 /** Presentation regions follow the user's 1–8 component diagram. Coordinates are logical 390×844. */
 export type BattleArt = {
+  team?:readonly string[];
   shenSuitPortrait:HTMLImageElement;
   shenChamber:HTMLImageElement;
   shenBackground:HTMLImageElement;
@@ -228,20 +229,21 @@ export function paintBattleTitle(ctx: Ctx,art: BattleArt): void {
 }
 
 export function paintBattleTeam(ctx: Ctx,art: BattleArt): void {
-  // Region 5: five separate preview portraits and skill-energy rails.
-  const crops=[38,214,392,572,754];
-  for(let i=0;i<5;i++) {
-    const x=22+i*70;
-    ctx.save();ctx.shadowBlur=7;ctx.shadowColor=['#f9493b','#46c7ff','#75de48','#ffd452','#d565ff'][i]!;
-    ctx.fillStyle='#3b1c15';ctx.beginPath();ctx.roundRect(x,328,65,62,5);ctx.fill();ctx.restore();
-    ctx.save();cut(ctx,x+2,330,61,57,4);ctx.clip();
-    if(ready(art.reference))ctx.drawImage(art.reference,crops[i]!,788,149,137,x+1,329,63,59);
+  const members=normalizeTeam(art.team).map(playerMember);
+  members.forEach((member,i)=>{
+    const x=44+i*106;
+    ctx.save();ctx.shadowBlur=7;ctx.shadowColor=member.color;
+    ctx.fillStyle='#3b1c15';ctx.beginPath();ctx.roundRect(x,328,90,65,6);ctx.fill();ctx.restore();
+    metalFrame(ctx,x,328,90,65,member.color,6);
+    // Three independent portrait slots; preserve the existing crop aspect ratio.
+    ctx.save();cut(ctx,x+3,331,84,58,4);ctx.clip();
+    if(ready(art.reference))ctx.drawImage(art.reference,member.cropX,788,149,137,x+3,320,84,77);
     ctx.restore();
-    // Explicit element badge remains consistent even when SVG loads fall back to vectors.
-    ctx.fillStyle='#24162c';ctx.fillRect(x+1,329,25,25);drawOrbShape(ctx,CIVIC_KINDS[i]!,x+14,342,12);
-    ctx.fillStyle=gradient(ctx,391,5,[[0,'#fff6b8'],[.4,'#f6b32d'],[1,'#59320d']]);ctx.beginPath();ctx.roundRect(x+3,392,59,4,2);ctx.fill();
-    sparkle(ctx,x+58,332,2.5);
-  }
+    ctx.fillStyle='#24162c';ctx.fillRect(x+3,331,36,28);
+    drawOrbShape(ctx,member.kind,x+20,344,13);
+    text(ctx,member.name,x+46,388,9,'#fff5d7','center');
+    sparkle(ctx,x+82,332,2.5);
+  });
 }
 
 export function paintVitalBar(ctx: Ctx,x: number,y: number,w: number,h: number,color: string,label: string,ratio = 1): void {

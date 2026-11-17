@@ -1,3 +1,4 @@
+import { normalizeTeam, type PlayerId } from '../content/playerRoster';
 import { enemyForecast, type EnemyForecast } from '../core/battle/forecast';
 import { summarizeBattle } from '../core/battle/summary';
 import { latestHealthEvent, playerEvents, counterEvent, enemyEvents, phaseHealingEvent, eventSummary, CATEGORY_NAMES, eventAmount, type BattleEvent, type PendingEvent } from '../core/battle/events';
@@ -65,6 +66,7 @@ type Slide = {
 type CombatPlay = { round: Round; phase: 'player' | 'counter' | 'windup' | 'impact'; healing: number; endsAt: number; duration: number; damage: number };
 
 type Runtime = {
+  team:PlayerId[];
   stageId:StageId;
   shenSuitPortrait:HTMLImageElement;
   shenChamber:HTMLImageElement;
@@ -112,7 +114,7 @@ type Runtime = {
   previewStartedAt: number | null;
 };
 
-export type BattleViewOptions = { stage: StageId; difficulty: Difficulty; onReturn: () => void };
+export type BattleViewOptions = { stage: StageId; difficulty: Difficulty; team?:readonly string[]; onReturn: () => void };
 export function mountBoardView(host: HTMLElement, options: BattleViewOptions): () => void {
   const lifetime = new AbortController();
   let disposed = false;
@@ -125,7 +127,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
   canvas.style.maxWidth = "100%";
   canvas.style.maxHeight = "100%";
   canvas.style.touchAction = "none";
-  canvas.setAttribute("aria-label", `角色戰鬥預覽，六乘五符石盤，按住拖曳交換，第一次交換後五秒結算`);
+  canvas.setAttribute("aria-label", `角色戰鬥預覽，三人隊伍，六乘五符石盤，按住拖曳交換，第一次交換後五秒結算`);
   canvas.setAttribute("role", "img");
   host.appendChild(canvas);
   const ctx = canvas.getContext("2d");
@@ -135,6 +137,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   const runtime: Runtime = {
+    team:normalizeTeam(options.team),
     stageId:options.stage,
     shenSuitPortrait:new Image(),
     shenChamber:new Image(),
@@ -388,7 +391,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     paused: runtime.paused, combo: runtime.lastCombo, cell: runtime.lastCell,
     transitioning:runtime.phaseTransition!==null,
     ending: isEnding(runtime), endingStats: {...runtime.endingStats}, seed: runtime.seed,
-    audio: runtime.audio.snapshot(),
+    team:[...runtime.team],audio: runtime.audio.snapshot(),
     forecast: forecastForRuntime(runtime), events: runtime.events.map(event=>({...event})),
     moveDuration: moveDuration(runtime.battle), obstacles: runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length,
     combatAction: runtime.combat?.round.action ?? null, battle: {...runtime.battle}, combatPhase: runtime.combat?.phase ?? null, debug: runtime.debug,
@@ -426,7 +429,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
       const buttonColor=runtime.battle.outcome==='won'?'linear-gradient(#78502d,#30203c)':'linear-gradient(#613266,#25152f)';
       retryButton.style.background=buttonColor;freshButton.style.background=buttonColor;
     }
-    const accessibleLabel=showEnding?`${runtime.battle.outcome==='won'?'戰鬥勝利':'挑戰失敗'}，${bossName(runtime.battle)}，戰鬥 ${runtime.battle.turn} 回合，最高 ${runtime.endingStats.bestCombo} Combo。${endingSummaryLabel(runtime)}可選再戰同一局、換個盤面再戰或返回選擇對手。`:`${bossName(runtime.battle)}，${DIFFICULTIES[runtime.battle.difficulty].name}難度，${sceneName(runtime.battle)}，六乘五符石盤，按住拖曳交換，第一次交換後開始計時${runtime.battle.englishTurns?'。英文遮蔽一回合，八格仍顯示公民屬性標籤':''}`;
+    const accessibleLabel=showEnding?`${runtime.battle.outcome==='won'?'戰鬥勝利':'挑戰失敗'}，${bossName(runtime.battle)}，戰鬥 ${runtime.battle.turn} 回合，最高 ${runtime.endingStats.bestCombo} Combo。${endingSummaryLabel(runtime)}可選再戰同一局、換個盤面再戰或返回選擇對手。`:`${bossName(runtime.battle)}，${DIFFICULTIES[runtime.battle.difficulty].name}難度，${sceneName(runtime.battle)}，三人隊伍，六乘五符石盤，按住拖曳交換，第一次交換後開始計時${runtime.battle.englishTurns?'。英文遮蔽一回合，八格仍顯示公民屬性標籤':''}`;
     const lastHealth=latestHealthEvent(runtime.events);
     const readableLabel=accessibleLabel+`。敵人提示：${forecastForRuntime(runtime).name}，${forecastForRuntime(runtime).timing}`+(lastHealth?`。最近戰況：${eventSummary(lastHealth)}`:'');
     if(canvas.getAttribute('aria-label')!==readableLabel)canvas.setAttribute('aria-label',readableLabel);
@@ -679,7 +682,7 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
     ctx.translate(Math.sin(now*.09)*2*t,0);
   }
   paintStage(ctx, runtime);ctx.restore();
-  const key = [runtime.stageId,runtime.battle.difficulty,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,runtime.battle.phaseTurn,runtime.battle.charging,...Object.values(runtime.cityBodies).map(ready),runtime.renderScale, runtime.expression, runtime.paused, runtime.lastCombo, runtime.debug, runtime.battle.turn, runtime.battle.shield, runtime.battle.outcome, runtime.battle.shortMoveTurns, runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length, ready(runtime.plaque), ready(runtime.reference), ...Object.values(runtime.portraits).map(ready)].join(":");
+  const key = [runtime.stageId,runtime.battle.difficulty,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,runtime.battle.phaseTurn,runtime.battle.charging,...Object.values(runtime.cityBodies).map(ready),runtime.renderScale, runtime.expression, runtime.paused, runtime.team.join(','), runtime.lastCombo, runtime.debug, runtime.battle.turn, runtime.battle.shield, runtime.battle.outcome, runtime.battle.shortMoveTurns, runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length, ready(runtime.plaque), ready(runtime.reference), ...Object.values(runtime.portraits).map(ready)].join(":");
   let hud = hudCache.get(key);
   if (!hud) {
     hud = document.createElement("canvas"); hud.width = Math.round(GAME_W * runtime.renderScale); hud.height = Math.round(GAME_H * runtime.renderScale);

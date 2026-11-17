@@ -20,7 +20,8 @@
     "test:carousel": "node tests/e2e/opponent-carousel.mjs",
     "test:flow": "node tests/e2e/game-flow.mjs",
     "test:shen": "node tests/e2e/shen.mjs",
-    "package:local": "node scripts/package-local.mjs"
+    "package:local": "node scripts/package-local.mjs",
+    "test:team": "node tests/e2e/team-selection.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

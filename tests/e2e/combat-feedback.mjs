@@ -1,3 +1,4 @@
+import {startTeam} from './team-flow-helper.mjs';
 import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -30,7 +31,7 @@ try{
   const before=await page.locator('canvas').evaluate(c=>c.toDataURL());await page.waitForTimeout(400);assert.equal(await page.locator('canvas').evaluate(c=>c.toDataURL()),before,'open report freezes battle rendering');
   await page.screenshot({path:`${evidence}/report-built.png`});
   await closeReport();await page.getByRole('button',{name:'返回選擇對手',exact:true}).click();await page.getByRole('button',{name:'放棄本場並返回'}).click();
-  await page.getByRole('button',{name:'挑戰小洋洋',exact:true}).click();await page.getByRole('button',{name:/開始挑戰小洋洋/}).click();await page.waitForLoadState('networkidle');
+  await page.getByRole('button',{name:'挑戰小洋洋',exact:true}).click();await page.getByRole('button',{name:/開始挑戰小洋洋/}).click();await startTeam(page);await page.waitForLoadState('networkidle');
   await report();assert.match(await dialog.innerText(),/尚未結算/);await closeReport();
  }else{
   await open('xu');await page.screenshot({path:`${evidence}/opening-forecast.png`});
@@ -81,7 +82,7 @@ try{
   assert.equal(resolved.forecast.action,'english');await miss();await idle();assert.equal((await state()).events.at(-1).effect,'status');assert.equal((await state()).battle.englishTurns,1);
   await writeFile(`${evidence}/observed-events.json`,JSON.stringify({xu:lost.events,shen:(await state()).events},null,2)+'\n');
   // Browser Back closes the report, keeping the current battle and records.
-  await page.getByRole('button',{name:'返回選擇對手',exact:true}).click();await page.getByRole('button',{name:'放棄本場並返回'}).click();await page.getByRole('button',{name:/開始挑戰小洋洋/}).click();await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);
+  await page.getByRole('button',{name:'返回選擇對手',exact:true}).click();await page.getByRole('button',{name:'放棄本場並返回'}).click();await page.getByRole('button',{name:/開始挑戰小洋洋/}).click();await startTeam(page);await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);
   const beforeBack=await state();await report();await page.goBack();await page.getByRole('dialog',{name:'本場戰況紀錄'}).waitFor({state:'hidden'});assert.equal((await state()).battle.turn,beforeBack.battle.turn);assert.deepEqual((await state()).events,beforeBack.events);
  }
  // No overlapping/out-of-viewport controls after orientation or a report opened on a short phone.

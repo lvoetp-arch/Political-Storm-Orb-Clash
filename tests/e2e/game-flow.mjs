@@ -1,3 +1,4 @@
+import {startTeam} from './team-flow-helper.mjs';
 import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
 import {mkdir} from 'node:fs/promises';
@@ -42,7 +43,7 @@ try {
   const enter=async(stage,difficulty)=>{
     await page.getByRole('button',{name:`挑戰${names[stage]}`,exact:true}).click();
     await page.getByRole('button',{name:{easy:'簡單',normal:'一般',hard:'困難'}[difficulty],exact:true}).click();
-    await page.getByRole('button',{name:new RegExp(`開始挑戰${names[stage]}・`)}).click();await battleReady();
+    await page.getByRole('button',{name:new RegExp(`開始挑戰${names[stage]}・`)}).click();await startTeam(page);await battleReady();
   };
   const returnToSelect=async()=>{
     await page.getByRole('button',{name:'返回選擇對手',exact:true}).click();

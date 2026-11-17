@@ -1,3 +1,6 @@
+import { PLAYER_IDS, normalizeTeam } from '../content/playerRoster';
+import { loadTeam, saveTeam, type TeamStorage } from '../core/team/selection';
+import { mountTeamSelection } from './teamSelection';
 import { encounter, parseStage } from '../content/encounters';
 import { DIFFICULTIES, parseDifficulty, type Difficulty } from '../core/battle/difficulty';
 import type { StageId } from '../core/battle/round';
@@ -7,12 +10,14 @@ import { mountOpponentCarousel } from './opponentCarousel';
 import './gameApp.css';
 import ensembleCover from '../../art/concepts/home/ensemble-cover-light-v2.png';
 
-type Screen = 'home' | 'select' | 'battle';
+type Screen = 'home' | 'select' | 'team' | 'battle';
 export function mountGameApp(host: HTMLElement): () => void {
   let disposeBattle: (() => void) | undefined;
   let disposeSelection: (() => void) | undefined;
   let stage: StageId = 'xu';
   let difficulty: Difficulty = 'normal';
+  let storage:TeamStorage|undefined;try{storage=window.localStorage;}catch{}
+  let selectedTeam:string[]=loadTeam(storage,PLAYER_IDS)??[];
   let activeUrl = location.href;
   const navigate = (screen: Screen, replace = false) => {
     const url = new URL(location.href);
@@ -28,8 +33,14 @@ export function mountGameApp(host: HTMLElement): () => void {
   const render = (screen: Screen) => {
     disposeBattle?.();disposeBattle=undefined;disposeSelection?.();disposeSelection=undefined;host.replaceChildren();host.dataset.screen=screen;
     if(screen === 'battle') {
-      disposeBattle=mountBoardView(host,{stage,difficulty,onReturn:()=>navigate('select',true)});
+      disposeBattle=mountBoardView(host,{stage,difficulty,team:normalizeTeam(selectedTeam),onReturn:()=>navigate('select',true)});
       return;
+    }
+    if(screen==='team'){
+      disposeSelection=mountTeamSelection(host,{selected:selectedTeam,opponent:encounter(stage).name,difficulty:DIFFICULTIES[difficulty].name,
+        onChange:members=>{selectedTeam=members;},onBack:()=>navigate('select'),
+        onStart:members=>{selectedTeam=members;const stored=saveTeam(storage,members,PLAYER_IDS);navigate('battle');if(!stored){const note=document.createElement('p');note.className='team-storage-toast';note.setAttribute('role','status');note.textContent='本場隊伍已套用；瀏覽器無法保存，下次可重新選隊。';host.append(note);}}
+      });return;
     }
     const shell=document.createElement('main');shell.className=`foyer ${screen}-screen`;
     host.append(shell);
@@ -77,7 +88,7 @@ export function mountGameApp(host: HTMLElement): () => void {
         },
       });
       shell.querySelector('.back-home')!.addEventListener('click',()=>navigate('home'));
-      shell.querySelector('.challenge-button')!.addEventListener('click',()=>navigate('battle'));
+      shell.querySelector('.challenge-button')!.addEventListener('click',()=>navigate('team'));
     }
     // Screen title announces navigation without moving focus when changing difficulty.
     shell.querySelector<HTMLElement>('h1')?.setAttribute('tabindex','-1');
@@ -89,7 +100,7 @@ export function mountGameApp(host: HTMLElement): () => void {
     stage=parseStage(params.get('stage'));difficulty=parseDifficulty(params.get('difficulty'));
     const screen=params.get('screen');
     // Keep previously shared ?stage links functional; ordinary visits always see the home.
-    render(screen==='select'?'select':screen==='battle'||params.has('stage')||params.get('battle')==='1'?'battle':'home');
+    render(screen==='team'?'team':screen==='select'?'select':screen==='battle'||params.has('stage')||params.get('battle')==='1'?'battle':'home');
   };
   const onPopState=()=>{
     if(host.dataset.screen==='battle') {

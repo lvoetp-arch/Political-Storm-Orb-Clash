@@ -1,3 +1,4 @@
+import {startTeam} from './team-flow-helper.mjs';
 import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
 import {mkdir} from 'node:fs/promises';
@@ -68,7 +69,7 @@ try{
  await page.getByRole('button',{name:'挑戰小心心',exact:true}).click();await settled(page,'xu');
  for(const stage of ['chiang','shen']){
   await page.getByRole('button',{name:`挑戰${names[stage]}`,exact:true}).click();await settled(page,stage);
-  await page.getByRole('button',{name:`開始挑戰${names[stage]}・困難`,exact:true}).click();
+  await page.getByRole('button',{name:`開始挑戰${names[stage]}・困難`,exact:true}).click();await startTeam(page);
   await page.locator('canvas[data-battle]').waitFor();
   await page.waitForFunction(name=>document.querySelector('canvas[data-battle]').getAttribute('aria-label').includes(name),names[stage]);
   if(!production){const s=await page.locator('canvas[data-battle]').evaluate(c=>c.__boardSnapshot());assert.equal(s.battle.stage,stage);assert.equal(s.battle.difficulty,'hard');}
