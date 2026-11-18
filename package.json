@@ -32,7 +32,8 @@
     "assets:capture": "node scripts/capture-art-current.mjs",
     "test:asset-inventory": "node scripts/test-asset-inventory.mjs",
     "test:audio-settings": "node tests/e2e/audio-settings.mjs",
-    "test:audio-production": "node tests/e2e/audio-production.mjs"
+    "test:audio-production": "node tests/e2e/audio-production.mjs",
+    "test:audio-mix": "node tests/e2e/audio-mix.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

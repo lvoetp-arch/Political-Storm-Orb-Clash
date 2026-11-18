@@ -3938,8 +3938,23 @@
       "owner": "shared",
       "category": "audio-source",
       "path": "src/audio/battleAudio.ts",
-      "sha256": "127154f62d679d4309ae69c9cfc84e06793641a48cc3dc7950d9fd00001beabb",
-      "bytes": 7048,
+      "sha256": "7b47631eb2a74bd21f9068d2965c6a3faecc1db476580eb8fee7b0665b000839",
+      "bytes": 7613,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-aabb57bd14b71295",
+      "owner": "shared",
+      "category": "audio-source",
+      "path": "src/audio/mix.ts",
+      "sha256": "04951182c5349ab5c7d6c0a0376ecd4ba0b5c8449186ec24d73cb6344482eb70",
+      "bytes": 805,
       "usage": [
         "programmatic-runtime-source"
       ],

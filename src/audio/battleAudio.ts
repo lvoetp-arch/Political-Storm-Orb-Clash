@@ -1,3 +1,4 @@
+import {AUDIO_MIX,duckMusic} from './mix';
 import {MusicPlayer,nextMusicTrack,readAudioPreferences,MUSIC_TRACKS} from './music';
 import type { EnemyAction } from '../core/battle/round';
 
@@ -38,10 +39,13 @@ function score(cue:SoundCue):Note[] {
 
 /** Original synthesized cues; exported so browser acceptance can render actual PCM offline. */
 export function synthesizeCue(ctx:BaseAudioContext,destination:AudioNode,cue:SoundCue,at=ctx.currentTime):OscillatorNode[] {
-  return score(cue).map(n=>{
+  const notes=score(cue);
+  // A brief upper-mid attack makes phone speakers articulate without a sustained shrill tone.
+  if(cue==='match'||cue==='player-hit'||cue.endsWith('-impact'))notes.push(note(cue==='match'?1760:1320,0,.035,.055));
+  return notes.map(n=>{
     const osc=ctx.createOscillator();const envelope=ctx.createGain();
     const start=at+n.at,end=start+n.length;
-    osc.type=n.wave??'sine';osc.frequency.setValueAtTime(n.hz,start);
+    osc.type=n.wave??(n.hz>=220?'triangle':'sine');osc.frequency.setValueAtTime(n.hz,start);
     if(n.end)osc.frequency.exponentialRampToValueAtTime(n.end,end);
     envelope.gain.setValueAtTime(0,start);
     envelope.gain.linearRampToValueAtTime(n.gain,start+.008);
@@ -58,6 +62,7 @@ export class BattleAudio {
   private ctx:AudioContext|null=null;
   private master:GainNode|null=null;
   private musicBus:GainNode|null=null;
+  private musicLevel=0;
   private music:MusicPlayer|null=null;
   private track=nextMusicTrack();
   private lastPlayedAt=-Infinity;
@@ -73,8 +78,8 @@ export class BattleAudio {
     const prefs=readAudioPreferences();
     if(this.paused||!this.available||(this.muted&&(prefs.musicMuted||prefs.musicVolume===0))) return;
     try {
-      if(!this.ctx) {this.ctx=new AudioContext();this.master=this.ctx.createGain();this.master.gain.value=.18*prefs.effectsVolume;this.master.connect(this.ctx.destination);this.musicBus=this.ctx.createGain();this.musicBus.gain.value=prefs.musicMuted?0:prefs.musicVolume;this.musicBus.connect(this.ctx.destination);this.music=new MusicPlayer(this.ctx,this.musicBus,this.track);}
-      if(this.master)this.master.gain.value=.18*prefs.effectsVolume;
+      if(!this.ctx) {this.ctx=new AudioContext();this.master=this.ctx.createGain();this.master.gain.value=AUDIO_MIX.effects*prefs.effectsVolume;this.master.connect(this.ctx.destination);this.musicBus=this.ctx.createGain();this.musicLevel=prefs.musicMuted?0:AUDIO_MIX.music*prefs.musicVolume;this.musicBus.gain.value=this.musicLevel;this.musicBus.connect(this.ctx.destination);this.music=new MusicPlayer(this.ctx,this.musicBus,this.track);}
+      if(this.master)this.master.gain.value=AUDIO_MIX.effects*prefs.effectsVolume;
       if(this.ctx.state!=='closed') void this.ctx.resume().then(()=>{if(!this.paused&&!this.musicFinished&&!prefs.musicMuted&&prefs.musicVolume>0)this.music?.start();}).catch(()=>{});
     } catch {this.available=false;}
   }
@@ -99,6 +104,7 @@ export class BattleAudio {
     if(!important&&(this.voices.size>24||this.ctx.currentTime-this.lastPlayedAt<.055)) return;
     this.lastPlayedAt=this.ctx.currentTime;
     try {
+      if(this.musicBus&&readAudioPreferences().effectsVolume>0)duckMusic(this.ctx,this.musicBus,this.musicLevel,Math.max(...score(cue).map(n=>n.at+n.length))+.06);
       const voices=synthesizeCue(this.ctx,this.master,cue);
       for(const osc of voices) {this.voices.add(osc);osc.addEventListener('ended',()=>this.voices.delete(osc),{once:true});}
       this.played++;this.lastCue=cue;
