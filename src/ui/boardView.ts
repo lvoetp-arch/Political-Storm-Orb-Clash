@@ -432,6 +432,8 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && !runtime.paused) togglePause();
   }, {signal:lifetime.signal});
+  window.addEventListener('game:orientation-blocked',()=>{if(document.documentElement.dataset.portraitBlocked==='true'&&!runtime.paused)togglePause();},{signal:lifetime.signal});
+  if(document.documentElement.dataset.portraitBlocked==='true'&&!runtime.paused)togglePause();
   // Development-only snapshot for repeatable browser acceptance, never exposed in production.
   if (import.meta.env.DEV) Object.defineProperty(canvas, "__boardSnapshot", { value: () => ({
     disposed, renderedFrames, cells: runtime.board.cells.map(row => row.slice()), turn: runtime.turn,

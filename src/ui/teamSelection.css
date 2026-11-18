@@ -3,3 +3,16 @@
 .team-slot>span:last-child small{display:block;font-size:8px;line-height:1.4;letter-spacing:1px;color:#e4c7ef;font-weight:500}
 /* Only the selection card uses a smaller, uncropped sample; shared battle art stays intact. */
 .team-member[data-member="knowledge"] .team-portrait canvas{object-fit:contain;object-position:center top;transform:scale(.94);transform-origin:center top}
+
+/* Single visible page: only the roster scrolls horizontally; actions never sit below the fold. */
+#game[data-screen="team"]{overflow:hidden;display:flex;align-items:stretch;justify-content:center;touch-action:auto}
+.team-screen{width:min(100%,690px);height:100%;min-height:0;max-height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:36px auto auto 26px minmax(0,1fr) auto auto;gap:8px;padding:10px 18px max(12px,env(safe-area-inset-bottom));overflow:hidden}
+.team-screen>*{grid-column:1!important;grid-row:auto!important;min-width:0;min-height:0}
+.team-screen .team-intro{margin:0}.team-screen .team-intro .eyebrow{margin:0;font-size:9px}.team-screen .team-intro h1{font-size:clamp(22px,6.5vw,29px);margin:4px 0;line-height:1.2}.team-screen .team-encounter{margin:0!important;padding:3px 10px!important;font-size:11px!important}
+.team-screen .team-slots{height:clamp(64px,11dvh,100px);gap:9px}.team-screen .team-slot{height:100%;aspect-ratio:auto}.team-screen .team-slot .team-portrait{inset:-6% -2% 0}.team-screen .team-slot>span:last-child{padding:4px 0;font-size:10px}.team-screen .team-progress{font-size:10px;line-height:16px;min-height:16px;margin:6px 0 0}
+.team-screen .team-roster-heading{margin:0;padding:5px 0 0;border-top:1px solid #b08da655;align-self:stretch}.team-screen .team-roster-heading h2{font-size:13px}.team-screen .team-roster-heading>span{font-size:9px}
+.team-screen .team-roster{height:100%;min-height:0;max-height:none;margin:0;padding:4px 3px 10px;box-sizing:border-box;align-items:stretch;gap:12px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x}
+.team-screen .team-member{height:100%;min-height:0;max-height:none;min-width:0;flex:0 0 min(62%,240px);aspect-ratio:auto}.team-screen .team-member-copy{bottom:27px;padding:24px 10px 6px}.team-screen .team-member-copy strong{font-size:23px;margin:2px 0 3px}.team-screen .team-member-copy em{font-size:9px}.team-screen .team-member-copy small{font-size:9px;line-height:1.5}.team-screen .team-member-copy small:last-child{font-size:10px}.team-screen .team-member-check{padding:6px 2px;font-size:11px}
+.team-screen .team-rules{font-size:9px;line-height:1.45;margin:0}.team-screen .team-actions{position:relative;bottom:auto;padding:0;background:none}.team-screen .team-notice:empty{display:none}.team-screen .team-start{min-height:48px;height:48px;font-size:18px}
+@media(max-height:620px){.team-screen{gap:5px;padding-top:6px;padding-bottom:9px;grid-template-rows:32px auto auto 23px minmax(0,1fr) 0 auto}.team-screen .team-intro .eyebrow,.team-screen .team-rules{display:none}.team-screen .team-intro h1{font-size:21px;margin:2px 0}.team-screen .team-slots{height:64px}.team-screen .team-progress{margin-top:4px}.team-screen .team-member-copy{padding-top:10px}.team-screen .team-member-copy strong{font-size:20px}}
+.team-screen .team-actions{grid-row:7!important}.team-screen .team-rules{grid-row:6!important}

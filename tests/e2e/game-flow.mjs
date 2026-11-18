@@ -27,7 +27,7 @@ try {
   assert.ok(!/徐巧芯|許小心|徐小心|講灣灣|沉波羊|請別再傳/.test(await page.locator('main').innerText()));
   await page.screenshot({path:`${evidence}/home-390.png`});
   for(const size of [{width:393,height:780},{width:360,height:640},{width:844,height:390},{width:1440,height:900},{width:390,height:844}]){
-    await page.setViewportSize(size);
+    await page.setViewportSize(size);if(size.width>size.height&&Math.min(size.width,size.height)<=600){await page.locator('.portrait-orientation').waitFor({state:'visible'});continue;}await page.locator('.portrait-orientation').waitFor({state:'hidden'});
     const bounds=await page.getByRole('button',{name:/開始遊戲/}).boundingBox();
     assert.ok(bounds&&bounds.x>=0&&bounds.y>=0&&bounds.y+bounds.height<=size.height&&bounds.x+bounds.width<=size.width);
   }
@@ -73,7 +73,7 @@ try {
   assert.equal(await page.locator('.encounter-info,.feature-list,.opponent-tabs').count(),0);await page.screenshot({path:`${evidence}/selection-390.png`});
   // Scrolling keeps every control reachable in small and landscape layouts.
   for(const size of [{width:360,height:640},{width:844,height:390},{width:390,height:844}]){
-    await page.setViewportSize(size);await page.getByRole('button',{name:/開始挑戰/}).scrollIntoViewIfNeeded();
+    await page.setViewportSize(size);if(size.width>size.height&&Math.min(size.width,size.height)<=600){await page.locator('.portrait-orientation').waitFor({state:'visible'});continue;}await page.locator('.portrait-orientation').waitFor({state:'hidden'});await page.getByRole('button',{name:/開始挑戰/}).scrollIntoViewIfNeeded();
     const bounds=await page.getByRole('button',{name:/開始挑戰/}).boundingBox();assert.ok(bounds.y>=0&&bounds.y+bounds.height<=size.height+1);
   }
   await enter('xu','hard');

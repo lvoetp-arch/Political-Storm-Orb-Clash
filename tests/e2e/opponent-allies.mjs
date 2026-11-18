@@ -20,7 +20,7 @@ try{
  for(const id of ['procedure','oversight','voice'])await page.locator(`[data-member=${id}]`).click();
  assert.equal(await page.locator('.team-member[aria-pressed=true]').count(),3);assert.equal(await page.getByRole('button',{name:'移除第 1 位 小灣灣・市政西裝',exact:true}).count(),1);assert.equal(await page.getByRole('button',{name:'移除第 2 位 小灣灣・王冠主場',exact:true}).count(),1);
  for(const viewport of [{width:360,height:640},{width:844,height:390},{width:1440,height:900},{width:390,height:844}]){
-  await page.setViewportSize(viewport);await page.locator('.team-start').scrollIntoViewIfNeeded();assert.equal(await page.locator('#game').evaluate(el=>el.scrollWidth>el.clientWidth+1),false);const b=await page.locator('.team-start').boundingBox();assert.ok(b.x>=0&&b.y>=0&&b.x+b.width<=viewport.width+1&&b.y+b.height<=viewport.height+1);
+  await page.setViewportSize(viewport);if(viewport.width>viewport.height&&Math.min(viewport.width,viewport.height)<=600){await page.locator('.portrait-orientation').waitFor({state:'visible'});continue;}await page.locator('.portrait-orientation').waitFor({state:'hidden'});await page.locator('.team-start').scrollIntoViewIfNeeded();assert.equal(await page.locator('#game').evaluate(el=>el.scrollWidth>el.clientWidth+1),false);const b=await page.locator('.team-start').boundingBox();assert.ok(b.x>=0&&b.y>=0&&b.x+b.width<=viewport.width+1&&b.y+b.height<=viewport.height+1);
  }
  await page.locator('.team-roster').evaluate(el=>el.scrollLeft=0);await page.screenshot({path:`${evidence}/roster.png`});
  const buttonStyle=await page.locator('.team-start').evaluate(el=>getComputedStyle(el).backgroundImage);assert.match(buttonStyle,/95, 49, 160/,'purple enamel must override old teal primary button');

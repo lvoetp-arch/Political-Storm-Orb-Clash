@@ -1,0 +1,10 @@
+{
+  "name":"政壇風暴：轉珠攻防戰",
+  "short_name":"政壇風暴",
+  "lang":"zh-Hant",
+  "start_url":"/",
+  "display":"standalone",
+  "orientation":"portrait-primary",
+  "background_color":"#101018",
+  "theme_color":"#101018"
+}
