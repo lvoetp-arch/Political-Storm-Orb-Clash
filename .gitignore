@@ -35,3 +35,6 @@ venv/
 **/*_tmp_*
 **/_tmp*
 *.tmp
+
+# Generated local art handoff archives
+/downloads/art-handoff/
