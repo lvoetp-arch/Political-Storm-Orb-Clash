@@ -78,10 +78,10 @@ export class BattleAudio {
     const prefs=readAudioPreferences();
     if(this.paused||!this.available||(this.muted&&(prefs.musicMuted||prefs.musicVolume===0))) return;
     try {
-      if(!this.ctx) {this.ctx=new AudioContext();this.master=this.ctx.createGain();this.master.gain.value=AUDIO_MIX.effects*prefs.effectsVolume;this.master.connect(this.ctx.destination);this.musicBus=this.ctx.createGain();this.musicLevel=prefs.musicMuted?0:AUDIO_MIX.music*prefs.musicVolume;this.musicBus.gain.value=this.musicLevel;this.musicBus.connect(this.ctx.destination);this.music=new MusicPlayer(this.ctx,this.musicBus,this.track);}
+      if(!this.ctx||this.ctx.state==='closed') {this.music?.stop();this.master?.disconnect();this.musicBus?.disconnect();this.ctx=new AudioContext();this.master=this.ctx.createGain();this.master.gain.value=AUDIO_MIX.effects*prefs.effectsVolume;this.master.connect(this.ctx.destination);this.musicBus=this.ctx.createGain();this.musicLevel=prefs.musicMuted?0:AUDIO_MIX.music*prefs.musicVolume;this.musicBus.gain.value=this.musicLevel;this.musicBus.connect(this.ctx.destination);this.music=new MusicPlayer(this.ctx,this.musicBus,this.track);}
       if(this.master)this.master.gain.value=AUDIO_MIX.effects*prefs.effectsVolume;
       if(this.ctx.state!=='closed') void this.ctx.resume().then(()=>{if(!this.paused&&!this.musicFinished&&!prefs.musicMuted&&prefs.musicVolume>0)this.music?.start();}).catch(()=>{});
-    } catch {this.available=false;}
+    } catch {this.stop();}
   }
   setMuted(muted:boolean):void {
     this.muted=muted;

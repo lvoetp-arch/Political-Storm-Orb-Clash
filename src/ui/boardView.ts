@@ -1,6 +1,8 @@
+import {clearSpriteCache} from './keyedSprite';
+import {clearOrbCache} from '../orbs/drawOrb';
 import {teamSlot} from './battleTeamLayout';
 import {bindSkillPress} from './skillPress';
-import {playerImage,portraitReady} from './playerPortrait';
+import {playerImage,portraitReady,clearPlayerPortraitCache} from './playerPortrait';
 import {PLAYER_ABILITIES} from '../content/playerAbilities';
 import {castPlayerSkill,skillUnavailable} from '../core/battle/playerSkills';
 import {skillRemaining} from '../core/team/abilities';
@@ -281,6 +283,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
   const endResume=(event:PointerEvent)=>{if(resumePointer!==event.pointerId)return;event.preventDefault();event.stopPropagation();resumePointer=null;if(pauseResume.hasPointerCapture(event.pointerId))pauseResume.releasePointerCapture(event.pointerId);pauseResume.hidden=true;};
   pauseResume.addEventListener('pointerup',endResume);pauseResume.addEventListener('pointercancel',endResume);
   pauseResume.addEventListener('click',event=>{event.preventDefault();if(event.detail===0&&runtime.paused){togglePause();pauseResume.hidden=true;}});
+  let lostContext=false;
   const resize = () => {
     skillPresses.forEach(press=>press.cancel());
     const rect=canvas.getBoundingClientRect();const cssScale=rect.width/GAME_W;
@@ -302,6 +305,12 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
   };
   resize();
   const observer = new ResizeObserver(resize);observer.observe(canvas);
+  canvas.addEventListener('contextlost',event=>{event.preventDefault();lostContext=true;if(!runtime.paused)togglePause();},{signal:lifetime.signal});
+  canvas.addEventListener('contextrestored',()=>{
+    clearSpriteCache();clearPlayerPortraitCache();clearOrbCache();
+    hudCache.clear();stageCache.clear();endingCache=null;bannerCache=null;
+    lostContext=false;resize();runtime.audio.setPaused(runtime.paused);
+  },{signal:lifetime.signal});
   window.addEventListener("resize", resize, {signal:lifetime.signal});
 
   const toLocal = (event: PointerEvent): { x: number; y: number } => {
@@ -440,6 +449,10 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
 
   const loop = (now: number): void => {
     if(disposed)return;
+    if(lostContext){frame=requestAnimationFrame(loop);return;}
+    // Canvas context restoration resets transforms even when CSS/backing dimensions are unchanged.
+    ctx.setTransform(canvas.width/GAME_W,0,0,canvas.height/GAME_H,0,0);
+    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';
     renderedFrames++;
     if (!runtime.paused && runtime.dragging && !runtime.locked && runtime.moveEndsAt > 0 && now >= runtime.moveEndsAt) {
       finishMove(runtime, now);

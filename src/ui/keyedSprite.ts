@@ -1,7 +1,8 @@
 import {cleanPortraitAlpha} from './portraitRig';
 import {sharpenPortrait} from './portraitSharpen';
+export function clearSpriteCache():void {cache=new WeakMap();}
 /** Cached preview compositing; never overwrites source art or declares asset approval. */
-const cache=new WeakMap<HTMLImageElement,Map<number,HTMLCanvasElement>>();
+let cache=new WeakMap<HTMLImageElement,Map<number,HTMLCanvasElement>>();
 export function keyedSprite(image:HTMLImageElement,amount=.2):HTMLCanvasElement|null {
   if(!image.complete||!image.naturalWidth)return null;
   const existing=cache.get(image)?.get(amount);if(existing)return existing;

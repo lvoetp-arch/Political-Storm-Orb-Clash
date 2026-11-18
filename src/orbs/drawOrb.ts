@@ -8,6 +8,7 @@ function spriteFor(kind:CivicKind):HTMLImageElement|null {
   return image.complete&&image.naturalWidth>0?image:null;
 }
 const fallbackCache=new Map<CivicKind,HTMLCanvasElement>();
+export function clearOrbCache():void {fallbackCache.clear();}
 /** Render the same declarative material once, then reuse it at any game size. */
 export function drawCivicVector(ctx:CanvasRenderingContext2D,kind:CivicKind,x:number,y:number,radius:number):void {
  let surface=fallbackCache.get(kind);
