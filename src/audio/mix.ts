@@ -1,5 +1,5 @@
-/** Max slider gain: music stays behind feedback even when both sliders are 100%. */
-export const AUDIO_MIX={music:.32,effects:.42,duck:.35,attack:.012,release:.2} as const;
+/** User adjustment relative to 0587721: music +15 dB, effects +10 dB; slider proportions unchanged. */
+export const AUDIO_MIX={music:.32*10**(15/20),effects:.42*10**(10/20),duck:.35,attack:.012,release:.2} as const;
 /** Hold for the complete cue, then return smoothly. Repeated cues renew the envelope. */
 export function duckMusic(ctx:BaseAudioContext,bus:GainNode,level:number,duration:number):void{
  const now=ctx.currentTime,gain=bus.gain;

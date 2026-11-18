@@ -10,3 +10,9 @@
 驗證：npm run build、npm run test:audio-mix，OfflineAudioContext 實際 PCM 檢查六種音效輸出／最大增益峰值／波形起音連續性；音樂用實際 PCM 驗證連續觸發降音量及恢復。metrics.json 保存原始數據。另跑既有 audio.mjs 的 21 cue、靜音、暫停與不可用瀏覽器回歸。
 
 這是本地聲音候選，手機實機聽感仍待使用者確認；不宣稱桌面 PCM 測量等於 HTC U23 Pro 喇叭聽感通過。不部署 Netlify。
+
+## 使用者指定增益（後續修訂）
+
+以 0587721 為基準，背景音樂 +15dB、音效 +10dB。依振幅增益 `10^(dB/20)` 換算：音樂 0.32 × 5.623413 ≈ 1.799492，音效 0.42 × 3.162278 ≈ 1.328157。這些為 bus 增益，不是音量百分比；滑桿及既有偏好不改，duck、attack、release 維持原值。
+
+build 通過，audio-mix 實際 PCM 驗證音效相對原增益增加 10dB（誤差 <0.001dB）、音樂增加 15dB，六種 cue 單獨在最大音效設定下峰值 <1；歸一化起音連續、音樂降音及恢復通過。此結果不宣稱任意多音效疊加或手機硬體輸出都不失真。數據存 metrics-gain-boost.json，保留舊 metrics.json 供比較。未部署 Netlify。
