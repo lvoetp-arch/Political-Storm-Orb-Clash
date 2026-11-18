@@ -24,7 +24,8 @@
     "test:team": "node tests/e2e/team-selection.mjs",
     "test:skills": "node tests/e2e/player-skills.mjs",
     "test:allies": "node tests/e2e/opponent-allies.mjs",
-    "test:legislator-portrait": "node tests/e2e/legislator-portrait.mjs"
+    "test:legislator-portrait": "node tests/e2e/legislator-portrait.mjs",
+    "test:touch": "node tests/e2e/battle-touch.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

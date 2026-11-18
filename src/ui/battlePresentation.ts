@@ -1,3 +1,4 @@
+import {teamSlot} from './battleTeamLayout';
 import {playerPortrait} from './playerPortrait';
 import { normalizeTeam, playerMember } from '../content/playerRoster';
 import type { EnemyForecast } from '../core/battle/forecast';
@@ -232,18 +233,18 @@ export function paintBattleTitle(ctx: Ctx,art: BattleArt): void {
 export function paintBattleTeam(ctx: Ctx,art: BattleArt): void {
   const members=normalizeTeam(art.team).map(playerMember);
   members.forEach((member,i)=>{
-    const x=44+i*106;
+    const {x,width:w,height:h}=teamSlot(i);
     ctx.save();ctx.shadowBlur=7;ctx.shadowColor=member.color;
-    ctx.fillStyle='#3b1c15';ctx.beginPath();ctx.roundRect(x,328,90,65,6);ctx.fill();ctx.restore();
-    metalFrame(ctx,x,328,90,65,member.color,6);
+    ctx.fillStyle='#3b1c15';ctx.beginPath();ctx.roundRect(x,328,w,h,6);ctx.fill();ctx.restore();
+    metalFrame(ctx,x,328,w,h,member.color,6);
     // Three independent portrait slots; preserve the existing crop aspect ratio.
-    ctx.save();cut(ctx,x+3,331,84,58,4);ctx.clip();
-    const portrait=playerPortrait(member.id);if(portrait)ctx.drawImage(portrait,0,portrait.height*.13,portrait.width,portrait.width*58/84,x+3,331,84,58);
+    ctx.save();cut(ctx,x+3,331,w-6,h-6,4);ctx.clip();
+    const portrait=playerPortrait(member.id);if(portrait)ctx.drawImage(portrait,0,portrait.height*.13,portrait.width,portrait.width*(h-6)/(w-6),x+3,331,w-6,h-6);
     ctx.restore();
     ctx.fillStyle='#24162c';ctx.fillRect(x+3,331,36,28);
     drawOrbShape(ctx,member.kind,x+20,344,13);
-    text(ctx,member.name,x+46,388,9,'#fff5d7','center');
-    sparkle(ctx,x+82,332,2.5);
+    text(ctx,member.name,x+w/2,388,9,'#fff5d7','center');
+    sparkle(ctx,x+w-8,332,2.5);
   });
 }
 

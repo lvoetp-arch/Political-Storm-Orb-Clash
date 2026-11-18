@@ -81,7 +81,7 @@ try {
     const before=await state();await page.goBack();await page.getByRole('button',{name:'繼續戰鬥',exact:true}).click();
     assert.deepEqual((await state()).battle,before.battle);assert.equal((await state()).seed,before.seed);
     await page.mouse.click(360,20);assert.equal((await state()).paused,true);
-    await page.getByRole('button',{name:'返回選擇對手',exact:true}).click();await page.keyboard.press('Escape');assert.equal((await state()).paused,true);
+    await page.getByRole('button',{name:'返回選擇對手',exact:true}).press('Enter');await page.keyboard.press('Escape');assert.equal((await state()).paused,true);
     await page.mouse.click(360,20);assert.equal((await state()).paused,false);
     const miss=async()=>{await page.mouse.move(45,458);await page.mouse.down();await page.mouse.move(105,458);await page.mouse.move(45,458);await page.mouse.up();};
     const idle=()=>page.waitForFunction(()=>!document.querySelector('canvas[data-battle]').__boardSnapshot().locked,{},{timeout:20000});

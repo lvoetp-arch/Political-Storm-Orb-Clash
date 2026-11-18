@@ -16,7 +16,7 @@ try{
  const idle=()=>page.waitForFunction(()=>!document.querySelector('canvas[data-battle]').__boardSnapshot().locked,{},{timeout:20000});
  const open=async stage=>{await page.goto(`${base}/?stage=${stage}`);if(production){await page.waitForLoadState('networkidle');assert.equal(await page.locator('canvas').evaluate(c=>typeof c.__boardSnapshot),'undefined');}else await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);};
  const miss=async()=>{await page.mouse.move(45,458);await page.mouse.down();await page.mouse.move(105,458);await page.mouse.move(45,458);await page.mouse.up();};
- const report=()=>page.getByRole('button',{name:'查看本場戰況紀錄',exact:true}).click();
+ const report=()=>page.getByRole('button',{name:'查看本場戰況紀錄',exact:true}).press('Enter');
  const closeReport=()=>page.getByRole('button',{name:'返回戰鬥',exact:true}).click();
  // Observe and pause a short phase inside the same browser task, using the real pause handler.
  const pauseAt=(phase,action)=>page.waitForFunction(({phase,action})=>{

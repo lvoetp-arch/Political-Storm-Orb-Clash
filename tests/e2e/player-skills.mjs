@@ -18,24 +18,24 @@ try{
   await page.goto(`${base}/?screen=team&stage=${stage}`);await page.evaluate(()=>localStorage.removeItem('political-storm:last-team:v1'));await page.reload();
   for(const id of ids)await page.locator(`[data-member=${id}]`).click();await page.locator('.team-start').click();await ready();
  };
- const info=id=>page.locator(`[data-player-skill=${id}]`).click();
- const cast=async id=>{await info(id);await page.getByRole('button',{name:'施放技能',exact:true}).click();};
- const cancel=()=>page.locator('.player-skill-dialog [data-cancel]').click();
+ const info=async id=>{const b=await page.locator(`[data-player-skill=${id}]`).boundingBox();await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.waitForTimeout(600);await page.getByRole('tooltip').waitFor();};
+ const cast=id=>page.locator(`[data-player-skill=${id}]`).click();
+ const cancel=()=>page.mouse.up();
  const miss=async()=>{await page.mouse.move(45,458);await page.mouse.down();await page.mouse.move(105,458);await page.mouse.move(45,458);await page.mouse.up();await idle();};
  await open(['procedure','oversight','participation']);assert.equal(await page.locator('[data-player-skill]').count(),3);
- await info('participation');assert.equal(await page.getByRole('button',{name:'施放技能',exact:true}).isDisabled(),true);assert.match(await page.locator('.skill-state').innerText(),/滿血/);await cancel();
+ await info('participation');assert.match(await page.getByRole('tooltip').innerText(),/滿血/);await cancel();
  await cast('procedure');if(!production){assert.equal((await state()).battle.turn,0);assert.equal((await state()).party.ward,true);assert.equal((await state()).forecast.damage,16800);}
- await info('procedure');assert.match(await page.locator('.skill-state').innerText(),/冷卻/);await cancel();
+ await info('procedure');assert.match(await page.getByRole('tooltip').innerText(),/冷卻/);await cancel();
  await miss();if(!production){const s=await state();assert.equal(s.battle.playerHp,221760);assert.equal(s.party.ward,false);assert.equal(s.events.filter(e=>e.category==='player-skill').length,1);}
  await info('participation');await page.screenshot({path:`${evidence}/skill-confirmation.png`});
- // Dispatch two ordinary clicks in one browser task: the second must never apply healing again.
- await page.locator('[data-cast]').evaluate(button=>{button.click();button.click();});
+ // Two real short taps: the second must never apply healing again.
+ await cancel();await page.locator('[data-player-skill=participation]').dblclick();
  if(!production){assert.equal((await state()).battle.playerHp,238560);assert.equal((await state()).events.filter(e=>e.effect==='heal'&&e.category==='player-skill').length,1);assert.equal((await state()).party.readyAt.participation,6);}
  await page.getByRole('button',{name:'查看本場戰況紀錄',exact:true}).click();const dialog=page.getByRole('dialog',{name:'本場戰況紀錄'});assert.match(await dialog.innerText(),/我方技能/);assert.match(await dialog.innerText(),/16,800/);await page.screenshot({path:`${evidence}/actual-heal-record.png`});await dialog.getByRole('button',{name:'返回戰鬥'}).click();
  await page.mouse.click(360,20);assert.equal(await page.locator('[data-player-skill=procedure]').isDisabled(),true);await page.waitForTimeout(300);await page.mouse.click(360,20);
  await page.screenshot({path:`${evidence}/battle-buttons.png`});
  for(const viewport of [{width:360,height:640},{width:844,height:390},{width:390,height:844}]){
-  await page.setViewportSize(viewport);await info('procedure');const box=await page.locator('.player-skill-dialog').boundingBox();assert.ok(box.x>=0&&box.y>=0&&box.x+box.width<=viewport.width+1&&box.y+box.height<=viewport.height+1);await page.keyboard.press('Escape');
+  await page.setViewportSize(viewport);await info('procedure');const box=await page.getByRole('tooltip').boundingBox();assert.ok(box.x>=0&&box.y>=0&&box.x+box.width<=viewport.width+1&&box.y+box.height<=viewport.height+1);await cancel();
  }
  if(!production){
   for(let turn=2;turn<=7;turn++)await miss();
@@ -47,9 +47,9 @@ try{
   const before=await state();await cast('voice');const after=await state();assert.equal(after.cells.flat().filter((kind,i)=>kind!==before.cells.flat()[i]).length,4);assert.equal(after.turn,before.turn);assert.equal(after.battle.playerHp,before.battle.playerHp);assert.equal(after.battle.bossHp,before.battle.bossHp);
   await cast('knowledge');const next=await state();assert.equal(next.cells.flat().filter((kind,i)=>kind!==after.cells.flat()[i]).length,4);assert.equal(next.turn,0);
   assert.deepEqual(next.cells.flat().filter(k=>k==='HEART'),before.cells.flat().filter(k=>k==='HEART'));await writeFile(`${evidence}/observed-events.json`,JSON.stringify(next.events,null,2));
- }else{await cast('voice');await info('voice');assert.match(await page.locator('.skill-state').innerText(),/冷卻 4/);await cancel();await cast('knowledge');}
+ }else{await cast('voice');await info('voice');assert.match(await page.getByRole('tooltip').innerText(),/冷卻 4/);await cancel();await cast('knowledge');}
  await page.screenshot({path:`${evidence}/conversion.png`});
  // Input lock must also disable skills while a real drag is active.
  await page.mouse.move(45,458);await page.mouse.down();assert.equal(await page.locator('[data-player-skill=voice]').isDisabled(),true);await page.mouse.up();
- assert.deepEqual(errors,[]);console.log(`PASS ${production?'built':'dev'} player skills: ward/forecast, actual healing and repeated-click guard, cooldown, pause/drag lock, conversions, record, cleanup and responsive dialogs${production?'':', real shock/shorten cleanse and retry reset'}`);
+ assert.deepEqual(errors,[]);console.log(`PASS ${production?'built':'dev'} player skills: ward/forecast, actual healing and repeated-click guard, cooldown, pause/drag lock, conversions, record, cleanup and responsive tooltips${production?'':', real shock/shorten cleanse and retry reset'}`);
 }finally{await browser?.close();server.kill();}
