@@ -1,0 +1,86 @@
+[
+  {
+    "stage": "xu",
+    "seed": 624925137,
+    "turn": 1,
+    "announced": "normal",
+    "actual": "normal"
+  },
+  {
+    "stage": "xu",
+    "seed": 624925137,
+    "turn": 2,
+    "announced": "normal",
+    "actual": "normal"
+  },
+  {
+    "stage": "xu",
+    "seed": 624925137,
+    "turn": 3,
+    "announced": "normal",
+    "actual": "normal"
+  },
+  {
+    "stage": "xu",
+    "seed": 624925137,
+    "turn": 4,
+    "announced": "normal",
+    "actual": "normal"
+  },
+  {
+    "stage": "chiang",
+    "seed": 3571024932,
+    "turn": 1,
+    "announced": "normal",
+    "actual": "normal"
+  },
+  {
+    "stage": "chiang",
+    "seed": 3571024932,
+    "turn": 2,
+    "announced": "normal",
+    "actual": "normal"
+  },
+  {
+    "stage": "chiang",
+    "seed": 3571024932,
+    "turn": 3,
+    "announced": "convert",
+    "actual": "convert"
+  },
+  {
+    "stage": "chiang",
+    "seed": 3571024932,
+    "turn": 4,
+    "announced": "normal",
+    "actual": "normal"
+  },
+  {
+    "stage": "shen",
+    "seed": 1240903010,
+    "turn": 1,
+    "announced": "normal",
+    "actual": "normal"
+  },
+  {
+    "stage": "shen",
+    "seed": 1240903010,
+    "turn": 2,
+    "announced": "normal",
+    "actual": "normal"
+  },
+  {
+    "stage": "shen",
+    "seed": 1240903010,
+    "turn": 3,
+    "announced": "normal",
+    "actual": "normal"
+  },
+  {
+    "stage": "shen",
+    "seed": 1240903010,
+    "turn": 4,
+    "announced": "counter",
+    "actual": "counter"
+  }
+]

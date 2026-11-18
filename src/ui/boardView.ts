@@ -164,7 +164,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     debug: import.meta.env.DEV && new URLSearchParams(location.search).get('debug') === '1',
     board: generateOpeningBoard(createMulberry32(1)).board,
     renderScale: dpr,
-    seed: 1,
+    seed: options.difficulty==='hard'?crypto.getRandomValues(new Uint32Array(1))[0]!:1,
     dragging: false,
     lastCell: null,
     swapped: false,
@@ -535,7 +535,7 @@ function deal(runtime: Runtime): void {
   runtime.endingStats={bestCombo:0,healing:0};runtime.events=[];
   const generated = generateOpeningBoard(createMulberry32(runtime.seed));
   runtime.board = generated.board;
-  runtime.battle = createBattle(runtime.stageId, runtime.battle.difficulty,runtime.team); runtime.phaseTransition=null;runtime.combat = null; runtime.expression = 'idle';
+  runtime.battle = createBattle(runtime.stageId, runtime.battle.difficulty,runtime.team,runtime.seed); runtime.phaseTransition=null;runtime.combat = null; runtime.expression = 'idle';
   runtime.gesture = null;
   runtime.dragging = false;
   runtime.lastCell = null;

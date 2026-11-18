@@ -35,7 +35,8 @@
     "test:audio-production": "node tests/e2e/audio-production.mjs",
     "test:audio-mix": "node tests/e2e/audio-mix.mjs",
     "test:context-recovery": "node tests/e2e/context-recovery.mjs",
-    "test:portrait-team": "node tests/e2e/portrait-team.mjs"
+    "test:portrait-team": "node tests/e2e/portrait-team.mjs",
+    "test:enemy-selection": "node tests/e2e/enemy-selection.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

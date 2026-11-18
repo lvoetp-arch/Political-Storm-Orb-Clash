@@ -1,3 +1,4 @@
+import {DIFFICULTIES} from './difficulty';
 import { actionName, counterDamageValue, enemyDamageValue, forecastAction, moveDuration, type Battle, type EnemyAction } from './round';
 
 export type CombatMoment = { phase:'player'|'counter'|'windup'|'impact'; action:EnemyAction; damage:number; healing:number; counterDamage:number };
@@ -15,10 +16,10 @@ export function enemyForecast(battle:Battle,moment:CombatMoment|null=null):Enemy
   switch(action){
     case 'normal':details=[`普攻傷害 ${n(damage)}`,battle.boosted?'本次普攻已含強化 +50%':'敵方存活才會發動'];break;
     case 'defense':details=['敵方減傷 50%','並強化下一次普攻傷害 +50%'];break;
-    case 'shock':details=[`傷害 ${n(damage)}・加入最多 3 顆障礙`,'鄰格消除可清除障礙'];break;
-    case 'ultimate':details=[`傷害 ${n(damage)}`,'命中後，下次轉珠縮為 3 秒'];break;
+    case 'shock':details=[`傷害 ${n(damage)}・加入最多 ${DIFFICULTIES[battle.difficulty].obstacles} 顆障礙`,'鄰格消除可清除障礙'];break;
+    case 'ultimate':details=[`傷害 ${n(damage)}`,`命中後，下次轉珠縮為 ${DIFFICULTIES[battle.difficulty].shortenedMoveMs/1000} 秒`];break;
     case 'heal':{
-      const percent=battle.phase===1?8:10;
+      const percent=(DIFFICULTIES[battle.difficulty].enemyHeal??(battle.phase===1?.08:.1))*100;
       details=[`敵方回復上限 ${n(Math.floor(battle.bossMaxHp*percent/100))}（${percent}%）`,'並獲得減傷 50%'];break;
     }
     case 'convert':details=[`傷害 ${n(damage)}・五色珠循環換色`,'位置、粉珠及障礙不變'];break;
