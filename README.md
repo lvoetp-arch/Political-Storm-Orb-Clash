@@ -62,8 +62,10 @@ GitHub: https://github.com/lvoetp-arch/Political-Storm-Orb-Clash
 
 出招橫幅與結算受傷來源統計本地初版：[驗收紀錄](docs/acceptance/ending-feedback/README.md)。不改轉珠／技能數值；尚未部署 Netlify。
 
-三人隊伍本地初版：選對手／難度後，從五位示意隊員選三人出戰，保留最後有效隊伍；目前隊員仍共用戰力，獨立能力另做。[驗收紀錄](docs/acceptance/three-member-team/README.md)。
+三人隊伍本地初版：選對手／難度後，從現有對戰人物五種造型選三人出戰，保留最後有效隊伍；目前隊員仍共用戰力，獨立能力另做。[驗收紀錄](docs/acceptance/three-member-team/README.md)。
 
 下一階段規格：[PR-005：六種功能珠、隊員專長與主動技能](docs/work-items/PR-005-player-specialties-and-skills.md)。2026-11-18 已接上本地能力初版；倍率與冷卻為試玩值。
 
 隊員技能：點三人頭像下方技能鍵查看並確認施放；專長珠傷害 +25%。[能力驗收](docs/acceptance/player-abilities/README.md)。不部署 Netlify。
+
+2026-11-18：隊友來源已更正為小心心、小灣灣西裝／皇冠、小洋洋西裝／便服，卡面／出戰席／戰鬥頭像同源；選隊與挑戰底部按鈕改珠光金框及寶石紫藍。[驗收](docs/acceptance/opponent-allies/README.md)。

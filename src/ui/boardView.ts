@@ -1,3 +1,4 @@
+import {playerImage,portraitReady} from './playerPortrait';
 import {PLAYER_ABILITIES} from '../content/playerAbilities';
 import {castPlayerSkill,skillUnavailable} from '../core/battle/playerSkills';
 import {skillRemaining} from '../core/team/abilities';
@@ -191,6 +192,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     previewStartedAt: null,
     boss: load("/draft/xu-qiaoxin/idle.png"),
   };
+  runtime.team.forEach(id=>{playerImage(id);void portraitReady(id).then(()=>hudCache.clear()).catch(()=>{});});
   deal(runtime);
   // An actual button supports keyboard and assistive technology independently of canvas.
   const muteButton=document.createElement('button');muteButton.type='button';
@@ -424,7 +426,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     paused: runtime.paused, combo: runtime.lastCombo, cell: runtime.lastCell,
     transitioning:runtime.phaseTransition!==null,
     ending: isEnding(runtime), endingStats: {...runtime.endingStats}, seed: runtime.seed,
-    team:[...runtime.team],party:runtime.battle.party?structuredClone(runtime.battle.party):null,audio: runtime.audio.snapshot(),
+    team:[...runtime.team],partyPortraitsReady:runtime.team.every(id=>playerImage(id).complete&&playerImage(id).naturalWidth>0),party:runtime.battle.party?structuredClone(runtime.battle.party):null,audio: runtime.audio.snapshot(),
     forecast: forecastForRuntime(runtime), events: runtime.events.map(event=>({...event})),
     moveDuration: moveDuration(runtime.battle), obstacles: runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length,
     combatAction: runtime.combat?.round.action ?? null, battle: structuredClone(runtime.battle), combatPhase: runtime.combat?.phase ?? null, debug: runtime.debug,
@@ -460,7 +462,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
       button.hidden=runtime.battle.outcome!=='playing'||runtime.phaseTransition!==null;button.disabled=skillBusy();
       const label=`${PLAYER_ABILITIES[id].name}\n${remaining?`冷卻 ${remaining}`:reason?'暫不可用':'技能可用'}`;
       if(button.textContent!==label)button.textContent=label;button.dataset.ready=String(!reason);
-      button.setAttribute('aria-label',`${playerMember(id).name}・${PLAYER_ABILITIES[id].name}，${skillBusy()?'演出或暫停中':reason||'可施放'}`);
+      button.setAttribute('aria-label',`${playerMember(id).name}・${playerMember(id).variant}・${PLAYER_ABILITIES[id].name}，${skillBusy()?'演出或暫停中':reason||'可施放'}`);
     });
     reportButton.hidden=runtime.phaseTransition!==null;
     const showEnding=isEnding(runtime)&&!runtime.paused;

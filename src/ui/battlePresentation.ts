@@ -1,3 +1,4 @@
+import {playerPortrait} from './playerPortrait';
 import { normalizeTeam, playerMember } from '../content/playerRoster';
 import type { EnemyForecast } from '../core/battle/forecast';
 import { DIFFICULTIES } from '../core/battle/difficulty';
@@ -237,7 +238,7 @@ export function paintBattleTeam(ctx: Ctx,art: BattleArt): void {
     metalFrame(ctx,x,328,90,65,member.color,6);
     // Three independent portrait slots; preserve the existing crop aspect ratio.
     ctx.save();cut(ctx,x+3,331,84,58,4);ctx.clip();
-    if(ready(art.reference))ctx.drawImage(art.reference,member.cropX,788,149,137,x+3,320,84,77);
+    const portrait=playerPortrait(member.id);if(portrait)ctx.drawImage(portrait,0,portrait.height*.13,portrait.width,portrait.width*58/84,x+3,331,84,58);
     ctx.restore();
     ctx.fillStyle='#24162c';ctx.fillRect(x+3,331,36,28);
     drawOrbShape(ctx,member.kind,x+20,344,13);

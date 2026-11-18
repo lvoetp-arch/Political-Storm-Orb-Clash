@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-18",
+  "status": "local-integration-preview",
+  "request": "Existing opponent characters must be selectable teammates; replace generic avatars and enrich party/challenge controls.",
+  "method": "Existing source art, keyed alpha and proportional canvas crops cached once per URL; no image generation, no source overwrite, no paid API. CSS champagne metal/jewel enamel; no perpetual particle loop.",
+  "party_catalog": "src/content/playerRoster.ts",
+  "rendering": "src/ui/playerPortrait.ts",
+  "cost_new_paid_api": 0,
+  "sources": [
+    {
+      "path": "art/approved/bosses/xu-qiaoxin/C001-expression-idle-master-v001.png",
+      "sha256": "8defe2f280ea6a73085167a63cdcc3b3a572a4fcc5002232e9a80fbd7533d3f7"
+    },
+    {
+      "path": "public/draft/chiang-wanan/suit-upper-preview.png",
+      "sha256": "bd72f842fe3f9d89559eb1c6cbc3062dc38a09eed6097768e35c4275fd6af67e"
+    },
+    {
+      "path": "public/draft/chiang-wanan/crown-upper-preview.png",
+      "sha256": "04090c3fd9b4bd5bafe72036b3ccebdbf3e2d27957e421d97f25c52614cabf9e"
+    },
+    {
+      "path": "public/draft/shen-boyang/legislature-professional-closeup-v2.png",
+      "sha256": "e5026c47085892d4f27b44011b132d24726db30257adecbfe953e8c2a25d01cd"
+    },
+    {
+      "path": "public/draft/shen-boyang/rally-speaker-v1.png",
+      "sha256": "cbcc09d5faca2426098dcc784487b3590f68b2e9c67ead699c82c579fe91b4df"
+    }
+  ],
+  "evidence": "docs/acceptance/opponent-allies/README.md"
+}

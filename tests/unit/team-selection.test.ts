@@ -23,13 +23,24 @@ describe('roster-independent three-member selection foundation',()=>{
  });
 });
 
-import {PLAYER_IDS,DEFAULT_TEAM,normalizeTeam,playerMember} from '../../src/content/playerRoster';
+import {PLAYER_ROSTER,PLAYER_IDS,DEFAULT_TEAM,normalizeTeam,playerMember} from '../../src/content/playerRoster';
 describe('player roster integration',()=>{
  it('normalizes invalid saved parties into a fresh three-member compatibility party',()=>{
   expect(new Set(PLAYER_IDS).size).toBe(5);expect(normalizeTeam(['voice','oversight','procedure'])).toEqual(['voice','oversight','procedure']);
   const fallback=normalizeTeam(['unknown','voice','oversight']);expect(fallback).toEqual(DEFAULT_TEAM);fallback.pop();expect(DEFAULT_TEAM).toHaveLength(3);
  });
- it('uses five distinct civic kinds and never includes an enemy ID',()=>{
-  expect(PLAYER_IDS.some(id=>['xu','chiang','shen'].includes(id))).toBe(false);expect(new Set(PLAYER_IDS.map(id=>playerMember(id).kind)).size).toBe(5);
+ it('uses five distinct specialties for the three existing opponent identities',()=>{
+  expect(new Set(PLAYER_IDS.map(id=>playerMember(id).character))).toEqual(new Set(['xu','chiang','shen']));expect(new Set(PLAYER_IDS.map(id=>playerMember(id).kind)).size).toBe(5);
+ });
+});
+
+describe('opponent identity party correction',()=>{
+ it('maps every party slot to an existing opponent costume and source art',()=>{
+  expect(new Set(PLAYER_ROSTER.map(row=>row.name))).toEqual(new Set(['小心心','小灣灣','小洋洋']));
+  expect(new Set(PLAYER_ROSTER.map(row=>row.name+row.variant)).size).toBe(5);
+  for(const row of PLAYER_ROSTER){expect(row.portrait).not.toContain('atlas');expect(row.portrait).not.toContain('team-and-rail');expect(row.crop).toHaveLength(4);}
+ });
+ it('default preview party contains all three opponents, and distinct costumes can share a character',()=>{
+  expect(new Set(DEFAULT_TEAM.map(id=>playerMember(id).character)).size).toBe(3);expect(validTeam(['voice','procedure','oversight'],PLAYER_IDS)).toBe(true);
  });
 });

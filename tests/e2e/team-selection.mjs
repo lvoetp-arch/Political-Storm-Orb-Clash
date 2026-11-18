@@ -17,7 +17,7 @@ try{
  await open();assert.equal(await selected(),0);assert.equal(await page.locator('.team-member').count(),5);assert.equal(await page.locator('.team-start').isDisabled(),true);
  await page.locator('[data-member=oversight]').focus();await page.keyboard.press('Enter');await page.locator('[data-member=procedure]').click();await page.locator('[data-member=voice]').click();
  assert.equal(await selected(),3);assert.equal(await page.locator('[data-member=knowledge]').isDisabled(),true);assert.equal(await page.locator('.team-slots button').count(),3);
- await page.getByRole('button',{name:'移除第 2 位 問責隊員'}).click();assert.equal(await selected(),2);assert.equal(await page.locator('.team-start').isDisabled(),true);await page.locator('[data-member=participation]').click();
+ await page.getByRole('button',{name:'移除第 2 位 小灣灣・市政西裝'}).click();assert.equal(await selected(),2);assert.equal(await page.locator('.team-start').isDisabled(),true);await page.locator('[data-member=participation]').click();
  await page.getByRole('button',{name:'← 選擇對手'}).click();await page.locator('.challenge-button').click();assert.equal(await selected(),3);assert.match(await page.locator('.team-encounter').innerText(),/小灣灣.*困難/);
  for(const viewport of [{width:360,height:640},{width:844,height:390},{width:1440,height:900},{width:390,height:844}]){
   await page.setViewportSize(viewport);await page.locator('.team-start').scrollIntoViewIfNeeded();const box=await page.locator('.team-start').boundingBox();assert.ok(box.x>=0&&box.y>=0&&box.x+box.width<=viewport.width+1&&box.y+box.height<=viewport.height+1);assert.equal(await page.locator('#game').evaluate(el=>el.scrollWidth>el.clientWidth+1),false);
