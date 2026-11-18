@@ -1,0 +1,7 @@
+# HTML must revalidate so a published deploy cannot retain an older entry bundle.
+/
+  Cache-Control: no-cache, max-age=0, must-revalidate
+/index.html
+  Cache-Control: no-cache, max-age=0, must-revalidate
+/build-info.json
+  Cache-Control: no-store
