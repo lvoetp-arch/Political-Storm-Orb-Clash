@@ -1,6 +1,6 @@
 # Gameplay Specification｜轉珠與戰鬥詳細規格 v1.3
 
-> 上位依據：`docs/north-star.md` v1.6；Boss 技能定義以 `docs/bosses/G0-03-Boss-Art-Production-Spec-v1.2.md` §1 為準。
+> 上位依據：`docs/north-star.md` v1.7；Boss 技能定義以 `docs/bosses/G0-03-Boss-Art-Production-Spec-v1.2.md` §1 為準。
 > 此處將原企劃中的模糊項目轉成**可實作的初始規格**。標示「暫定」者需在 P1/P2 測試後由負責人簽核，不可當作已驗證平衡值。
 
 ## 1. 棋盤
@@ -57,7 +57,14 @@
 
 ## 6. Boss 技能規格
 每招定義 `skill_id, trigger, cooldown, target, effect_type, parameters, duration, priority, dialogue_id, vfx_id`。
-每位 Boss 固定 **1 個普通攻擊＋3 個政治梗技能**，涵蓋攻擊、防禦、干擾、必殺四種功能（north-star）。一招可組合多個效果類型。效果衝突依 `priority`，同優先序依 `skill_id` 固定排序；P2 以測試確認。
+每位 Boss 採可擴充技能庫，不設 1＋3 數量上限，涵蓋攻擊、防禦、干擾、必殺四種功能（north-star）。一招可組合多個效果類型。效果衝突依 `priority`，同優先序依 `skill_id` 固定排序；P2 以測試確認。
+
+### 技能選配與隨機出招（規格，待實作）
+角色技能庫不等於當場可用清單。新增配置資料應包含 `skill_pool_ids`, `selection_mode`, `selection_count`, `weights`, `repeat_policy`, `fallback_skill_id`, `config_version`；各技能保留穩定 ID，並定義階段限制、觸發條件、冷卻與預告需求。欄位名稱為實作建議，不代表已有 schema。
+
+選配／出招順序：依角色與階段取得已核准可用技能 → 篩除未實作、缺素材、冷卻中或條件不符項目 → 依場次配置固定選配或以 seeded RNG 抽選 → 儲存已選行動並顯示預告 → 在合法時機執行。權重須有效、抽樣數不得超過不重複池容量；空池依明確回退規則處理，預設普攻。處於結束或轉場狀態不得回退攻擊。
+
+蓄力行動一旦預告須鎖定後續發動；預覽和畫面重繪不得消耗亂數或再次抽選。紀錄 seed、配置版本、實際配置及出招序列，支援重播。固定腳本模式仍可保留供教學與驗收使用。
 
 效果 MVP 白名單（由已批准技能推導；數值全部待 P2）：
 
