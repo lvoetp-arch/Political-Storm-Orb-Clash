@@ -4,7 +4,7 @@ import { validTeam } from '../core/team/selection';
 /** Existing opponent identities and approved-in-session preview artwork; no generic teammates. */
 export const PLAYER_ROSTER=[
  {id:'voice',name:CHARACTER_NAMES.xu,variant:'議場風暴',character:'xu',kind:'FIRE',color:'#d74875',portrait:new URL('../../art/approved/bosses/xu-qiaoxin/C001-expression-idle-master-v001.png',import.meta.url).href,background:'/draft/scenes/press-storm-candidate-v3.png',crop:[.08,0,.9,1]},
- {id:'knowledge',name:CHARACTER_NAMES.shen,variant:'立院西裝',character:'shen',kind:'WATER',color:'#347fe0',portrait:'/draft/shen-boyang/legislature-professional-closeup-v2.png',background:'/draft/shen-boyang/legislature-chamber-v1.png',crop:[.16,0,.68,.85]},
+ {id:'knowledge',name:CHARACTER_NAMES.shen,variant:'立院西裝',character:'shen',kind:'WATER',color:'#347fe0',portrait:'/draft/shen-boyang/legislature-professional-closeup-v2.png',background:'/draft/shen-boyang/legislature-chamber-v1.png',crop:[.16,.11,.68,.89]},
  {id:'participation',name:CHARACTER_NAMES.shen,variant:'群眾便服',character:'shen',kind:'WOOD',color:'#23a891',portrait:'/draft/shen-boyang/rally-speaker-v1.png',background:'/draft/shen-boyang/rally-plaza-v1.png',crop:[.12,0,.75,.63]},
  {id:'procedure',name:CHARACTER_NAMES.chiang,variant:'市政西裝',character:'chiang',kind:'LIGHT',color:'#c39436',portrait:'/draft/chiang-wanan/suit-upper-preview.png',background:'/draft/chiang-wanan/civic-press-preview.png',crop:[.19,0,.65,.63]},
  {id:'oversight',name:CHARACTER_NAMES.chiang,variant:'王冠主場',character:'chiang',kind:'DARK',color:'#8a4dd9',portrait:'/draft/chiang-wanan/crown-upper-preview.png',background:'/draft/chiang-wanan/civic-press-preview.png',crop:[.12,0,.75,.84]},

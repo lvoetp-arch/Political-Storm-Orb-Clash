@@ -23,7 +23,8 @@
     "package:local": "node scripts/package-local.mjs",
     "test:team": "node tests/e2e/team-selection.mjs",
     "test:skills": "node tests/e2e/player-skills.mjs",
-    "test:allies": "node tests/e2e/opponent-allies.mjs"
+    "test:allies": "node tests/e2e/opponent-allies.mjs",
+    "test:legislator-portrait": "node tests/e2e/legislator-portrait.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
