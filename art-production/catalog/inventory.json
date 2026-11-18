@@ -3938,8 +3938,8 @@
       "owner": "shared",
       "category": "audio-source",
       "path": "src/audio/appAudio.ts",
-      "sha256": "7f8ca635b7eb0fa904334c32fbd1e74209a83d627179a6bebeeca9894aac06fe",
-      "bytes": 2662,
+      "sha256": "d60b7037eba03968e0a4b95df6abfda0bfd1b0fc65156da7a2f6f68eeed77f9e",
+      "bytes": 2528,
       "usage": [
         "programmatic-runtime-source"
       ],
@@ -3953,8 +3953,23 @@
       "owner": "shared",
       "category": "audio-source",
       "path": "src/audio/battleAudio.ts",
-      "sha256": "7181e3aac20456b5dcf40c07fc63783d87cc66e0fde7c19c32959239a62b937e",
-      "bytes": 7878,
+      "sha256": "bfaee74d28c51c5580f775cba3497a067a4ed953decc08ac3fb51e41b93b95ea",
+      "bytes": 7704,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-f63b56b0f6aea9e8",
+      "owner": "shared",
+      "category": "audio-source",
+      "path": "src/audio/bufferedLoop.ts",
+      "sha256": "03e68cac06db043706acd59af43a2bab2873cae13c7482ed1db88d04b9d65c80",
+      "bytes": 1932,
       "usage": [
         "programmatic-runtime-source"
       ],
@@ -3968,8 +3983,8 @@
       "owner": "shared",
       "category": "audio-source",
       "path": "src/audio/heroMusic.ts",
-      "sha256": "19fc12e8fb4e31a50ae8262f021923b3ecb0f0a017a681b95fc81f00510b10ee",
-      "bytes": 2873,
+      "sha256": "6b4480c03023f60544d2a42f2f212cd9392426c66540df0c67b16b003448a8ee",
+      "bytes": 2583,
       "usage": [
         "programmatic-runtime-source"
       ],
@@ -3983,8 +3998,8 @@
       "owner": "shared",
       "category": "audio-source",
       "path": "src/audio/mix.ts",
-      "sha256": "7531bc9c3affaa83213c86d6415e5734b40bd3960fef39d3cce25d319427b71f",
-      "bytes": 848,
+      "sha256": "8fbadf8291f16211e3ac02a19ea19cc3f76759a40069300e831c3197d8b5f7eb",
+      "bytes": 185,
       "usage": [
         "programmatic-runtime-source"
       ],
@@ -3998,8 +4013,8 @@
       "owner": "shared",
       "category": "audio-source",
       "path": "src/audio/music.ts",
-      "sha256": "bf2985a66e4c9dc9bd3f96a769d5462d978a56399737848551d0329c9ea01678",
-      "bytes": 2932,
+      "sha256": "e2c191a9ab5a9d6b346eefd3a30c8f7789c1210ff0be0a09f64c931fde2c5d7c",
+      "bytes": 2822,
       "usage": [
         "programmatic-runtime-source"
       ],

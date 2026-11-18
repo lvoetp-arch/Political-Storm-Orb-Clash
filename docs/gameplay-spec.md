@@ -164,3 +164,5 @@
 每場載入當階段既有完整技能池，頭兩回合普攻，之後依可配置權重／冷卻／最早回合選招，預先儲存 queued；蓄力必接警報，轉場與死亡不補打。seed 與版本供查錯，無觀看重播介面。簡單／一般不變。見 [實作及限制](acceptance/enemy-selection/README.md)。
 
 2026-11-18 音樂進場更新：開頁嘗試首頁熱血曲，普通點擊解鎖後跨選人與組隊共用 AudioContext；進戰鬥立即接戰鬥曲，不必拖珠。音樂靜音仍優先；首次 autoplay 拒絕則提示，不能承諾繞過瀏覽器。見 [驗收](acceptance/music-navigation/README.md)。
+
+2026-11-18 連續播放更新：首頁不再有額外播放鍵；開頁嘗試播放，瀏覽器拒絕時首個正常操作解鎖。音樂改完整 AudioBuffer 循環，消除及其他音效不降 BGM 音量、不重啟 BGM。音量偏好／增益維持，見 [驗收](acceptance/music-continuity/README.md)。

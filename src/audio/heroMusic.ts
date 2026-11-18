@@ -1,3 +1,4 @@
+import {BufferedMusicLoop,musicBuffer} from './bufferedLoop';
 /** Original heroic rock score. No soundtrack melody, sample, voice or recording is used. */
 export const HERO_TRACK={id:'storm-rising',name:'風暴集結',bpm:160,steps:128} as const;
 const phrases=[
@@ -26,8 +27,13 @@ export function synthesizeHeroStep(ctx:BaseAudioContext,destination:AudioNode,st
  });
 }
 export class HeroMusic {
- private timer:ReturnType<typeof setInterval>|null=null;private voices=new Set<OscillatorNode>();private step=0;private nextAt=0;
- constructor(private ctx:AudioContext,private bus:GainNode){}
- start():void{if(this.timer)return;this.nextAt=this.ctx.currentTime+.04;const tick=()=>{if(this.ctx.state!=='running')return;while(this.nextAt<this.ctx.currentTime+.25){for(const o of synthesizeHeroStep(this.ctx,this.bus,this.step++,this.nextAt)){this.voices.add(o);o.addEventListener('ended',()=>this.voices.delete(o),{once:true});}this.nextAt+=60/HERO_TRACK.bpm/2;}};tick();this.timer=setInterval(tick,100);}
- stop():void{if(this.timer)clearInterval(this.timer);this.timer=null;for(const o of this.voices){try{o.stop();}catch{/* Ended. */}}this.voices.clear();}
+ private loop:BufferedMusicLoop;
+ constructor(ctx:AudioContext,bus:GainNode){
+  const step=60/HERO_TRACK.bpm/2;
+  this.loop=new BufferedMusicLoop(ctx,bus,()=>musicBuffer(HERO_TRACK.id,ctx.sampleRate,HERO_TRACK.steps*step,offline=>{
+   for(let i=0;i<HERO_TRACK.steps;i++)synthesizeHeroStep(offline,offline.destination,i,i*step);
+  }));
+ }
+ start():void{this.loop.start();}
+ stop():void{this.loop.stop();}
 }

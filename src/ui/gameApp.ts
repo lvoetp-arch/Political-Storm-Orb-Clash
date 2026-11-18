@@ -14,8 +14,7 @@ import ensembleCover from '../../art/concepts/home/ensemble-cover-light-v2.png';
 
 type Screen = 'home' | 'select' | 'team' | 'battle';
 export function mountGameApp(host: HTMLElement): () => void {
-  const musicHint=document.createElement('button');musicHint.type='button';musicHint.className='home-music-unlock';musicHint.textContent='點一下開啟音樂';musicHint.hidden=true;
-  const audioSession=new AppAudio(blocked=>{musicHint.hidden=!blocked;});musicHint.addEventListener('click',audioSession.unlock);
+  const audioSession=new AppAudio();
   let disposeBattle: (() => void) | undefined;
   let disposeSelection: (() => void) | undefined;
   let stage: StageId = 'xu';
@@ -57,7 +56,7 @@ export function mountGameApp(host: HTMLElement): () => void {
         <div class="home-bottom"><div class="roster-signature"><span>小洋洋</span><b>小心心</b><span>小灣灣</span></div><p class="home-hook">你的下一步，掀起下一場風暴。</p><button class="primary start-button" type="button">開始遊戲 <span aria-hidden="true">↗</span></button><p class="home-caption">自由挑戰三位對手 · 三種難度任你選</p><footer>政治戲仿・虛構角色與招式</footer></div>`;
       const header=shell.querySelector<HTMLElement>('.home-top')!;
       header.querySelector('.edition')?.remove();
-      mountAudioSettings(header);header.append(musicHint);
+      mountAudioSettings(header);
       const hero=shell.querySelector('.ensemble')!;
       const artwork=new Image();artwork.className='ensemble-art';artwork.alt='小心心、小灣灣與小洋洋交鋒的集合主視覺';
       artwork.addEventListener('error',()=>{

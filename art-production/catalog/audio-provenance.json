@@ -22,5 +22,7 @@
     "method": "Original synthesized score; no external soundtrack, sample or voice",
     "review": "listening-candidate"
   },
-  "lifecycleSource": "src/audio/appAudio.ts"
+  "lifecycleSource": "src/audio/appAudio.ts",
+  "playbackSource": "src/audio/bufferedLoop.ts",
+  "playbackMethod": "Offline rendering of original scores, native looping buffers; no SFX ducking or per-note JS timers"
 }

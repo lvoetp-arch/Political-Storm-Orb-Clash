@@ -37,7 +37,8 @@
     "test:context-recovery": "node tests/e2e/context-recovery.mjs",
     "test:portrait-team": "node tests/e2e/portrait-team.mjs",
     "test:enemy-selection": "node tests/e2e/enemy-selection.mjs",
-    "test:music-navigation": "node tests/e2e/music-navigation.mjs"
+    "test:music-navigation": "node tests/e2e/music-navigation.mjs",
+    "test:music-continuity": "node tests/e2e/music-continuity.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

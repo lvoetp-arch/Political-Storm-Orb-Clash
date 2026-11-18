@@ -5,7 +5,7 @@ import {HeroMusic} from './heroMusic';
 export class AppAudio {
  private ctx:AudioContext|null=null;private home:HeroMusic|null=null;private bus:GainNode|null=null;
  private screen='home';private disposed=false;private listeners=new AbortController();
- constructor(private status:(blocked:boolean)=>void){
+ constructor(){
   const unlock=()=>this.unlock();document.addEventListener('pointerdown',unlock,{capture:true,signal:this.listeners.signal});document.addEventListener('keydown',unlock,{capture:true,signal:this.listeners.signal});
   window.addEventListener('game:audio-preferences',unlock,{signal:this.listeners.signal});
   window.addEventListener('game:orientation-blocked',unlock,{signal:this.listeners.signal});
@@ -22,7 +22,7 @@ export class AppAudio {
  unlock=():void=>{
   if(this.disposed)return;
   if(document.hidden||document.documentElement.dataset.portraitBlocked==='true'){this.home?.stop();return;}
-  const ctx=this.context();if(!ctx){this.status(false);return;}
+  const ctx=this.context();if(!ctx)return;
   if(ctx.state!=='running')void ctx.resume().then(()=>this.sync()).catch(()=>this.sync());
   this.sync();
  };
@@ -32,7 +32,6 @@ export class AppAudio {
   if(this.bus)this.bus.gain.setTargetAtTime(audible?AUDIO_MIX.music*prefs.musicVolume:0,this.ctx?.currentTime??0,.025);
   const visible=!document.hidden&&document.documentElement.dataset.portraitBlocked!=='true';
   if(this.screen!=='battle'&&audible&&visible&&this.ctx?.state==='running')this.home?.start();else this.home?.stop();
-  this.status(this.screen==='home'&&audible&&this.ctx?.state!=='running');
  }
  dispose():void{this.disposed=true;this.listeners.abort();this.home?.stop();this.bus?.disconnect();if(this.ctx&&this.ctx.state!=='closed')void this.ctx.close().catch(()=>{});this.ctx=null;}
 }

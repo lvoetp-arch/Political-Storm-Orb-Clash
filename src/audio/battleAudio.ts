@@ -1,4 +1,4 @@
-import {AUDIO_MIX,duckMusic} from './mix';
+import {AUDIO_MIX} from './mix';
 import {MusicPlayer,nextMusicTrack,readAudioPreferences,MUSIC_TRACKS} from './music';
 import type { EnemyAction } from '../core/battle/round';
 
@@ -104,7 +104,6 @@ export class BattleAudio {
     if(!important&&(this.voices.size>24||this.ctx.currentTime-this.lastPlayedAt<.055)) return;
     this.lastPlayedAt=this.ctx.currentTime;
     try {
-      if(this.musicBus&&readAudioPreferences().effectsVolume>0)duckMusic(this.ctx,this.musicBus,this.musicLevel,Math.max(...score(cue).map(n=>n.at+n.length))+.06);
       const voices=synthesizeCue(this.ctx,this.master,cue);
       for(const osc of voices) {this.voices.add(osc);osc.addEventListener('ended',()=>this.voices.delete(osc),{once:true});}
       this.played++;this.lastCue=cue;
