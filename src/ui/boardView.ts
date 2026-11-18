@@ -1,4 +1,8 @@
-import { normalizeTeam, type PlayerId } from '../content/playerRoster';
+import {PLAYER_ABILITIES} from '../content/playerAbilities';
+import {castPlayerSkill,skillUnavailable} from '../core/battle/playerSkills';
+import {skillRemaining} from '../core/team/abilities';
+import './playerSkills.css';
+import { normalizeTeam, playerMember, type PlayerId } from '../content/playerRoster';
 import { enemyForecast, type EnemyForecast } from '../core/battle/forecast';
 import { summarizeBattle } from '../core/battle/summary';
 import { latestHealthEvent, playerEvents, counterEvent, enemyEvents, phaseHealingEvent, eventSummary, CATEGORY_NAMES, eventAmount, type BattleEvent, type PendingEvent } from '../core/battle/events';
@@ -151,7 +155,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     audio: new BattleAudio(),
     endingStats: {bestCombo:0,healing:0},
     events: [],
-    battle: createBattle(options.stage, options.difficulty), combat: null,
+    battle: createBattle(options.stage, options.difficulty,options.team??normalizeTeam(undefined)), combat: null,
     debug: import.meta.env.DEV && new URLSearchParams(location.search).get('debug') === '1',
     board: generateOpeningBoard(createMulberry32(1)).board,
     renderScale: dpr,
@@ -244,6 +248,34 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     reportDialog.querySelector('[data-close-report]')!.addEventListener('click',closeReport,{once:true});
     reportDialog.showModal();(reportDialog.querySelector('[data-close-report]') as HTMLButtonElement).focus();
   });
+  let selectedSkill:PlayerId|null=null;
+  const skillDialog=document.createElement('dialog');skillDialog.className='player-skill-dialog';skillDialog.setAttribute('aria-labelledby','player-skill-title');
+  skillDialog.innerHTML='<p class="skill-meta">隊員主動技能 · 試玩設定</p><h2 id="player-skill-title"></h2><p class="skill-description"></p><p class="skill-meta skill-cooldown"></p><p class="skill-state" role="status"></p><footer><button type="button" data-cancel>返回戰鬥</button><button type="button" data-cast>施放技能</button></footer>';
+  host.append(skillDialog);
+  const skillBusy=()=>runtime.paused||runtime.locked||runtime.dragging||runtime.resolvePlay!==null||runtime.combat!==null||runtime.phaseTransition!==null||runtime.previewStartedAt!==null||runtime.battle.outcome!=='playing'||reportDialog.open||leaveDialog.open;
+  const skillButtons=runtime.team.map(id=>{
+    const button=document.createElement('button');button.type='button';button.className='player-skill-button';button.dataset.playerSkill=id;host.append(button);
+    button.addEventListener('click',()=>{
+      if(skillBusy()||skillDialog.open)return;selectedSkill=id;
+      const ability=PLAYER_ABILITIES[id],reason=skillUnavailable(runtime.battle,runtime.board,id);
+      skillDialog.querySelector('h2')!.textContent=ability.name;skillDialog.querySelector('.skill-description')!.textContent=ability.description;
+      skillDialog.querySelector('.skill-cooldown')!.textContent=`${playerMember(id).name} · 冷卻 ${ability.cooldown} 個有效轉珠回合 · 施放不消耗回合`;
+      skillDialog.querySelector('.skill-state')!.textContent=reason||'可施放。專長珠傷害 +25%，所有攻擊珠仍有效。';
+      (skillDialog.querySelector('[data-cast]') as HTMLButtonElement).disabled=!!reason;
+      skillDialog.showModal();(skillDialog.querySelector('[data-cancel]') as HTMLButtonElement).focus();
+    });return button;
+  });
+  const closeSkill=()=>{skillDialog.close();selectedSkill=null;};
+  skillDialog.querySelector('[data-cancel]')!.addEventListener('click',closeSkill);skillDialog.addEventListener('cancel',event=>{event.preventDefault();closeSkill();});
+  skillDialog.querySelector('[data-cast]')!.addEventListener('click',()=>{
+    if(!selectedSkill||skillBusy())return;
+    const id=selectedSkill,result=castPlayerSkill(runtime.battle,runtime.board,id,createMulberry32(`skill-${runtime.seed}-${runtime.battle.turn}-${id}`));
+    if(!result.event)return;
+    runtime.battle=result.battle;runtime.board=result.board;appendEvents(runtime,[result.event]);
+    runtime.endingStats.healing+=result.event.effect==='heal'?result.event.amount:0;
+    runtime.hint=`${PLAYER_ABILITIES[id].name}！${result.event.effect==='heal'?` +${result.event.amount.toLocaleString('en-US')}`:' 已生效'}`;runtime.hintUntil=performance.now()+1600;
+    runtime.audio.play(result.event.effect==='heal'?'heal':'player-hit');hudCache.clear();bannerCache=null;closeSkill();
+  });
   const resize = () => {
     const rect=canvas.getBoundingClientRect();const cssScale=rect.width/GAME_W;
     Object.assign(muteButton.style,{left:`${rect.left+134*cssScale}px`,top:`${rect.top+8*cssScale}px`,width:`${44*cssScale}px`,height:`${28*cssScale}px`,fontSize:`${11*cssScale}px`});
@@ -252,6 +284,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     }
     Object.assign(returnButton.style,{left:`${rect.left+(isEnding(runtime)?42:183)*cssScale}px`,top:`${rect.top+(isEnding(runtime)?788:8)*cssScale}px`,width:`${(isEnding(runtime)?306:59)*cssScale}px`,height:`${(isEnding(runtime)?34:28)*cssScale}px`,fontSize:`${(isEnding(runtime)?14:10)*cssScale}px`});
     Object.assign(reportButton.style,{left:`${rect.left+(isEnding(runtime)?14:12)*cssScale}px`,top:`${rect.top+(isEnding(runtime)?8:802)*cssScale}px`,width:`${(isEnding(runtime)?99:78)*cssScale}px`,height:`${32*cssScale}px`,fontSize:`${11*cssScale}px`});
+    skillButtons.forEach((button,i)=>Object.assign(button.style,{left:`${rect.left+(44+i*106)*cssScale}px`,top:`${rect.top+370*cssScale}px`,width:`${90*cssScale}px`,height:`${25*cssScale}px`,fontSize:`${9*cssScale}px`}));
     const scale = renderScale(rect.width, GAME_W, window.devicePixelRatio || 1);
     const width = Math.round(GAME_W * scale);
     const height = Math.round(GAME_H * scale);
@@ -391,10 +424,10 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     paused: runtime.paused, combo: runtime.lastCombo, cell: runtime.lastCell,
     transitioning:runtime.phaseTransition!==null,
     ending: isEnding(runtime), endingStats: {...runtime.endingStats}, seed: runtime.seed,
-    team:[...runtime.team],audio: runtime.audio.snapshot(),
+    team:[...runtime.team],party:runtime.battle.party?structuredClone(runtime.battle.party):null,audio: runtime.audio.snapshot(),
     forecast: forecastForRuntime(runtime), events: runtime.events.map(event=>({...event})),
     moveDuration: moveDuration(runtime.battle), obstacles: runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length,
-    combatAction: runtime.combat?.round.action ?? null, battle: {...runtime.battle}, combatPhase: runtime.combat?.phase ?? null, debug: runtime.debug,
+    combatAction: runtime.combat?.round.action ?? null, battle: structuredClone(runtime.battle), combatPhase: runtime.combat?.phase ?? null, debug: runtime.debug,
     expression: runtime.expression, previewing: runtime.previewStartedAt !== null,
     artReady: (runtime.stageId==='shen'?[runtime.plaque,runtime.shenBackground,runtime.shenPortrait,runtime.shenSuitPortrait,runtime.shenChamber,runtime.shenOcean,runtime.reference]:runtime.stageId==='chiang'?[runtime.plaque,runtime.cityBackground,runtime.reference,runtime.cityAdvisor,...Object.values(runtime.cityBodies)]:[runtime.plaque, runtime.background, runtime.reference, runtime.boss, ...Object.values(runtime.portraits)]).every(ready),
   }) });
@@ -420,6 +453,15 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
         if (elapsed >= 1800) runtime.previewStartedAt = null;
       }
     }
+    skillButtons.forEach((button,i)=>{
+      const id=runtime.team[i]!,reason=skillUnavailable(runtime.battle,runtime.board,id),remaining=skillRemaining(runtime.battle.party,id,runtime.battle.turn);
+      const stateKey=[skillBusy(),reason,remaining,runtime.battle.outcome,runtime.phaseTransition!==null].join('|');
+      if(button.dataset.stateKey===stateKey)return;button.dataset.stateKey=stateKey;
+      button.hidden=runtime.battle.outcome!=='playing'||runtime.phaseTransition!==null;button.disabled=skillBusy();
+      const label=`${PLAYER_ABILITIES[id].name}\n${remaining?`冷卻 ${remaining}`:reason?'暫不可用':'技能可用'}`;
+      if(button.textContent!==label)button.textContent=label;button.dataset.ready=String(!reason);
+      button.setAttribute('aria-label',`${playerMember(id).name}・${PLAYER_ABILITIES[id].name}，${skillBusy()?'演出或暫停中':reason||'可施放'}`);
+    });
     reportButton.hidden=runtime.phaseTransition!==null;
     const showEnding=isEnding(runtime)&&!runtime.paused;
     if(retryButton.hidden===showEnding) {
@@ -450,8 +492,8 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     disposed=true;cancelAnimationFrame(frame);observer.disconnect();lifetime.abort();
     if(runtime.gesture&&canvas.hasPointerCapture(runtime.gesture.pointerId))canvas.releasePointerCapture(runtime.gesture.pointerId);
     runtime.audio.dispose();endingCache=null;bannerCache=null;hudCache.clear();stageCache.clear();
-    if(leaveDialog.open)leaveDialog.close();if(reportDialog.open)reportDialog.close();
-    for(const node of [canvas,muteButton,retryButton,freshButton,returnButton,leaveDialog,reportButton,reportDialog])node.remove();
+    if(leaveDialog.open)leaveDialog.close();if(reportDialog.open)reportDialog.close();if(skillDialog.open)skillDialog.close();
+    for(const node of [canvas,muteButton,retryButton,freshButton,returnButton,leaveDialog,reportButton,reportDialog,skillDialog,...skillButtons])node.remove();
   };
 }
 
@@ -470,7 +512,7 @@ function deal(runtime: Runtime): void {
   runtime.endingStats={bestCombo:0,healing:0};runtime.events=[];
   const generated = generateOpeningBoard(createMulberry32(runtime.seed));
   runtime.board = generated.board;
-  runtime.battle = createBattle(runtime.stageId, runtime.battle.difficulty); runtime.phaseTransition=null;runtime.combat = null; runtime.expression = 'idle';
+  runtime.battle = createBattle(runtime.stageId, runtime.battle.difficulty,runtime.team); runtime.phaseTransition=null;runtime.combat = null; runtime.expression = 'idle';
   runtime.gesture = null;
   runtime.dragging = false;
   runtime.lastCell = null;
@@ -976,7 +1018,7 @@ function paintCombat(ctx: CanvasRenderingContext2D, runtime: Runtime, now: numbe
 
 function endingSummaryLabel(runtime:Runtime):string {
   const summary=summarizeBattle(runtime.events);
-  return `實際受傷 ${summary.damageTaken.toLocaleString('en-US')}。${summary.sources.slice(0,3).map(row=>`${CATEGORY_NAMES[row.category]} ${row.source} ${row.amount.toLocaleString('en-US')}，佔 ${row.percent}%`).join('。')}。心珠回血 ${summary.heartHealing}，轉場回血 ${summary.phaseHealing}，敵方回血 ${summary.enemyHealing}。`;
+  return `實際受傷 ${summary.damageTaken.toLocaleString('en-US')}。${summary.sources.slice(0,3).map(row=>`${CATEGORY_NAMES[row.category]} ${row.source} ${row.amount.toLocaleString('en-US')}，佔 ${row.percent}%`).join('。')}。心珠回血 ${summary.heartHealing}，技能回血 ${summary.skillHealing}，轉場回血 ${summary.phaseHealing}，敵方回血 ${summary.enemyHealing}。`;
 }
 
 function paintSkillCallout(ctx:CanvasRenderingContext2D,name:string,progress:number,reduced:boolean,ultimate:boolean):void {

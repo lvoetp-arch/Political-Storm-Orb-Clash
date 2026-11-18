@@ -34,6 +34,7 @@ export function enemyForecast(battle:Battle,moment:CombatMoment|null=null):Enemy
     if(action==='heal')details=[`敵方實際回復 ${n(moment.healing)}`,'並獲得減傷 50%'];
   }
   const warnings:string[]=[];
+  if(battle.party?.ward)warnings.push('我方減傷 30%・下次敵行動結束前');
   if(battle.counterReady)warnings.push(`受擊反擊 ${n(counterDamageValue(battle))}`);
   if(battle.shortMoveTurns>0)warnings.push(`本次轉珠 ${moveDuration(battle)/1000} 秒`);
   if(battle.englishTurns>0)warnings.push('8 格英文遮蔽');

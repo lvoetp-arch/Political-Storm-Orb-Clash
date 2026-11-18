@@ -64,4 +64,6 @@ GitHub: https://github.com/lvoetp-arch/Political-Storm-Orb-Clash
 
 三人隊伍本地初版：選對手／難度後，從五位示意隊員選三人出戰，保留最後有效隊伍；目前隊員仍共用戰力，獨立能力另做。[驗收紀錄](docs/acceptance/three-member-team/README.md)。
 
-下一階段規格：[PR-005：六種功能珠、隊員專長與主動技能](docs/work-items/PR-005-player-specialties-and-skills.md)。規劃已更新，能力程式尚未實作。
+下一階段規格：[PR-005：六種功能珠、隊員專長與主動技能](docs/work-items/PR-005-player-specialties-and-skills.md)。2026-11-18 已接上本地能力初版；倍率與冷卻為試玩值。
+
+隊員技能：點三人頭像下方技能鍵查看並確認施放；專長珠傷害 +25%。[能力驗收](docs/acceptance/player-abilities/README.md)。不部署 Netlify。

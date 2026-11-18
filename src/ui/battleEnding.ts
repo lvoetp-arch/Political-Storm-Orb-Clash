@@ -55,8 +55,8 @@ export function paintBattleEnding(ctx:CanvasRenderingContext2D,battle:Battle,sta
   });
   if(!summary.sources.length){ctx.textAlign='left';ctx.fillStyle='#e8d6e9';ctx.font='13px sans-serif';ctx.fillText('本場無受傷紀錄',35,578);}
   ctx.textAlign='left';ctx.font='11px sans-serif';ctx.fillStyle='#9fe6bc';
-  ctx.fillText(`心珠回血 ${number(summary.heartHealing)} · 轉場回血 ${number(summary.phaseHealing)}`,35,650);
-  ctx.fillStyle='#d8c4dc';ctx.fillText(`敵方回血 ${number(summary.enemyHealing)} · 完整來源見左上戰況紀錄`,35,671);
+  ctx.fillText(`回復珠 ${number(summary.heartHealing)} · 技能回血 ${number(summary.skillHealing)}`,35,650);
+  ctx.fillStyle='#d8c4dc';ctx.fillText(`轉場 ${number(summary.phaseHealing)} · 敵方回血 ${number(summary.enemyHealing)}`,35,671);
   ctx.textAlign='center';ctx.font='11px sans-serif';ctx.fillStyle='#a995b3';ctx.fillText('同一局保留盤面種子 · 換盤可試不同開局',195,832);
   ctx.restore();
 }

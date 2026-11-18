@@ -1,10 +1,10 @@
 import { actionName, type Battle, type EnemyAction, type Round } from './round';
 import type { ResolveWave } from '../board';
 
-export type EventCategory='attack'|'normal'|'skill'|'counter'|'heart'|'phase-heal'|'status';
+export type EventCategory='attack'|'normal'|'skill'|'counter'|'heart'|'phase-heal'|'status'|'player-skill';
 export type BattleEvent={id:number;turn:number;phase:1|2;target:'player'|'enemy';effect:'damage'|'heal'|'status';category:EventCategory;source:string;amount:number;detail:string};
 export type PendingEvent=Omit<BattleEvent,'id'>;
-export const CATEGORY_NAMES:Record<EventCategory,string>={attack:'我方攻擊',normal:'普攻',skill:'技能',counter:'反擊',heart:'心珠回血','phase-heal':'轉場回血',status:'狀態'};
+export const CATEGORY_NAMES:Record<EventCategory,string>={attack:'我方攻擊',normal:'普攻',skill:'技能',counter:'反擊',heart:'心珠回血','phase-heal':'轉場回血',status:'狀態','player-skill':'我方技能'};
 const frame=(battle:Battle)=>({turn:battle.turn,phase:battle.phase});
 export function playerEvents(round:Round,waves:ResolveWave[],before?:Battle):PendingEvent[]{
   const events:PendingEvent[]=[];

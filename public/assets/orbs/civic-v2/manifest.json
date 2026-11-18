@@ -11,7 +11,7 @@
     {
       "id": "civic-v2-fire",
       "kind": "FIRE",
-      "label": "公共發聲",
+      "label": "宣傳",
       "symbol": "擴音器",
       "palette": [
         "#FFB46B",
@@ -20,14 +20,14 @@
       ],
       "path": "public/assets/orbs/civic-v2/voice.svg",
       "url": "/assets/orbs/civic-v2/voice.svg",
-      "sha256": "b5edf4e03918e78c914741d9b07a6773ec1ef120d135ecc6e41505e2c1a8a103",
+      "sha256": "00a6715845eb3ec2419fa14992c30fd766f36cb8c3a4d9cba196ac5f49b94764",
       "png": "public/assets/orbs/civic-v2/voice.png",
       "png_sha256": "b46cab8ea505b8ac1806b8151bd233bfcfc0e046b39889ddc7946e51c2d9bff7"
     },
     {
       "id": "civic-v2-water",
       "kind": "WATER",
-      "label": "知情資訊",
+      "label": "論述",
       "symbol": "開放書冊",
       "palette": [
         "#8EE8F3",
@@ -36,14 +36,14 @@
       ],
       "path": "public/assets/orbs/civic-v2/knowledge.svg",
       "url": "/assets/orbs/civic-v2/knowledge.svg",
-      "sha256": "ad8dc3d074fe38387d213117b36d7f6ea6482bec5372b28d008a1838ec6603cb",
+      "sha256": "3bf9c2fb4738ceecdd64672b4ed1d1aa8be1c09ca1e54668ca6ef586c4f3f70b",
       "png": "public/assets/orbs/civic-v2/knowledge.png",
       "png_sha256": "141927ddfb81d24ef7ddab889c1c41a2bbc3477ab927afe75f08c1c4b3cf33c7"
     },
     {
       "id": "civic-v2-wood",
       "kind": "WOOD",
-      "label": "公民參與",
+      "label": "動員",
       "symbol": "投票箱",
       "palette": [
         "#BAE89A",
@@ -52,14 +52,14 @@
       ],
       "path": "public/assets/orbs/civic-v2/ballot.svg",
       "url": "/assets/orbs/civic-v2/ballot.svg",
-      "sha256": "188207fb3547642d41a829d25d9144130d3b80b6d59e6d6a733af386c076fe6f",
+      "sha256": "70b20ec3f33f07cd28a1e51672687611fcdb34c0afb8ca49fe86eb513b7015c5",
       "png": "public/assets/orbs/civic-v2/ballot.png",
       "png_sha256": "485a2bfda51688414a00b8897a3ccc2b9fed29ca39d30c4e8e208a4fdeac86b9"
     },
     {
       "id": "civic-v2-light",
       "kind": "LIGHT",
-      "label": "程序問責",
+      "label": "法務",
       "symbol": "議事槌",
       "palette": [
         "#FFE6A0",
@@ -68,14 +68,14 @@
       ],
       "path": "public/assets/orbs/civic-v2/procedure.svg",
       "url": "/assets/orbs/civic-v2/procedure.svg",
-      "sha256": "8634a3013d41913f54320473346373f485e50f0d3c6e9e1b15db823ef88c2fba",
+      "sha256": "e53b7cb5cc81a9afef5536b7133e506271734e15ed803755ca33623e16c58620",
       "png": "public/assets/orbs/civic-v2/procedure.png",
       "png_sha256": "1e7e0b94a6461130ec41841655b02b493dc28042da79f5808747c14dc4817033"
     },
     {
       "id": "civic-v2-dark",
       "kind": "DARK",
-      "label": "公開監督",
+      "label": "監督",
       "symbol": "監督之眼",
       "palette": [
         "#D6B9F0",
@@ -84,14 +84,14 @@
       ],
       "path": "public/assets/orbs/civic-v2/oversight.svg",
       "url": "/assets/orbs/civic-v2/oversight.svg",
-      "sha256": "7dbef994a3e8f4116e6d21033fe7f7b491e7da083f9c5ff43620db89c6824559",
+      "sha256": "4bd102804f679f7eddbb916d7eae93ca2759ebe9e0928d2949d4954b1b470ed6",
       "png": "public/assets/orbs/civic-v2/oversight.png",
       "png_sha256": "80f095223b2a6e3c79e33b796fac2e672c43ba606fda2f93af28e3ef27dbd2b0"
     },
     {
       "id": "civic-v2-heart",
       "kind": "HEART",
-      "label": "互助照護",
+      "label": "回復",
       "symbol": "雙手托十字",
       "palette": [
         "#FFE0F5",
@@ -100,7 +100,7 @@
       ],
       "path": "public/assets/orbs/civic-v2/solidarity.svg",
       "url": "/assets/orbs/civic-v2/solidarity.svg",
-      "sha256": "faea454668a22a13278519f4af05ad06da0792e371484bd6970d256a4e312d59",
+      "sha256": "3c2309c09dc37efd202a44bedc7222dcfda6dec09f3224c876ff966d9d6f13b7",
       "png": "public/assets/orbs/civic-v2/solidarity.png",
       "png_sha256": "d46848fdb731276ba08003f3b99fbd9d67a62a3185160ad123ec0d9855f9fd2a"
     }

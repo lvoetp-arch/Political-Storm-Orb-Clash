@@ -1,6 +1,6 @@
 import type { CivicKind } from '../orbs/civicDesign';
 import { validTeam } from '../core/team/selection';
-/** Existing preview portraits. Role labels identify members; unique abilities are not implemented. */
+/** Existing preview portraits. Role labels identify members; specialties and active skills use playerAbilities.ts. */
 export const PLAYER_ROSTER=[
  {id:'voice',name:'發聲隊員',kind:'FIRE',cropX:38,color:'#c24725'},
  {id:'knowledge',name:'查證隊員',kind:'WATER',cropX:214,color:'#167aab'},

@@ -13,7 +13,7 @@ describe('ending source summary',()=>{
   expect(summary).toMatchObject({damageTaken:17,heartHealing:5,phaseHealing:3,enemyHealing:99});
  });
  it('supports empty and zero-damage encounters without NaN or fabricated sources',()=>{
-  expect(summarizeBattle([])).toEqual({damageTaken:0,heartHealing:0,phaseHealing:0,enemyHealing:0,sources:[]});expect(summarizeBattle([event({amount:0})]).sources).toEqual([]);
+  expect(summarizeBattle([])).toEqual({damageTaken:0,heartHealing:0,phaseHealing:0,enemyHealing:0,skillHealing:0,sources:[]});expect(summarizeBattle([event({amount:0})]).sources).toEqual([]);
  });
  it('retains every source even though the ending displays only the top three',()=>{
   const summary=summarizeBattle(Array.from({length:7},(_,i)=>event({source:`招式${i}`,amount:i+1})));
