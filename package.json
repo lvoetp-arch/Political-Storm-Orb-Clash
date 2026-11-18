@@ -31,7 +31,8 @@
     "validate:release-assets": "node scripts/validate-assets.mjs --release",
     "assets:capture": "node scripts/capture-art-current.mjs",
     "test:asset-inventory": "node scripts/test-asset-inventory.mjs",
-    "test:audio-settings": "node tests/e2e/audio-settings.mjs"
+    "test:audio-settings": "node tests/e2e/audio-settings.mjs",
+    "test:audio-production": "node tests/e2e/audio-production.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

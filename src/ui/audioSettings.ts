@@ -3,7 +3,7 @@ import {readAudioPreferences,saveAudioPreferences} from '../audio/music';
 export function mountAudioSettings(host:HTMLElement):void{
  const prefs=readAudioPreferences(),details=document.createElement('details');details.className='audio-settings';
  const summary=document.createElement('summary');summary.textContent='聲音設定';details.append(summary);
- Object.assign(details.style,{position:'fixed',zIndex:'20',right:'12px',top:'12px',padding:'10px',maxWidth:'calc(100vw - 24px)',color:'#26364c',background:'#fff9ed',border:'1px solid #c8a860',borderRadius:'12px'});
+ Object.assign(details.style,{position:'absolute',zIndex:'20',right:'12px',top:'12px',padding:'10px',maxWidth:'calc(100vw - 24px)',color:'#26364c',background:'#fff9ed',border:'1px solid #c8a860',borderRadius:'12px'});
  for(const [key,label] of [['musicVolume','背景音樂'],['effectsVolume','戰鬥音效']] as const){
   const row=document.createElement('label');row.style.display='block';row.style.margin='12px 0';
   const input=document.createElement('input');input.type='range';input.min='0';input.max='1';input.step='.05';input.value=String(prefs[key]);input.setAttribute('aria-label',`${label}音量`);

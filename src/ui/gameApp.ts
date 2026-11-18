@@ -44,7 +44,6 @@ export function mountGameApp(host: HTMLElement): () => void {
       });return;
     }
     const shell=document.createElement('main');shell.className=`foyer ${screen}-screen`;
-    if(screen==='home')queueMicrotask(()=>{if(shell.isConnected)mountAudioSettings(shell);});
     host.append(shell);
     if(screen==='home') {
       shell.innerHTML=`
@@ -53,6 +52,9 @@ export function mountGameApp(host: HTMLElement): () => void {
         <div class="home-heading"><p class="eyebrow">一場風暴，三種主場。</p><h1><span>政壇</span><span>風暴</span></h1><p class="subtitle"><i></i>轉 珠 攻 防 戰<i></i></p></div>
         <div class="ensemble" aria-label="三位對手集合主視覺"><div class="hero-radiance"></div><div class="hero-strike"></div></div>
         <div class="home-bottom"><div class="roster-signature"><span>小洋洋</span><b>小心心</b><span>小灣灣</span></div><p class="home-hook">你的下一步，掀起下一場風暴。</p><button class="primary start-button" type="button">開始遊戲 <span aria-hidden="true">↗</span></button><p class="home-caption">自由挑戰三位對手 · 三種難度任你選</p><footer>政治戲仿・虛構角色與招式</footer></div>`;
+      const header=shell.querySelector<HTMLElement>('.home-top')!;
+      header.querySelector('.edition')?.remove();
+      mountAudioSettings(header);
       const hero=shell.querySelector('.ensemble')!;
       const artwork=new Image();artwork.className='ensemble-art';artwork.alt='小心心、小灣灣與小洋洋交鋒的集合主視覺';
       artwork.addEventListener('error',()=>{
