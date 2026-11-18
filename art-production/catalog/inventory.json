@@ -3934,12 +3934,42 @@
       ]
     },
     {
+      "id": "asset-1927ed3668a947f3",
+      "owner": "shared",
+      "category": "audio-source",
+      "path": "src/audio/appAudio.ts",
+      "sha256": "7f8ca635b7eb0fa904334c32fbd1e74209a83d627179a6bebeeca9894aac06fe",
+      "bytes": 2662,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
       "id": "asset-11c05ce142519c57",
       "owner": "shared",
       "category": "audio-source",
       "path": "src/audio/battleAudio.ts",
-      "sha256": "08672d3f3af3c2bfe453f8ecc63ab6774f0007106afdf078c9579a898cabb656",
-      "bytes": 7704,
+      "sha256": "7181e3aac20456b5dcf40c07fc63783d87cc66e0fde7c19c32959239a62b937e",
+      "bytes": 7878,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-c1cb1704080e5cb0",
+      "owner": "shared",
+      "category": "audio-source",
+      "path": "src/audio/heroMusic.ts",
+      "sha256": "19fc12e8fb4e31a50ae8262f021923b3ecb0f0a017a681b95fc81f00510b10ee",
+      "bytes": 2873,
       "usage": [
         "programmatic-runtime-source"
       ],

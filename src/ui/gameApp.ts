@@ -1,3 +1,4 @@
+import {AppAudio} from '../audio/appAudio';
 import {mountAudioSettings} from './audioSettings';
 import { PLAYER_IDS, normalizeTeam } from '../content/playerRoster';
 import { loadTeam, saveTeam, type TeamStorage } from '../core/team/selection';
@@ -13,6 +14,8 @@ import ensembleCover from '../../art/concepts/home/ensemble-cover-light-v2.png';
 
 type Screen = 'home' | 'select' | 'team' | 'battle';
 export function mountGameApp(host: HTMLElement): () => void {
+  const musicHint=document.createElement('button');musicHint.type='button';musicHint.className='home-music-unlock';musicHint.textContent='點一下開啟音樂';musicHint.hidden=true;
+  const audioSession=new AppAudio(blocked=>{musicHint.hidden=!blocked;});musicHint.addEventListener('click',audioSession.unlock);
   let disposeBattle: (() => void) | undefined;
   let disposeSelection: (() => void) | undefined;
   let stage: StageId = 'xu';
@@ -32,9 +35,9 @@ export function mountGameApp(host: HTMLElement): () => void {
     activeUrl=url.href;render(screen);
   };
   const render = (screen: Screen) => {
-    disposeBattle?.();disposeBattle=undefined;disposeSelection?.();disposeSelection=undefined;host.replaceChildren();host.dataset.screen=screen;
+    disposeBattle?.();disposeBattle=undefined;disposeSelection?.();disposeSelection=undefined;host.replaceChildren();host.dataset.screen=screen;audioSession.setScreen(screen);
     if(screen === 'battle') {
-      disposeBattle=mountBoardView(host,{stage,difficulty,team:normalizeTeam(selectedTeam),onReturn:()=>navigate('select',true)});
+      disposeBattle=mountBoardView(host,{stage,difficulty,audioContext:audioSession.context,team:normalizeTeam(selectedTeam),onReturn:()=>navigate('select',true)});
       return;
     }
     if(screen==='team'){
@@ -54,7 +57,7 @@ export function mountGameApp(host: HTMLElement): () => void {
         <div class="home-bottom"><div class="roster-signature"><span>小洋洋</span><b>小心心</b><span>小灣灣</span></div><p class="home-hook">你的下一步，掀起下一場風暴。</p><button class="primary start-button" type="button">開始遊戲 <span aria-hidden="true">↗</span></button><p class="home-caption">自由挑戰三位對手 · 三種難度任你選</p><footer>政治戲仿・虛構角色與招式</footer></div>`;
       const header=shell.querySelector<HTMLElement>('.home-top')!;
       header.querySelector('.edition')?.remove();
-      mountAudioSettings(header);
+      mountAudioSettings(header);header.append(musicHint);
       const hero=shell.querySelector('.ensemble')!;
       const artwork=new Image();artwork.className='ensemble-art';artwork.alt='小心心、小灣灣與小洋洋交鋒的集合主視覺';
       artwork.addEventListener('error',()=>{
@@ -118,5 +121,5 @@ export function mountGameApp(host: HTMLElement): () => void {
     readLocation();
   };
   window.addEventListener('popstate',onPopState);readLocation();
-  return ()=>{window.removeEventListener('popstate',onPopState);disposeBattle?.();disposeSelection?.();host.replaceChildren();};
+  return ()=>{window.removeEventListener('popstate',onPopState);disposeBattle?.();audioSession.dispose();disposeSelection?.();host.replaceChildren();};
 }

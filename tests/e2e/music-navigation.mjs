@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';import {chromium} from 'playwright';import {spawn} from 'node:child_process';import {mkdir,writeFile} from 'node:fs/promises';
+const base='http://127.0.0.1:5246',server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','5246','--strictPort'],{stdio:'pipe'});let browser;
+const observe=(forceBlocked=false)=>{window.audioLog={contexts:[],starts:0};const Native=window.AudioContext;window.AudioContext=new Proxy(Native,{construct(target,args){const ctx=Reflect.construct(target,args);window.audioLog.contexts.push(ctx);if(forceBlocked){let unlocked=false;const resume=ctx.resume.bind(ctx),state=Object.getOwnPropertyDescriptor(BaseAudioContext.prototype,'state').get;Object.defineProperty(ctx,'state',{get(){return unlocked?state.call(ctx):'suspended';}});ctx.resume=()=>{if(!navigator.userActivation.hasBeenActive)return Promise.reject(new DOMException('Simulated autoplay policy','NotAllowedError'));unlocked=true;return resume();};}const oscillator=ctx.createOscillator.bind(ctx);ctx.createOscillator=()=>{const node=oscillator(),start=node.start.bind(node);node.start=(...args)=>{window.audioLog.starts++;return start(...args);};return node;};return ctx;}});};
+try{
+ let ready=false;for(let i=0;i<100;i++){try{if((await fetch(base)).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,100));}assert.ok(ready);
+ const executablePath=process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||(process.platform==='linux'?'/usr/bin/chromium':undefined);
+ // First prove homepage starts without a gesture when the browser permits autoplay.
+ browser=await chromium.launch({headless:true,executablePath,args:['--autoplay-policy=no-user-gesture-required']});let page=await browser.newPage({viewport:{width:393,height:740},hasTouch:true});await page.addInitScript(observe);await page.goto(base);
+ await page.waitForFunction(()=>window.audioLog.starts>0);assert.equal(await page.locator('.home-music-unlock').isVisible(),false);await browser.close();
+ // Then test the real restriction: first gesture unlocks and audio survives all page transitions.
+ browser=await chromium.launch({headless:true,executablePath,args:['--autoplay-policy=user-gesture-required']});page=await browser.newPage({viewport:{width:393,height:740},hasTouch:true});const errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.addInitScript(observe,true);await page.goto(base);
+ await page.locator('.home-music-unlock').waitFor({state:'visible'});assert.equal(await page.evaluate(()=>window.audioLog.starts),0);
+ await page.locator('.start-button').tap();await page.waitForFunction(()=>window.audioLog.starts>0);await page.locator('.challenge-button').tap();for(const id of ['voice','knowledge','procedure'])await page.locator(`[data-member="${id}"]`).tap();
+ await page.locator('.team-start').tap();await page.waitForLoadState('networkidle');const initial=await page.evaluate(()=>({contexts:window.audioLog.contexts.length,starts:window.audioLog.starts}));
+ await page.waitForTimeout(900);const played=await page.evaluate(()=>({contexts:window.audioLog.contexts.length,starts:window.audioLog.starts,running:window.audioLog.contexts[0].state}));
+ assert.equal(played.contexts,1,'one unlocked context shared through all screens');assert.ok(played.starts>initial.starts,'battle music starts without touching board');assert.equal(played.running,'running');
+ await page.getByRole('button',{name:'返回選擇對手'}).tap();await page.getByRole('button',{name:/離開|放棄/}).last().tap();await page.getByRole('button',{name:'返回首頁'}).tap();await page.waitForTimeout(300);assert.equal(await page.locator('.home-music-unlock').isVisible(),false);assert.deepEqual(errors,[]);
+ await mkdir('test-results/music-navigation',{recursive:true});await writeFile('test-results/music-navigation/observed.json',JSON.stringify({initial,played,errors},null,2));
+ console.log('PASS production: allowed autoplay on home, blocked fallback, first normal start gesture unlock, shared context, battle music before board input, home return');
+}finally{await browser?.close();server.kill();}

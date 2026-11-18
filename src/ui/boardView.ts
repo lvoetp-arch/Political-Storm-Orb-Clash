@@ -123,7 +123,7 @@ type Runtime = {
   previewStartedAt: number | null;
 };
 
-export type BattleViewOptions = { stage: StageId; difficulty: Difficulty; team?:readonly string[]; onReturn: () => void };
+export type BattleViewOptions = { stage: StageId; difficulty: Difficulty; team?:readonly string[]; audioContext?:()=>AudioContext|null; onReturn: () => void };
 export function mountBoardView(host: HTMLElement, options: BattleViewOptions): () => void {
   const lifetime = new AbortController();
   let disposed = false;
@@ -157,7 +157,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     cityBackground:load('/draft/chiang-wanan/civic-press-preview.png'),
     cityBodies:{suit:load('/draft/chiang-wanan/suit-upper-preview.png'),crown:load('/draft/chiang-wanan/crown-upper-preview.png')},
     phaseTransition:null,
-    audio: new BattleAudio(),
+    audio: new BattleAudio(options.audioContext),
     endingStats: {bestCombo:0,healing:0},
     events: [],
     battle: createBattle(options.stage, options.difficulty,options.team??normalizeTeam(undefined)), combat: null,
@@ -530,7 +530,7 @@ function deal(runtime: Runtime): void {
   if(runtime.stageId==='chiang'&&!runtime.cityAdvisor.src)runtime.cityAdvisor.src='/draft/chiang-wanan/mysterious-advisor-v1.png';
   // Decode Shen's large artwork only when this character is selected.
   if(runtime.stageId==='shen'&&!runtime.shenPortrait.src){runtime.shenPortrait.src='/draft/shen-boyang/rally-speaker-v1.png';runtime.shenBackground.src='/draft/shen-boyang/rally-plaza-v1.png';runtime.shenOcean.src='/draft/shen-boyang/civic-ocean-v2.png';runtime.shenSuitPortrait.src='/draft/shen-boyang/legislature-professional-closeup-v2.png';runtime.shenChamber.src='/draft/shen-boyang/legislature-chamber-v1.png';}
-  runtime.audio.stop();runtime.audio.newEncounter();
+  runtime.audio.stop();runtime.audio.newEncounter();runtime.audio.unlock();
   endingCache=null;
   runtime.endingStats={bestCombo:0,healing:0};runtime.events=[];
   const generated = generateOpeningBoard(createMulberry32(runtime.seed));
