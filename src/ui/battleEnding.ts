@@ -1,3 +1,6 @@
+import { summarizeBattle } from '../core/battle/summary';
+import { CATEGORY_NAMES, type BattleEvent } from '../core/battle/events';
+import { DIFFICULTIES } from '../core/battle/difficulty';
 import { metalFrame } from './battlePresentation';
 import type { Portraits } from './portraitRig';
 import type { Battle } from '../core/battle/round';
@@ -5,7 +8,7 @@ import { bossName, sceneName } from '../core/battle/round';
 import { keyedSprite } from './keyedSprite';
 
 export type EndingStats = {bestCombo:number;healing:number};
-export function paintBattleEnding(ctx:CanvasRenderingContext2D,battle:Battle,stats:EndingStats,portraits:Portraits,background:HTMLImageElement,cityPortrait?:HTMLImageElement):void {
+export function paintBattleEnding(ctx:CanvasRenderingContext2D,battle:Battle,stats:EndingStats,portraits:Portraits,background:HTMLImageElement,cityPortrait?:HTMLImageElement,events:readonly BattleEvent[]=[]):void {
   const won=battle.outcome==='won';const accent=won?'#ffe28a':'#e7a4ff';
   ctx.save();
   ctx.fillStyle=won?'#150e15':'#120b23';ctx.fillRect(0,0,390,844);
@@ -20,7 +23,7 @@ export function paintBattleEnding(ctx:CanvasRenderingContext2D,battle:Battle,sta
   for(let i=0;i<12;i++) {
     const a=i*Math.PI/6;ctx.beginPath();ctx.moveTo(195+Math.cos(a)*125,260+Math.sin(a)*125);ctx.lineTo(195+Math.cos(a)*270,260+Math.sin(a)*270);ctx.stroke();
   }
-  ctx.textAlign='center';ctx.fillStyle='#f8e4bd';ctx.font='900 13px sans-serif';ctx.fillText(bossName(battle)+' · '+sceneName(battle),195,75);
+  ctx.textAlign='center';ctx.fillStyle='#f8e4bd';ctx.font='900 13px sans-serif';ctx.fillText(bossName(battle)+' · '+DIFFICULTIES[battle.difficulty].name+' · '+sceneName(battle),195,75);
   ctx.font='900 40px sans-serif';ctx.strokeStyle='#1b1024';ctx.lineWidth=6;
   const title=won?'戰 鬥 勝 利':'挑 戰 失 敗';ctx.strokeText(title,195,124);ctx.fillStyle=accent;ctx.fillText(title,195,124);
   const portrait=portraits[won?'idle':'forceful'];
@@ -37,13 +40,23 @@ export function paintBattleEnding(ctx:CanvasRenderingContext2D,battle:Battle,sta
   ctx.font='900 15px sans-serif';ctx.fillStyle='#fff3de';
   ctx.fillText(battle.stage==='shen'?(won?'「這一題，你答得更好。」':'「問 A 答 A+，下一題再來！」'):won?'「這回合，你的攻勢贏了。」':'「發言還沒結束，再來一局？」',195,458);
   ctx.font='12px sans-serif';ctx.fillStyle='#d8c5df';ctx.fillText(won?'攻防告一段落，下一次再分高下。':'整理節奏、消除障礙，下一局扳回來。',195,482);
-  metalFrame(ctx,30,510,330,172,won?'#c79545':'#8f4fac',12);
-  const rows:[string,string][]=[['戰鬥回合',String(battle.turn)],['最高 Combo',String(stats.bestCombo)],['造成傷害',battle.damageDealt.toLocaleString('en-US')],['累計回復',stats.healing.toLocaleString('en-US')]];
-  rows.forEach(([label,value],i)=>{
-    const y=544+i*37;ctx.textAlign='left';ctx.fillStyle='#d8c4dc';ctx.font='13px sans-serif';ctx.fillText(label,49,y);
-    ctx.textAlign='right';ctx.fillStyle=accent;ctx.font='900 21px sans-serif';ctx.fillText(value,340,y);
-    if(i<3){ctx.strokeStyle='#62455f';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(49,y+12);ctx.lineTo(340,y+12);ctx.stroke();}
+  const summary=summarizeBattle(events);
+  metalFrame(ctx,22,500,346,182,won?'#c79545':'#8f4fac',12);
+  const number=(value:number)=>value.toLocaleString('en-US');
+  ctx.textAlign='left';ctx.fillStyle='#e8d6e9';ctx.font='bold 12px sans-serif';
+  ctx.fillText(`回合 ${battle.turn} · 最高 ${stats.bestCombo} Combo · 造成傷害 ${number(battle.damageDealt)}`,35,521);
+  ctx.fillStyle='#ffb7bd';ctx.font='900 16px sans-serif';ctx.fillText(`實際受傷 ${number(summary.damageTaken)}`,35,546);
+  ctx.textAlign='right';ctx.font='11px sans-serif';ctx.fillStyle='#dfc4dd';ctx.fillText('主要來源 · 佔全部受傷',354,546);
+  summary.sources.slice(0,3).forEach((row,i)=>{
+    const y=568+i*24;
+    ctx.fillStyle='#5c3048';ctx.fillRect(35,y+4,319,3);ctx.fillStyle=i===0?'#ffad79':'#ba89e4';ctx.fillRect(35,y+4,319*row.amount/summary.damageTaken,3);
+    ctx.textAlign='left';ctx.font='bold 12px sans-serif';ctx.fillStyle='#fff1db';ctx.fillText(`${CATEGORY_NAMES[row.category]} · ${row.source}`,35,y,205);
+    ctx.textAlign='right';ctx.fillStyle=accent;ctx.fillText(`${number(row.amount)} · ${row.percent}%`,354,y);
   });
+  if(!summary.sources.length){ctx.textAlign='left';ctx.fillStyle='#e8d6e9';ctx.font='13px sans-serif';ctx.fillText('本場無受傷紀錄',35,578);}
+  ctx.textAlign='left';ctx.font='11px sans-serif';ctx.fillStyle='#9fe6bc';
+  ctx.fillText(`回復珠 ${number(summary.heartHealing)} · 技能回血 ${number(summary.skillHealing)}`,35,650);
+  ctx.fillStyle='#d8c4dc';ctx.fillText(`轉場 ${number(summary.phaseHealing)} · 敵方回血 ${number(summary.enemyHealing)}`,35,671);
   ctx.textAlign='center';ctx.font='11px sans-serif';ctx.fillStyle='#a995b3';ctx.fillText('同一局保留盤面種子 · 換盤可試不同開局',195,832);
   ctx.restore();
 }

@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-17",
+  "baseline_commit": "a42f12a245c86fd0e8cec1921c53d1701adfd342",
+  "palette_revision": "warm-red-light-pink-20261117",
+  "status": "local-integration-preview",
+  "tool": "Original vector/material source and deterministic Chromium exports; no image generation",
+  "before": {
+    "FIRE": [
+      "#FFB86C",
+      "#F23C59",
+      "#782833"
+    ],
+    "HEART": [
+      "#F9BCCD",
+      "#EA4C99",
+      "#712F58"
+    ]
+  },
+  "after": {
+    "FIRE": [
+      "#FFB46B",
+      "#EC4317",
+      "#96250E"
+    ],
+    "HEART": [
+      "#FFE0F5",
+      "#F281CB",
+      "#A64286"
+    ]
+  },
+  "baseline_rendered_hue_gap_observation_degrees": [
+    30.3,
+    30.6
+  ],
+  "baseline_observation_precision": "0.1 degree, measured at 54/64px via SVG, PNG and forced Canvas material",
+  "current_rendered_metrics": "../../docs/acceptance/visual-polish/rendered-color-metrics.json",
+  "unchanged_other_four_assets": true,
+  "showcase_preservation_checks": [
+    {
+      "path": "public/showcase/xu-civic-v2.png",
+      "changed_pixels": 41418,
+      "changed_pixels_outside_orb_regions": 0
+    },
+    {
+      "path": "public/showcase/chiang-suit-civic-v2.png",
+      "changed_pixels": 45761,
+      "changed_pixels_outside_orb_regions": 0
+    },
+    {
+      "path": "public/showcase/chiang-crown-civic-v2.png",
+      "changed_pixels": 41395,
+      "changed_pixels_outside_orb_regions": 0
+    },
+    {
+      "path": "public/showcase/shen-suit-civic-v2.png",
+      "changed_pixels": 36679,
+      "changed_pixels_outside_orb_regions": 0
+    },
+    {
+      "path": "public/showcase/shen-casual-civic-v2.png",
+      "changed_pixels": 33451,
+      "changed_pixels_outside_orb_regions": 0
+    }
+  ],
+  "manifest": "../../public/assets/orbs/civic-v2/manifest.json",
+  "source_sha256": "f141a84f7707815dd54fd9b16763280efcc36965d0ec017a6f69f087ae35186a"
+}

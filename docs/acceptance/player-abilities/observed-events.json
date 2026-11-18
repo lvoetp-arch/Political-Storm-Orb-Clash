@@ -1,0 +1,24 @@
+[
+  {
+    "turn": 1,
+    "phase": 1,
+    "target": "player",
+    "effect": "status",
+    "category": "player-skill",
+    "source": "宣傳造勢",
+    "amount": 0,
+    "detail": "轉換 4 顆・回復／障礙不變・首次交換放手後才結算",
+    "id": 1
+  },
+  {
+    "turn": 1,
+    "phase": 1,
+    "target": "player",
+    "effect": "status",
+    "category": "player-skill",
+    "source": "論述整理",
+    "amount": 0,
+    "detail": "轉換 4 顆・回復／障礙不變・首次交換放手後才結算",
+    "id": 2
+  }
+]

@@ -1,6 +1,6 @@
 # 政壇風暴：轉珠攻防戰 / Political Storm: Orb Clash
 
-**P0 規劃文件包 v1.3**＋**P1 轉珠灰盒實作中**（尚未通過 P0／P1 Gate 簽核）。
+**首頁與三位對手挑戰流程本地整合預覽**；規格基線 north-star v1.6，正式美術及發行 Gate 仍依驗收紀錄判定。
 
 本機預覽：`npm install` 後執行 `npm run dev`（http://localhost:5173）。六種珠子使用原創公民徽記獨立 SVG／PNG，仍屬整合預覽。
 
@@ -44,4 +44,30 @@ GitHub: https://github.com/lvoetp-arch/Political-Storm-Orb-Clash
 
 - [原有開發路線與待定決策](docs/development-roadmap.md)：角色／難度直接開放、組隊人數待定，本機紀錄不作解鎖條件。
 - [初版音樂音效範圍](docs/gameplay-spec.md#初版聲音規格)：三首 BGM、共用音效、獨立音量，不含角色配音。
-- 本輪為文件更新；以上新增流程與聲音尚未實作。GitHub 測試分支供本地測試，Netlify 發布仍須另行明確指示。
+- 首頁／大圖左右滑動選人與三難度選擇／戰鬥及結算返回已接入本地整合；完整組隊與聲音計畫尚未實作。GitHub 測試分支供本地測試，Netlify 發布仍須另行明確指示。
+
+## 首頁與挑戰流程本地測試
+
+更新 `improve/xu-battle-preview` 後，執行 `npm run dev -- --host 0.0.0.0`，一般入口 `/` 顯示首頁。選擇對手與難度後進戰鬥；舊 `?stage=chiang`／`?stage=shen` 分享連結仍直接進指定對手，一般難度為預設。測試不同完整流程請從 `/` 開始。
+
+- [首頁／選角／勝敗返回的瀏覽器驗收](docs/acceptance/game-flow/README.md)
+- [清爽版無字主視覺、Prompt 與來源紀錄](art/reviews/home-cover-light-v2.md)
+- 轉珠核心與現有戰鬥美術保留；三難度倍率仍為本地測試值。
+
+選人頁以大幅人物為主，可直接左右滑動／滑鼠拖曳換人；下方選難度並開始，不再顯示介紹或小選人卡。驗收指令：`npm run test:carousel`；[畫面與操作紀錄](docs/acceptance/opponent-carousel/README.md)。
+
+紅／粉珠已拉開為暖朱紅與明亮冷粉；選人畫面延伸到頂並以浮動首頁鈕導覽，難度／開始鍵採珠光、琺瑯與細金框。[本輪視覺驗收](docs/acceptance/visual-polish/README.md)。
+
+項目 5／6 已接入：底部可讀取招式、發動時機與效果；點「戰況紀錄」查看本場普攻、技能、反擊及各類回血來源。開啟會暫停，勝敗後也能查看，重試會清空；結算主要傷害來源統計仍是下一步。[本輪驗收](docs/acceptance/combat-feedback/README.md)。
+
+出招橫幅與結算受傷來源統計本地初版：[驗收紀錄](docs/acceptance/ending-feedback/README.md)。不改轉珠／技能數值；尚未部署 Netlify。
+
+三人隊伍本地初版：選對手／難度後，從現有對戰人物五種造型選三人出戰，保留最後有效隊伍；目前隊員仍共用戰力，獨立能力另做。[驗收紀錄](docs/acceptance/three-member-team/README.md)。
+
+下一階段規格：[PR-005：六種功能珠、隊員專長與主動技能](docs/work-items/PR-005-player-specialties-and-skills.md)。2026-11-18 已接上本地能力初版；倍率與冷卻為試玩值。
+
+隊員技能：短按三人卡片施放，長按查看遊戲內小提示（放開不施放）；專長珠傷害 +25%。[能力驗收](docs/acceptance/player-abilities/README.md)。不部署 Netlify。
+
+2026-11-18：隊友來源已更正為小心心、小灣灣西裝／皇冠、小洋洋西裝／便服，卡面／出戰席／戰鬥頭像同源；選隊與挑戰底部按鈕改珠光金框及寶石紫藍。[驗收](docs/acceptance/opponent-allies/README.md)。
+
+戰鬥介面：三人卡對齊珠盤外框，可用技能整圈發光；暫停後觸碰畫面任意處繼續。[觸控驗收](docs/acceptance/battle-touch/README.md)。

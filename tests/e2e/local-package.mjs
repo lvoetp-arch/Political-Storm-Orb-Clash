@@ -1,3 +1,4 @@
+import {chooseOpponent, noInBattleSelector} from './navigation.mjs';
 import {chromium} from 'playwright';
 import {spawn,spawnSync} from 'node:child_process';
 import {mkdtemp,rm,mkdir} from 'node:fs/promises';
@@ -16,10 +17,10 @@ try{
  await page.route('**/*',r=>/^https?:/.test(r.request().url())&&!r.request().url().startsWith('http://127.0.0.1:4188/')?r.abort():r.continue());
  await page.addInitScript(()=>{window.__labels=new Set();const original=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(label,...args){window.__labels.add(label);return original.call(this,label,...args);};});
  await page.goto('http://127.0.0.1:4188/?stage=shen');await page.waitForLoadState('networkidle');await page.waitForFunction(()=>window.__labels.has('小洋洋')&&window.__labels.has('立 院 學 霸'));
- assert.equal(await page.locator('canvas').evaluate(c=>typeof c.__boardSnapshot),'undefined');assert.equal(await page.getByRole('combobox',{name:'選擇關卡'}).inputValue(),'shen');
+ assert.equal(await page.locator('canvas').evaluate(c=>typeof c.__boardSnapshot),'undefined');await noInBattleSelector(page);assert.match(await page.locator('canvas[data-battle]').getAttribute('aria-label'),/小洋洋/);
  const svg=await fetch('http://127.0.0.1:4188/assets/orbs/civic-v2/voice.svg');assert.equal(svg.headers.get('content-type'),'image/svg+xml');assert.equal(svg.status,200);
  await mkdir('docs/acceptance/shen-two-phase-local',{recursive:true});await page.screenshot({path:'docs/acceptance/shen-two-phase-local/extracted-package.png'});
  await page.mouse.move(45,458);await page.mouse.down();await page.mouse.move(105,458);await page.mouse.move(45,458);await page.mouse.up();await page.waitForFunction(()=>window.__labels.has('第 2 回合'));await page.waitForTimeout(1500);
- for(const stage of ['xu','chiang','shen']){await page.getByRole('combobox',{name:'選擇關卡'}).selectOption(stage);assert.equal(await page.getByRole('combobox',{name:'選擇關卡'}).inputValue(),stage);}
+ for(const stage of ['xu','chiang','shen']){await chooseOpponent(page,stage);assert.match(await page.locator('canvas[data-battle]').getAttribute('aria-label'),new RegExp(({xu:'小心心',chiang:'小灣灣',shen:'小洋洋'})[stage]));}
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.match(logs,/LOCAL TEST ONLY/);console.log('PASS extracted ZIP: standalone Node server, compiled game, no npm dependencies or external requests, SVG MIME, actual drag and three-character selection');
 }finally{await browser?.close();server.kill();await rm(temp,{recursive:true,force:true});}

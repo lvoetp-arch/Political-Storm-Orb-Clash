@@ -93,5 +93,11 @@ export class BattleAudio {
       this.played++;this.lastCue=cue;
     } catch {this.stop();}
   }
+  dispose():void {
+    this.paused=true;this.stop();
+    this.master?.disconnect();
+    if(this.ctx&&this.ctx.state!=='closed')void this.ctx.close().catch(()=>{});
+    this.ctx=null;this.master=null;this.available=false;
+  }
   snapshot() {return {muted:this.muted,paused:this.paused,supported:this.available,state:this.ctx?.state??'uninitialized',voices:this.voices.size,played:this.played,lastCue:this.lastCue};}
 }

@@ -1,0 +1,29 @@
+{
+  "asset_id": "HOME-ensemble-cover-v001",
+  "status": "rejected-style",
+  "reason": "使用者認為黑紫與金色過於嚴肅沉重，要求清爽風格。",
+  "source": "/workspace/generated_images/exec-34e0d2c4-6c80-4174-b84a-66ab6e17c412.png",
+  "sha256": "dba9d64b910009898b2db0184c84c4690e6f4830ac845e012330989d67837b5f",
+  "formal_art_approval": null,
+  "tool": "image_gen.imagegen",
+  "model": null,
+  "model_version": null,
+  "seed": null,
+  "generation_round": 1,
+  "prompt": "ensemble-cover-v1.prompt.txt",
+  "referenced_images": [
+    {
+      "path": "public/draft/xu-qiaoxin/idle.png",
+      "sha256": "47ccdc10bfc77916570e4d98511433379885aad4198243c1acc18e3b5cc2e0e0"
+    },
+    {
+      "path": "public/draft/chiang-wanan/suit-upper-preview.png",
+      "sha256": "bd72f842fe3f9d89559eb1c6cbc3062dc38a09eed6097768e35c4275fd6af67e"
+    },
+    {
+      "path": "public/draft/shen-boyang/legislature-professional-closeup-v2.png",
+      "sha256": "e5026c47085892d4f27b44011b132d24726db30257adecbfe953e8c2a25d01cd"
+    }
+  ],
+  "additional_paid_api_cost_twd": 0
+}

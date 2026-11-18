@@ -1,13 +1,18 @@
+import {teamSlot} from './battleTeamLayout';
+import {playerPortrait} from './playerPortrait';
+import { normalizeTeam, playerMember } from '../content/playerRoster';
+import type { EnemyForecast } from '../core/battle/forecast';
+import { DIFFICULTIES } from '../core/battle/difficulty';
 import {paintCityAdvisor,paintCityAdvisorTag} from './cityAdvisor';
 import {paintShenPortrait} from './shenPresentation';
 import {drawOrbShape} from '../orbs/drawOrb';
-import {CIVIC_KINDS} from '../orbs/civicDesign';
 import { paintCityPortrait, keyedSprite } from './keyedSprite';
-import { forecastAction, bossName, sceneName, actionName, moveDuration } from '../core/battle/round';
+import { bossName, sceneName, moveDuration } from '../core/battle/round';
 import { cleanPortraitAlpha, paintPortraitRig, EXPRESSION_LABELS, type Expression, type Portraits } from "./portraitRig";
 import { sharpenPortrait } from "./portraitSharpen";
 /** Presentation regions follow the user's 1–8 component diagram. Coordinates are logical 390×844. */
 export type BattleArt = {
+  team?:readonly string[];
   shenSuitPortrait:HTMLImageElement;
   shenChamber:HTMLImageElement;
   shenBackground:HTMLImageElement;
@@ -164,6 +169,7 @@ export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
 export function paintBattleControls(ctx: Ctx, art: BattleArt): void {
   metalFrame(ctx,8,8,73,30,'#d982ff',7);text(ctx,(art.battle.stage==='chiang'||art.battle.stage==='shen')?`階段 ${art.battle.phase}/2`:'關卡 1-1',44,28,13,'','center',true);
   text(ctx,'◆ '+sceneName(art.battle),12,52,10,'#fff0d5');
+  text(ctx,DIFFICULTIES[art.battle.difficulty].name,377,52,10,'#fff0d5','right');
   metalFrame(ctx,88,8,39,26,'#e19cff',8);text(ctx,'重來',107.5,26,11,'#fff9e9','center');
   metalFrame(ctx,248,8,84,26,'#d982ff',10);text(ctx,art.debug?'表情 · '+EXPRESSION_LABELS[art.expression]:'第 '+(art.battle.turn+1)+' 回合',290,26,11,'#fff8e5','center');
   metalFrame(ctx,339,8,42,26,'#f2b94f',10);
@@ -225,20 +231,21 @@ export function paintBattleTitle(ctx: Ctx,art: BattleArt): void {
 }
 
 export function paintBattleTeam(ctx: Ctx,art: BattleArt): void {
-  // Region 5: five separate preview portraits and skill-energy rails.
-  const crops=[38,214,392,572,754];
-  for(let i=0;i<5;i++) {
-    const x=22+i*70;
-    ctx.save();ctx.shadowBlur=7;ctx.shadowColor=['#f9493b','#46c7ff','#75de48','#ffd452','#d565ff'][i]!;
-    ctx.fillStyle='#3b1c15';ctx.beginPath();ctx.roundRect(x,328,65,62,5);ctx.fill();ctx.restore();
-    ctx.save();cut(ctx,x+2,330,61,57,4);ctx.clip();
-    if(ready(art.reference))ctx.drawImage(art.reference,crops[i]!,788,149,137,x+1,329,63,59);
+  const members=normalizeTeam(art.team).map(playerMember);
+  members.forEach((member,i)=>{
+    const {x,width:w,height:h}=teamSlot(i);
+    ctx.save();ctx.shadowBlur=7;ctx.shadowColor=member.color;
+    ctx.fillStyle='#3b1c15';ctx.beginPath();ctx.roundRect(x,328,w,h,6);ctx.fill();ctx.restore();
+    metalFrame(ctx,x,328,w,h,member.color,6);
+    // Three independent portrait slots; preserve the existing crop aspect ratio.
+    ctx.save();cut(ctx,x+3,331,w-6,h-6,4);ctx.clip();
+    const portrait=playerPortrait(member.id);if(portrait)ctx.drawImage(portrait,0,portrait.height*.13,portrait.width,portrait.width*(h-6)/(w-6),x+3,331,w-6,h-6);
     ctx.restore();
-    // Explicit element badge remains consistent even when SVG loads fall back to vectors.
-    ctx.fillStyle='#24162c';ctx.fillRect(x+1,329,25,25);drawOrbShape(ctx,CIVIC_KINDS[i]!,x+14,342,12);
-    ctx.fillStyle=gradient(ctx,391,5,[[0,'#fff6b8'],[.4,'#f6b32d'],[1,'#59320d']]);ctx.beginPath();ctx.roundRect(x+3,392,59,4,2);ctx.fill();
-    sparkle(ctx,x+58,332,2.5);
-  }
+    ctx.fillStyle='#24162c';ctx.fillRect(x+3,331,36,28);
+    drawOrbShape(ctx,member.kind,x+20,344,13);
+    text(ctx,member.name,x+w/2,388,9,'#fff5d7','center');
+    sparkle(ctx,x+w-8,332,2.5);
+  });
 }
 
 export function paintVitalBar(ctx: Ctx,x: number,y: number,w: number,h: number,color: string,label: string,ratio = 1): void {
@@ -272,7 +279,7 @@ export function paintBoardTrim(ctx: Ctx,art: BattleArt): void {
 }
 
 // Region 7: separate portrait, skill copy, scene effects and icon. Never a baked fake UI.
-export function paintBattleBanner(ctx: Ctx,art: BattleArt): void {
+export function paintBattleBanner(ctx: Ctx,art: BattleArt,forecast:EnemyForecast,receipt:string): void {
   // Wide illustrated enamel and gold scrolls; copy and portrait are separate layers.
   plaque(ctx,art,0,735,390,102);
   const avatar=art.portraits[art.expression];
@@ -281,9 +288,14 @@ export function paintBattleBanner(ctx: Ctx,art: BattleArt): void {
     ctx.save();ctx.beginPath();ctx.moveTo(12,745);ctx.lineTo(98,745);ctx.lineTo(80,824);ctx.lineTo(12,824);ctx.closePath();ctx.clip();
     if(cityAvatar&&art.battle.stage==='shen')ctx.drawImage(cityAvatar,cityAvatar.width*(art.battle.phase===1?.12:.15),cityAvatar.height*(art.battle.phase===1?.04:0),cityAvatar.width*(art.battle.phase===1?.76:.64),cityAvatar.height*(art.battle.phase===1?.77:.55),7,738,93,104);else if(cityAvatar)ctx.drawImage(cityAvatar,cityAvatar.width*(art.battle.phase===1?.34:.26),cityAvatar.height*(art.battle.phase===1?0:.04),cityAvatar.width*.43,cityAvatar.height*.48,7,738,93,104);else ctx.drawImage(avatar,460,65,650,780,7,738,93,104);ctx.restore();
   }
-  ctx.save();ctx.translate(103,755);ctx.transform(1,0,-.15,1,0,0);
-  text(ctx,art.battle.outcome!=='playing'?'再戰一次':'敵 人 預 告',0,17,24,'','left',true);ctx.restore();
-  text(ctx,art.battle.outcome!=='playing'?'點底部重試本局':`下次：${actionName(art.battle,forecastAction(art.battle))}`,104,794,10,'#fff2e0');
-  text(ctx,art.battle.outcome!=='playing'?'點此重試':art.debug?'點此預覽三段神態演出':art.battle.stage==='shen'?(art.battle.counterReady?'A+ 反擊待命 · 受擊後回擊':art.battle.englishTurns?'字母遮蔽 1 回合 · 保留屬性標籤':forecastAction(art.battle)==='counter'?'下回合架起反擊防禦':forecastAction(art.battle)==='english'?'字母將遮蔽 8 格圖案':forecastAction(art.battle)==='ocean'?'人浪→海嘯 · 全盤 30 珠重排':art.battle.phase===1?'第 1 階段 · 擊倒後便服群眾接戰':'第 2 階段 · 擊倒才正式通關'):art.battle.charging?'蓄力中！下次敵方行動將爆發':art.battle.stage==='chiang'?(art.battle.phase===1?'第 1 階段 · 擊倒後皇冠版接戰':'第 2 階段 · 擊倒才正式通關'):art.battle.shortMoveTurns?'轉珠縮為 3 秒 · 用完此回合解除':art.battle.shield?'護盾減傷 50% · 下次普攻強化':forecastAction(art.battle)==='shock'?'傷害＋3 顆障礙 · 鄰消可清除':forecastAction(art.battle)==='ultimate'?'全隊傷害 · 下回合轉珠縮為 3 秒':'按住符石，沿途連續交換',104,810,10,'#d7bfe7');
-  drawOrbShape(ctx,'DARK',340,788,19);
+  // Skill, effect and timing have their own lines; the portrait is never used as text.
+  ctx.save();
+  text(ctx,forecast.danger?'危險預告':'敵人預告',104,752,11,forecast.danger?'#ffb48e':'#dfc48a');
+  text(ctx,forecast.timing,373,752,10,'#ddd1e5','right');
+  text(ctx,forecast.name,104,776,Math.min(21,265/Math.max(1,forecast.name.length)),forecast.danger?'#ffdf9b':'#fff0b9','left',true);
+  text(ctx,forecast.details[0],104,794,12,'#fff6e9');
+  text(ctx,forecast.details[1],104,811,11.5,'#ddd5e5');
+  const status=forecast.warnings.length?forecast.warnings.join('・'):receipt;
+  text(ctx,status,104,828,status.length>26?9.5:10.5,forecast.warnings.length?'#8ee6ff':'#e6cba1');
+  ctx.restore();
 }

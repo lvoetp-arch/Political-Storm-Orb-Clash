@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-18",
+  "status": "local-integration-preview",
+  "change": "Function names only; SVG title/aria-label, review HTML and manifest labels updated. No geometry, palette, path or existing PNG pixel changes.",
+  "method": "Deterministic generator; compare SVG excluding title/aria-label against pre-task HEAD, verify six existing PNG SHA256 values. No image generation.",
+  "assets": [
+    {
+      "kind": "FIRE",
+      "label": "宣傳",
+      "svg": "public/assets/orbs/civic-v2/voice.svg",
+      "sha256": "00a6715845eb3ec2419fa14992c30fd766f36cb8c3a4d9cba196ac5f49b94764",
+      "png": "public/assets/orbs/civic-v2/voice.png",
+      "png_sha256": "b46cab8ea505b8ac1806b8151bd233bfcfc0e046b39889ddc7946e51c2d9bff7"
+    },
+    {
+      "kind": "WATER",
+      "label": "論述",
+      "svg": "public/assets/orbs/civic-v2/knowledge.svg",
+      "sha256": "3bf9c2fb4738ceecdd64672b4ed1d1aa8be1c09ca1e54668ca6ef586c4f3f70b",
+      "png": "public/assets/orbs/civic-v2/knowledge.png",
+      "png_sha256": "141927ddfb81d24ef7ddab889c1c41a2bbc3477ab927afe75f08c1c4b3cf33c7"
+    },
+    {
+      "kind": "WOOD",
+      "label": "動員",
+      "svg": "public/assets/orbs/civic-v2/ballot.svg",
+      "sha256": "70b20ec3f33f07cd28a1e51672687611fcdb34c0afb8ca49fe86eb513b7015c5",
+      "png": "public/assets/orbs/civic-v2/ballot.png",
+      "png_sha256": "485a2bfda51688414a00b8897a3ccc2b9fed29ca39d30c4e8e208a4fdeac86b9"
+    },
+    {
+      "kind": "LIGHT",
+      "label": "法務",
+      "svg": "public/assets/orbs/civic-v2/procedure.svg",
+      "sha256": "e53b7cb5cc81a9afef5536b7133e506271734e15ed803755ca33623e16c58620",
+      "png": "public/assets/orbs/civic-v2/procedure.png",
+      "png_sha256": "1e7e0b94a6461130ec41841655b02b493dc28042da79f5808747c14dc4817033"
+    },
+    {
+      "kind": "DARK",
+      "label": "監督",
+      "svg": "public/assets/orbs/civic-v2/oversight.svg",
+      "sha256": "4bd102804f679f7eddbb916d7eae93ca2759ebe9e0928d2949d4954b1b470ed6",
+      "png": "public/assets/orbs/civic-v2/oversight.png",
+      "png_sha256": "80f095223b2a6e3c79e33b796fac2e672c43ba606fda2f93af28e3ef27dbd2b0"
+    },
+    {
+      "kind": "HEART",
+      "label": "回復",
+      "svg": "public/assets/orbs/civic-v2/solidarity.svg",
+      "sha256": "3c2309c09dc37efd202a44bedc7222dcfda6dec09f3224c876ff966d9d6f13b7",
+      "png": "public/assets/orbs/civic-v2/solidarity.png",
+      "png_sha256": "d46848fdb731276ba08003f3b99fbd9d67a62a3185160ad123ec0d9855f9fd2a"
+    }
+  ]
+}

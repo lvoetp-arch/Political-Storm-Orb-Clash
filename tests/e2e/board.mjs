@@ -21,8 +21,17 @@ try {
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
-  const open = async () => { await page.goto('http://127.0.0.1:5174'); await page.waitForFunction(() => document.querySelector('canvas')?.__boardSnapshot); await page.waitForFunction(() => document.querySelector('canvas').__boardSnapshot().artReady); };
+  const open = async () => { await page.goto('http://127.0.0.1:5174/?battle=1'); await page.waitForFunction(() => document.querySelector('canvas')?.__boardSnapshot); await page.waitForFunction(() => document.querySelector('canvas').__boardSnapshot().artReady); };
   const state = () => page.locator('canvas').evaluate(c => c.__boardSnapshot());
+  // Pause through the real pointer handler in the same browser task that observes
+  // the short phase. Separate automation round trips can outlast a 500ms windup.
+  const pauseAt = (phase, action = null) => page.waitForFunction(({phase,action})=>{
+    const canvas=document.querySelector('canvas'),s=canvas.__boardSnapshot();
+    if(s.combatPhase!==phase||(action&&s.combatAction!==action))return false;
+    const r=canvas.getBoundingClientRect();
+    canvas.dispatchEvent(new PointerEvent('pointerdown',{isPrimary:true,pointerId:77,clientX:r.left+r.width*360/390,clientY:r.top+r.height*20/844,bubbles:true}));
+    return canvas.__boardSnapshot().paused;
+  },{phase,action});
   await open();
   // Holding still never starts the timer, even beyond the five-second move limit.
   const initial = await state();
@@ -88,7 +97,7 @@ try {
   await page.mouse.up();assert.equal((await state()).turn,1);
   console.log('PASS timeout resolves exactly once');
 
-  await open();await page.goto('http://127.0.0.1:5174/?debug=1');await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);await page.mouse.click(360,20);assert.equal((await state()).paused,true);
+  await open();await page.goto('http://127.0.0.1:5174/?battle=1&debug=1');await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);await page.mouse.click(360,20);assert.equal((await state()).paused,true);
   await page.mouse.click(45,458);assert.equal((await state()).dragging,false);
   await page.mouse.click(360,20);assert.equal((await state()).paused,false);
   await mkdir('test-results',{recursive:true});
@@ -100,10 +109,12 @@ try {
   await page.mouse.click(280,20);assert.equal((await state()).expression,'idle');
   const previewBoard=(await state()).cells;
   await page.mouse.click(200,780);assert.equal((await state()).previewing,true);
-  await page.mouse.move(45,458);await page.mouse.down();await page.mouse.move(105,458);await page.mouse.up();
-  assert.deepEqual((await state()).cells,previewBoard,'skill preview cannot mutate board');
+  // Observe the short animation phase before issuing several browser round trips.
+  // Pause at that phase so software-rendered Chromium cannot skip the timing assertion.
   await page.waitForFunction(()=>document.querySelector('canvas').__boardSnapshot().expression==='attack');
   await page.mouse.click(360,20);const pausedExpression=(await state()).expression;
+  await page.mouse.move(45,458);await page.mouse.down();await page.mouse.move(105,458);await page.mouse.up();
+  assert.deepEqual((await state()).cells,previewBoard,'paused skill preview cannot mutate board');
   await page.waitForTimeout(900);assert.equal((await state()).expression,pausedExpression,'paused preview freezes expression time');
   await page.mouse.click(360,20);
   await page.waitForFunction(()=>document.querySelector('canvas').__boardSnapshot().expression==='forceful');
@@ -119,10 +130,10 @@ try {
     await page.mouse.move(45,458);await page.mouse.down();await page.mouse.move(105,458);await page.mouse.move(45,458);await page.mouse.up();
   };
   await missTurn();
-  await page.waitForFunction(()=>document.querySelector('canvas').__boardSnapshot().combatPhase==='windup');
+  await pauseAt('windup','normal');
   assert.equal((await state()).expression,'attack');
   const hpBeforePause=(await state()).battle.playerHp;
-  await page.mouse.click(360,20);await page.waitForTimeout(800);
+  await page.waitForTimeout(800);
   assert.equal((await state()).battle.playerHp,hpBeforePause);assert.equal((await state()).expression,'attack');
   await page.mouse.click(360,20);
   await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked);
@@ -141,11 +152,11 @@ try {
   // Skills resolve only at impact; their readable pre-warning is shown during player input.
   await page.screenshot({path:'test-results/battle-shock-warning.png'});
   await missTurn();
-  await page.waitForFunction(()=>{const s=document.querySelector('canvas').__boardSnapshot();return s.combatAction==='shock'&&s.combatPhase==='windup';});
+  await pauseAt('windup','shock');
   assert.equal((await state()).obstacles,0);assert.equal((await state()).expression,'forceful');
   assert.equal((await state()).audio.lastCue,'shock-windup');
   await page.screenshot({path:'test-results/battle-shock-windup.png'});
-  await page.mouse.click(360,20);await page.waitForTimeout(800);assert.equal((await state()).obstacles,0);
+  await page.waitForTimeout(800);assert.equal((await state()).obstacles,0);
   await page.mouse.click(360,20);
   await page.waitForFunction(()=>document.querySelector('canvas').__boardSnapshot().combatPhase==='impact');
   assert.equal((await state()).obstacles,3);assert.equal((await state()).audio.lastCue,'shock-impact');
@@ -154,10 +165,11 @@ try {
   assert.equal((await state()).obstacles,3);assert.equal((await state()).battle.playerHp,126560);
   await missTurn();await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked);
   await missTurn();
-  await page.waitForFunction(()=>{const s=document.querySelector('canvas').__boardSnapshot();return s.combatAction==='ultimate'&&s.combatPhase==='windup';});
+  await pauseAt('windup','ultimate');
   assert.equal((await state()).audio.lastCue,'ultimate-windup');
   assert.equal((await state()).moveDuration,5000,'debuff begins at impact, not anticipation');
   await page.screenshot({path:'test-results/battle-recorder-windup.png'});
+  await page.mouse.click(360,20);
   await page.waitForFunction(()=>!document.querySelector('canvas').__boardSnapshot().locked);
   assert.equal((await state()).moveDuration,3000);assert.equal((await state()).battle.shortMoveTurns,1);
   await page.screenshot({path:'test-results/battle-shortened.png'});
@@ -193,7 +205,7 @@ try {
   // A 3x phone must not upscale a 2x backing store, and resizing must refresh cached art too.
   const dense = await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:3});
   dense.on('pageerror', e => errors.push(String(e)));
-  await dense.goto('http://127.0.0.1:5174');
+  await dense.goto('http://127.0.0.1:5174/?battle=1');
   await dense.waitForFunction(() => document.querySelector('canvas')?.__boardSnapshot().artReady);
   await dense.waitForFunction(() => document.querySelector('canvas').width === 1170);
   await dense.setViewportSize({width:360,height:740});
@@ -208,7 +220,7 @@ try {
   const comparison = await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
   comparison.on('pageerror', e => errors.push(String(e)));
   for (const [letter,look] of [['A','baseline'],['B','balanced'],['C','crisp']]) {
-    await comparison.goto(`http://127.0.0.1:5174/?look=${look}`);
+    await comparison.goto(`http://127.0.0.1:5174/?battle=1&look=${look}`);
     await comparison.waitForFunction(() => document.querySelector('canvas')?.__boardSnapshot().artReady);
     await comparison.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     await comparison.screenshot({path:`test-results/look-${letter}.png`});

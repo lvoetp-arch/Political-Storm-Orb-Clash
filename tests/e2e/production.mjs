@@ -1,3 +1,4 @@
+import {chooseOpponent, noInBattleSelector} from './navigation.mjs';
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
@@ -16,7 +17,7 @@ try {
   browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})});
   const page=await browser.newPage({viewport:{width:390,height:844}});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
-  await page.goto('http://127.0.0.1:5178/?debug=1');
+  await page.goto('http://127.0.0.1:5178/?battle=1&debug=1');
   await page.waitForFunction(()=>[...document.images].every(i=>i.complete));
   await page.waitForTimeout(1500);
   const canvas=page.locator('canvas');
@@ -43,7 +44,7 @@ try {
         descriptor.set.call(this,value);
       }});
     });
-    await phone.goto('http://127.0.0.1:5178');
+    await phone.goto('http://127.0.0.1:5178/?battle=1');
     for(const size of [{width:393,height:780},{width:780,height:393},{width:393,height:780},{width:360,height:640},{width:384,height:752}]) {
       await phone.setViewportSize(size);await phone.waitForTimeout(400);
       const before=await phone.evaluate(()=>window.__canvasResets);
@@ -63,17 +64,17 @@ try {
   }
   console.log('PASS fractional DPR portrait/landscape/portrait: stable dimensions, visible pixels and viewport fit');
   await page.goto('http://127.0.0.1:5178/?stage=chiang');await page.waitForLoadState('networkidle');
-  assert.equal(await page.getByRole('combobox',{name:'選擇關卡'}).inputValue(),'chiang');
+  await noInBattleSelector(page);assert.match(await page.locator('canvas[data-battle]').getAttribute('aria-label'),/小灣灣/);
   assert.equal(await page.locator('canvas').evaluate(c=>c.getContext('2d').getImageData(c.width/2,c.height/2,1,1).data[3]),255);
   await page.screenshot({path:'test-results/chiang-production-suit.png'});
-  await page.getByRole('combobox',{name:'選擇關卡'}).selectOption('xu');
-  assert.equal(await page.getByRole('combobox',{name:'選擇關卡'}).inputValue(),'xu');
+  await chooseOpponent(page,'xu');
+  await noInBattleSelector(page);assert.match(await page.locator('canvas[data-battle]').getAttribute('aria-label'),/小心心/);
   console.log('PASS built Chiang deep link, draft assets and stage selection');
   await page.goto('http://127.0.0.1:5178/?stage=shen');await page.waitForLoadState('networkidle');
-  assert.equal(await page.getByRole('combobox',{name:'選擇關卡'}).inputValue(),'shen');
+  await noInBattleSelector(page);assert.match(await page.locator('canvas[data-battle]').getAttribute('aria-label'),/小洋洋/);
   assert.match(await page.locator('canvas').getAttribute('aria-label'),/小洋洋/);
   await page.screenshot({path:'test-results/shen-production.png'});
-  for(const stage of ['xu','chiang','shen']){await page.getByRole('combobox',{name:'選擇關卡'}).selectOption(stage);assert.equal(await page.getByRole('combobox',{name:'選擇關卡'}).inputValue(),stage);}
+  for(const stage of ['xu','chiang','shen']){await chooseOpponent(page,stage);assert.match(await page.locator('canvas[data-battle]').getAttribute('aria-label'),new RegExp(({xu:'小心心',chiang:'小灣灣',shen:'小洋洋'})[stage]));}
   const shenPhone=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
   shenPhone.on('pageerror',e=>errors.push(String(e)));
   await shenPhone.addInitScript(()=>{window.__lines=new Set();const original=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(label,...args){window.__lines.add(label);return original.call(this,label,...args);};});

@@ -15,7 +15,7 @@ try {
   browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})});
   const page=await browser.newPage({viewport:{width:390,height:844}});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
-  const open=async()=>{await page.goto('http://127.0.0.1:5180');await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);};
+  const open=async()=>{await page.goto('http://127.0.0.1:5180/?battle=1');await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);};
   const state=()=>page.locator('canvas').evaluate(c=>c.__boardSnapshot());
   await open();
   assert.equal((await state()).audio.state,'uninitialized','no audio context/autoplay before user input');
@@ -64,7 +64,7 @@ try {
     Storage.prototype.getItem=()=>{throw new Error('storage disabled');};
     Storage.prototype.setItem=()=>{throw new Error('storage disabled');};
   });
-  await fallback.goto('http://127.0.0.1:5180');
+  await fallback.goto('http://127.0.0.1:5180/?battle=1');
   await fallback.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);
   await fallback.getByRole('button',{name:'關閉音效'}).click();
   await fallback.getByRole('button',{name:'開啟音效'}).click();

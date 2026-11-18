@@ -2,7 +2,7 @@ import {CHARACTER_NAMES} from '../src/content/characterNames.ts';
 import {chromium} from 'playwright';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {CIVIC_DESIGNS,CIVIC_KINDS,civicSvg} from '../src/orbs/civicDesign.ts';
+import {CIVIC_DESIGNS,CIVIC_KINDS,CIVIC_PALETTE_REVISION,civicSvg} from '../src/orbs/civicDesign.ts';
 const dataUrl=async(path)=>`data:image/png;base64,${(await readFile(path)).toString('base64')}`;
 const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})});
 const publicRows=[
@@ -13,7 +13,7 @@ const publicRows=[
  {id:'shen-casual',label:CHARACTER_NAMES.shen+'・休閒概念',source:'art/references/bosses/shen-boyang/沈伯洋：資訊攻防戰.png',board:[42,1034,855,401],team:[45,823,842,146],heart:[24,982,72,53],boss:[390,716,76,76]}
 ];
 const svgList=CIVIC_KINDS.map(kind=>({kind,svg:civicSvg(kind),file:CIVIC_DESIGNS[kind].file}));
-const receipt={method:'Deterministic exact-asset compositing in Chromium Canvas; no image-model redraw',orb_geometry_sources:['src/orbs/civicDesign.ts'],character_scene_sources:[],replacements:'30 board tokens, 5 team element badges, player-care marker and boss element marker; old board pixels fully covered before drawing new assets',source_hashes:{},outputs:[]};
+const receipt={palette_revision:CIVIC_PALETTE_REVISION,method:'Deterministic exact-asset compositing in Chromium Canvas; no image-model redraw',orb_geometry_sources:['src/orbs/civicDesign.ts'],character_scene_sources:[],replacements:'30 board tokens, 5 team element badges, player-care marker and boss element marker; old board pixels fully covered before drawing new assets',source_hashes:{},outputs:[]};
 try {
  const page=await browser.newPage({viewport:{width:1500,height:1000}});
  await page.setContent('<html><body></body></html>');

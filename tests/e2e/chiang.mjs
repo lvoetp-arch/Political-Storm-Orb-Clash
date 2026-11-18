@@ -1,3 +1,4 @@
+import {chooseOpponent, noInBattleSelector} from './navigation.mjs';
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
@@ -48,7 +49,7 @@ try {
       transitions++;
       const before=await state();assert.equal(before.battle.outcome,'playing');assert.equal(before.battle.bossHp,0);assert.equal(before.battle.phase,1);
       assert.equal(await page.getByRole('button',{name:'再戰同一局'}).isVisible(),false);
-      assert.equal(await page.getByRole('combobox',{name:'選擇關卡'}).isDisabled(),true);
+      await noInBattleSelector(page);
       await page.mouse.click(360,20);assert.equal((await state()).paused,true);
       await page.screenshot({path:'test-results/chiang-transition.png'});
       await page.waitForTimeout(2400);assert.equal((await state()).transitioning,true);assert.equal((await state()).battle.phase,1);
@@ -128,7 +129,9 @@ try {
     await page.waitForFunction(()=>document.querySelector('canvas').__boardSnapshot().combatPhase==='windup');
     const windup=await state();seen.add(windup.combatAction);
     if(windup.combatAction==='charge')await page.screenshot({path:'test-results/chiang-alarm-warning.png'});
-    await page.waitForFunction(()=>document.querySelector('canvas').__boardSnapshot().combatPhase==='impact');
+    // A screenshot can outlast the 330ms impact animation on software Chromium.
+    // Its final board/HP/charging result persists after unlock, so accept that state too.
+    await page.waitForFunction(()=>{const s=document.querySelector('canvas').__boardSnapshot();return s.combatPhase==='impact'||!s.locked;});
     const impact=await state();
     if(windup.combatAction==='convert') {
       assert.notDeepEqual(impact.cells,before.cells);
@@ -143,7 +146,7 @@ try {
   await page.screenshot({path:'test-results/chiang-defeat-crown.png'});
   await page.getByRole('button',{name:'再戰同一局'}).click();
   assert.equal((await state()).battle.phase,1);assert.equal((await state()).battle.bossHp,600000);
-  await page.getByRole('combobox',{name:'選擇關卡'}).selectOption('xu');
+  await chooseOpponent(page,'xu');
   assert.equal((await state()).battle.stage,'xu');assert.equal((await state()).battle.bossHp,1250000);
   assert.deepEqual(errors,[]);
   console.log('PASS Chiang real-play suit→crown: single paused transition, HP/board/stats continuity, no premature victory, final victory, both phase defeats, actual A/B conversion and charged alarm, retry/stage switch and orientation');
