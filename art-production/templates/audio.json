@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "ASSIGN_UNIQUE_ID",
+  "owner": "CHARACTER_ID_OR_SHARED",
+  "variant": "VARIANT_ID_OR_NULL",
+  "state": "idle / attack / hit / boss_win / boss_lose / not-applicable",
+  "sourceIds": [],
+  "promptFile": null,
+  "masterPath": null,
+  "exportPaths": [],
+  "runtimeUses": [],
+  "status": "missing",
+  "approval": null,
+  "licenseStatus": "unknown",
+  "sha256": null,
+  "bakedText": {
+    "status": "not-audited",
+    "visible": [],
+    "replacementMethod": null
+  },
+  "missingReason": null,
+  "category": "audio",
+  "requirements": [
+    {
+      "slot": "source-license",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "loop-or-cue",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "gain",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "peak",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "mix-priority",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "volume-channel",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "pause-dispose",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    }
+  ]
+}

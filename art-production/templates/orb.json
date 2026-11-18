@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "ASSIGN_UNIQUE_ID",
+  "owner": "CHARACTER_ID_OR_SHARED",
+  "variant": "VARIANT_ID_OR_NULL",
+  "state": "idle / attack / hit / boss_win / boss_lose / not-applicable",
+  "sourceIds": [],
+  "promptFile": null,
+  "masterPath": null,
+  "exportPaths": [],
+  "runtimeUses": [],
+  "status": "missing",
+  "approval": null,
+  "licenseStatus": "unknown",
+  "sha256": null,
+  "bakedText": {
+    "status": "not-audited",
+    "visible": [],
+    "replacementMethod": null
+  },
+  "missingReason": null,
+  "category": "orb",
+  "requirements": [
+    {
+      "slot": "symbol",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "palette",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "svg-master",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "png-export",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "canvas-fallback",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "public-showcase",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "small-size-readability",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    }
+  ]
+}

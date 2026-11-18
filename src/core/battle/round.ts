@@ -1,5 +1,5 @@
 import {createParty,specialtyMultiplier,wardMultiplier,type PartyState} from '../team/abilities';
-import { difficultyHp, difficultyDamage, type Difficulty } from './difficulty';
+import { DIFFICULTIES, difficultyHp, difficultyDamage, type Difficulty } from './difficulty';
 import {CHARACTER_NAMES} from '../../content/characterNames';
 import { cloneBoard, hasMatch, findOneMatchingMove, MOVE_TIME_MS, type Board, type ResolveWave } from '../board';
 import type { Rng } from '../rng/mulberry32';
@@ -15,7 +15,7 @@ export function actionForTurn(turn: number): EnemyAction {
   const step=(turn-1)%8+1;
   return step===3?'defense':step===5?'shock':step===7?'ultimate':'normal';
 }
-export function moveDuration(battle: Battle): number {return battle.shortMoveTurns>0?TUNING.shortenedMoveMs:MOVE_TIME_MS;}
+export function moveDuration(battle: Battle): number {return battle.shortMoveTurns>0?DIFFICULTIES[battle.difficulty].shortenedMoveMs:MOVE_TIME_MS;}
 export type Round = { battle: Battle; damage: number; healing: number; counterDamage:number; action: EnemyAction };
 export const CHIANG_TUNING={suitHp:600_000,crownHp:750_000,transitionHeal:.15} as const;
 export function bossName(battle:Battle):string {return CHARACTER_NAMES[battle.stage];}
@@ -74,7 +74,7 @@ export function enemyAction(previous: Battle, action: Round['action']): {battle:
   if(action==='english')return {battle:{...previous,englishTurns:1},damage:0};
   if(action==='alarm'&&!previous.charging)return {battle:active,damage:0};
   if(action==='charge')return {battle:{...previous,charging:true},damage:0};
-  if(action==='heal')return {battle:{...previous,bossHp:Math.min(previous.bossMaxHp,previous.bossHp+Math.floor(previous.bossMaxHp*(previous.phase===1?.08:.1))),shield:true},damage:0};
+  if(action==='heal')return {battle:{...previous,bossHp:Math.min(previous.bossMaxHp,previous.bossHp+Math.floor(previous.bossMaxHp*(DIFFICULTIES[previous.difficulty].enemyHeal??(previous.phase===1?.08:.1)))),shield:true},damage:0};
   if(action==='defense') return {battle:{...previous,shield:true,boosted:true},damage:0};
   const damage=Math.min(previous.playerHp,enemyDamageValue(active,action));
   const playerHp=previous.playerHp-damage;
@@ -82,14 +82,14 @@ export function enemyAction(previous: Battle, action: Round['action']): {battle:
 }
 
 /** Skills only place obstacles at impact. Normal opening/refill RNG never creates them. */
-export function spawnObstacles(board: Board,rng: Rng): {board:Board;placed:number} {
+export function spawnObstacles(board: Board,rng: Rng,requestedCount:number=TUNING.obstacleCount): {board:Board;placed:number} {
   const next=cloneBoard(board);
   const candidates:{col:number;row:number}[]=[];
   let existing=0;
   board.cells.forEach((row,r)=>row.forEach((kind,c)=>{
     if(kind==='OBSTACLE') existing++; else if(kind) candidates.push({col:c,row:r});
   }));
-  const count=Math.min(TUNING.obstacleCount,Math.max(0,TUNING.maxObstacles-existing),candidates.length);
+  const count=Math.min(Math.max(0,Math.floor(requestedCount)),Math.max(0,TUNING.maxObstacles-existing),candidates.length);
   for(let i=0;i<count;i++) {
     const index=rng.int(candidates.length);const cell=candidates.splice(index,1)[0]!;
     next.cells[cell.row]![cell.col]='OBSTACLE';

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "scope": "Current runtime preview, not flattened editable masters",
+  "namesSource": "src/content/characterNames.ts",
+  "xu": {
+    "displayName": "小心心",
+    "faceMasters": "art/approved/bosses/xu-qiaoxin/C001-expression-*-master-v001.png",
+    "raisedHand": "public/draft/xu-qiaoxin/idle.png",
+    "background": "public/draft/scenes/press-storm-candidate-v3.png",
+    "compositor": "src/ui/portraitRig.ts",
+    "textCorrection": "Jacket name drawn live from CHARACTER_NAMES.xu; source files may retain historical names. Do not pass source alone as latest visible image.",
+    "dialogue": "照片牌發動！輿論風暴開場！",
+    "excluded": "Unsourced red-circle photos and old quote are historical only."
+  },
+  "chiang": {
+    "displayName": "小灣灣",
+    "variants": [
+      "public/draft/chiang-wanan/suit-upper-preview.png",
+      "public/draft/chiang-wanan/crown-upper-preview.png"
+    ],
+    "advisor": "public/draft/chiang-wanan/mysterious-advisor-v1.png",
+    "compositor": "src/ui/cityAdvisor.ts + citySkillEffects.ts",
+    "correction": "keyedSprite.ts replaces party sun with purple jewel; raw source is not current composition.",
+    "dialogue": "問 A 答 B？這是整體考量！你們要有更高的視野！"
+  },
+  "shen": {
+    "displayName": "小洋洋",
+    "variants": [
+      "public/draft/shen-boyang/legislature-professional-closeup-v2.png",
+      "public/draft/shen-boyang/rally-speaker-v1.png"
+    ],
+    "backgrounds": [
+      "public/draft/shen-boyang/legislature-chamber-v1.png",
+      "public/draft/shen-boyang/rally-plaza-v1.png"
+    ],
+    "effect": "public/draft/shen-boyang/civic-ocean-v2.png",
+    "compositor": "src/ui/shenPresentation.ts",
+    "selectorOverride": "Only roster knowledge card samples full image; do not change battle master to fix selection crop."
+  },
+  "shared": {
+    "orbs": "public/assets/orbs/civic-v2/manifest.json",
+    "ui": "src/ui/battlePresentation.ts",
+    "programmedEffects": [
+      "src/ui/skillEffects.ts",
+      "src/ui/citySkillEffects.ts",
+      "src/ui/shenPresentation.ts"
+    ],
+    "audio": "src/audio/battleAudio.ts"
+  },
+  "currentScreenshots": "docs/acceptance/handoff-current; use with source layers, not as editable masters"
+}

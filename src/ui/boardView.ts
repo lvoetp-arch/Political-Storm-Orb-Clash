@@ -515,7 +515,7 @@ function deal(runtime: Runtime): void {
   if(runtime.stageId==='chiang'&&!runtime.cityAdvisor.src)runtime.cityAdvisor.src='/draft/chiang-wanan/mysterious-advisor-v1.png';
   // Decode Shen's large artwork only when this character is selected.
   if(runtime.stageId==='shen'&&!runtime.shenPortrait.src){runtime.shenPortrait.src='/draft/shen-boyang/rally-speaker-v1.png';runtime.shenBackground.src='/draft/shen-boyang/rally-plaza-v1.png';runtime.shenOcean.src='/draft/shen-boyang/civic-ocean-v2.png';runtime.shenSuitPortrait.src='/draft/shen-boyang/legislature-professional-closeup-v2.png';runtime.shenChamber.src='/draft/shen-boyang/legislature-chamber-v1.png';}
-  runtime.audio.stop();
+  runtime.audio.stop();runtime.audio.newEncounter();
   endingCache=null;
   runtime.endingStats={bestCombo:0,healing:0};runtime.events=[];
   const generated = generateOpeningBoard(createMulberry32(runtime.seed));
@@ -663,7 +663,7 @@ function tickCombat(runtime: Runtime, now: number): void {
     if(runtime.battle.transitionPending) {
       runtime.combat=null;runtime.phaseTransition={endsAt:now+2200};runtime.audio.play('charge-windup');return;
     }
-    if(runtime.battle.outcome!=='playing') {runtime.audio.play(runtime.battle.outcome==='won'?'won':'lost'); runtime.combat=null; runtime.locked=false; return; }
+    if(runtime.battle.outcome!=='playing') {runtime.audio.finishEncounter();runtime.audio.play(runtime.battle.outcome==='won'?'won':'lost'); runtime.combat=null; runtime.locked=false; return; }
     play.phase='windup';play.duration=play.round.action==='ultimate'||play.round.action==='charge'||play.round.action==='alarm'?1000:play.round.action==='ocean'?1600:play.round.action==='shock'||play.round.action==='convert'?700:500;play.endsAt=now+play.duration;
     runtime.expression=play.round.action==='normal'?'attack':'forceful';
     if(play.round.action!=='none')runtime.audio.play(`${play.round.action}-windup`);
@@ -678,10 +678,10 @@ function tickCombat(runtime: Runtime, now: number): void {
     if(play.round.action==='convert'&&runtime.battle.outcome==='playing')runtime.board=convertCityOrbs(runtime.board);
     play.duration=play.round.action==='shock'||play.round.action==='ultimate'?600:play.round.action==='ocean'?900:330;play.endsAt=now+play.duration;
     if(play.round.action==='shock' && result.battle.outcome==='playing') {
-      runtime.board=spawnObstacles(runtime.board,createMulberry32(`skill-${runtime.seed}-${runtime.turn}`)).board;
+      runtime.board=spawnObstacles(runtime.board,createMulberry32(`skill-${runtime.seed}-${runtime.turn}`),DIFFICULTIES[runtime.battle.difficulty].obstacles).board;
     }
   } else {
-    if(runtime.battle.outcome!=='playing')runtime.audio.play(runtime.battle.outcome==='won'?'won':'lost');
+    if(runtime.battle.outcome!=='playing'){runtime.audio.finishEncounter();runtime.audio.play(runtime.battle.outcome==='won'?'won':'lost');}
     runtime.combat=null;runtime.locked=false;runtime.expression='idle';
   }
 }

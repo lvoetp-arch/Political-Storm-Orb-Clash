@@ -17,6 +17,8 @@ const git = args => {
 const revision = git(['rev-parse', 'HEAD']);
 const dirty = git(['status', '--porcelain']) !== '';
 const generatedAt = new Date().toISOString();
+const {validate}=await import('./asset-inventory.mjs');
+const inventory=await validate();
 const people = [
   { id: 'C001', slug: 'xu-qiaoxin', name: '小心心', code: 'xu',
     forms: '議場風暴（單階段）',
@@ -30,7 +32,7 @@ const people = [
   { id: 'C002', slug: 'chiang-wanan', name: '小灣灣', code: 'chiang',
     forms: '第一階段：市政西裝 → 第二階段：王冠主場；同一場戰鬥。兩造型亦可獨立選作隊友。',
     quotes: ['臺北隊！全力以赴！', '問 A 答 B？這是整體考量！你們要有更高的視野！'],
-    skills: ['市長發言（設計名；現行共用普攻顯示言語攻擊）', '生生有鮮乳', '問 A 答 B', '萬安警報・蓄力', '萬安警報・全城戒備'],
+    skills: ['市長發言', '生生有鮮乳', '問 A 答 B', '萬安警報・蓄力', '萬安警報・全城戒備'],
     friendly: '市政西裝＝市政防線：下次敵方行動結束前減傷 30%，CD 5。王冠主場＝王冠整備：清除縮時／英文遮蔽，最多 3 障礙轉監督珠，CD 4（均為試玩值）。',
     notes: '保留神態與兩套服裝差異；西裝市政發布、皇冠王座／茶杯／神秘幕僚，都是本角色敘事，不能套給小洋洋。皇冠經典「問 A 答 B」台詞不可刪。神秘幕僚需保留，屬虛構戲仿，不能暗示未證實的真實人物秘密操控。標示 has_watermark 的素材表僅供歷史參考，不能直接當無浮水印成品。舊圖的蔣萬安、講灣灣、講彎彎均非現行玩家名。',
     extra: ['src/ui/citySkillEffects.ts', 'src/ui/cityAdvisor.ts'],
@@ -39,7 +41,7 @@ const people = [
   { id: 'C003', slug: 'shen-boyang', name: '小洋洋', code: 'shen',
     forms: '第一階段：立院西裝／學霸質詢 → 第二階段：群眾便服／洋流廣場；同一場戰鬥。兩造型亦可獨立選作隊友。',
     quotes: ['這不是單一事件！而是系統性的認知作戰威脅！'],
-    skills: ['學霸論述（設計名；現行共用普攻顯示言語攻擊）', '問 A 答 A+', '博士學霸・英文溜', '台北大洋流'],
+    skills: ['學霸論述', '問 A 答 A+', '博士學霸・英文溜', '台北大洋流'],
     friendly: '立院西裝＝論述整理：最多 4 顆其他攻擊珠轉論述珠，CD 4。群眾便服＝群眾應援：回復共享 HP 上限 20%，滿血不消耗，CD 5（均為試玩值）。',
     notes: '第一階段是專業問政形象，保留原型的捲髮、眼鏡、五官與神韻，不另畫成泛用帥哥。現行來源是 legislature-professional-closeup-v2.png；speaker-v1 是舊候選。第二階段便服＋現有群眾擁戴背景；台北大洋流要有群眾接力、波浪到海嘯的辨識度，不能只一片藍色海流。禁止挪用小灣灣神秘幕僚。選隊卡縮放只改獨立取樣，不連動關卡人物或覆寫原圖；避免只剩脖子或拉成遠景。舊圖沈伯洋、沉波羊不是現行玩家名。',
     extra: ['src/ui/shenPresentation.ts'],
@@ -56,7 +58,7 @@ const common = [
   'src/content/characterNames.ts', 'src/content/encounters.ts', 'src/content/playerRoster.ts',
   'src/content/playerAbilities.ts', 'src/core/battle/round.ts', 'src/ui/battlePresentation.ts',
   'src/ui/battleEnding.ts', 'src/ui/playerPortrait.ts', 'src/ui/keyedSprite.ts',
-  'src/ui/boardView.ts', 'src/orbs', 'public/assets/orbs',
+  'src/ui/boardView.ts', 'src/audio', 'src/orbs', 'public/assets/orbs',
 ];
 async function walk(relative, required = false) {
   let info;
@@ -100,11 +102,11 @@ await mkdir(output,{recursive:true});
 const summary=[];
 for(const person of people) {
   const required = [`public/draft/${person.slug}`, `art/working/bosses/${person.slug}`, `art/references/bosses/${person.slug}`];
-  const choices=[...common, ...required, `art/approved/bosses/${person.slug}`, `art/concepts/bosses/${person.slug}`, ...person.extra,
+  const choices=[...common, 'art-production/catalog', 'art-production/templates', 'docs/asset-management.md', 'docs/acceptance/handoff-current', ...inventory.assets.filter(a=>a.usage.length&&(a.owner===person.id||a.owner==='shared')).map(a=>a.path), ...required, `art/approved/bosses/${person.slug}`, `art/concepts/bosses/${person.slug}`, ...person.extra,
     ...person.screenshots.map(f=>`docs/acceptance/${f}`),
     ...(await readdir(path.join(root,'art/reviews'))).filter(n=>n.startsWith(person.id)||n.startsWith(`${person.code}-`)).map(n=>`art/reviews/${n}`)];
   for(const item of required) await walk(item,true);
-  const files=[...new Set((await Promise.all(choices.map(p=>walk(p)))).flat())];
+  const files=[...new Set((await Promise.all(choices.map(p=>walk(p)))).flat())].filter(p=>p!=='art-production/catalog/gallery.html');
   // Prioritize current previews and expression masters when identical bytes exist elsewhere.
   files.sort((a,b)=>Number(b.startsWith('public/draft/'))-Number(a.startsWith('public/draft/')) || a.localeCompare(b,'en'));
   const entries=[], assets=[], byHash=new Map();
@@ -118,8 +120,9 @@ for(const person of people) {
     entries.push([prefix+packagedPath,bytes]); assets.push(record); byHash.set(hash,record);
   }
   const add=(name,text)=>entries.push([prefix+name,Buffer.from(text,'utf8')]);
+  add('CURRENT_FIRST.md',`# 現行畫面先看這裡\n\n先看 files/docs/acceptance/handoff-current 的實機截圖，再看 files/art-production/catalog/composition.json。原圖可能有舊姓名，遊戲另有裁切／覆字／虛構徽章；原圖不是完整最新版。完整規範見 files/docs/asset-management.md。\n`);
   const links=assets.filter(a=>a.sources.some(s=>s.path.startsWith(`public/draft/${person.slug}`)||s.path.startsWith(`art/approved/bosses/${person.slug}`))).map(a=>`- [${path.basename(a.packagedPath)}](<${a.packagedPath}>) — ${a.sources[0].status}`).join('\n');
-  add('00_START_HERE.md',`# ${person.id} ${person.name}｜美術交接包\n\n來源 commit：${revision}\n打包時間：${generatedAt}；工作樹有未提交變更：${dirty}\n\n這是專案既有素材＋製作脈絡的交接快照，不是新的生成圖，也不代表全部素材已獲正式發行核准。\n\n1. 先讀 [給新 session 的指令](01_NEW_SESSION.md)。\n2. 再讀 [人物、造型、技能與台詞](02_CHARACTER.md) 與 [缺口／版本](03_GAPS_AND_VERSIONS.md)。\n3. [完整圖檔索引](ASSET_INDEX.md) 有每張圖的用途、像素、原路徑、SHA256；同位元組檔案只保存一份，所有原路徑列在 manifest.json。\n4. 共用規格在 files/docs/north-star.md、art-bible.md；Prompt 在 files/art-production/01_prompt_library。\n\n## 當前預覽／表情入口\n\n${links}\n\n目前圖片各有來源與狀態，public/draft 不代表定稿；approved 資料夾也不等於 released。完整遊戲概念圖不是 PSD／分層母版，請勿直接切整張假 UI 當正式素材。\n`);
+  add('00_START_HERE.md',`# ${person.id} ${person.name}｜美術交接包\n\n來源 commit：${revision}\n打包時間：${generatedAt}；工作樹有未提交變更：${dirty}\n\n這是專案既有素材＋製作脈絡的交接快照，不是新的生成圖，也不代表全部素材已獲正式發行核准。\n\n0. 先讀 [現行畫面與合成方式](CURRENT_FIRST.md)。\n1. 先讀 [給新 session 的指令](01_NEW_SESSION.md)。\n2. 再讀 [人物、造型、技能與台詞](02_CHARACTER.md) 與 [缺口／版本](03_GAPS_AND_VERSIONS.md)。\n3. [完整圖檔索引](ASSET_INDEX.md) 有每張圖的用途、像素、原路徑、SHA256；同位元組檔案只保存一份，所有原路徑列在 manifest.json。\n4. 共用規格在 files/docs/north-star.md、art-bible.md；Prompt 在 files/art-production/01_prompt_library。\n\n## 當前預覽／表情入口\n\n${links}\n\n目前圖片各有來源與狀態，public/draft 不代表定稿；approved 資料夾也不等於 released。完整遊戲概念圖不是 PSD／分層母版，請勿直接切整張假 UI 當正式素材。\n`);
   add('01_NEW_SESSION.md',`# 複製下文給新美術 session\n\n你在協助《政壇風暴：轉珠攻防戰》的 ${person.id}「${person.name}」美術初稿。本 ZIP 是具體素材與規格，不要只憑聊天記憶猜設定。先開 00_START_HERE.md、02_CHARACTER.md、03_GAPS_AND_VERSIONS.md、ASSET_INDEX.md，再查看列出的當前圖檔；讀 files/docs/north-star.md 與 art-bible.md，遇舊文件矛盾以最新北極星和本包明示更正為準。\n\n- 只處理本角色，未獲指示不要批次重畫所有造型、修改遊戲程式或發布。\n- 美術採 B2-R：精緻日系圓潤搞笑漫畫，輪廓乾淨、五官神韻準確、材質細緻、華麗而分層清楚。不要黑金沉重或通用動漫換臉；既有主圖是臉與造型依據，不擅改人物韻味。\n- 玩家可見名稱只能「${person.name}」；原檔名與舊圖文字僅供內部追溯。台詞依 02_CHARACTER.md；沒有來源的政治指控不要當事實，遊戲創作台詞不冒充本人原話。\n- 角色、背景、表情、道具、VFX、UI、字樣要獨立；主立繪不烘焙姓名／血條／珠盤／按鈕。需要中文文字時先提供可核對的獨立文字稿。\n- 既有低畫質拆件及浮水印素材只作參考；3x 放大不等於新細節。不要冒稱有 PSD、全套高畫質動作或任意角度圖。不要用 AI 大圖的舊符石或《神魔之塔》符石輪廓作重繪底稿；現行六珠見原創 civicDesign 及 public/assets/orbs。\n- 現有技能清單不是數量上限；可擴充技能庫與 seeded 選招是已授權設計，未代表目前程式實作。不要自行把初版縮成固定 1＋3。\n- 先簡短回報你看到的當前主圖、兩階段（若有）、缺口與你建議先做的一個初稿；等使用者指定本輪範圍再生成。每輪最多 3 張，同角色連續兩輪不合格停止盲抽，額外付費 API 預算 0。\n- 新稿另存 candidate 版本，保留完整 prompt、參考來源、改動範圍與製作紀錄；不能自行標成 approved/released。\n\n本角色重點：${person.notes}\n`);
   add('02_CHARACTER.md',`# ${person.name}｜造型、台詞與演出\n\n${person.forms}\n\n## 當前戰鬥氣泡文字（遊戲創作台詞，非本人發言認證）\n\n${person.quotes.map(q=>`- 「${q}」`).join('\n')}\n\n來源：src/ui/battlePresentation.ts 的 stage／phase 分支。以該檔完整上下文核對，不從舊概念圖 OCR 還原台詞。\n\n## 既有敵方招式清單\n\n${person.skills.map(q=>`- ${q}`).join('\n')}\n\n實際名稱／數值／觸發見 src/core/battle/round.ts；畫面與背景／特效有程式呈現，並非每招都有完整獨立 PNG 動畫。小心心早期參考圖的「傳照風暴」是歷史參考意象，不代表目前 ACTION_NAMES 的招式。\n\n## 我方造型與技能\n\n${person.friendly}\n\n五種攻擊珠皆能造成傷害、專長提供加成；三人共用 HP，不做屬性相剋。此處試玩數值不是最終平衡。詳 files/src/content/playerRoster.ts、playerAbilities.ts。\n\n## 人物不可混用重點\n\n${person.notes}\n\n勝敗文案以 files/src/ui/battleEnding.ts 為準；不得用「敵方勝利」誤寫成玩家勝利。來源 ID 及公開影像狀態見各來源與 review JSON，缺少的證據不要補造。\n`);
   add('03_GAPS_AND_VERSIONS.md',`# 缺口與版本優先序\n\n- 收錄的是倉庫實際存在的素材；全身／動作／表情常見於 working 拆件，但不保證有每造型高解析獨立全身母版。像素請看索引；透明 PNG 不保證去背品質，棋盤格原圖可能已烘焙。\n- 沒有確認可編輯 PSD／AI 分層母版、完整三視圖、每招逐幀動畫或每狀態高畫質差分，不宣稱這些已存在。\n- public/draft 是遊戲本地預覽來源；working／concepts 含歷史候選，不能只依目錄名判定新版。角色圖與背景常由程式裁切、合成、加名字與效果，獨立素材看起來不一定等同遊戲畫面。\n- approved 目錄與 review 是歷史審核證據，正式發行仍看 asset-manifest；本包不更動核准狀態。\n- 舊概念圖可能含真名、許小心／沉波羊／講彎彎等舊名、舊台詞、舊符石、紅圈照片或浮水印；一律不是現行玩家文字來源。小心心 style 中「修正版」仍可能寫許小心，現行必須改為小心心；最新台詞與空白底片方向保留。\n- 原文件少數歷史段落仍有 1＋3 或單階段舊描述；最新 north-star v1.7 的可擴充技能庫、兩位雙階段與三人隊規則優先。\n- 驗收截圖反映該次提交，可能含後來被替換的 UI／舊隊友，不能當成所有畫面目前都一樣。\n- 同檔雜湊去重，manifest 每項 sources 列出原始位置與各自分類；開 ASSET_INDEX 的連結找實體。原文件裡相對連結可能指向已去重別名或未收錄檔案，請由 ASSET_INDEX 依原路徑搜尋。\n- 這是內部美術交接包，既有來源與授權紀錄原樣保存；不是可公開販售／印成紀念貼的授權證明。\n`);

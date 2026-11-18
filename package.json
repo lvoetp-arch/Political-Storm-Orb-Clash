@@ -26,7 +26,12 @@
     "test:allies": "node tests/e2e/opponent-allies.mjs",
     "test:legislator-portrait": "node tests/e2e/legislator-portrait.mjs",
     "test:touch": "node tests/e2e/battle-touch.mjs",
-    "package:art": "node scripts/package-art.mjs"
+    "package:art": "node scripts/package-art.mjs",
+    "assets:index": "node scripts/asset-inventory.mjs",
+    "validate:release-assets": "node scripts/validate-assets.mjs --release",
+    "assets:capture": "node scripts/capture-art-current.mjs",
+    "test:asset-inventory": "node scripts/test-asset-inventory.mjs",
+    "test:audio-settings": "node tests/e2e/audio-settings.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

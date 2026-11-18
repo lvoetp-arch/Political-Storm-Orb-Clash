@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "ASSIGN_UNIQUE_ID",
+  "owner": "CHARACTER_ID_OR_SHARED",
+  "variant": "VARIANT_ID_OR_NULL",
+  "state": "idle / attack / hit / boss_win / boss_lose / not-applicable",
+  "sourceIds": [],
+  "promptFile": null,
+  "masterPath": null,
+  "exportPaths": [],
+  "runtimeUses": [],
+  "status": "missing",
+  "approval": null,
+  "licenseStatus": "unknown",
+  "sha256": null,
+  "bakedText": {
+    "status": "not-audited",
+    "visible": [],
+    "replacementMethod": null
+  },
+  "missingReason": null,
+  "category": "scene",
+  "requirements": [
+    {
+      "slot": "foreground",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "midground",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "background",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "lighting",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "crowd-if-required",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "safe-area-preview",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    }
+  ]
+}
