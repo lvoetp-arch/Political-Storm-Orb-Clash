@@ -1,0 +1,12 @@
+{
+  "status": "local-listening-candidate",
+  "source": "src/audio/music.ts",
+  "method": "Original note arrays and synthesized oscillators, authored in this project on 2026-11-18; no downloaded or sampled recordings",
+  "tracks": ["corridor", "question", "shuffle"],
+  "rotation": "Sequential without adjacent repeats, same encounter keeps the same track across phases",
+  "effectsSource": "src/audio/battleAudio.ts",
+  "voiceActing": false,
+  "sampledLaughter": false,
+  "paidApi": false,
+  "review": "Requires human listening on HTC U23 Pro Chrome; not marked approved or final mastered music"
+}

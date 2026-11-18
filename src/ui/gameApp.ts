@@ -1,3 +1,4 @@
+import {mountAudioSettings} from './audioSettings';
 import { PLAYER_IDS, normalizeTeam } from '../content/playerRoster';
 import { loadTeam, saveTeam, type TeamStorage } from '../core/team/selection';
 import { mountTeamSelection } from './teamSelection';
@@ -43,6 +44,7 @@ export function mountGameApp(host: HTMLElement): () => void {
       });return;
     }
     const shell=document.createElement('main');shell.className=`foyer ${screen}-screen`;
+    if(screen==='home')queueMicrotask(()=>{if(shell.isConnected)mountAudioSettings(shell);});
     host.append(shell);
     if(screen==='home') {
       shell.innerHTML=`

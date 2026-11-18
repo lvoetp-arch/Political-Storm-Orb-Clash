@@ -25,7 +25,7 @@ export function mountTeamSelection(host:HTMLElement,options:{selected:readonly s
    button.disabled=selected.length===TEAM_SIZE&&!selected.includes(member.id);
    const copy=document.createElement('span');copy.className='team-member-copy';const title=document.createElement('strong');title.textContent=member.name;const variant=document.createElement("em");variant.textContent=member.variant;const sub=document.createElement('small');sub.textContent=`${CIVIC_DESIGNS[member.kind].label} +25%`;const skill=document.createElement('small');skill.textContent=`${PLAYER_ABILITIES[member.id].name} · CD ${PLAYER_ABILITIES[member.id].cooldown}`;button.title=PLAYER_ABILITIES[member.id].description;copy.append(variant,title,sub,skill);
    const check=document.createElement('span');check.className='team-member-check';check.textContent=selected.includes(member.id)?'✓ 已出戰':'＋ 加入陣容';check.setAttribute('aria-hidden','true');
-   button.append(imageFor(member.id),copy,check);button.addEventListener('click',()=>{selected=toggleMember(selected,member.id,PLAYER_IDS);change();shell.querySelector<HTMLButtonElement>(`[data-member="${member.id}"]`)?.focus({preventScroll:true});});roster.append(button);
+   button.append(imageFor(member.id,true),copy,check);button.addEventListener('click',()=>{selected=toggleMember(selected,member.id,PLAYER_IDS);change();shell.querySelector<HTMLButtonElement>(`[data-member="${member.id}"]`)?.focus({preventScroll:true});});roster.append(button);
   }
   (shell.querySelector('.team-start') as HTMLButtonElement).disabled=!validTeam(selected,PLAYER_IDS);
  };

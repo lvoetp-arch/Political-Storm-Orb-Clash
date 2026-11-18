@@ -1,14 +1,12 @@
-import { readFileSync, existsSync } from "node:fs";
-import { resolve } from "node:path";
-
-const manifestPath = resolve("art-production/07_asset_registry/asset-manifest.json");
-if (!existsSync(manifestPath)) {
-  console.error("missing asset-manifest.json");
-  process.exit(1);
+import {readFile} from 'node:fs/promises';
+import path from 'node:path';
+import {ROOT,validate,hash} from './asset-inventory.mjs';
+const catalog=await validate();
+const manifest=JSON.parse(await readFile(path.join(ROOT,'art-production/07_asset_registry/asset-manifest.json'),'utf8'));
+if(!Array.isArray(manifest.assets))throw Error('Release manifest requires assets array');
+for(const a of manifest.assets){
+ if(!a.approval_id||a.license_status!=='cleared'||!['approved','exported','released'].includes(a.status))throw Error(`Uncleared release asset: ${a.path}`);
+ const record=catalog.assets.find(item=>item.path===a.path);if(!record||record.sha256!==a.sha256)throw Error(`Release hash mismatch: ${a.path}`);
 }
-const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-if (!Array.isArray(manifest.assets)) {
-  console.error("asset-manifest.json must have an assets array");
-  process.exit(1);
-}
-console.log(`asset-manifest ok: ${manifest.assets.length} released assets`);
+if(process.argv.includes('--release')&&!manifest.assets.length)throw Error('Release blocked: no release-approved assets registered');
+console.log(`Inventory verified: ${catalog.assets.length} files; ${manifest.assets.length} release assets (not release-ready).`);

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "ASSIGN_UNIQUE_ID",
+  "owner": "CHARACTER_ID_OR_SHARED",
+  "variant": "VARIANT_ID_OR_NULL",
+  "state": "idle / attack / hit / boss_win / boss_lose / not-applicable",
+  "sourceIds": [],
+  "promptFile": null,
+  "masterPath": null,
+  "exportPaths": [],
+  "runtimeUses": [],
+  "status": "missing",
+  "approval": null,
+  "licenseStatus": "unknown",
+  "sha256": null,
+  "bakedText": {
+    "status": "not-audited",
+    "visible": [],
+    "replacementMethod": null
+  },
+  "missingReason": null,
+  "category": "character",
+  "requirements": [
+    {
+      "slot": "identity-and-source-photos",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "fullbody-design",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "battle-bust",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "idle",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "attack",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "hit",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "boss-win",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "boss-lose",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "selection-crop",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "team-crop",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "skill-crop",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "dialogue",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "per-skill-storyboard",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "props",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    },
+    {
+      "slot": "mobile-composition",
+      "status": "missing",
+      "assetIds": [],
+      "alternative": null
+    }
+  ]
+}

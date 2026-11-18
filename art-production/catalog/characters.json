@@ -1,0 +1,72 @@
+{
+  "characters": [
+    {
+      "id": "C001",
+      "name": "小心心",
+      "slug": "xu-qiaoxin",
+      "variants": [
+        "議場風暴"
+      ],
+      "runtimeSources": "inventory.json: usage 非空的本角色項目",
+      "requirements": {
+        "fullbody": "existing-reference-quality-varies",
+        "battleBust": "runtime-preview",
+        "expressions": "C001 has three masters; C002/C003 use existing split sheets, not full aligned highres differences",
+        "winLose": "existing-art-plus-code",
+        "portraitCrops": "src/content/playerRoster.ts; roster override in src/ui/playerPortrait.ts",
+        "scene": "runtime-preview",
+        "perSkillStoryboard": "incomplete",
+        "props": "existing-splits-quality-varies",
+        "text": "src/content/characterNames.ts and src/ui/battlePresentation.ts"
+      },
+      "releaseApproval": null
+    },
+    {
+      "id": "C002",
+      "name": "小灣灣",
+      "slug": "chiang-wanan",
+      "variants": [
+        "市政西裝",
+        "王冠主場"
+      ],
+      "runtimeSources": "inventory.json: usage 非空的本角色項目",
+      "requirements": {
+        "fullbody": "existing-reference-quality-varies",
+        "battleBust": "runtime-preview",
+        "expressions": "C001 has three masters; C002/C003 use existing split sheets, not full aligned highres differences",
+        "winLose": "existing-art-plus-code",
+        "portraitCrops": "src/content/playerRoster.ts; roster override in src/ui/playerPortrait.ts",
+        "scene": "runtime-preview",
+        "perSkillStoryboard": "incomplete",
+        "props": "existing-splits-quality-varies",
+        "text": "src/content/characterNames.ts and src/ui/battlePresentation.ts"
+      },
+      "releaseApproval": null
+    },
+    {
+      "id": "C003",
+      "name": "小洋洋",
+      "slug": "shen-boyang",
+      "variants": [
+        "立院西裝",
+        "群眾便服"
+      ],
+      "runtimeSources": "inventory.json: usage 非空的本角色項目",
+      "requirements": {
+        "fullbody": "existing-reference-quality-varies",
+        "battleBust": "runtime-preview",
+        "expressions": "C001 has three masters; C002/C003 use existing split sheets, not full aligned highres differences",
+        "winLose": "existing-art-plus-code",
+        "portraitCrops": "src/content/playerRoster.ts; roster override in src/ui/playerPortrait.ts",
+        "scene": "runtime-preview",
+        "perSkillStoryboard": "incomplete",
+        "props": "existing-splits-quality-varies",
+        "text": "src/content/characterNames.ts and src/ui/battlePresentation.ts"
+      },
+      "releaseApproval": null
+    }
+  ],
+  "paused": [
+    "問世間：停止人物製作；聊天候選未自動核准或納入遊戲"
+  ]
+}

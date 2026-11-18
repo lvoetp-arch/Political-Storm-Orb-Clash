@@ -1,3 +1,4 @@
+import {MusicPlayer,nextMusicTrack,readAudioPreferences,MUSIC_TRACKS} from './music';
 import type { EnemyAction } from '../core/battle/round';
 
 export type SoundCue = 'match' | 'player-hit' | 'heal' | 'won' | 'lost' | `${Exclude<EnemyAction,'none'>}-${'windup'|'impact'}`;
@@ -56,6 +57,11 @@ export class BattleAudio {
   muted=false;
   private ctx:AudioContext|null=null;
   private master:GainNode|null=null;
+  private musicBus:GainNode|null=null;
+  private music:MusicPlayer|null=null;
+  private track=nextMusicTrack();
+  private lastPlayedAt=-Infinity;
+  private musicFinished=false;
   private voices=new Set<OscillatorNode>();
   private paused=false;
   private played=0;
@@ -64,10 +70,12 @@ export class BattleAudio {
   constructor() {try {this.muted=localStorage.getItem(KEY)==='true';} catch {/* Storage may be disabled. */}}
   /** Called only from an actual pointer/keyboard action; never queues autoplay. */
   unlock():void {
-    if(this.muted||this.paused||!this.available) return;
+    const prefs=readAudioPreferences();
+    if(this.paused||!this.available||(this.muted&&(prefs.musicMuted||prefs.musicVolume===0))) return;
     try {
-      if(!this.ctx) {this.ctx=new AudioContext();this.master=this.ctx.createGain();this.master.gain.value=.18;this.master.connect(this.ctx.destination);}
-      if(this.ctx.state!=='closed') void this.ctx.resume().catch(()=>{});
+      if(!this.ctx) {this.ctx=new AudioContext();this.master=this.ctx.createGain();this.master.gain.value=.18*prefs.effectsVolume;this.master.connect(this.ctx.destination);this.musicBus=this.ctx.createGain();this.musicBus.gain.value=prefs.musicMuted?0:prefs.musicVolume;this.musicBus.connect(this.ctx.destination);this.music=new MusicPlayer(this.ctx,this.musicBus,this.track);}
+      if(this.master)this.master.gain.value=.18*prefs.effectsVolume;
+      if(this.ctx.state!=='closed') void this.ctx.resume().then(()=>{if(!this.paused&&!this.musicFinished&&!prefs.musicMuted&&prefs.musicVolume>0)this.music?.start();}).catch(()=>{});
     } catch {this.available=false;}
   }
   setMuted(muted:boolean):void {
@@ -77,7 +85,7 @@ export class BattleAudio {
   }
   setPaused(paused:boolean):void {
     this.paused=paused;
-    if(paused) {this.stop();if(this.ctx?.state==='running')void this.ctx.suspend().catch(()=>{});}
+    if(paused) {this.music?.stop();this.stop();if(this.ctx?.state==='running')void this.ctx.suspend().catch(()=>{});}
     else this.unlock();
   }
   stop():void {
@@ -86,18 +94,23 @@ export class BattleAudio {
   }
   play(cue:SoundCue):void {
     if(this.muted||this.paused||this.ctx?.state!=='running'||!this.master) return;
-    if(this.voices.size>24) return;
+    const important=cue==='won'||cue==='lost';
+    if(important)this.stop();
+    if(!important&&(this.voices.size>24||this.ctx.currentTime-this.lastPlayedAt<.055)) return;
+    this.lastPlayedAt=this.ctx.currentTime;
     try {
       const voices=synthesizeCue(this.ctx,this.master,cue);
       for(const osc of voices) {this.voices.add(osc);osc.addEventListener('ended',()=>this.voices.delete(osc),{once:true});}
       this.played++;this.lastCue=cue;
     } catch {this.stop();}
   }
+  newEncounter():void {this.musicFinished=false;this.music?.stop();this.track=nextMusicTrack();if(this.ctx&&this.musicBus)this.music=new MusicPlayer(this.ctx,this.musicBus,this.track);}
+  finishEncounter():void {this.musicFinished=true;this.music?.stop();}
   dispose():void {
-    this.paused=true;this.stop();
-    this.master?.disconnect();
+    this.paused=true;this.music?.stop();this.stop();
+    this.master?.disconnect();this.musicBus?.disconnect();
     if(this.ctx&&this.ctx.state!=='closed')void this.ctx.close().catch(()=>{});
     this.ctx=null;this.master=null;this.available=false;
   }
-  snapshot() {return {muted:this.muted,paused:this.paused,supported:this.available,state:this.ctx?.state??'uninitialized',voices:this.voices.size,played:this.played,lastCue:this.lastCue};}
+  snapshot() {return {muted:this.muted,paused:this.paused,supported:this.available,state:this.ctx?.state??'uninitialized',voices:this.voices.size,played:this.played,lastCue:this.lastCue,musicTrack:MUSIC_TRACKS[this.track]!.id,preferences:readAudioPreferences()};}
 }

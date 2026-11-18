@@ -18,7 +18,8 @@ export function playerPortrait(id:string):HTMLCanvasElement|null{
 export function portraitReady(id:string):Promise<HTMLCanvasElement>{
  if(!pending.has(id))pending.set(id,playerImage(id).decode().then(()=>{const portrait=playerPortrait(id);if(!portrait)throw Error('Portrait unavailable');return portrait;}));return pending.get(id)!;
 }
-export function playerPortraitLayer(id:string):HTMLElement{
+export function playerPortraitLayer(id:string,roster=false):HTMLElement{
  const layer=document.createElement('span');layer.className='team-portrait';layer.setAttribute('aria-hidden','true');
- void portraitReady(id).then(source=>{const canvas=document.createElement('canvas');canvas.width=source.width;canvas.height=source.height;canvas.getContext('2d')!.drawImage(source,0,0);canvas.setAttribute('aria-hidden','true');layer.replaceChildren(canvas);layer.dataset.ready='true';}).catch(()=>{layer.textContent=playerMember(id).name;layer.dataset.ready='false';});return layer;
+ const sourceForLayer=roster&&id==='knowledge'?playerImage(id).decode().then(()=>{const source=keyedSprite(playerImage(id),0);if(!source)throw Error('Portrait unavailable');return source;}):portraitReady(id);
+ void sourceForLayer.then(source=>{const canvas=document.createElement('canvas');canvas.width=640;canvas.height=Math.round(source.height/source.width*canvas.width);canvas.getContext('2d')!.drawImage(source,0,0,canvas.width,canvas.height);canvas.setAttribute('aria-hidden','true');layer.replaceChildren(canvas);layer.dataset.ready='true';}).catch(()=>{layer.textContent=playerMember(id).name;layer.dataset.ready='false';});return layer;
 }

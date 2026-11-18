@@ -1,0 +1,4057 @@
+{
+  "schemaVersion": 1,
+  "policy": "Inventory is not release approval. Never infer latest image text from directory or filename.",
+  "assets": [
+    {
+      "id": "asset-b75fe7260e61c4ed",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/approved/bosses/xu-qiaoxin/C001-expression-attack-master-v001.png",
+      "sha256": "923e0ec78b4c09b0a58788e24753f977ef8a580da595c7d334e0d51ca3840386",
+      "bytes": 1850704,
+      "usage": [
+        "src/ui/boardView.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1325,
+        1187
+      ]
+    },
+    {
+      "id": "asset-8e45e45901f8ebb9",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/approved/bosses/xu-qiaoxin/C001-expression-forceful-master-v001.png",
+      "sha256": "3f1f6dfc846d1888456cf6668575f0c987874b03a8de5d93e82b62c4ae3992b7",
+      "bytes": 1857553,
+      "usage": [
+        "src/ui/boardView.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1325,
+        1187
+      ]
+    },
+    {
+      "id": "asset-2def5e4ed3555987",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/approved/bosses/xu-qiaoxin/C001-expression-idle-master-v001.png",
+      "sha256": "8defe2f280ea6a73085167a63cdcc3b3a572a4fcc5002232e9a80fbd7533d3f7",
+      "bytes": 1909214,
+      "usage": [
+        "src/content/encounters.ts",
+        "src/content/playerRoster.ts",
+        "src/ui/boardView.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1325,
+        1187
+      ]
+    },
+    {
+      "id": "asset-5541ca7449bcc63e",
+      "owner": "shared",
+      "category": "character",
+      "path": "art/archives/legacy-runes/hall.png",
+      "sha256": "73e07b072bd908ae37bce8d4db35ba8f1334a698a83645849457339a75868c03",
+      "bytes": 2786635,
+      "usage": [],
+      "status": "historical",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1671
+      ]
+    },
+    {
+      "id": "asset-ddfa72949c9a9b25",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/concepts/bosses/xu-qiaoxin/C001-A1-expression-skill-sheet.png",
+      "sha256": "1a37b71f83e4b97621ddbce64eda2f4da370bf6d542fe0c4e7c3bf72540a2776",
+      "bytes": 934504,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        819,
+        545
+      ]
+    },
+    {
+      "id": "asset-227d7071c6177d7b",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/concepts/bosses/xu-qiaoxin/C001-A1-fullbody-source-checkerboard.jpg",
+      "sha256": "7b758d6ac30e41799fb3acd242992e76a390e990ffd9ffc604d4348d398c8192",
+      "bytes": 201448,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-fe9859cb7ae60ca0",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/concepts/bosses/xu-qiaoxin/C001-expression-attack-candidate-v001.png",
+      "sha256": "923e0ec78b4c09b0a58788e24753f977ef8a580da595c7d334e0d51ca3840386",
+      "bytes": 1850704,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1325,
+        1187
+      ]
+    },
+    {
+      "id": "asset-00b497ea94c871d8",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/concepts/bosses/xu-qiaoxin/C001-expression-forceful-candidate-v001.png",
+      "sha256": "3f1f6dfc846d1888456cf6668575f0c987874b03a8de5d93e82b62c4ae3992b7",
+      "bytes": 1857553,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1325,
+        1187
+      ]
+    },
+    {
+      "id": "asset-5edc7d0aca29d3cc",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/concepts/bosses/xu-qiaoxin/C001-expression-idle-candidate-v001.png",
+      "sha256": "8defe2f280ea6a73085167a63cdcc3b3a572a4fcc5002232e9a80fbd7533d3f7",
+      "bytes": 1909214,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1325,
+        1187
+      ]
+    },
+    {
+      "id": "asset-8260b36ed5130a2e",
+      "owner": "shared",
+      "category": "home",
+      "path": "art/concepts/home/ensemble-cover-light-v2.png",
+      "sha256": "c508a7dac62af98309976492c199a599f14d1d1af230fbca54d3f2866a103b3e",
+      "bytes": 2396448,
+      "usage": [
+        "src/ui/gameApp.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "id": "asset-11d1ff9868981d5d",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/references/bosses/chiang-wanan/紫晶王座與神秘幕僚之戰.png",
+      "sha256": "b56ca371e5069e1f8ec90e81fa5b979f5af31c34b4aabad7225bd5a715ceec04",
+      "bytes": 2942019,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1672
+      ]
+    },
+    {
+      "id": "asset-cfbb87b115f65b97",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/references/bosses/chiang-wanan/臺北市政攻防戰.png",
+      "sha256": "246880a4d95f54a99c9a7a3e5fa1fda2d4edb7053afec8e1f6efa5dc6a33ae38",
+      "bytes": 2767514,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1671
+      ]
+    },
+    {
+      "id": "asset-fa43e8c0346aa2c3",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/references/bosses/chiang-wanan/蔣萬安市長雙形態遊戲素材表__has_watermark__.png",
+      "sha256": "05d37a308c00238d3cd7b09b42f38cee2168f29af46fcc322a0bdcea4a1f09af",
+      "bytes": 2642828,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-f9c24bed313688fd",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/references/bosses/shen-boyang/沈伯洋：資訊攻防戰.png",
+      "sha256": "8fd833006381749f665e3c0b77d1d8b0687fd103c72f76d888c625453177a49c",
+      "bytes": 2893679,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1671
+      ]
+    },
+    {
+      "id": "asset-1344aa4e48c2b0a5",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/references/bosses/shen-boyang/資訊防衛戰：沈伯洋 Boss戰.png",
+      "sha256": "42dab9712c421657394a165226dcc17d57f525561f389b8cfc2eaf11d796babe",
+      "bytes": 2804974,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1670
+      ]
+    },
+    {
+      "id": "asset-a679333607172bec",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/action_01.png",
+      "sha256": "8ae88db98356d6b9db59e53923242527fd94878681d5ad4ab7dca5298966bd5f",
+      "bytes": 414090,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        525,
+        984
+      ]
+    },
+    {
+      "id": "asset-c175a534da05a0e6",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/action_02.png",
+      "sha256": "9d9213318b2de2ceec563a538c56d31cb8754cf829a0dfac7d45cdb35dec68fb",
+      "bytes": 488081,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        660,
+        984
+      ]
+    },
+    {
+      "id": "asset-f11c95c25258b145",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/action_03.png",
+      "sha256": "e74863806516b62f052a4b7fb7790cb0d01803a3580ae65770ea1cccd22f3f37",
+      "bytes": 454145,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        720,
+        984
+      ]
+    },
+    {
+      "id": "asset-86eb2281ecd1927e",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/action_04.png",
+      "sha256": "6542e5b8cf4eb0203eba08440c0f4ecb0c41522c6a8fd95f4925b9453dee006c",
+      "bytes": 481833,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        675,
+        984
+      ]
+    },
+    {
+      "id": "asset-68c7a641e5b4adb9",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/action_05.png",
+      "sha256": "f7ee3460545d430338ccb6da1e470c9b4ea1c00ecd252010715b73806b0d1170",
+      "bytes": 472044,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        705,
+        984
+      ]
+    },
+    {
+      "id": "asset-8a756ffe9c5f25c3",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/expression_01.png",
+      "sha256": "d247ad22d83378219d13c02405db31e6e290321b62a08d50cb1e2a7c882a59d3",
+      "bytes": 521820,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        654,
+        759
+      ]
+    },
+    {
+      "id": "asset-e5744d2b64c869d8",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/expression_02.png",
+      "sha256": "a0754b7c75916222140d7366560e411a7b7ef09c46f8e76391e94cbaed45b547",
+      "bytes": 517366,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        654,
+        759
+      ]
+    },
+    {
+      "id": "asset-d1f5eaa6a14da5e6",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/expression_03.png",
+      "sha256": "3f677556a3335d1c30144206ba2af07988d9825167d868cd5b743051e3404ee2",
+      "bytes": 503666,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        648,
+        759
+      ]
+    },
+    {
+      "id": "asset-af8e6c9b8595dc57",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/expression_04.png",
+      "sha256": "e184c976b45141f0d96fb48acc441be0ad78935b3f68a88e82408706429307a3",
+      "bytes": 514201,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        651,
+        759
+      ]
+    },
+    {
+      "id": "asset-0a2311bfce9f214a",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/expression_05.png",
+      "sha256": "c2aaeb46d2c790174373c2f2ec3adc6fa0197188ea7b73f1982e241c4306347f",
+      "bytes": 513483,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        693,
+        759
+      ]
+    },
+    {
+      "id": "asset-fa5fccf08f621bda",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/expression_06.png",
+      "sha256": "e1605d21aba0799d73e897ced9a33985cfe28b68d14ba4ef9c19b33083035fa1",
+      "bytes": 570442,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        672,
+        780
+      ]
+    },
+    {
+      "id": "asset-06557ab3e6ffc470",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/expression_07.png",
+      "sha256": "9064e4dfc41d0e3ddd85b1a1e3ad4ddd3bad08b8fd8717b43b46ed3c97949501",
+      "bytes": 521689,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        660,
+        780
+      ]
+    },
+    {
+      "id": "asset-5852df7b32fa0c11",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/expression_08.png",
+      "sha256": "68cd52b6e3af9d5c2b1ac695afea14f63bc994ebd7aad9909dd7d7bd4ae56fdf",
+      "bytes": 514875,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        642,
+        780
+      ]
+    },
+    {
+      "id": "asset-725b8bf25fd3c1a7",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/expression_09.png",
+      "sha256": "0647edd0ecdb92dfeaee355723edac06992482ebe0f742c9c7aaa5b6ffa8a06b",
+      "bytes": 571004,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        645,
+        780
+      ]
+    },
+    {
+      "id": "asset-38537587097c6c6f",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/expression_10.png",
+      "sha256": "97bf35e27c7d9c6e793364a3ff4146dcf67efd265c1698161558d4025b5e65d0",
+      "bytes": 526013,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        669,
+        780
+      ]
+    },
+    {
+      "id": "asset-559dc5f0db5e2a9b",
+      "owner": "C001",
+      "category": "effect",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/fx_alert.png",
+      "sha256": "da3c6fdf13665877d0f54ecbe82aa8437d13d26899e6e8c6205746b7612c666f",
+      "bytes": 34030,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        261,
+        225
+      ]
+    },
+    {
+      "id": "asset-5c9f0f8a2a681523",
+      "owner": "C001",
+      "category": "effect",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/fx_anger.png",
+      "sha256": "ae967d2ce1cff5755f6e4b017c2eecc4c78d72e40f5c3a80c14f08f0dc9ea6a4",
+      "bytes": 31092,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        237,
+        204
+      ]
+    },
+    {
+      "id": "asset-4b3310b1af21937d",
+      "owner": "C001",
+      "category": "effect",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/fx_dizzy.png",
+      "sha256": "0b57f50270630ac206fdb7f8313878862776ba4b191a5c8223842664f7f34cdb",
+      "bytes": 50144,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        288,
+        216
+      ]
+    },
+    {
+      "id": "asset-724d0669e4f505bb",
+      "owner": "C001",
+      "category": "effect",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/fx_notes.png",
+      "sha256": "3c22b8234ace077440ea03216cd14944994a8be64d95e1caac90c4985ca4d531",
+      "bytes": 82868,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        636,
+        216
+      ]
+    },
+    {
+      "id": "asset-d4da6de0a92e391b",
+      "owner": "C001",
+      "category": "effect",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/fx_ring.png",
+      "sha256": "fd96a26d03a64e90986d1cb57259f609d861e8e99279b6b92d9b4c590ae406f2",
+      "bytes": 103584,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        393,
+        420
+      ]
+    },
+    {
+      "id": "asset-ce6f766e7a113df6",
+      "owner": "C001",
+      "category": "effect",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/fx_shield.png",
+      "sha256": "24fe4694619fcb723cb76220be97ea68170e0a208963536988404864348eeb6e",
+      "bytes": 145863,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        369,
+        423
+      ]
+    },
+    {
+      "id": "asset-5a9cf2f2b0444231",
+      "owner": "C001",
+      "category": "effect",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/fx_swirl.png",
+      "sha256": "899b11ac8aee29b790f7beb0374a0cd65e7e13cfe788f6dea34f9a36ab48b736",
+      "bytes": 177038,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        486,
+        438
+      ]
+    },
+    {
+      "id": "asset-8b2a6b047482fb06",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/main_fullbody.png",
+      "sha256": "a6d5ad580950abb520c7df85882acc4c22cea57afc5bbe0483bd2b9b4b58c908",
+      "bytes": 2524487,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1272,
+        3072
+      ]
+    },
+    {
+      "id": "asset-276ae8473cb7e28f",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/許小心立委：表情與動作角色圖鑑.png",
+      "sha256": "e20613aa45678aa6e9ca4fe33fac713d29f4d40bb7db1211a542f921dd45ac9f",
+      "bytes": 2513644,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-d1e1af37e8d536f5",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/references/bosses/xu-qiaoxin/xuxiaoxin_green_assets_3x/許小心角色與特效素材表.png",
+      "sha256": "96253269978ed71bbbefcc3acaf8a81c253d60cc4df3b2f9e3a6eac2c7a65528",
+      "bytes": 2317867,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-f0e7b5de4318315b",
+      "owner": "shared",
+      "category": "character",
+      "path": "art/references/style/立院攻防戰：揭弊戰神徐巧芯-台詞修正版.png",
+      "sha256": "48f9d97bc51c4657f629dd04060b1ac0fe832eb8b84539f9bea8a004b584290f",
+      "bytes": 2736394,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1670
+      ]
+    },
+    {
+      "id": "asset-eb173cb857422718",
+      "owner": "shared",
+      "category": "character",
+      "path": "art/references/style/立院攻防戰：揭弊戰神徐巧芯-台詞底片修正版.png",
+      "sha256": "d9efce6a3f4a2588437f1ad0d59804eb8c4a5d915c0c90e56666b7ed44f791ec",
+      "bytes": 2721105,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1670
+      ]
+    },
+    {
+      "id": "asset-28771a613a8cc61a",
+      "owner": "shared",
+      "category": "character",
+      "path": "art/references/style/立院攻防戰：揭弊戰神徐巧芯.png",
+      "sha256": "73e07b072bd908ae37bce8d4db35ba8f1334a698a83645849457339a75868c03",
+      "bytes": 2786635,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1671
+      ]
+    },
+    {
+      "id": "asset-7c76b34f15198f99",
+      "owner": "shared",
+      "category": "character",
+      "path": "art/references/style/許小心-標準參考圖-修正版.png",
+      "sha256": "214f9b9d50bcccad5cc72e8ef2990277238caed4254d1ffd874a07baedb2573a",
+      "bytes": 2656496,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        942,
+        1670
+      ]
+    },
+    {
+      "id": "asset-265f99b58fcfbb55",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/advisor/C002-mysterious-advisor-preview-v001.png",
+      "sha256": "0f25a8673c5cf9a2f12ca9ebdc3e43cd846b3e20912e7dc9c99220f5ab4f0ea4",
+      "bytes": 1304217,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1310,
+        1200
+      ]
+    },
+    {
+      "id": "asset-4ef25cfb31544764",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/crown/action_01.png",
+      "sha256": "cc21162a02bae68f2a13eb90b6f3b699aaedcde4ba2553096ad2267c02b81090",
+      "bytes": 411978,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        399,
+        810
+      ]
+    },
+    {
+      "id": "asset-36c7ccc5d9b9f3fb",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/crown/action_02.png",
+      "sha256": "8ebed62d7f1c5598bedf0b920d0c188869530b355e12eed86297510072256c4c",
+      "bytes": 406905,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        429,
+        810
+      ]
+    },
+    {
+      "id": "asset-15d09a49b7d03b0e",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/crown/action_03.png",
+      "sha256": "88fab7178efd082224e8119833d327542f1db0585a362309268f024b081a5005",
+      "bytes": 442704,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        486,
+        810
+      ]
+    },
+    {
+      "id": "asset-c3fd5e40c4fabafb",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/crown/action_04.png",
+      "sha256": "b602dd318bd8a63eae8fdfbd648571fbe9d1404815202b82892d540e378fd9ec",
+      "bytes": 455628,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        513,
+        810
+      ]
+    },
+    {
+      "id": "asset-354a7183a5bc78db",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/crown/action_05.png",
+      "sha256": "7625ed0529715c356e548d3abee9617362dc5f493b1e12baae479781de79c997",
+      "bytes": 473363,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        510,
+        810
+      ]
+    },
+    {
+      "id": "asset-9abfa23629f967fe",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/crown/expression_01.png",
+      "sha256": "cd48ae6e1a2e8d395c9d7f5e4e83423b90abdfe7f0398a059732212713da0822",
+      "bytes": 147685,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        360
+      ]
+    },
+    {
+      "id": "asset-4d10dbdc8ae6719a",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/crown/expression_02.png",
+      "sha256": "4e75faef1b266703e8fec29ccaa1d97f0a857eabfd5b4cbc5abae9862f61c3ca",
+      "bytes": 144874,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        267,
+        360
+      ]
+    },
+    {
+      "id": "asset-d7265bece9203b9d",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/crown/expression_03.png",
+      "sha256": "78fde606122add8469a1ff2fedc07f5b3b7e29c18e47c83c24b9974c171d36d1",
+      "bytes": 146596,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        267,
+        360
+      ]
+    },
+    {
+      "id": "asset-d84a6d23395d3b3a",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/crown/expression_04.png",
+      "sha256": "21fd3716e585f7446c2ecc78967883f01444de15dabfc821fd05ccff0e837c75",
+      "bytes": 146629,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        261,
+        360
+      ]
+    },
+    {
+      "id": "asset-d1af5b4b6559e620",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/crown/expression_05.png",
+      "sha256": "3f5f57d23914467a4a6a487ca1d8408b8d7e452877cbd201da38c1907a48eaa8",
+      "bytes": 142024,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        264,
+        360
+      ]
+    },
+    {
+      "id": "asset-3d890a945f996611",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/crown/expression_06.png",
+      "sha256": "f26c002ef9918d7e4c9daeb6856da890e3cf1e2e6eac7313af0739ad98885880",
+      "bytes": 142403,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        264,
+        360
+      ]
+    },
+    {
+      "id": "asset-362e3afb36fa48c7",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/crown/expression_07.png",
+      "sha256": "f8dd73ae9395567fdb718fb214e2f961784f3284b41d560abc7bc5101823d827",
+      "bytes": 139918,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        261,
+        360
+      ]
+    },
+    {
+      "id": "asset-8d1be137fb7886d3",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/crown/expression_08.png",
+      "sha256": "79b3140c914648997aa03b65ca81809a5dba06260a05b9278fbef58cd1828d52",
+      "bytes": 147757,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        261,
+        360
+      ]
+    },
+    {
+      "id": "asset-54d3749f9e5b557d",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/crown/expression_09.png",
+      "sha256": "8aa667b1bd1f6395a63a196323370c47b0f7eddb2ae707af25a74dfc730dd6e6",
+      "bytes": 129041,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        234,
+        360
+      ]
+    },
+    {
+      "id": "asset-d0d11cc747935e3e",
+      "owner": "C002",
+      "category": "effect",
+      "path": "art/working/bosses/chiang-wanan/crown/fx_01.png",
+      "sha256": "0e6d901d55e418db9073356b7eb7c155c7b0ba7ee2291b79c934a5056dd6989b",
+      "bytes": 145522,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        495,
+        294
+      ]
+    },
+    {
+      "id": "asset-5e200d9b1f63134c",
+      "owner": "C002",
+      "category": "effect",
+      "path": "art/working/bosses/chiang-wanan/crown/fx_02.png",
+      "sha256": "56c771d798bcf4627979322843435e1e0e39f4b0f4d6de548be8ce9c10c01b2c",
+      "bytes": 151203,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        630,
+        294
+      ]
+    },
+    {
+      "id": "asset-acbfaea7343f23b0",
+      "owner": "C002",
+      "category": "effect",
+      "path": "art/working/bosses/chiang-wanan/crown/fx_03.png",
+      "sha256": "5e8f416c9eae8295c75ab11f5e62b1377a70e4ee82d588d514306a322f6f964c",
+      "bytes": 131035,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        510,
+        300
+      ]
+    },
+    {
+      "id": "asset-4c4c14cef4851af2",
+      "owner": "C002",
+      "category": "effect",
+      "path": "art/working/bosses/chiang-wanan/crown/fx_04.png",
+      "sha256": "94172257fd110091776d31b5702c0a4ee4c4eaae5afae56e9a73f467bf406ce0",
+      "bytes": 174780,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        615,
+        300
+      ]
+    },
+    {
+      "id": "asset-6c8dbbe4f9659281",
+      "owner": "C002",
+      "category": "effect",
+      "path": "art/working/bosses/chiang-wanan/crown/fx_05.png",
+      "sha256": "67b65fa2d6546ec5886b4647fdb81c26dd2dd55ce4050b40d26267a4fd3774c2",
+      "bytes": 178499,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        510,
+        330
+      ]
+    },
+    {
+      "id": "asset-1ebd63883007cb07",
+      "owner": "C002",
+      "category": "effect",
+      "path": "art/working/bosses/chiang-wanan/crown/fx_06.png",
+      "sha256": "1e7dfa1350b5626337f1a2557ada49c2efc04f735e65c10071d70b4d9e95f876",
+      "bytes": 175091,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        615,
+        330
+      ]
+    },
+    {
+      "id": "asset-8f9dc7f180d32f9c",
+      "owner": "C002",
+      "category": "effect",
+      "path": "art/working/bosses/chiang-wanan/crown/fx_07.png",
+      "sha256": "4b0a4ca7c731a012ea1886a2dbc5ec89ffdbf38b0833346d78020d5c6e56c894",
+      "bytes": 121614,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        510,
+        324
+      ]
+    },
+    {
+      "id": "asset-d6df7cbe22008e08",
+      "owner": "C002",
+      "category": "effect",
+      "path": "art/working/bosses/chiang-wanan/crown/fx_08.png",
+      "sha256": "8975b6ccde356cc6da0a9a01c03a578a27b739b422a21f7bd8a109cf4a104401",
+      "bytes": 215852,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        615,
+        324
+      ]
+    },
+    {
+      "id": "asset-ffdde6e653a8b45f",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/crown/main_fullbody.png",
+      "sha256": "54fca5df2e14274f477523dae0b99dce583e8786c5e66a5336d0ae8b96610e78",
+      "bytes": 1753558,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        960,
+        1500
+      ]
+    },
+    {
+      "id": "asset-a702df0cf89abbbc",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/suit/action_01.png",
+      "sha256": "0bdd505c23b96ea5f1e2d0f7ba418e4ae8c803e1fcde47449c04a75bef85327c",
+      "bytes": 304914,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        399,
+        810
+      ]
+    },
+    {
+      "id": "asset-fb1268a8a18483e3",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/suit/action_02.png",
+      "sha256": "0d95a67847fe97a37c3b7a50d302b7d955d0e3ec50428fe1e39cbdbf79f39140",
+      "bytes": 325373,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        429,
+        810
+      ]
+    },
+    {
+      "id": "asset-76c938b9bec3ca60",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/suit/action_03.png",
+      "sha256": "3f0779f626c90bbc3dcbac7bf2e966da43500d73173a53c0314de220ab2ef1b8",
+      "bytes": 348694,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        486,
+        810
+      ]
+    },
+    {
+      "id": "asset-3796a81f7ea4bb88",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/suit/action_04.png",
+      "sha256": "e6764993295b5f6572262a938d6b44dd0f2933da65368681af7cfde64c8ce817",
+      "bytes": 384772,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        513,
+        810
+      ]
+    },
+    {
+      "id": "asset-10b6cf07064fa824",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/suit/action_05.png",
+      "sha256": "bf8b9aaf07330fa4d30a6f99761a72242fd11f78071ce70f1e729e7ff10e9525",
+      "bytes": 408966,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        510,
+        810
+      ]
+    },
+    {
+      "id": "asset-de8b84285690a349",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/suit/expression_01.png",
+      "sha256": "0b2e3fd6422393e82000ec9b7756b990d463c21ea56f3b19c52850a856185e04",
+      "bytes": 131731,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        360
+      ]
+    },
+    {
+      "id": "asset-cddf91ab100a232d",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/suit/expression_02.png",
+      "sha256": "0c14828ef1fef8519ea1577d23d087110222f3e814e299ee2030aa306d290276",
+      "bytes": 132161,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        267,
+        360
+      ]
+    },
+    {
+      "id": "asset-2630baf8825d0cea",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/suit/expression_03.png",
+      "sha256": "03acdb75630fdfafa632a8086b7e97222e49cb94fd330161232a3fb3effc6046",
+      "bytes": 134612,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        267,
+        360
+      ]
+    },
+    {
+      "id": "asset-4de023e87f22e023",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/suit/expression_04.png",
+      "sha256": "0852b99ece6c41feff6711bf3424f9ea8b4a3ff2e8e9a3075dcc07b72c3ad308",
+      "bytes": 132077,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        261,
+        360
+      ]
+    },
+    {
+      "id": "asset-a241d3d605d4e378",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/suit/expression_05.png",
+      "sha256": "f43da538973b594a52756d09561757ce158d85e800f2e52bd7175ac83532c253",
+      "bytes": 131117,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        264,
+        360
+      ]
+    },
+    {
+      "id": "asset-30d6d50dd192bcb1",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/suit/expression_06.png",
+      "sha256": "12903514a307a2e9cd2767380738c755447ca4f84f559a9846161b62ddb1b153",
+      "bytes": 126761,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        264,
+        360
+      ]
+    },
+    {
+      "id": "asset-5e1c6dd1e66bd6c4",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/suit/expression_07.png",
+      "sha256": "ac4221cbcd71cb38bf823dfe7f9f1644252762234e5db4dd970d43f8c403b4e5",
+      "bytes": 127247,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        261,
+        360
+      ]
+    },
+    {
+      "id": "asset-c16dd58831a02701",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/suit/expression_08.png",
+      "sha256": "6c920df789dfeed7f17cab18f37c2141510a64a02315e69bf7324308c948ca79",
+      "bytes": 129155,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        261,
+        360
+      ]
+    },
+    {
+      "id": "asset-420244fe35f7aad4",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/suit/expression_09.png",
+      "sha256": "5ece942b02e1c48a15767d22f794a18a43d132c7b21396b8e2f349a4f78dfac5",
+      "bytes": 113935,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        234,
+        360
+      ]
+    },
+    {
+      "id": "asset-413a519836805050",
+      "owner": "C002",
+      "category": "effect",
+      "path": "art/working/bosses/chiang-wanan/suit/fx_01.png",
+      "sha256": "1f24aa5812fa8ad047fb4ff78d717ca2682a8825f33040046e816d119646dc6f",
+      "bytes": 146773,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        525,
+        375
+      ]
+    },
+    {
+      "id": "asset-dd180a3ecfe8b905",
+      "owner": "C002",
+      "category": "effect",
+      "path": "art/working/bosses/chiang-wanan/suit/fx_02.png",
+      "sha256": "f81cc5831aa4f07087a48a5b0aa8e330f048fa2ffeb52803805e4e88f5025598",
+      "bytes": 188000,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        600,
+        375
+      ]
+    },
+    {
+      "id": "asset-1c3bdc47814b323b",
+      "owner": "C002",
+      "category": "effect",
+      "path": "art/working/bosses/chiang-wanan/suit/fx_03.png",
+      "sha256": "5944bdab9e48dab5da25114d83df3d585701fcbfb93c6869e9f2bcbd2fbfa2d2",
+      "bytes": 184347,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        435,
+        435
+      ]
+    },
+    {
+      "id": "asset-4759d94b1ba518db",
+      "owner": "C002",
+      "category": "effect",
+      "path": "art/working/bosses/chiang-wanan/suit/fx_04.png",
+      "sha256": "b53d24154b18799113124dff92aab5cbc1864df262b675a65a109c7ea498067e",
+      "bytes": 266288,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        690,
+        435
+      ]
+    },
+    {
+      "id": "asset-e906d8e94caf1689",
+      "owner": "C002",
+      "category": "effect",
+      "path": "art/working/bosses/chiang-wanan/suit/fx_05.png",
+      "sha256": "3d5b380c82a95ba2ded401301297f6fe20ac95e3e718230d3d30d59bf96912ed",
+      "bytes": 221876,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        510,
+        465
+      ]
+    },
+    {
+      "id": "asset-76d3c5cb29a3b585",
+      "owner": "C002",
+      "category": "effect",
+      "path": "art/working/bosses/chiang-wanan/suit/fx_06.png",
+      "sha256": "910cd7c834aab49ccfed60d210e919fda4d783630dfd35c24ce456fc6252bb53",
+      "bytes": 226230,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        615,
+        465
+      ]
+    },
+    {
+      "id": "asset-e87e7cf2aed3aa26",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/suit/main_fullbody.png",
+      "sha256": "83875a997e2e17ce78a5c35bb10868cfcc910c683dab2a51207a8fd1b9e7f567",
+      "bytes": 1072133,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        960,
+        1530
+      ]
+    },
+    {
+      "id": "asset-b2456b6b015fb11e",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/紫晶王座與神秘幕僚之戰.png",
+      "sha256": "b56ca371e5069e1f8ec90e81fa5b979f5af31c34b4aabad7225bd5a715ceec04",
+      "bytes": 2942019,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1672
+      ]
+    },
+    {
+      "id": "asset-247ebe6a873811f6",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/臺北市政攻防戰.png",
+      "sha256": "246880a4d95f54a99c9a7a3e5fa1fda2d4edb7053afec8e1f6efa5dc6a33ae38",
+      "bytes": 2767514,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1671
+      ]
+    },
+    {
+      "id": "asset-6c36d57667e071d2",
+      "owner": "C002",
+      "category": "character",
+      "path": "art/working/bosses/chiang-wanan/蔣萬安市長雙形態遊戲素材表__has_watermark__.png",
+      "sha256": "05d37a308c00238d3cd7b09b42f38cee2168f29af46fcc322a0bdcea4a1f09af",
+      "bytes": 2642828,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-a23b74771abaa35c",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/casual/action_01.png",
+      "sha256": "ef7c55dc66acbedba21444e6d5fdf78b3141b0c952cc8b0dd244c5900d2fe0c8",
+      "bytes": 279059,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        357,
+        783
+      ]
+    },
+    {
+      "id": "asset-a41aa5743ddb1267",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/casual/action_02.png",
+      "sha256": "0ce74817d805a3025762beb3d55667562ce25b859e13ca21b032dbe60f78fce4",
+      "bytes": 285030,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        402,
+        783
+      ]
+    },
+    {
+      "id": "asset-b0e04b871fa1bade",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/casual/action_03.png",
+      "sha256": "45651da11526c668b07f095e048ec5b995a3cb69026e0eca8dc802ca08f3c689",
+      "bytes": 336898,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        417,
+        783
+      ]
+    },
+    {
+      "id": "asset-b3c7bbd89e7396b9",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/casual/action_04.png",
+      "sha256": "ffefa274cad3bdec949acd6362352383c36d01e834ce6389a1a29dbf88fa84df",
+      "bytes": 377160,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        567,
+        783
+      ]
+    },
+    {
+      "id": "asset-dd0916dc418918ff",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/casual/action_05.png",
+      "sha256": "f9303fc2781cff26c15166b46ee150bb48de16cdbdad53fe99168875a59c332e",
+      "bytes": 377111,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        543,
+        783
+      ]
+    },
+    {
+      "id": "asset-689a75cefcebe432",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/casual/expression_01.png",
+      "sha256": "fe925eda9657549f2c04603ef18edf72f57831069f92862c3277976ce01cbfcb",
+      "bytes": 150210,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        369
+      ]
+    },
+    {
+      "id": "asset-d75974bda24564df",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/casual/expression_02.png",
+      "sha256": "efed1db8d7248170a0b0a7a0f9ca078800116fa7fb43d66272f2ec3df99378b4",
+      "bytes": 150283,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        369
+      ]
+    },
+    {
+      "id": "asset-26b205628c70596a",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/casual/expression_03.png",
+      "sha256": "dc5e18169b045b1728c189e0956b32486d2c7014ba2d84555bfb2f5b7fcaedd6",
+      "bytes": 150794,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        369
+      ]
+    },
+    {
+      "id": "asset-8c000fb2cdbfc109",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/casual/expression_04.png",
+      "sha256": "a81222fb9d9617268792cc9983b104e6ef2416cabde3f9449160976c5838a0e7",
+      "bytes": 152617,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        369
+      ]
+    },
+    {
+      "id": "asset-88a7f0e37ef43cb2",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/casual/expression_05.png",
+      "sha256": "9122fb0c25c4b5175347bd85121e2c910e1d9b25b9751603f50de7ee8e467d8f",
+      "bytes": 152989,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        369
+      ]
+    },
+    {
+      "id": "asset-d47609d9d6394391",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/casual/expression_06.png",
+      "sha256": "dcc3be9c5a7543711ec4447061bdbbad31e96cdd07bfae173e6da91b278d8d32",
+      "bytes": 148114,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        369
+      ]
+    },
+    {
+      "id": "asset-d02e02ce6fc8bbd1",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/casual/expression_07.png",
+      "sha256": "776d2a32941dcf10e15926aeebfed4e389385787b822ea451428c894457fdf2c",
+      "bytes": 151358,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        369
+      ]
+    },
+    {
+      "id": "asset-9381f53304fc1827",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/casual/expression_08.png",
+      "sha256": "0e25c8c9b33d34308716d5fa76cc63cd6d2b2fc053f7691fe30b77fa9f598e44",
+      "bytes": 150030,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        369
+      ]
+    },
+    {
+      "id": "asset-5af89789879f18d3",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/casual/expression_09.png",
+      "sha256": "bc87f1ae46fa302fea08f28137e238aec9566ee41b4e4c401d6021ce50a82bff",
+      "bytes": 145788,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        369
+      ]
+    },
+    {
+      "id": "asset-fe791631a2cd1b15",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/casual/fx_01.png",
+      "sha256": "33a1f60076234ba114be3bf6c429aa81542f39264c5471113df0427fd83ea75c",
+      "bytes": 194929,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        564,
+        399
+      ]
+    },
+    {
+      "id": "asset-5a676d40633be0b8",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/casual/fx_02.png",
+      "sha256": "b237c97d3df8b06b104eb11ac6cb5442cdad4b96decefdb562e9eb77d68f13d1",
+      "bytes": 298429,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        564,
+        405
+      ]
+    },
+    {
+      "id": "asset-c96b8361f5dde3d7",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/casual/fx_03.png",
+      "sha256": "e667abf48ef390c427f7cacf6b71b1fff600d86d966ebec345d9f3076e8a17b0",
+      "bytes": 142181,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        324,
+        345
+      ]
+    },
+    {
+      "id": "asset-eb86c70bbd879be9",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/casual/fx_04.png",
+      "sha256": "20bf3e818c0c6fc080aff9d785d89b0a8051d5ef23f304e650712c275af49e64",
+      "bytes": 117934,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        309,
+        333
+      ]
+    },
+    {
+      "id": "asset-5aac0a7daa2a5417",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/casual/fx_05.png",
+      "sha256": "069e7af1feb11474ea8406ea00b1eca871da44703635023b4b8d90b4d0abf064",
+      "bytes": 134764,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        456,
+        348
+      ]
+    },
+    {
+      "id": "asset-41ec8a73beb04f01",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/casual/fx_06.png",
+      "sha256": "96fd02af185dbbcdde9f3ec522e8956f1946d2e6f9727ac27048efa15d9b4484",
+      "bytes": 114158,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        360,
+        294
+      ]
+    },
+    {
+      "id": "asset-aed0a8737734c8cf",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/casual/fx_07.png",
+      "sha256": "990f8de996c80b2594be7d3c965cb1dc9e3c2411771e1c1e516c2d753552d829",
+      "bytes": 111843,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        369,
+        294
+      ]
+    },
+    {
+      "id": "asset-63ce72760997384c",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/casual/fx_08.png",
+      "sha256": "b76b9d5499b0908c1e18c8d1cf7cc3133aa751ead8794cad3c51815a374fb678",
+      "bytes": 104266,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        396,
+        294
+      ]
+    },
+    {
+      "id": "asset-349af692615393e0",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/casual/fx_09.png",
+      "sha256": "cf957460cb78397a2ad39b064bbc9126caddd16cc9e2543cdebd258c785325fe",
+      "bytes": 143888,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        654,
+        270
+      ]
+    },
+    {
+      "id": "asset-763fb68634907b1d",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/casual/fx_10.png",
+      "sha256": "4232fcca1c71ab3b565604f5802a35917f4590aa31cc1268996f8932e06ad6f8",
+      "bytes": 116415,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        465,
+        276
+      ]
+    },
+    {
+      "id": "asset-4d05009746faea03",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/casual/main_01.png",
+      "sha256": "30937bfdb3eba9891aee3ac5548716b98f290a1766e1121cfddddd445d9363b0",
+      "bytes": 1224791,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        906,
+        1521
+      ]
+    },
+    {
+      "id": "asset-b28c30bb705dfc75",
+      "owner": "C003",
+      "category": "scene",
+      "path": "art/working/bosses/shen-boyang/legislature/C003-legislature-chamber-v001.png",
+      "sha256": "568d650e805db3ceb691076ab5c7a374e5d28ca7ebddae63eab5c95ed4fb3c95",
+      "bytes": 2819955,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-6aeb6ba525f788ac",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/legislature/C003-legislature-professional-closeup-v002.png",
+      "sha256": "e5026c47085892d4f27b44011b132d24726db30257adecbfe953e8c2a25d01cd",
+      "bytes": 1844149,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "asset-f211995200c3bd4f",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/legislature/C003-legislature-speaker-v001.png",
+      "sha256": "0c7de0711e5d4bccc12176bf6f680c1403040ffc08953a131ed54d9105a34fb4",
+      "bytes": 1750904,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1166,
+        1349
+      ]
+    },
+    {
+      "id": "asset-4f779f37281f737d",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/rally/C003-civic-ocean-preview-v002.png",
+      "sha256": "4b074cd0dc2a10bf946982886b3da99600d65041444a46eaccb95d16b51aa5aa",
+      "bytes": 2396713,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "asset-63f5ef72bbe14f55",
+      "owner": "C003",
+      "category": "scene",
+      "path": "art/working/bosses/shen-boyang/rally/C003-rally-plaza-preview-v001.png",
+      "sha256": "0388bf1c927d078773f3d89e090c5203470ed6e96bea31ecf94bf8798700cfe5",
+      "bytes": 3160635,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-ea9070d969605054",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/rally/C003-rally-speaker-preview-v001.png",
+      "sha256": "cbcc09d5faca2426098dcc784487b3590f68b2e9c67ead699c82c579fe91b4df",
+      "bytes": 2123516,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1163,
+        1352
+      ]
+    },
+    {
+      "id": "asset-777137cc14ca5bcf",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/suit/action_01.png",
+      "sha256": "62d82ada06d3a6b0075c578815768baa457c493499673925ddeedb421777b37d",
+      "bytes": 280847,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        351,
+        831
+      ]
+    },
+    {
+      "id": "asset-767b888a8f3d602f",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/suit/action_02.png",
+      "sha256": "c67eb556f04cd8187e0b4eb941f8b125873db30a717b509daa5f7633d1602867",
+      "bytes": 267523,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        354,
+        831
+      ]
+    },
+    {
+      "id": "asset-16a529f1bac0f01b",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/suit/action_03.png",
+      "sha256": "6a7a9295f150de61a91d865d20903a15241df5d1918bb141d37b049e173ce2d8",
+      "bytes": 318788,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        390,
+        831
+      ]
+    },
+    {
+      "id": "asset-279275326c851840",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/suit/action_04.png",
+      "sha256": "ba882d6fb84f2b5c8ce4fc084c4f709ac6413e3b7ea68531b13edc67f2a381de",
+      "bytes": 334688,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        438,
+        831
+      ]
+    },
+    {
+      "id": "asset-cdc761879a90f6e7",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/suit/action_05.png",
+      "sha256": "89f9de9a1935454feb183a1ce3fb1f40c45bc9a8862d2202727d3d1555b23535",
+      "bytes": 331659,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        399,
+        831
+      ]
+    },
+    {
+      "id": "asset-c94c67f765051cb1",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/suit/action_06.png",
+      "sha256": "7697ff33e5109e6c51024cd9cfb4cdfa268fee826f73de725796d0817829f418",
+      "bytes": 272260,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        381,
+        831
+      ]
+    },
+    {
+      "id": "asset-7103aa752d770642",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/suit/expression_01.png",
+      "sha256": "094f2af027139e42ac226c68a9ad80d3c9c11d8929c7423faafe3600155d54db",
+      "bytes": 152404,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        375
+      ]
+    },
+    {
+      "id": "asset-c9067a66baf8379e",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/suit/expression_02.png",
+      "sha256": "1c2cf84c0d3944847a58365656676a9f5eb8a7c0c6f89fd82947dd78cbb4c9b1",
+      "bytes": 150730,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        375
+      ]
+    },
+    {
+      "id": "asset-2e4d4f64ea7be7a9",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/suit/expression_03.png",
+      "sha256": "21d9fe6bf6c42a870c1f2b9f81d88d0559d9968f583b33ef398d2c3d3f7305b8",
+      "bytes": 153400,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        375
+      ]
+    },
+    {
+      "id": "asset-e6c748e8fd28e548",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/suit/expression_04.png",
+      "sha256": "8ccec89b77b24d3a675124fb1adb81a09ba9f920dcbc9acda9454a72603fbc70",
+      "bytes": 155089,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        375
+      ]
+    },
+    {
+      "id": "asset-d187217a8cd77ca6",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/suit/expression_05.png",
+      "sha256": "b3bb224a9ba2b51d2d3412b2ef03606a0fb6ab021f06ed9217bb58094b9afc6b",
+      "bytes": 155800,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        375
+      ]
+    },
+    {
+      "id": "asset-ce147e36ddd3c561",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/suit/expression_06.png",
+      "sha256": "e9da15fe1ae33ae180523a258fcd6b579599b8c05006c6ef9f37fcb05a6d5638",
+      "bytes": 150676,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        375
+      ]
+    },
+    {
+      "id": "asset-4369f10ec392b4f1",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/suit/expression_07.png",
+      "sha256": "823f0467feab209533d98b9feab0f597fec49f7f14127543cbc2a9e075911db7",
+      "bytes": 152670,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        375
+      ]
+    },
+    {
+      "id": "asset-b77b268c98beb544",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/suit/expression_08.png",
+      "sha256": "e00103904cb0e0ba98a7cf5135984daf6b6c957e19dd288ad224136c1089afd8",
+      "bytes": 150648,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        375
+      ]
+    },
+    {
+      "id": "asset-d6a944e8169eeef1",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/suit/expression_09.png",
+      "sha256": "c49c31855e20e5c1beb2f25db8bf740d72f19e2fb802ff3a479a2462d4926937",
+      "bytes": 148828,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        273,
+        375
+      ]
+    },
+    {
+      "id": "asset-9bc003725e229c32",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/suit/fx_01.png",
+      "sha256": "d9bc77045db714ac6422fbe45d1c8e35171c4c5c625e3686fa6196f5c2e15ac8",
+      "bytes": 131588,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        360,
+        369
+      ]
+    },
+    {
+      "id": "asset-3097170314b6702f",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/suit/fx_02.png",
+      "sha256": "e4cabba12f5ed0c022013dced534a16686aef8580aa089cf9b921a7e961d0382",
+      "bytes": 170319,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        342,
+        366
+      ]
+    },
+    {
+      "id": "asset-09c3ff8c8561efea",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/suit/fx_03.png",
+      "sha256": "d1967f18f306ed22e7a200b946ba0402b0819ff37b04e47bc224bff7d32bf225",
+      "bytes": 185133,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        414,
+        393
+      ]
+    },
+    {
+      "id": "asset-b0e5f09e5e0d61f2",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/suit/fx_04.png",
+      "sha256": "81f0a1cf57323df34c732d4a5a021c52a79b8b8b128918983d237dc02a8e3787",
+      "bytes": 128390,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        348,
+        318
+      ]
+    },
+    {
+      "id": "asset-9cd9ea2eb575b4ec",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/suit/fx_05.png",
+      "sha256": "490cc5f5d774e99fc293b79d1e0e1b7bf31469bda9b5010a38342ee739de181c",
+      "bytes": 135080,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        345,
+        324
+      ]
+    },
+    {
+      "id": "asset-e09493f36d6f3246",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/suit/fx_06.png",
+      "sha256": "fca9dffbe05ac58837287fb0d01090ff4ad3487d6c3b8d43d672f2a2ec6e8afc",
+      "bytes": 218997,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        417,
+        450
+      ]
+    },
+    {
+      "id": "asset-82c08d7f4eae2c25",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/suit/fx_07.png",
+      "sha256": "d12e575848b3fee03182b3e582f3772385c00114685ad2d27aedce86120a0fbd",
+      "bytes": 145626,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        375,
+        330
+      ]
+    },
+    {
+      "id": "asset-b017c512a93a51f7",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/suit/fx_08.png",
+      "sha256": "0087d4998e38fe065a822e0c8b68d672a022708510463a2e8a5481e4ec4445b9",
+      "bytes": 115276,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        336,
+        354
+      ]
+    },
+    {
+      "id": "asset-f55624294092240f",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/suit/fx_09.png",
+      "sha256": "c8fdfebf00fbee2c4d6e0737768f10bf347b9a1a7a52e40c07be0c39621cac9a",
+      "bytes": 146958,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        741,
+        237
+      ]
+    },
+    {
+      "id": "asset-7f10da77e5e5930d",
+      "owner": "C003",
+      "category": "effect",
+      "path": "art/working/bosses/shen-boyang/suit/fx_10.png",
+      "sha256": "2c7a927aaa47a540369747fcaac2cdd0bbfe6a4b2892787c82e54f7be4c6548c",
+      "bytes": 58923,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        396,
+        237
+      ]
+    },
+    {
+      "id": "asset-940d74a19027ecdb",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/suit/main_01.png",
+      "sha256": "2e11f54ae483c8b794a2950f25a40cbfd1987e7da7de429d7e48cb9959fc9890",
+      "bytes": 1135122,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        900,
+        1503
+      ]
+    },
+    {
+      "id": "asset-b481c0857e974489",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/沈伯洋雙版本角色素材表.png",
+      "sha256": "6354717a4292a77c5ad1945798f581a35c0ecaf8266c368b7937d11b2d2b1b40",
+      "bytes": 2692585,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-59aafe30db9f8a7b",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/沈伯洋：資訊攻防戰.png",
+      "sha256": "8fd833006381749f665e3c0b77d1d8b0687fd103c72f76d888c625453177a49c",
+      "bytes": 2893679,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1671
+      ]
+    },
+    {
+      "id": "asset-185e7f9655dd89bf",
+      "owner": "C003",
+      "category": "character",
+      "path": "art/working/bosses/shen-boyang/資訊防衛戰：沈伯洋 Boss戰.png",
+      "sha256": "42dab9712c421657394a165226dcc17d57f525561f389b8cfc2eaf11d796babe",
+      "bytes": 2804974,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1670
+      ]
+    },
+    {
+      "id": "asset-22484ae109a069bd",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/working/bosses/xu-qiaoxin/C001-A1-fullbody-transparent.png",
+      "sha256": "5463002ddf7404aca4c68ac2287568312e17299715b2221c624ad8344997650b",
+      "bytes": 456398,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        527,
+        1024
+      ]
+    },
+    {
+      "id": "asset-3ff453c4a0571851",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/action_01.png",
+      "sha256": "daac6d6faf2f21b0a706d3bb794d7cc9ff54d92af7ea1f289cc7ac0ff54f972f",
+      "bytes": 428712,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        513,
+        984
+      ]
+    },
+    {
+      "id": "asset-1476407f738f9fe8",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/action_02.png",
+      "sha256": "0ca0beea8fcda6900612ce947e2b63b421c6a244e8d59214c246a5914ebfeec1",
+      "bytes": 498265,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        629,
+        984
+      ]
+    },
+    {
+      "id": "asset-1735b56f8f91f588",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/action_03.png",
+      "sha256": "7f4136fe8918980594b4a1738d335a5e45952feaad78b7786b4be463c5f33b2f",
+      "bytes": 448075,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        655,
+        970
+      ]
+    },
+    {
+      "id": "asset-d3aa179c8388a006",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/action_04.png",
+      "sha256": "ea79dd60daae3687cdc6c0e9f3a95daa294079fe722d18e2fc103388df626a60",
+      "bytes": 489812,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        652,
+        984
+      ]
+    },
+    {
+      "id": "asset-6455bdf62e22a6ce",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/action_05.png",
+      "sha256": "7f26ad416d01d62a63ce42e69d684e06aef4291f485f8359f06d4ef548d12620",
+      "bytes": 473357,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        641,
+        984
+      ]
+    },
+    {
+      "id": "asset-afc0df2d6a7e5b53",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/expression_01.png",
+      "sha256": "b534469aef571dcabe28cb0e089604a6d065fa69cf992494776b990236e13fc8",
+      "bytes": 598177,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        654,
+        741
+      ]
+    },
+    {
+      "id": "asset-d5935f468100c8cc",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/expression_02.png",
+      "sha256": "65025a16d491347f24c211e6e14a72cbea099a6f044a502ab1f900ad2ce7a7d6",
+      "bytes": 590839,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        654,
+        759
+      ]
+    },
+    {
+      "id": "asset-35558c75d8166675",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/expression_03.png",
+      "sha256": "bda7c39afcff77db7f7725ea55bfa0ef109f8aa5887d6da3e3e8aa0db18c5afa",
+      "bytes": 578376,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        648,
+        745
+      ]
+    },
+    {
+      "id": "asset-cd42d6ec35893237",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/expression_04.png",
+      "sha256": "8f45d0b873bc2f736d723886c2fbb04ffd0b7187e4e674f10d3aca47ee257885",
+      "bytes": 591033,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        651,
+        751
+      ]
+    },
+    {
+      "id": "asset-b70e1d5c344ccb89",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/expression_05.png",
+      "sha256": "075939cd47fb726a2c573075396e9c82f99ab6511d8afe1b75d7cd40bdef39f4",
+      "bytes": 585128,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        693,
+        759
+      ]
+    },
+    {
+      "id": "asset-f6f3cf890b83ce3b",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/expression_06.png",
+      "sha256": "e4e8ef0a2e16990c8e8225b0bbab633ba3f1d6ea1b7ee5c80a3aad0ea7a6d9c0",
+      "bytes": 661015,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        672,
+        780
+      ]
+    },
+    {
+      "id": "asset-efd82614b16530e4",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/expression_07.png",
+      "sha256": "d78dddfc5b5a3c25101aa66c6c1429bfd819465b625d9f8465c32a87aa16c2a1",
+      "bytes": 596369,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        660,
+        780
+      ]
+    },
+    {
+      "id": "asset-5317c5b047c5722f",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/expression_08.png",
+      "sha256": "de3a762db8556e21413fd16dc349ac92eb2a5fb4b9c27b470bd44ba40e746bcd",
+      "bytes": 588691,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        642,
+        773
+      ]
+    },
+    {
+      "id": "asset-55c2233c9c02f937",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/expression_09.png",
+      "sha256": "5917940e02e2f543d0edd5ee4ff4485b6e10cf4cd2809a51b3e5819e15dabb79",
+      "bytes": 658301,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        645,
+        780
+      ]
+    },
+    {
+      "id": "asset-dfb92681c702ab0a",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/expression_10.png",
+      "sha256": "198a96667699592d35dd82a9412c5576c8a00dc0200d5e07d6229fd8aa4479ce",
+      "bytes": 599081,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        669,
+        780
+      ]
+    },
+    {
+      "id": "asset-1e8ad2e81d51fd03",
+      "owner": "C001",
+      "category": "effect",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/fx_alert.png",
+      "sha256": "b13dc4c29eed4ffb6b4d86d2957f421d35b2b43c955c96d11d109947f86d5107",
+      "bytes": 31033,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        238,
+        195
+      ]
+    },
+    {
+      "id": "asset-3412f188983e2f9d",
+      "owner": "C001",
+      "category": "effect",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/fx_anger.png",
+      "sha256": "f929bee288400207b221936412ee689385673bae7fe8d4e2a068639a1b19b939",
+      "bytes": 28561,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        175,
+        179
+      ]
+    },
+    {
+      "id": "asset-749e57e44fc60566",
+      "owner": "C001",
+      "category": "effect",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/fx_dizzy.png",
+      "sha256": "17fc307071d323ac795ce5e7561894aeb81bf92960167b293bb5aae0b9d46774",
+      "bytes": 45619,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        245,
+        199
+      ]
+    },
+    {
+      "id": "asset-1ac1e1ac64f8ae02",
+      "owner": "C001",
+      "category": "effect",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/fx_notes.png",
+      "sha256": "28986e3d9e6da44d44cb00d01abdb11b6752e1a980a3317475bad1336f6a9554",
+      "bytes": 77026,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        624,
+        192
+      ]
+    },
+    {
+      "id": "asset-418d728c6742c954",
+      "owner": "C001",
+      "category": "effect",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/fx_ring.png",
+      "sha256": "38c6bcee2844769f52331e19e43ba2e00cdff71ca00e3520b3062dc2833dcdf0",
+      "bytes": 98246,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        381,
+        420
+      ]
+    },
+    {
+      "id": "asset-49b4cbe00378af21",
+      "owner": "C001",
+      "category": "effect",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/fx_shield.png",
+      "sha256": "996b3d15653748b2265a01c684f938735571e527379079d4cfb9639a96fa6585",
+      "bytes": 157257,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        369,
+        423
+      ]
+    },
+    {
+      "id": "asset-f90d8eb9b76b695d",
+      "owner": "C001",
+      "category": "effect",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/fx_swirl.png",
+      "sha256": "0fd589b529986a26941a67f9f4c16ae77c3727a0cd59fa076c46b74ea2997f8f",
+      "bytes": 169453,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        467,
+        438
+      ]
+    },
+    {
+      "id": "asset-dc53813dca56420f",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/main_fullbody.png",
+      "sha256": "47ccdc10bfc77916570e4d98511433379885aad4198243c1acc18e3b5cc2e0e0",
+      "bytes": 2748258,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1272,
+        3072
+      ]
+    },
+    {
+      "id": "asset-ab49ebe8c3404008",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/許小心立委：表情與動作角色圖鑑.png",
+      "sha256": "e4d4e18688c7a45daa5e0d3911498897b142dae3ba4d793d1cfe3091ce8c5c97",
+      "bytes": 2323539,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-eb6a6afd2f42d0f9",
+      "owner": "C001",
+      "category": "character",
+      "path": "art/working/bosses/xu-qiaoxin/green-key/許小心角色與特效素材表.png",
+      "sha256": "d3ccffaf277c48c46ba03e3b86a04bca8dc0420813509bcfb3276773c77d6fe8",
+      "bytes": 1962479,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-e4b95cdf2fb69891",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v1/ballot.png",
+      "sha256": "5619bd2ca610ae3d725119c4f0f492c091d38f4755cc69194cf2bbdd3afc2719",
+      "bytes": 84802,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "asset-33505d268e1e8b91",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v1/ballot.svg",
+      "sha256": "bf004b9ca1a06de965e9b7883280df9ad4d874552b0648d26626754ea0465ae8",
+      "bytes": 2029,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-1580e82ff186cfa9",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v1/knowledge.png",
+      "sha256": "b115969d44699250f31b26f89ff6cc84be9a64437170add479027c7c5bfc8306",
+      "bytes": 111348,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "asset-18288906d2a9919f",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v1/knowledge.svg",
+      "sha256": "6b6f85ef6f56472d7aed602ca2f321d211dff62fe290ec86b9ebc00014a20722",
+      "bytes": 1798,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-3867ff6b276094cf",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v1/oversight.png",
+      "sha256": "08dc5e550350ef613a475553cec18af82362cd80f0c63cbf5a33be1b8a646b7d",
+      "bytes": 110376,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "asset-60d907c05d651027",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v1/oversight.svg",
+      "sha256": "997b82e81bffbe1adaa2ef8c3bdb02ecd452b02f97d4a075dbccda126248c0d9",
+      "bytes": 1946,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-ef76e0ed44d29a47",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v1/procedure.png",
+      "sha256": "ef3b45cda513a0cc2dce647489baf191e5deb1324ad7e527301e1ad9e2f714a5",
+      "bytes": 123005,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "asset-8450a14f6686a607",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v1/procedure.svg",
+      "sha256": "19cf17f472a587af7db88dd54f2c7d0433735b0a41ba358bdd033ca381b4d038",
+      "bytes": 1832,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-ec3e1f6e004450cd",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v1/solidarity.png",
+      "sha256": "5b39e2b2baa0ab567f66fffa6a6e886c7b191303e46329b40fb20be9a90c8bce",
+      "bytes": 118377,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "asset-46bc04a2247e79ae",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v1/solidarity.svg",
+      "sha256": "21e67b577908644ead916a3838f560296e306799ab8a0a1e1b56a8bf8fa00e38",
+      "bytes": 1880,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-c7ece1f790a29a65",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v1/voice.png",
+      "sha256": "c11159a68ac3fab2e00dc6ca878882852d0f3c8a5b93c9f64ab5f119f7cb6bb9",
+      "bytes": 118285,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "asset-4eec760a97b4f8cf",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v1/voice.svg",
+      "sha256": "40c94bd4eb04c87b0a023e3cdfae33d07e1cdd802e53cdc18e6bd873620ab95a",
+      "bytes": 1772,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-2ee839fb6f07534a",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v2/ballot.png",
+      "sha256": "485a2bfda51688414a00b8897a3ccc2b9fed29ca39d30c4e8e208a4fdeac86b9",
+      "bytes": 213084,
+      "usage": [
+        "src/orbs/civicDesign.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "asset-dfa731cb192e8eca",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v2/ballot.svg",
+      "sha256": "70b20ec3f33f07cd28a1e51672687611fcdb34c0afb8ca49fe86eb513b7015c5",
+      "bytes": 8367,
+      "usage": [
+        "src/orbs/civicDesign.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-e9f8cc853daff367",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v2/knowledge.png",
+      "sha256": "141927ddfb81d24ef7ddab889c1c41a2bbc3477ab927afe75f08c1c4b3cf33c7",
+      "bytes": 234465,
+      "usage": [
+        "src/orbs/civicDesign.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "asset-7a3ac51a14b35690",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v2/knowledge.svg",
+      "sha256": "3bf9c2fb4738ceecdd64672b4ed1d1aa8be1c09ca1e54668ca6ef586c4f3f70b",
+      "bytes": 7753,
+      "usage": [
+        "src/orbs/civicDesign.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-0a084bd8101a8b46",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v2/oversight.png",
+      "sha256": "80f095223b2a6e3c79e33b796fac2e672c43ba606fda2f93af28e3ef27dbd2b0",
+      "bytes": 208636,
+      "usage": [
+        "src/orbs/civicDesign.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "asset-07d4b67361eefc08",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v2/oversight.svg",
+      "sha256": "4bd102804f679f7eddbb916d7eae93ca2759ebe9e0928d2949d4954b1b470ed6",
+      "bytes": 7755,
+      "usage": [
+        "src/orbs/civicDesign.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-ec92a6e3573164d1",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v2/procedure.png",
+      "sha256": "1e7e0b94a6461130ec41841655b02b493dc28042da79f5808747c14dc4817033",
+      "bytes": 203432,
+      "usage": [
+        "src/orbs/civicDesign.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "asset-fcd917fce8bb5af4",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v2/procedure.svg",
+      "sha256": "e53b7cb5cc81a9afef5536b7133e506271734e15ed803755ca33623e16c58620",
+      "bytes": 8064,
+      "usage": [
+        "src/orbs/civicDesign.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-4f035a4043a45676",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v2/solidarity.png",
+      "sha256": "d46848fdb731276ba08003f3b99fbd9d67a62a3185160ad123ec0d9855f9fd2a",
+      "bytes": 216964,
+      "usage": [
+        "src/orbs/civicDesign.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "asset-9c275136e12c7c12",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v2/solidarity.svg",
+      "sha256": "3c2309c09dc37efd202a44bedc7222dcfda6dec09f3224c876ff966d9d6f13b7",
+      "bytes": 8439,
+      "usage": [
+        "src/orbs/civicDesign.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-9684e5b154350f1e",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v2/voice.png",
+      "sha256": "b46cab8ea505b8ac1806b8151bd233bfcfc0e046b39889ddc7946e51c2d9bff7",
+      "bytes": 212777,
+      "usage": [
+        "src/orbs/civicDesign.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "asset-98e6cb022568cdbf",
+      "owner": "shared",
+      "category": "orb",
+      "path": "public/assets/orbs/civic-v2/voice.svg",
+      "sha256": "00a6715845eb3ec2419fa14992c30fd766f36cb8c3a4d9cba196ac5f49b94764",
+      "bytes": 7691,
+      "usage": [
+        "src/orbs/civicDesign.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-b4641d974f931ad8",
+      "owner": "shared",
+      "category": "ui",
+      "path": "public/assets/ui/team-and-rail-atlas-v2.png",
+      "sha256": "53816279ed5071c9e02ea9b54004876b2c5c874bbc11bec433ee61300091c704",
+      "bytes": 326081,
+      "usage": [
+        "src/ui/boardView.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1671
+      ]
+    },
+    {
+      "id": "asset-f4d33c0880d2bdf4",
+      "owner": "shared",
+      "category": "ui",
+      "path": "public/assets/ui/team-and-rail-atlas.png",
+      "sha256": "c5061dd88e168c283dad04456b78bc51d4fbd98fdfc30b25968109d1a6577440",
+      "bytes": 318226,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1671
+      ]
+    },
+    {
+      "id": "asset-f308efcfbfcb8543",
+      "owner": "C002",
+      "category": "character",
+      "path": "public/draft/chiang-wanan/civic-press-preview.png",
+      "sha256": "e6b144ae3b5802dd686558634163e5a159daa31ef058974a19a55179073cde15",
+      "bytes": 3005314,
+      "usage": [
+        "src/content/encounters.ts",
+        "src/content/playerRoster.ts",
+        "src/ui/boardView.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1374,
+        1145
+      ]
+    },
+    {
+      "id": "asset-71cc4be970b17cdb",
+      "owner": "C002",
+      "category": "character",
+      "path": "public/draft/chiang-wanan/crown-upper-preview.png",
+      "sha256": "04090c3fd9b4bd5bafe72036b3ccebdbf3e2d27957e421d97f25c52614cabf9e",
+      "bytes": 2211896,
+      "usage": [
+        "src/content/playerRoster.ts",
+        "src/ui/boardView.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1312,
+        1199
+      ]
+    },
+    {
+      "id": "asset-95894e69788470b7",
+      "owner": "C002",
+      "category": "character",
+      "path": "public/draft/chiang-wanan/mysterious-advisor-v1.png",
+      "sha256": "0f25a8673c5cf9a2f12ca9ebdc3e43cd846b3e20912e7dc9c99220f5ab4f0ea4",
+      "bytes": 1304217,
+      "usage": [
+        "src/ui/boardView.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1310,
+        1200
+      ]
+    },
+    {
+      "id": "asset-8f4fbbe55993e146",
+      "owner": "C002",
+      "category": "character",
+      "path": "public/draft/chiang-wanan/suit-upper-preview.png",
+      "sha256": "bd72f842fe3f9d89559eb1c6cbc3062dc38a09eed6097768e35c4275fd6af67e",
+      "bytes": 1837393,
+      "usage": [
+        "src/content/encounters.ts",
+        "src/content/playerRoster.ts",
+        "src/ui/boardView.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1193,
+        1318
+      ]
+    },
+    {
+      "id": "asset-de117d04308ca1b7",
+      "owner": "shared",
+      "category": "scene",
+      "path": "public/draft/scenes/parliament-candidate-v1.png",
+      "sha256": "7c03f149bb8a7a676dd4e5c6a2eaf8c1c109dbddea5c1cd0c3efea70418f99e7",
+      "bytes": 2940924,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1672
+      ]
+    },
+    {
+      "id": "asset-afc7e943322c1e5e",
+      "owner": "shared",
+      "category": "scene",
+      "path": "public/draft/scenes/press-storm-candidate-v3.png",
+      "sha256": "b3813b03a372b09c61fc700559a28a03db6303c17b95601f92b82ca90200eee9",
+      "bytes": 2823982,
+      "usage": [
+        "src/content/encounters.ts",
+        "src/content/playerRoster.ts",
+        "src/ui/boardView.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1402,
+        1122
+      ]
+    },
+    {
+      "id": "asset-7b75f88e1602bcd2",
+      "owner": "C003",
+      "category": "effect",
+      "path": "public/draft/shen-boyang/civic-ocean-v2.png",
+      "sha256": "4b074cd0dc2a10bf946982886b3da99600d65041444a46eaccb95d16b51aa5aa",
+      "bytes": 2396713,
+      "usage": [
+        "src/ui/boardView.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "asset-9799a601fa3c579b",
+      "owner": "C003",
+      "category": "scene",
+      "path": "public/draft/shen-boyang/legislature-chamber-v1.png",
+      "sha256": "568d650e805db3ceb691076ab5c7a374e5d28ca7ebddae63eab5c95ed4fb3c95",
+      "bytes": 2819955,
+      "usage": [
+        "src/content/encounters.ts",
+        "src/content/playerRoster.ts",
+        "src/ui/boardView.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-f5635e4e61bbae6e",
+      "owner": "C003",
+      "category": "character",
+      "path": "public/draft/shen-boyang/legislature-professional-closeup-v2.png",
+      "sha256": "e5026c47085892d4f27b44011b132d24726db30257adecbfe953e8c2a25d01cd",
+      "bytes": 1844149,
+      "usage": [
+        "src/content/encounters.ts",
+        "src/content/playerRoster.ts",
+        "src/ui/boardView.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "asset-bfd2a3c36239d9b6",
+      "owner": "C003",
+      "category": "character",
+      "path": "public/draft/shen-boyang/legislature-speaker-v1.png",
+      "sha256": "0c7de0711e5d4bccc12176bf6f680c1403040ffc08953a131ed54d9105a34fb4",
+      "bytes": 1750904,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1166,
+        1349
+      ]
+    },
+    {
+      "id": "asset-0b10608784628972",
+      "owner": "C003",
+      "category": "scene",
+      "path": "public/draft/shen-boyang/rally-plaza-v1.png",
+      "sha256": "0388bf1c927d078773f3d89e090c5203470ed6e96bea31ecf94bf8798700cfe5",
+      "bytes": 3160635,
+      "usage": [
+        "src/content/playerRoster.ts",
+        "src/ui/boardView.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-ade0a3580f75cda4",
+      "owner": "C003",
+      "category": "character",
+      "path": "public/draft/shen-boyang/rally-speaker-v1.png",
+      "sha256": "cbcc09d5faca2426098dcc784487b3590f68b2e9c67ead699c82c579fe91b4df",
+      "bytes": 2123516,
+      "usage": [
+        "src/content/playerRoster.ts",
+        "src/ui/boardView.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1163,
+        1352
+      ]
+    },
+    {
+      "id": "asset-48ec73fdddbec30e",
+      "owner": "shared",
+      "category": "ui",
+      "path": "public/draft/ui/laurel-plaque-candidate-v3.png",
+      "sha256": "419b174d4a7dc1d38c12b3ad692a07d9e65a9d104ce9f13ce0397f48659977f9",
+      "bytes": 1992763,
+      "usage": [
+        "src/ui/boardView.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        2172,
+        724
+      ]
+    },
+    {
+      "id": "asset-d01c0b41b0eb5eca",
+      "owner": "C001",
+      "category": "character",
+      "path": "public/draft/xu-qiaoxin/attack-candidate-v1.png",
+      "sha256": "7a29455f07be6ac1499135b5b152ab581e3f52260ac485a5bd273fe92d12d732",
+      "bytes": 1661493,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        807,
+        1949
+      ]
+    },
+    {
+      "id": "asset-7a2acca9aa1f4348",
+      "owner": "C001",
+      "category": "character",
+      "path": "public/draft/xu-qiaoxin/face.png",
+      "sha256": "b534469aef571dcabe28cb0e089604a6d065fa69cf992494776b990236e13fc8",
+      "bytes": 598177,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        654,
+        741
+      ]
+    },
+    {
+      "id": "asset-ff86b17540364307",
+      "owner": "C001",
+      "category": "character",
+      "path": "public/draft/xu-qiaoxin/idle.png",
+      "sha256": "47ccdc10bfc77916570e4d98511433379885aad4198243c1acc18e3b5cc2e0e0",
+      "bytes": 2748258,
+      "usage": [
+        "src/ui/boardView.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1272,
+        3072
+      ]
+    },
+    {
+      "id": "asset-83c31acb900b217b",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/showcase/chiang-crown-civic-v1.png",
+      "sha256": "0b49a13d00d46a2ac8bdc25748c65e5536df4c0a921e86ef3da266782113e352",
+      "bytes": 3314185,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1672
+      ]
+    },
+    {
+      "id": "asset-89b96241ab17d23e",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/showcase/chiang-crown-civic-v2.png",
+      "sha256": "2e0f4d662228b7b78542d7a8a635a189e4b2f34fd349b5acab3966ca654e3c77",
+      "bytes": 3427602,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1672
+      ]
+    },
+    {
+      "id": "asset-c6baa0400b73814f",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/showcase/chiang-suit-civic-v1.png",
+      "sha256": "1aa221227c2c1b5e450455f5e902abf0b0dccb90aeafc30bab58ff3ca1d863dc",
+      "bytes": 3177253,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1671
+      ]
+    },
+    {
+      "id": "asset-d6fa3743ea41d9f2",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/showcase/chiang-suit-civic-v2.png",
+      "sha256": "617af7fa0047864baf09822e77c5e99d5c7f60073e6ba5c3a6435eacf3eb841e",
+      "bytes": 3305975,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1671
+      ]
+    },
+    {
+      "id": "asset-715f5ac2b476ef2f",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/showcase/shen-casual-civic-v1.png",
+      "sha256": "51b7f276bf29d34719e605e7d9ac21ee97a56f7a03a50b40fcc928171b87b3a6",
+      "bytes": 3353643,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1671
+      ]
+    },
+    {
+      "id": "asset-ea5cfa2fc8fdfd72",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/showcase/shen-casual-civic-v2.png",
+      "sha256": "247a8afe22652da34f7dcf43a3c058febe45707b121954319b63e2c379e9b4d8",
+      "bytes": 3446159,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1671
+      ]
+    },
+    {
+      "id": "asset-810dfd200b3345d6",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/showcase/shen-suit-civic-v1.png",
+      "sha256": "086dfe130c5fb0b1e8eadbd3fa054f177661a95a7be118fbfc11ce7f3d7fa1ae",
+      "bytes": 3278395,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1670
+      ]
+    },
+    {
+      "id": "asset-f13e2fe29a576256",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/showcase/shen-suit-civic-v2.png",
+      "sha256": "e1fea304776fa7aa3b8f5a91416768455301a3baf5dce91b4c13dc5c2d4f8314",
+      "bytes": 3379983,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        941,
+        1670
+      ]
+    },
+    {
+      "id": "asset-2156bafa92794c0d",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/showcase/xu-civic-v1.png",
+      "sha256": "345a6898fe6ee2891454962887b51f44bd57cb688884eecb768a3f38a73ae3a8",
+      "bytes": 3102985,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        942,
+        1670
+      ]
+    },
+    {
+      "id": "asset-38e05bb4760b3547",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/showcase/xu-civic-v2.png",
+      "sha256": "9a03fc030087239dda4271de2b741d0d22009a1dece3c831203431f75f0a0d8e",
+      "bytes": 3214294,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        942,
+        1670
+      ]
+    },
+    {
+      "id": "asset-11c05ce142519c57",
+      "owner": "shared",
+      "category": "audio-source",
+      "path": "src/audio/battleAudio.ts",
+      "sha256": "127154f62d679d4309ae69c9cfc84e06793641a48cc3dc7950d9fd00001beabb",
+      "bytes": 7048,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-5a1a1c01c9781729",
+      "owner": "shared",
+      "category": "audio-source",
+      "path": "src/audio/music.ts",
+      "sha256": "bf2985a66e4c9dc9bd3f96a769d5462d978a56399737848551d0329c9ea01678",
+      "bytes": 2932,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-a06305bbb8f5d096",
+      "owner": "shared",
+      "category": "compositor-or-effect-source",
+      "path": "src/orbs/civicDesign.ts",
+      "sha256": "7bdb06c465fa182e69b3eabe1056494c9e2a6943253c6a461803a2251c6288a7",
+      "bytes": 9282,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-de6dfe8e11c37619",
+      "owner": "shared",
+      "category": "compositor-or-effect-source",
+      "path": "src/ui/citySkillEffects.ts",
+      "sha256": "bebaa170424c15592cbcdd086202a24fb1b58ccb1a7c2c7beefb4bf5f5fefc6c",
+      "bytes": 1843,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-b36ec6158e16d362",
+      "owner": "shared",
+      "category": "compositor-or-effect-source",
+      "path": "src/ui/keyedSprite.ts",
+      "sha256": "1c15d099cc8985b14112d61ddeac75993354dbfc74d8d8e8a1b1995384223e5e",
+      "bytes": 2323,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-dd5ce74207575519",
+      "owner": "shared",
+      "category": "compositor-or-effect-source",
+      "path": "src/ui/portraitRig.ts",
+      "sha256": "8459f1a8fc0be23e3bf570c3ae6c45258b37eb5b1f13de5e7edaa47b6c79d3dd",
+      "bytes": 2933,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-86bc3ac32f97ddba",
+      "owner": "shared",
+      "category": "compositor-or-effect-source",
+      "path": "src/ui/shenPresentation.ts",
+      "sha256": "37bbd67ef2bdec955605b7a85766c9e042e6f3f9f41abf00f6042c6fcd885e1b",
+      "bytes": 5880,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-e2c6692bb4450256",
+      "owner": "shared",
+      "category": "compositor-or-effect-source",
+      "path": "src/ui/skillEffects.ts",
+      "sha256": "67f1b3e49c6db661a7296e255cd7eb1a11e1bbe0f4aff95917efa59bc6e71d68",
+      "bytes": 3832,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    }
+  ]
+}
