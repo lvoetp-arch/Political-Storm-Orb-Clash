@@ -4,7 +4,7 @@ try{
  let ready=false;for(let i=0;i<100;i++){try{if((await fetch(base)).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,100));}assert.ok(ready);
  browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:process.platform==='linux'?{executablePath:'/usr/bin/chromium'}:{})});
  const page=await browser.newPage({viewport:{width:393,height:740},deviceScaleFactor:2.75,hasTouch:true}),errors=[],evidence=[];page.on('pageerror',e=>errors.push(String(e)));
- for(const stage of ['xu','chiang','shen','wen']){
+ for(const stage of ['xu','chiang','shen','wen','cai']){
   await page.goto(`${base}/?stage=${stage}&difficulty=hard`);await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);
   const state=()=>page.locator('canvas[data-battle]').evaluate(c=>c.__boardSnapshot());
   for(let t=0;t<4;t++){
@@ -19,5 +19,5 @@ try{
   }
  }
  assert.deepEqual(errors,[]);await mkdir('test-results/enemy-selection',{recursive:true});await writeFile('test-results/enemy-selection/observed.json',JSON.stringify(evidence,null,2));
- console.log('PASS actual browser turns: all 4 hard opponents commit forecast once, windup matches, cooldown history recorded, no page errors');
+ console.log('PASS actual browser turns: all 5 hard opponents commit forecast once, windup matches, cooldown history recorded, no page errors');
 }finally{await browser?.close();server.kill();}

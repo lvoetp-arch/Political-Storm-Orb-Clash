@@ -86,6 +86,28 @@
         "armRig": "not-delivered; per-pose arms are flattened into each character sprite"
       },
       "releaseApproval": null
+    },
+    {
+      "id": "C006",
+      "name": "辣台妹",
+      "slug": "cai-yingwen",
+      "variants": [
+        "台灣隊長"
+      ],
+      "runtimeSources": "art/working/bosses/cai-yingwen/bundle.json",
+      "requirements": {
+        "fullbody": "setting-preview",
+        "battleBust": "runtime-preview",
+        "expressions": "six 512x512 atlas frames",
+        "winLose": "accept / victory action frames",
+        "portraitCrops": "src/content/playerRoster.ts",
+        "scene": "office-v1.png",
+        "perSkillStoryboard": "docs/bosses/C006-cai-yingwen.md",
+        "props": "six separate atlas frames",
+        "text": "src/content/caiArt.ts",
+        "armRig": "not-delivered; per-pose arms are flattened into each character sprite"
+      },
+      "releaseApproval": null
     }
   ],
   "paused": []

@@ -1,5 +1,5 @@
 import {DIFFICULTIES} from './difficulty';
-import { actionName, counterDamageValue, enemyDamageValue, forecastAction, vowComboTarget, moveDuration, type Battle, type EnemyAction } from './round';
+import { actionName, counterDamageValue, enemyDamageValue, forecastAction, vowComboTarget, lureHeartCount, moveDuration, type Battle, type EnemyAction } from './round';
 
 export type CombatMoment = { phase:'player'|'counter'|'windup'|'impact'; action:EnemyAction; damage:number; healing:number; counterDamage:number };
 export type EnemyForecast = { action:EnemyAction; name:string; timing:string; details:[string,string]; warnings:string[]; damage:number; danger:boolean };
@@ -33,11 +33,20 @@ export function enemyForecast(battle:Battle,moment:CombatMoment|null=null):Enemy
     case 'suitcase':details=['收走最多 6 顆攻擊珠，再倒出替換珠','保留回復／障礙，不自動消除'];break;
     case 'stand':details=['架起最後防線，本次不扣血',`下次敵方行動強攻 ${n(enemyDamageValue({...battle,charging:true},'stand-hit'))}`];break;
     case 'stand-hit':details=[`最後防線強攻 ${n(damage)}`,'預告後才發動，擊倒對手可中止'];break;
+    case 'hike':details=['敵方減傷 50%','並強化下一次普攻傷害 +50%'];break;
+    case 'cat':{
+      const percent=(DIFFICULTIES[battle.difficulty].enemyHeal??.08)*100;
+      details=[`敵方回復上限 ${n(Math.floor(battle.bossMaxHp*percent/100))}（${percent}%）`,'虛構貓奴應援，不加永久護盾'];break;
+    }
+    case 'ice':details=[`最多 ${lureHeartCount(battle)} 顆攻擊珠改為心珠`,'保留障礙與原有心珠，不自動消除'];break;
+    case 'captain':details=['集結風場，本次不扣血',`下次敵方行動強攻 ${n(enemyDamageValue({...battle,charging:true},'captain-hit'))}`];break;
+    case 'captain-hit':details=[`隊長強攻 ${n(damage)}`,'預告後才發動，擊倒對手可中止'];break;
     case 'none':details=['本次沒有敵方行動',''];break;
   }
   if(moment?.phase==='impact') {
     if(damage>0)details=[`本次實際扣血 ${n(moment.damage)}`,details[1]];
     if(action==='heal')details=[`敵方實際回復 ${n(moment.healing)}`,'並獲得減傷 50%'];
+    if(action==='cat')details=[`敵方實際回復 ${n(moment.healing)}`,'虛構貓奴應援，不加永久護盾'];
   }
   const warnings:string[]=[];
   if(battle.party?.ward)warnings.push('我方減傷 30%・下次敵行動結束前');
@@ -47,5 +56,5 @@ export function enemyForecast(battle:Battle,moment:CombatMoment|null=null):Enemy
   if(battle.vowTarget)warnings.push(`承諾：本次 ${battle.vowTarget} Combo 撤盾`);
   if(battle.vowResult==='met')warnings.push('達標・履約撤盾');
   if(battle.shield)warnings.push('敵方減傷 50%');
-  return {action,name:actionName(battle,action),timing:moment?.phase==='windup'?'準備發動・命中時生效':moment?.phase==='impact'?'已生效・顯示本次實際結果':moment?.phase==='player'?'我方結算後・敵方存活才發動':'本次消除後・敵方存活才發動',details,warnings,damage,danger:action==='stand'||action==='stand-hit'||action==='alarm'||action==='ocean'||action==='ultimate'};
+  return {action,name:actionName(battle,action),timing:moment?.phase==='windup'?'準備發動・命中時生效':moment?.phase==='impact'?'已生效・顯示本次實際結果':moment?.phase==='player'?'我方結算後・敵方存活才發動':'本次消除後・敵方存活才發動',details,warnings,damage,danger:action==='captain'||action==='captain-hit'||action==='stand'||action==='stand-hit'||action==='alarm'||action==='ocean'||action==='ultimate'};
 }

@@ -39,7 +39,8 @@
     "test:enemy-selection": "node tests/e2e/enemy-selection.mjs",
     "test:music-navigation": "node tests/e2e/music-navigation.mjs",
     "test:music-continuity": "node tests/e2e/music-continuity.mjs",
-    "test:wen": "node tests/e2e/wen.mjs"
+    "test:wen": "node tests/e2e/wen.mjs",
+    "test:cai": "node tests/e2e/cai.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

@@ -27,8 +27,14 @@ export const ENCOUNTERS = [
     portrait: '/draft/wen-shijian/question-v1.png',
     background: '/draft/wen-shijian/chamber-v1.png', accent: '#f3ba66',
   },
+  { id: 'cai', name: CHARACTER_NAMES.cai, tag: '隊長指揮', title: '冷靜布局，團結向前',
+    intro: '拆穿控場論述，留意爬山強化、貓奴回血、粉圓冰改心珠，以及台灣隊長的預告強攻。',
+    features: ['爬山強化', '貓奴回血', '粉圓冰改心珠', '隊長強攻'], phases: ['隊長指揮廳'],
+    portrait: '/draft/cai-yingwen/pointing-v1.png',
+    background: '/draft/cai-yingwen/office-v1.png', accent: '#4ec6a6',
+  },
 ] as const;
 export function encounter(id: StageId) { return ENCOUNTERS.find(item => item.id === id)!; }
 export function parseStage(value: string | null): StageId {
-  return value === 'chiang' || value === 'shen' || value === 'wen' ? value : 'xu';
+  return value === 'chiang' || value === 'shen' || value === 'wen' || value === 'cai' ? value : 'xu';
 }

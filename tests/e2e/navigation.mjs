@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-const names={xu:'小心心',chiang:'小灣灣',shen:'小洋洋'};
+const names={xu:'小心心',chiang:'小灣灣',shen:'小洋洋',wen:'問世間',cai:'辣台妹'};
 /** Exercise the same leave/selection flow as players; never mutate game runtime. */
 export async function chooseOpponent(page,stage) {
   await page.getByRole('button',{name:'返回選擇對手',exact:true}).click();
