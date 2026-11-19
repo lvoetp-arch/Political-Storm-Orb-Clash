@@ -1,0 +1,218 @@
+{
+  "pointing-v1.png": {
+    "bytes": 540143,
+    "sha256": "496748e7ddc96bb0bff8b58549c9245f53e7a164ceca4f410d381cafe152a2f0",
+    "dimensions": [
+      609,
+      864
+    ]
+  },
+  "fullbody-v1.png": {
+    "bytes": 332606,
+    "sha256": "dfc3b3a88a51cd67afeabaeee0d571b344508704a5c312662def8d7d00052957",
+    "dimensions": [
+      378,
+      1147
+    ]
+  },
+  "office-v1.png": {
+    "bytes": 1940200,
+    "sha256": "facd20ad7ec13a8851ce0edb2f77ec5d67b31cedd429cab362b1bf10f0765e56",
+    "dimensions": [
+      864,
+      1152
+    ]
+  },
+  "actions-v1.png": {
+    "bytes": 1694267,
+    "sha256": "5d35933c40a1e34bb0fc5b0c096888f734efb88cccda0502dc20a491b6ff79c1",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "frames": [
+      {
+        "name": "cat",
+        "rect": [
+          0,
+          0,
+          512,
+          512
+        ]
+      },
+      {
+        "name": "ice",
+        "rect": [
+          512,
+          0,
+          512,
+          512
+        ]
+      },
+      {
+        "name": "hike",
+        "rect": [
+          1024,
+          0,
+          512,
+          512
+        ]
+      },
+      {
+        "name": "captain",
+        "rect": [
+          0,
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "name": "accept",
+        "rect": [
+          512,
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "name": "victory",
+        "rect": [
+          1024,
+          512,
+          512,
+          512
+        ]
+      }
+    ]
+  },
+  "expressions-v1.png": {
+    "bytes": 1480506,
+    "sha256": "33657a8813090e052ae29cdff93f3e5593dc70a64b0f5d0f66c3e11541c2191f",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "frames": [
+      {
+        "name": "composed",
+        "rect": [
+          0,
+          0,
+          512,
+          512
+        ]
+      },
+      {
+        "name": "decisive",
+        "rect": [
+          512,
+          0,
+          512,
+          512
+        ]
+      },
+      {
+        "name": "laugh",
+        "rect": [
+          1024,
+          0,
+          512,
+          512
+        ]
+      },
+      {
+        "name": "skeptical",
+        "rect": [
+          0,
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "name": "concern",
+        "rect": [
+          512,
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "name": "smile",
+        "rect": [
+          1024,
+          512,
+          512,
+          512
+        ]
+      }
+    ]
+  },
+  "props-v1.png": {
+    "bytes": 1454379,
+    "sha256": "c12bb1f0c934199741d74b62356616b93aaf33cb58de01983f389d7a87ad18a5",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "frames": [
+      {
+        "name": "cat",
+        "rect": [
+          0,
+          0,
+          512,
+          512
+        ]
+      },
+      {
+        "name": "phone",
+        "rect": [
+          512,
+          0,
+          512,
+          512
+        ]
+      },
+      {
+        "name": "backpack",
+        "rect": [
+          1024,
+          0,
+          512,
+          512
+        ]
+      },
+      {
+        "name": "ice",
+        "rect": [
+          0,
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "name": "papers",
+        "rect": [
+          512,
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "name": "wind-shield",
+        "rect": [
+          1024,
+          512,
+          512,
+          512
+        ]
+      }
+    ]
+  }
+}

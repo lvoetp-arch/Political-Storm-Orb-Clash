@@ -17,6 +17,16 @@ function score(cue:SoundCue):Note[] {
     case 'stand-impact':return [note(294,0,.35,.18),note(440,.1,.3,.16)];
     case 'stand-hit-windup':return [note(220,0,.45,.2,880),note(330,.15,.4,.16,990)];
     case 'stand-hit-impact':return [note(145,0,.35,.3,50),note(587,.05,.28,.18,147)];
+    case 'hike-windup':return [note(196,0,.28,.16),note(294,.16,.24,.16),note(392,.32,.22,.14)];
+    case 'hike-impact':return [note(523,0,.28,.16),note(659,0,.3,.12)];
+    case 'cat-windup':return [note(659,0,.14,.14),note(784,.12,.16,.14),note(988,.24,.18,.12)];
+    case 'cat-impact':return [note(1047,0,.22,.16),note(784,.1,.2,.12)];
+    case 'ice-windup':return [note(523,0,.16,.15),note(440,.14,.16,.14),note(659,.28,.18,.14)];
+    case 'ice-impact':return [note(880,0,.18,.16),note(659,.1,.2,.14)];
+    case 'captain-windup':return [note(174,0,.5,.2,348),note(220,.2,.4,.16,440)];
+    case 'captain-impact':return [note(349,0,.32,.18),note(523,.1,.28,.14)];
+    case 'captain-hit-windup':return [note(220,0,.45,.2,880),note(330,.15,.4,.16,990)];
+    case 'captain-hit-impact':return [note(145,0,.35,.3,50),note(698,.05,.28,.18,147)];
     case 'counter-windup':return [note(392,0,.2,.16),note(587,.16,.2,.16)];
     case 'counter-impact':return [note(784,0,.25,.18),note(988,.08,.2,.15)];
     case 'english-windup':return [note(440,0,.16,.14),note(554,.14,.16,.14),note(659,.28,.16,.14)];

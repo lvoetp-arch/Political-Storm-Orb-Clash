@@ -14,7 +14,7 @@ try{
   await page.goto('http://127.0.0.1:5186/?stage='+stage);await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);
   assert.match(await page.locator('canvas').getAttribute('aria-label'),new RegExp(name));
   await page.waitForFunction(name=>window.__labels.has(name),name);
-  const labels=await page.evaluate(()=>[...window.__labels]);assert.equal(labels.some(s=>/許小心|講灣灣|沉波羊/.test(s)),false);
+  const labels=await page.evaluate(()=>[...window.__labels]);assert.equal(labels.some(s=>/許小心|講灣灣|沉波羊|王世堅|蔡英文/.test(s)),false);
   await noInBattleSelector(page);
   await page.screenshot({path:`docs/acceptance/names-ocean-v2/${stage}-name.png`});
  }

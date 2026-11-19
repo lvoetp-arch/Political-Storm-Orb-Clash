@@ -3455,6 +3455,122 @@
       ]
     },
     {
+      "id": "asset-32bec8f286ad6fb2",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/actions-v1.png",
+      "sha256": "5d35933c40a1e34bb0fc5b0c096888f734efb88cccda0502dc20a491b6ff79c1",
+      "bytes": 1694267,
+      "usage": [
+        "src/content/caiArt.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-33ca94ce3131313f",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/expressions-v1.png",
+      "sha256": "33657a8813090e052ae29cdff93f3e5593dc70a64b0f5d0f66c3e11541c2191f",
+      "bytes": 1480506,
+      "usage": [
+        "src/content/caiArt.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-50cebd8bdb90e6d8",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/fullbody-v1.png",
+      "sha256": "dfc3b3a88a51cd67afeabaeee0d571b344508704a5c312662def8d7d00052957",
+      "bytes": 332606,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        378,
+        1147
+      ]
+    },
+    {
+      "id": "asset-59b213dc9325e251",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/office-v1.png",
+      "sha256": "facd20ad7ec13a8851ce0edb2f77ec5d67b31cedd429cab362b1bf10f0765e56",
+      "bytes": 1940200,
+      "usage": [
+        "src/content/caiArt.ts",
+        "src/content/encounters.ts",
+        "src/content/playerRoster.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        864,
+        1152
+      ]
+    },
+    {
+      "id": "asset-c2575cc5ff6046e0",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/pointing-v1.png",
+      "sha256": "496748e7ddc96bb0bff8b58549c9245f53e7a164ceca4f410d381cafe152a2f0",
+      "bytes": 540143,
+      "usage": [
+        "src/content/caiArt.ts",
+        "src/content/encounters.ts",
+        "src/content/playerRoster.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        609,
+        864
+      ]
+    },
+    {
+      "id": "asset-04c180c843f57311",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/props-v1.png",
+      "sha256": "c12bb1f0c934199741d74b62356616b93aaf33cb58de01983f389d7a87ad18a5",
+      "bytes": 1454379,
+      "usage": [
+        "src/content/caiArt.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
       "id": "asset-f308efcfbfcb8543",
       "owner": "C002",
       "category": "character",
@@ -4069,8 +4185,8 @@
       "owner": "shared",
       "category": "audio-source",
       "path": "src/audio/battleAudio.ts",
-      "sha256": "7745999b92b319e3c46c95fec787a489dddecc55f94189c37b070ace81223c4f",
-      "bytes": 8514,
+      "sha256": "4d1109455a7502dcc40ac382ea9c7c0a0180e6870bd4ae06fd2182813d5f58ab",
+      "bytes": 9355,
       "usage": [
         "programmatic-runtime-source"
       ],
@@ -4146,6 +4262,21 @@
       "path": "src/orbs/civicDesign.ts",
       "sha256": "7bdb06c465fa182e69b3eabe1056494c9e2a6943253c6a461803a2251c6288a7",
       "bytes": 9282,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-a2a89364b73128b7",
+      "owner": "shared",
+      "category": "compositor-or-effect-source",
+      "path": "src/ui/caiPresentation.ts",
+      "sha256": "ed5c255cb31dddc929a8652f51cd7a07898ed2289a7ea05dbb8ad6083277ad06",
+      "bytes": 4465,
       "usage": [
         "programmatic-runtime-source"
       ],

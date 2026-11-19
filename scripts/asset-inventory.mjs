@@ -23,11 +23,11 @@ export async function references(root){
  for(const a of manifest.assets)for(const p of [a.path,a.png].filter(Boolean)){if(!refs.has(p))refs.set(p,[]);refs.get(p).push('src/orbs/civicDesign.ts');}
  return refs;
 }
-const owner=p=>p.includes('xu-qiaoxin')?'C001':p.includes('chiang-wanan')?'C002':p.includes('shen-boyang')?'C003':p.includes('wen-shijian')?'C004':'shared';
+const owner=p=>p.includes('xu-qiaoxin')?'C001':p.includes('chiang-wanan')?'C002':p.includes('shen-boyang')?'C003':p.includes('wen-shijian')?'C004':p.includes('cai-yingwen')?'C006':'shared';
 export async function build(root=ROOT){
  const refs=await references(root), files=[...new Set([...(await walk(root,'art')), ...(await walk(root,'public'))])].filter(p=>/\.(png|jpg|jpeg|webp|svg|woff2|mp3|wav|ogg)$/i.test(p));
  for(const p of refs.keys())if(!files.includes(p))throw Error(`Referenced asset missing: ${p}`);
- const procedural=['src/audio/music.ts','src/audio/bufferedLoop.ts','src/audio/heroMusic.ts','src/audio/appAudio.ts','src/audio/mix.ts','src/audio/battleAudio.ts','src/ui/skillEffects.ts','src/ui/citySkillEffects.ts','src/ui/shenPresentation.ts','src/ui/wenPresentation.ts','src/ui/portraitRig.ts','src/ui/keyedSprite.ts','src/orbs/civicDesign.ts'];
+ const procedural=['src/audio/music.ts','src/audio/bufferedLoop.ts','src/audio/heroMusic.ts','src/audio/appAudio.ts','src/audio/mix.ts','src/audio/battleAudio.ts','src/ui/skillEffects.ts','src/ui/citySkillEffects.ts','src/ui/shenPresentation.ts','src/ui/wenPresentation.ts','src/ui/caiPresentation.ts','src/ui/portraitRig.ts','src/ui/keyedSprite.ts','src/orbs/civicDesign.ts'];
  const sourceFiles=await walk(root,'src');files.push(...procedural.filter(p=>sourceFiles.includes(p)));
  const assets=[];
  for(const p of files.sort()){

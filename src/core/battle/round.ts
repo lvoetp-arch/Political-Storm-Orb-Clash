@@ -8,10 +8,10 @@ import type { Rng } from '../rng/mulberry32';
 /** Prototype tuning, deliberately separate from the approved skill design. */
 export const TUNING = { bossHp: 1_250_000, playerHp: 238_560, memberAttack: 33_000, teamRecovery: 12_000, enemyDamage: 24_000, shockDamage: 28_000, ultimateDamage: 32_000, shortenedMoveMs: 3000, obstacleCount: 3, maxObstacles: 6 } as const;
 export const SHEN_TUNING={suitHp:600_000,rallyHp:750_000,normalDamage:22_000,counterDamage:18_000,oceanDamage:42_000} as const;
-export type StageId = 'xu' | 'chiang' | 'shen' | 'wen';
+export type StageId = 'xu' | 'chiang' | 'shen' | 'wen' | 'cai';
 export type Battle = { vowTarget?:number; vowResult?:'met'|'missed'; selection?:EnemySelection; party?:PartyState; stage:StageId; difficulty:Difficulty; phase:1|2; phaseTurn:number; bossMaxHp:number; damageDealt:number; transitionPending:boolean; charging:boolean; counterReady:boolean; englishTurns:number; bossHp: number; playerHp: number; turn: number; shield: boolean; boosted: boolean; shortMoveTurns: number; outcome: 'playing' | 'won' | 'lost' };
-export type EnemyAction = 'normal' | 'defense' | 'shock' | 'ultimate' | 'heal' | 'convert' | 'charge' | 'alarm' | 'counter' | 'english' | 'ocean' | 'vow' | 'gift' | 'suitcase' | 'stand' | 'stand-hit' | 'none';
-export const ACTION_NAMES: Record<EnemyAction,string> = {normal:'言語攻擊',defense:'戰鬥藍',shock:'中指衝擊波',ultimate:'魔音直笛・議場交響曲',heal:'生生有鮮乳',convert:'問 A 答 B',charge:'萬安警報・蓄力',alarm:'萬安警報・全城戒備',counter:'問 A 答 A+',english:'博士學霸・英文溜',ocean:'台北大洋流',vow:'願賭服輸',gift:'禮到，問題也到',suitcase:'行李箱・打包走人',stand:'Over My Dead Body!!・預告','stand-hit':'Over My Dead Body!!',none:'戰鬥結束'};
+export type EnemyAction = 'normal' | 'defense' | 'shock' | 'ultimate' | 'heal' | 'convert' | 'charge' | 'alarm' | 'counter' | 'english' | 'ocean' | 'vow' | 'gift' | 'suitcase' | 'stand' | 'stand-hit' | 'hike' | 'cat' | 'ice' | 'captain' | 'captain-hit' | 'none';
+export const ACTION_NAMES: Record<EnemyAction,string> = {normal:'言語攻擊',defense:'戰鬥藍',shock:'中指衝擊波',ultimate:'魔音直笛・議場交響曲',heal:'生生有鮮乳',convert:'問 A 答 B',charge:'萬安警報・蓄力',alarm:'萬安警報・全城戒備',counter:'問 A 答 A+',english:'博士學霸・英文溜',ocean:'台北大洋流',vow:'願賭服輸',gift:'禮到，問題也到',suitcase:'行李箱・打包走人',stand:'Over My Dead Body!!・預告','stand-hit':'Over My Dead Body!!',hike:'爬山大絕梗',cat:'貓奴召喚',ice:'社群海巡・吃粉圓冰',captain:'台灣隊長・四重戰略・預告','captain-hit':'台灣隊長・四重戰略',none:'戰鬥結束'};
 export function actionForTurn(turn: number): EnemyAction {
   const step=(turn-1)%8+1;
   return step===3?'defense':step===5?'shock':step===7?'ultimate':'normal';
@@ -20,11 +20,12 @@ export function moveDuration(battle: Battle): number {return battle.shortMoveTur
 export type Round = { battle: Battle; damage: number; healing: number; counterDamage:number; action: EnemyAction };
 export const CHIANG_TUNING={suitHp:600_000,crownHp:750_000,transitionHeal:.15} as const;
 export function bossName(battle:Battle):string {return CHARACTER_NAMES[battle.stage];}
-export function actionName(battle:Battle,action:EnemyAction):string {return action==='normal'?(battle.stage==='wen'?'議場直球':battle.stage==='shen'?'學霸論述':battle.stage==='chiang'?'市長發言':ACTION_NAMES.normal):ACTION_NAMES[action];}
-export function sceneName(battle:Battle):string {return battle.stage==='wen'?'議場・承諾攻防':battle.stage==='shen'?(battle.phase===1?'立院攻防・學霸質詢':'群眾集會・洋流廣場'):battle.stage==='chiang'?(battle.phase===1?'市政發布中心':'王冠主場'):'戰鬥議場';}
+export function actionName(battle:Battle,action:EnemyAction):string {return action==='normal'?(battle.stage==='cai'?'冷靜論述':battle.stage==='wen'?'議場直球':battle.stage==='shen'?'學霸論述':battle.stage==='chiang'?'市長發言':ACTION_NAMES.normal):ACTION_NAMES[action];}
+export function sceneName(battle:Battle):string {return battle.stage==='cai'?'隊長指揮廳':battle.stage==='wen'?'議場・承諾攻防':battle.stage==='shen'?(battle.phase===1?'立院攻防・學霸質詢':'群眾集會・洋流廣場'):battle.stage==='chiang'?(battle.phase===1?'市政發布中心':'王冠主場'):'戰鬥議場';}
 export function actionForBattle(battle:Battle):EnemyAction {
   if(battle.outcome!=='playing'||battle.transitionPending)return 'none';
   if(battle.selection)return battle.selection.queued;
+  if(battle.stage==='cai')return battle.charging?'captain-hit':(['normal','hike','cat','normal','ice','captain','captain-hit','normal'] as const)[Math.max(0,battle.phaseTurn-1)%8]!;
   if(battle.stage==='wen')return battle.charging?'stand-hit':(['normal','vow','gift','normal','suitcase','stand','stand-hit','normal'] as const)[Math.max(0,battle.phaseTurn-1)%8]!;
   if(battle.stage==='xu')return actionForTurn(battle.turn);
   if(battle.stage==='shen')return (battle.phase===1?(['normal','counter','normal','english','normal','counter'] as const):(['normal','counter','normal','english','normal','ocean'] as const))[(battle.phaseTurn-1)%6]??'normal';
@@ -69,8 +70,8 @@ export function playerRound(previous: Battle, waves: ResolveWave[]): Round {
 }
 /** Nominal incoming damage, before clamping to remaining HP. Shared by preview and resolution. */
 export function enemyDamageValue(battle:Battle,action:EnemyAction):number {
-  if(['none','defense','heal','charge','counter','english','vow','gift','suitcase','stand'].includes(action)||((action==='alarm'||action==='stand-hit')&&!battle.charging))return 0;
-  const base=battle.stage==='wen'?(action==='stand-hit'?60_000:24_000):battle.stage==='shen'?(action==='ocean'?SHEN_TUNING.oceanDamage:battle.phase===1?18_000:SHEN_TUNING.normalDamage):battle.stage==='chiang'?(action==='alarm'?(battle.phase===1?54000:68000):action==='convert'?(battle.phase===1?12000:18000):(battle.phase===1?20000:28000)):action==='shock'?TUNING.shockDamage:action==='ultimate'?TUNING.ultimateDamage:TUNING.enemyDamage;
+  if(['none','defense','heal','charge','counter','english','vow','gift','suitcase','stand','hike','cat','ice','captain'].includes(action)||((action==='alarm'||action==='stand-hit'||action==='captain-hit')&&!battle.charging))return 0;
+  const base=battle.stage==='cai'||battle.stage==='wen'?(action==='stand-hit'||action==='captain-hit'?60_000:24_000):battle.stage==='shen'?(action==='ocean'?SHEN_TUNING.oceanDamage:battle.phase===1?18_000:SHEN_TUNING.normalDamage):battle.stage==='chiang'?(action==='alarm'?(battle.phase===1?54000:68000):action==='convert'?(battle.phase===1?12000:18000):(battle.phase===1?20000:28000)):action==='shock'?TUNING.shockDamage:action==='ultimate'?TUNING.ultimateDamage:TUNING.enemyDamage;
   return Math.floor(difficultyDamage(base*(action==='normal'&&battle.boosted?1.5:1),battle.difficulty)*wardMultiplier(battle.party));
 }
 export function counterDamageValue(battle:Battle):number {return battle.stage==='shen'?Math.floor(difficultyDamage(SHEN_TUNING.counterDamage,battle.difficulty)*wardMultiplier(battle.party)):0;}
@@ -83,9 +84,11 @@ function resolveEnemyAction(previous: Battle, action: Round['action']): {battle:
   if (previous.outcome!=='playing'||previous.transitionPending||action==='none') return {battle:previous,damage:0};
   const active=previous;previous=previous.party?.ward?{...previous,party:{...previous.party,ward:false}}:previous;
   if(action==='vow')return {battle:{...previous,shield:true,vowTarget:vowComboTarget(previous),vowResult:undefined},damage:0};
-  if(action==='stand')return {battle:{...previous,charging:true},damage:0};
-  if(action==='gift'||action==='suitcase')return {battle:{...previous},damage:0};
-  if(action==='stand-hit'&&!previous.charging)return {battle:active,damage:0};
+  if(action==='stand'||action==='captain')return {battle:{...previous,charging:true},damage:0};
+  if(action==='gift'||action==='suitcase'||action==='ice')return {battle:{...previous},damage:0};
+  if((action==='stand-hit'||action==='captain-hit')&&!previous.charging)return {battle:active,damage:0};
+  if(action==='hike')return {battle:{...previous,shield:true,boosted:true},damage:0};
+  if(action==='cat')return {battle:{...previous,bossHp:Math.min(previous.bossMaxHp,previous.bossHp+Math.floor(previous.bossMaxHp*(DIFFICULTIES[previous.difficulty].enemyHeal??.08)))},damage:0};
   if(action==='counter')return {battle:{...previous,counterReady:true,shield:true},damage:0};
   if(action==='english')return {battle:{...previous,englishTurns:1},damage:0};
   if(action==='alarm'&&!previous.charging)return {battle:active,damage:0};
@@ -94,7 +97,7 @@ function resolveEnemyAction(previous: Battle, action: Round['action']): {battle:
   if(action==='defense') return {battle:{...previous,shield:true,boosted:true},damage:0};
   const damage=Math.min(previous.playerHp,enemyDamageValue(active,action));
   const playerHp=previous.playerHp-damage;
-  return {battle:{...previous,playerHp,charging:action==='alarm'||action==='stand-hit'?false:previous.charging,boosted:action==='normal'?false:previous.boosted,shortMoveTurns:action==='ultimate'?1:previous.shortMoveTurns,outcome:playerHp===0?'lost':'playing'},damage};
+  return {battle:{...previous,playerHp,charging:action==='alarm'||action==='stand-hit'||action==='captain-hit'?false:previous.charging,boosted:action==='normal'?false:previous.boosted,shortMoveTurns:action==='ultimate'?1:previous.shortMoveTurns,outcome:playerHp===0?'lost':'playing'},damage};
 }
 
 /** Skills only place obstacles at impact. Normal opening/refill RNG never creates them. */
@@ -134,6 +137,17 @@ export function shuffleCrowdBoard(board:Board,rng:Rng):Board {
 }
 
 export function vowComboTarget(battle:Battle):number {return battle.difficulty==='easy'?3:battle.difficulty==='normal'?4:5;}
+export function lureHeartCount(battle:Battle):number {return battle.difficulty==='easy'?3:battle.difficulty==='normal'?4:5;}
+/** Attract ordinary attack tokens into hearts without touching obstacles or existing hearts. */
+export function lureHearts(board:Board,rng:Rng,count=4):{board:Board;cells:{row:number;col:number}[]} {
+ const next=cloneBoard(board),candidates:{row:number;col:number}[]=[],selected:{row:number;col:number}[]=[];
+ board.cells.forEach((line,row)=>line.forEach((kind,col)=>{if(kind&&kind!=='HEART'&&kind!=='OBSTACLE')candidates.push({row,col});}));
+ for(let i=0,n=Math.min(Math.max(0,Math.floor(count)),candidates.length);i<n;i++){
+  const cell=candidates.splice(rng.int(candidates.length),1)[0]!;selected.push(cell);
+  next.cells[cell.row]![cell.col]='HEART';
+ }
+ return {board:next,cells:selected};
+}
 /** Select at most six ordinary tokens without replacement; hearts/obstacles and all other cells stay put. */
 export function packSuitcase(board:Board,rng:Rng,count=6):{board:Board;cells:{row:number;col:number}[]} {
  const next=cloneBoard(board),candidates:{row:number;col:number}[]=[],selected:{row:number;col:number}[]=[];

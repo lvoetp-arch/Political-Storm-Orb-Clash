@@ -9,8 +9,8 @@ try{
  for(let i=0;i<100;i++){try{if((await fetch(base)).ok)break;}catch{}if(server.exitCode!==null)throw Error(output);await new Promise(r=>setTimeout(r,100));}
  browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})});
  const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true});const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});await mkdir(evidence,{recursive:true});
- await page.goto(`${base}/?screen=team&stage=xu`);await page.waitForFunction(()=>document.querySelectorAll('.team-roster .team-portrait[data-ready=true]').length===6);
- assert.equal(await page.locator('.team-member').count(),6);for(const name of ['小心心・議場風暴','小洋洋・立院西裝','小洋洋・群眾便服','小灣灣・市政西裝','小灣灣・王冠主場','問世間・承諾攻防'])assert.equal(await page.getByRole('button',{name:`選擇${name}`,exact:true}).count(),1);
+ await page.goto(`${base}/?screen=team&stage=xu`);await page.waitForFunction(()=>document.querySelectorAll('.team-roster .team-portrait[data-ready=true]').length===7);
+ assert.equal(await page.locator('.team-member').count(),7);for(const name of ['小心心・議場風暴','小洋洋・立院西裝','小洋洋・群眾便服','小灣灣・市政西裝','小灣灣・王冠主場','問世間・承諾攻防','辣台妹・台灣隊長'])assert.equal(await page.getByRole('button',{name:`選擇${name}`,exact:true}).count(),1);
  assert.doesNotMatch(await page.locator('main').innerText(),/發聲隊員|查證隊員|參與隊員|問責隊員|監督隊員/);
  // Real horizontal touch changes the gallery, not the chosen party.
  const box=await page.locator('.team-roster').boundingBox(),cdp=await page.context().newCDPSession(page),y=Math.max(20,Math.min(800,box.y+box.height*.4));
@@ -28,7 +28,7 @@ try{
  if(!production)await page.waitForFunction(()=>document.querySelector('canvas').__boardSnapshot().partyPortraitsReady);
  else await page.waitForLoadState('networkidle');
  assert.match(await page.locator('[data-player-skill=oversight]').getAttribute('aria-label'),/小灣灣・王冠主場/);assert.match(await page.locator('[data-player-skill=procedure]').getAttribute('aria-label'),/小灣灣・市政西裝/);assert.match(await page.locator('[data-player-skill=voice]').getAttribute('aria-label'),/小心心/);await page.screenshot({path:`${evidence}/battle.png`});
- await page.goto(`${base}/?screen=select&stage=chiang`);await page.waitForFunction(()=>document.querySelectorAll('.carousel-portrait[data-ready=true]').length===4);await page.screenshot({path:`${evidence}/challenge-controls.png`});
+ await page.goto(`${base}/?screen=select&stage=chiang`);await page.waitForFunction(()=>document.querySelectorAll('.carousel-portrait[data-ready=true]').length===5);await page.screenshot({path:`${evidence}/challenge-controls.png`});
  assert.match(await page.locator('.challenge-button').evaluate(el=>getComputedStyle(el).backgroundImage),/99, 54, 160/);
  assert.deepEqual(errors,[]);console.log(`PASS ${production?'built':'dev'} opponent allies: real identities/art decode, native gallery swipe without accidental choice, costume compatibility, party HUD, premium buttons and phone/landscape/desktop fit`);
 }finally{await browser?.close();server.kill();}

@@ -14,15 +14,17 @@ function sequence(stage:StageId,seed:number,phase:1|2=1){
   expect(JSON.stringify(b)).toBe(before);
   const r=playerRound(b,waves);expect(r.action).toBe(announced);b=r.battle;
   const definition=ENEMY_SKILL_POOLS[stage][phase].find(s=>s.action===r.action);
-  if(r.action!=='alarm'){expect(definition).toBeDefined();expect(b.phaseTurn).toBeGreaterThanOrEqual(definition!.earliest);expect(b.phaseTurn-(b.selection!.lastUsed[r.action]??-Infinity)).toBeGreaterThan(definition!.cooldown);}
+  if(r.action!=='alarm'&&r.action!=='stand-hit'&&r.action!=='captain-hit'){expect(definition).toBeDefined();expect(b.phaseTurn).toBeGreaterThanOrEqual(definition!.earliest);expect(b.phaseTurn-(b.selection!.lastUsed[r.action]??-Infinity)).toBeGreaterThan(definition!.cooldown);}
   const e=enemyAction(b,r.action);expect(enemyAction(e.battle,r.action).battle).toBe(e.battle);b=e.battle;
   actions.push(r.action);
   if(r.action==='charge')expect(forecastAction(b)).toBe('alarm');
+  if(r.action==='stand')expect(forecastAction(b)).toBe('stand-hit');
+  if(r.action==='captain')expect(forecastAction(b)).toBe('captain-hit');
  }
  return actions;
 }
 describe('committed seeded enemy plans',()=>{
- for(const stage of ['xu','chiang','shen'] as StageId[])it(`${stage}: deterministic, seed-sensitive, eligible, cooldown-safe, and forecast stable`,()=>{
+ for(const stage of ['xu','chiang','shen','wen','cai'] as StageId[])it(`${stage}: deterministic, seed-sensitive, eligible, cooldown-safe, and forecast stable`,()=>{
   const first=sequence(stage,42);expect(sequence(stage,42)).toEqual(first);
   const variants=Array.from({length:12},(_,seed)=>sequence(stage,seed).join(','));expect(new Set(variants).size).toBeGreaterThan(1);
  });

@@ -1,0 +1,319 @@
+{
+  "characterId": "C006",
+  "name": "辣台妹",
+  "stage": "cai",
+  "slug": "cai-yingwen",
+  "version": 1,
+  "date": "2026-11-19",
+  "authorization": "使用者本輪明確要求開分支把辣台妹設定圖編成可玩關卡與招式特效。僅本地／GitHub 測試整合；非正式發行簽核。C005 仍保留給魯彥彥。",
+  "tool": "image_gen.imagegen",
+  "modelVersion": null,
+  "sources": [
+    {
+      "id": "user-skill-sheet",
+      "description": "本輪技能／分鏡設定圖，動作、道具與招式構圖參考；圖中文字衝突時以文字需求與 ADR-010 為準。"
+    },
+    {
+      "id": "user-three-pose",
+      "description": "本輪三姿勢半身，臉、短髮、眼鏡與深藍西裝依據。"
+    },
+    {
+      "id": "user-wen-live",
+      "description": "使用者提供問世間已進遊戲的選關／戰鬥截圖與 live URL，作為第四位可玩模式的對照，不複製其專屬姿勢。"
+    }
+  ],
+  "sourceAvailability": "設定圖與三姿勢已於對話檢視；工具未提供可下載原檔路徑，因此不偽稱已將附件原始位元組納入 Git。保存本輪實際生成輸出，SHA256 可追溯。",
+  "generationRounds": {
+    "round1": [
+      "pointing-v1.png",
+      "actions-v1.png",
+      "expressions-v1.png"
+    ],
+    "round2": [
+      "office-v1.png",
+      "props-v1.png",
+      "fullbody-v1.png"
+    ]
+  },
+  "assets": [
+    {
+      "id": "C006-pointing-v1",
+      "path": "public/draft/cai-yingwen/pointing-v1.png",
+      "sourceOutput": "pointing-v1.jpg",
+      "sha256": "496748e7ddc96bb0bff8b58549c9245f53e7a164ceca4f410d381cafe152a2f0",
+      "bytes": 540143,
+      "dimensions": [
+        609,
+        864
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-v1",
+      "bakedText": false
+    },
+    {
+      "id": "C006-actions-v1",
+      "path": "public/draft/cai-yingwen/actions-v1.png",
+      "sourceOutput": "actions-v1.jpg",
+      "sha256": "5d35933c40a1e34bb0fc5b0c096888f734efb88cccda0502dc20a491b6ff79c1",
+      "bytes": 1694267,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-v1",
+      "bakedText": false,
+      "frames": [
+        {
+          "name": "cat",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "ice",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "hike",
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "captain",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "accept",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "victory",
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C006-expressions-v1",
+      "path": "public/draft/cai-yingwen/expressions-v1.png",
+      "sourceOutput": "expressions-v1.jpg",
+      "sha256": "33657a8813090e052ae29cdff93f3e5593dc70a64b0f5d0f66c3e11541c2191f",
+      "bytes": 1480506,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-v1",
+      "bakedText": false,
+      "frames": [
+        {
+          "name": "composed",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "decisive",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "laugh",
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "skeptical",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "concern",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "smile",
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C006-office-v1",
+      "path": "public/draft/cai-yingwen/office-v1.png",
+      "sourceOutput": "office-v1.jpg",
+      "sha256": "facd20ad7ec13a8851ce0edb2f77ec5d67b31cedd429cab362b1bf10f0765e56",
+      "bytes": 1940200,
+      "dimensions": [
+        864,
+        1152
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-v1",
+      "bakedText": false
+    },
+    {
+      "id": "C006-props-v1",
+      "path": "public/draft/cai-yingwen/props-v1.png",
+      "sourceOutput": "props-v1.jpg",
+      "sha256": "c12bb1f0c934199741d74b62356616b93aaf33cb58de01983f389d7a87ad18a5",
+      "bytes": 1454379,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-v1",
+      "bakedText": false,
+      "frames": [
+        {
+          "name": "cat",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "phone",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "backpack",
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "ice",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "papers",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "wind-shield",
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C006-fullbody-v1",
+      "path": "public/draft/cai-yingwen/fullbody-v1.png",
+      "sourceOutput": "fullbody-v1.jpg",
+      "sha256": "dfc3b3a88a51cd67afeabaeee0d571b344508704a5c312662def8d7d00052957",
+      "bytes": 332606,
+      "dimensions": [
+        378,
+        1147
+      ],
+      "status": "setting-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-v1",
+      "bakedText": false
+    }
+  ],
+  "layers": {
+    "character": "pointing PNG + action/expression atlas frames; independent character layer",
+    "props": "props atlas; independent cat/phone/backpack/ice/papers/wind-shield",
+    "background": "office-v1.png",
+    "effects": "src/ui/caiPresentation.ts",
+    "dialogue": "src/content/caiArt.ts",
+    "limitation": "非 PSD／骨架檔；手臂仍在各姿勢人物圖中，未交付可獨立旋轉的肩肘拆件。圖集為固定512格。指揮廳背景偏寫實，屬預覽場景層，非正式 B2-R 定稿。"
+  },
+  "contentReview": {
+    "ice": "粉圓冰是明示虛構的遊戲道具與換珠演出，不對應歷史事件。",
+    "cat": "貓奴召喚是虛構遊戲回復，不加永久護盾。",
+    "captain": "台灣隊長蓄勢／強攻為遊戲機制；「台灣隊，出發！」為虛構台詞。",
+    "excluded": [
+      "現實國旗",
+      "現實政黨徽記",
+      "配音",
+      "血腥／自傷",
+      "舊版神魔符石",
+      "未查核政治指控"
+    ]
+  }
+}

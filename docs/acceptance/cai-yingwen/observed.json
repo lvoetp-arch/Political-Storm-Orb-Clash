@@ -1,0 +1,45 @@
+{
+  "observed": [
+    {
+      "turn": 1,
+      "action": "normal",
+      "hp": 214560
+    },
+    {
+      "turn": 2,
+      "action": "hike",
+      "hp": 214560
+    },
+    {
+      "turn": 3,
+      "action": "cat",
+      "hp": 214560
+    },
+    {
+      "turn": 4,
+      "action": "normal",
+      "hp": 178560
+    },
+    {
+      "turn": 5,
+      "action": "ice",
+      "hp": 178560
+    },
+    {
+      "turn": 6,
+      "action": "captain",
+      "hp": 193560
+    },
+    {
+      "turn": 7,
+      "action": "captain-hit",
+      "hp": 133560
+    },
+    {
+      "turn": 8,
+      "action": "normal",
+      "hp": 109560
+    }
+  ],
+  "errors": []
+}
