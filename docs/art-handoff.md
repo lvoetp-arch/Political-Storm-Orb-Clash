@@ -28,3 +28,12 @@ explorer downloads\art-handoff
 輸出目錄已忽略，不把重複的大型 ZIP 推到 GitHub。腳本只用 Node 內建模組，支援 UTF-8 中文檔名，附每包 SHA256 及 `PACKAGES.json`。每次執行以目前 checkout 打包，記錄 commit 與工作樹是否有變更；如需乾淨基線，先確認 `git status --short` 無未提交修改。
 
 腳本只讀選定圖片／規格／程式，寫入 `downloads/art-handoff/`；不收 `.env`、`.git`、node_modules 或其他私人硬碟目錄。不進行 Netlify 操作。
+
+
+## 2026-11-19 C004 問世間任務授權（north-star v1.8）
+
+使用者明確要求「把這些參考資料重新編製成可讓遊戲使用的素材檔，並讓遊戲第四個角色可以玩」。此任務取代先前「停止人物製作／僅命名登錄」對問世間的限制，准許 C004／wen／wen-shijian 的素材加工、試玩整合與測試分支交付；其餘人物與未授權擴充維持原範圍。四位對手、六種造型任選三人；不新增相剋、抽卡或解鎖。以本輪文字技能規格優先於參考圖內文字。
+
+五招為議場直球、願賭服輸、禮到，問題也到、行李箱・打包走人、Over My Dead Body!!（蓄勢／強攻屬同一招）。送禮加可拆障礙；行李箱收走部分攻擊珠再替換；達成承諾 Combo 則主動撤盾。詳 [C004 規格與素材](bosses/C004-wen-shijian.md)／[ADR-009](decisions/ADR-009-wen-playable.md)。所有數值為本地試玩值。
+
+新生成輸出留在 public/draft/wen-shijian，以 bundle.json 記錄來源、SHA256、圖集座標與分層限制；本任務明確授權引用試玩素材，但不代表人工正式美術核准或 P6 發行通過。不覆寫前三人批准母版。僅推 GitHub 測試分支；不合併 main、不部署或重啟 Netlify 自動發布。禮物是明示虛構的通用遊戲道具，引述候選仍待查核，不宣稱真實歷史事件。

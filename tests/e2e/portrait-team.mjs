@@ -7,7 +7,7 @@ try{
   const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:2.75,hasTouch:true,isMobile:true});const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.goto(base+'/?screen=team');await page.waitForLoadState('networkidle');
   const fit=async()=>{const r=await page.locator('.team-start').boundingBox();assert.ok(r.y>=0&&r.y+r.height<=height,`start visible at ${width}x${height}`);const size=await page.locator('#game').evaluate(e=>({h:e.clientHeight,s:e.scrollHeight,top:e.scrollTop}));assert.ok(size.s<=size.h+1,'no vertical team scroll');assert.equal(size.top,0);};await fit();
-  assert.equal(await page.locator('.team-member').count(),5);assert.equal(await page.locator('.team-start').isDisabled(),true);
+  assert.equal(await page.locator('.team-member').count(),6);assert.equal(await page.locator('.team-start').isDisabled(),true);
   for(const id of ['voice','knowledge','participation'])await page.locator(`[data-member="${id}"]`).click();
   assert.equal(await page.locator('.team-start').isEnabled(),true);await fit();
   await page.locator('.team-roster').evaluate(e=>e.scrollLeft=e.scrollWidth);const left=await page.locator('.team-roster').evaluate(e=>e.scrollLeft);assert.ok(left>0);await page.getByRole('button',{name:/移除第 1 位/}).click();assert.ok(await page.locator('.team-roster').evaluate(e=>e.scrollLeft)>0,'selection update preserves horizontal position');
@@ -21,5 +21,5 @@ try{
   assert.deepEqual(errors,[]);await context.close();
  }
  const desktop=await browser.newPage({viewport:{width:1440,height:900}});await desktop.goto(base+'/?screen=team');assert.equal(await desktop.locator('.portrait-orientation').isVisible(),false);const s=await desktop.locator('.team-start').boundingBox();assert.ok(s.y+s.height<=900);await desktop.close();
- console.log('PASS production: four phone sizes single-page team selection, five forms, preserved scroll/selection, portrait guard and battle pause/resume, desktop unchanged');
+ console.log('PASS production: four phone sizes single-page team selection, six forms, preserved scroll/selection, portrait guard and battle pause/resume, desktop unchanged');
 }finally{await browser?.close();server.kill();}

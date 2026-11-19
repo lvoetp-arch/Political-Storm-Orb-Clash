@@ -5,7 +5,7 @@ try{
  browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||'/usr/bin/chromium'});
  const page=await browser.newPage({viewport:{width:393,height:740},deviceScaleFactor:2.75,isMobile:true,hasTouch:true}),errors=[];page.on('pageerror',e=>errors.push(String(e)));
  await page.addInitScript(()=>{localStorage.setItem('political-storm.sound-muted','false');localStorage.setItem('political-storm.audio-preferences',JSON.stringify({musicVolume:1,effectsVolume:1,musicMuted:false}));window.audioContexts=[];window.audioNodes=0;const Native=window.AudioContext;window.AudioContext=new Proxy(Native,{construct(target,args){const ctx=Reflect.construct(target,args);window.audioContexts.push(ctx);const make=ctx.createOscillator.bind(ctx);ctx.createOscillator=()=>{window.audioNodes++;return make();};return ctx;}});window.surfaces=new Set();const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(...args){if(args[0]==='2d')window.surfaces.add(this);return original.apply(this,args);};});
- await page.goto(base+'/?stage=chiang');await page.waitForLoadState('networkidle');await page.waitForTimeout(600);
+ await page.goto(base+(process.argv.includes('--wen')?'/?stage=wen':'/?stage=chiang'));await page.waitForLoadState('networkidle');await page.waitForTimeout(600);
  const inspect=()=>page.locator('canvas[data-battle]').evaluate(c=>{const p=c.getContext('2d'),r=c.getBoundingClientRect();return {scale:p.getTransform().a,expected:c.width/390,box:[r.x,r.y,r.width,r.height]};});
  const before=await inspect();assert.ok(before.scale>1);
  // Reproduces backing-store reset without a CSS resize: Chrome loses the 2D transform.

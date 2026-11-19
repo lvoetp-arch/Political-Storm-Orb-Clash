@@ -1,5 +1,5 @@
 import {DIFFICULTIES} from './difficulty';
-import { actionName, counterDamageValue, enemyDamageValue, forecastAction, moveDuration, type Battle, type EnemyAction } from './round';
+import { actionName, counterDamageValue, enemyDamageValue, forecastAction, vowComboTarget, moveDuration, type Battle, type EnemyAction } from './round';
 
 export type CombatMoment = { phase:'player'|'counter'|'windup'|'impact'; action:EnemyAction; damage:number; healing:number; counterDamage:number };
 export type EnemyForecast = { action:EnemyAction; name:string; timing:string; details:[string,string]; warnings:string[]; damage:number; danger:boolean };
@@ -28,6 +28,11 @@ export function enemyForecast(battle:Battle,moment:CombatMoment|null=null):Enemy
     case 'counter':details=['啟動減傷 50%・本次不扣血',`之後受擊反擊 ${n(counterDamageValue(battle))}，存活才觸發`];break;
     case 'english':details=['遮蔽 8 格圖案，持續 1 次轉珠','保留屬性文字，可照常移動'];break;
     case 'ocean':details=[`傷害 ${n(damage)}・全盤 30 珠洗牌`,'原有各色數量不變，不自動消除'];break;
+    case 'vow':details=[`承諾挑戰：下次達 ${vowComboTarget(battle)} Combo`, '達標親手撤盾；未達標，本次傷害減半'];break;
+    case 'gift':details=[`加入最多 ${DIFFICULTIES[battle.difficulty].obstacles} 顆禮物障礙`,'鄰格消除可拆除・虛構遊戲道具'];break;
+    case 'suitcase':details=['收走最多 6 顆攻擊珠，再倒出替換珠','保留回復／障礙，不自動消除'];break;
+    case 'stand':details=['架起最後防線，本次不扣血',`下次敵方行動強攻 ${n(enemyDamageValue({...battle,charging:true},'stand-hit'))}`];break;
+    case 'stand-hit':details=[`最後防線強攻 ${n(damage)}`,'預告後才發動，擊倒對手可中止'];break;
     case 'none':details=['本次沒有敵方行動',''];break;
   }
   if(moment?.phase==='impact') {
@@ -39,6 +44,8 @@ export function enemyForecast(battle:Battle,moment:CombatMoment|null=null):Enemy
   if(battle.counterReady)warnings.push(`受擊反擊 ${n(counterDamageValue(battle))}`);
   if(battle.shortMoveTurns>0)warnings.push(`本次轉珠 ${moveDuration(battle)/1000} 秒`);
   if(battle.englishTurns>0)warnings.push('8 格英文遮蔽');
+  if(battle.vowTarget)warnings.push(`承諾：本次 ${battle.vowTarget} Combo 撤盾`);
+  if(battle.vowResult==='met')warnings.push('達標・履約撤盾');
   if(battle.shield)warnings.push('敵方減傷 50%');
-  return {action,name:actionName(battle,action),timing:moment?.phase==='windup'?'準備發動・命中時生效':moment?.phase==='impact'?'已生效・顯示本次實際結果':moment?.phase==='player'?'我方結算後・敵方存活才發動':'本次消除後・敵方存活才發動',details,warnings,damage,danger:action==='alarm'||action==='ocean'||action==='ultimate'};
+  return {action,name:actionName(battle,action),timing:moment?.phase==='windup'?'準備發動・命中時生效':moment?.phase==='impact'?'已生效・顯示本次實際結果':moment?.phase==='player'?'我方結算後・敵方存活才發動':'本次消除後・敵方存活才發動',details,warnings,damage,danger:action==='stand'||action==='stand-hit'||action==='alarm'||action==='ocean'||action==='ultimate'};
 }

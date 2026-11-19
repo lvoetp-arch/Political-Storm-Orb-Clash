@@ -10,7 +10,7 @@ const server=spawn(process.execPath,['node_modules/vite/bin/vite.js',...(product
 let output='';server.stdout.on('data',d=>output+=d);server.stderr.on('data',d=>output+=d);
 let browser;
 const base=`http://127.0.0.1:${port}`;
-const names={xu:'小心心',chiang:'小灣灣',shen:'小洋洋'};
+const names={xu:'小心心',chiang:'小灣灣',shen:'小洋洋',wen:'問世間'};
 try {
   let ready=false;for(let i=0;i<100;i++){
     if(server.exitCode!==null)throw Error(output);
@@ -32,7 +32,7 @@ try {
     assert.ok(bounds&&bounds.x>=0&&bounds.y>=0&&bounds.y+bounds.height<=size.height&&bounds.x+bounds.width<=size.width);
   }
   await page.getByRole('button',{name:/開始遊戲/}).click();
-  assert.equal(await page.getByRole('group',{name:'選擇對手'}).getByRole('button').count(),3);
+  assert.equal(await page.getByRole('group',{name:'選擇對手'}).getByRole('button').count(),4);
   assert.equal(await page.getByRole('group',{name:'選擇難度'}).getByRole('button').count(),3);
   const state=()=>page.locator('canvas[data-battle]').evaluate(c=>c.__boardSnapshot());
   const battleReady=async()=>{
@@ -51,13 +51,13 @@ try {
     await page.getByRole('heading',{name:'選擇你的對手',exact:false}).waitFor();
   };
   // Every opponent/difficulty is immediately usable; exiting clears the old runtime.
-  for(const stage of ['xu','chiang','shen'])for(const difficulty of ['easy','normal','hard']){
+  for(const stage of ['xu','chiang','shen','wen'])for(const difficulty of ['easy','normal','hard']){
     await enter(stage,difficulty);
     assert.equal(await page.getByRole('combobox').count(),0);
     assert.match(await page.locator('canvas[data-battle]').getAttribute('aria-label'),new RegExp(names[stage]));
     if(!production){
       const initial=await state();assert.equal(initial.battle.difficulty,difficulty);assert.equal(initial.battle.stage,stage);
-      assert.equal(initial.battle.bossHp,Math.floor((stage==='xu'?1250000:600000)*({easy:.7,normal:1,hard:1.25})[difficulty]));
+      assert.equal(initial.battle.bossHp,Math.floor((stage==='xu'||stage==='wen'?1250000:600000)*({easy:.7,normal:1,hard:1.25})[difficulty]));
       await page.getByRole('button',{name:'返回選擇對手',exact:true}).click();assert.equal((await state()).paused,true);
       await page.getByRole('button',{name:'繼續戰鬥',exact:true}).click();assert.equal((await state()).paused,false);assert.equal((await state()).turn,0);
       await page.evaluate(()=>{window.__oldSnapshot=document.querySelector('canvas[data-battle]').__boardSnapshot;});
@@ -68,7 +68,7 @@ try {
       await page.waitForTimeout(80);assert.equal((await page.evaluate(()=>window.__oldSnapshot())).renderedFrames,old.renderedFrames);
     }
   }
-  console.log(production?'PASS all 9 built opponent/difficulty choices, leave and repeated entry':'PASS all 9 opponent/difficulty choices, no in-battle selector, cancel/leave, disposed RAF/audio and repeated entry');
+  console.log(production?'PASS all 12 built opponent/difficulty choices, leave and repeated entry':'PASS all 12 opponent/difficulty choices, no in-battle selector, cancel/leave, disposed RAF/audio and repeated entry');
   await page.getByRole('button',{name:'挑戰小灣灣',exact:true}).click();await page.locator('.opponent-picker[data-selected=chiang][data-moving=false]').waitFor();
   assert.equal(await page.locator('.encounter-info,.feature-list,.opponent-tabs').count(),0);await page.screenshot({path:`${evidence}/selection-390.png`});
   // Scrolling keeps every control reachable in small and landscape layouts.

@@ -8,6 +8,7 @@ export const PLAYER_ROSTER=[
  {id:'participation',name:CHARACTER_NAMES.shen,variant:'群眾便服',character:'shen',kind:'WOOD',color:'#23a891',portrait:'/draft/shen-boyang/rally-speaker-v1.png',background:'/draft/shen-boyang/rally-plaza-v1.png',crop:[.12,0,.75,.63]},
  {id:'procedure',name:CHARACTER_NAMES.chiang,variant:'市政西裝',character:'chiang',kind:'LIGHT',color:'#c39436',portrait:'/draft/chiang-wanan/suit-upper-preview.png',background:'/draft/chiang-wanan/civic-press-preview.png',crop:[.19,0,.65,.63]},
  {id:'oversight',name:CHARACTER_NAMES.chiang,variant:'王冠主場',character:'chiang',kind:'DARK',color:'#8a4dd9',portrait:'/draft/chiang-wanan/crown-upper-preview.png',background:'/draft/chiang-wanan/civic-press-preview.png',crop:[.12,0,.75,.84]},
+ {id:'promise',name:CHARACTER_NAMES.wen,variant:'承諾攻防',character:'wen',kind:'LIGHT',color:'#e1a441',portrait:'/draft/wen-shijian/question-v1.png',background:'/draft/wen-shijian/chamber-v1.png',crop:[.1,0,.8,.92]},
 ] as const satisfies readonly {id:string;name:string;variant:string;character:string;kind:CivicKind;color:string;portrait:string;background:string;crop:readonly [number,number,number,number]}[];
 export type PlayerId=typeof PLAYER_ROSTER[number]['id'];
 export const PLAYER_IDS:readonly string[]=PLAYER_ROSTER.map(member=>member.id);

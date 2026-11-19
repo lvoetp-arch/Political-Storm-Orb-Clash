@@ -3711,6 +3711,122 @@
       ]
     },
     {
+      "id": "asset-3e556a03ed843186",
+      "owner": "C004",
+      "category": "character",
+      "path": "public/draft/wen-shijian/actions-v1.png",
+      "sha256": "57e74fbf36483ea54a6acbd3005242a47372847171458a5ff210072bfe501786",
+      "bytes": 2590703,
+      "usage": [
+        "src/content/wenArt.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-93a1ce00c143fa54",
+      "owner": "C004",
+      "category": "scene",
+      "path": "public/draft/wen-shijian/chamber-v1.png",
+      "sha256": "08c194f95f4be00ff5c555ce40c74e62c023f11b8423632c39a9708893628c4d",
+      "bytes": 2489332,
+      "usage": [
+        "src/content/encounters.ts",
+        "src/content/playerRoster.ts",
+        "src/content/wenArt.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-34228ae431ba4bcc",
+      "owner": "C004",
+      "category": "character",
+      "path": "public/draft/wen-shijian/expressions-v1.png",
+      "sha256": "276b816e8d64c26a6d4f79b40794daae604b7bcfdd42583addeb63a72c3a4ced",
+      "bytes": 2627012,
+      "usage": [
+        "src/content/wenArt.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-ce3688858881b943",
+      "owner": "C004",
+      "category": "character",
+      "path": "public/draft/wen-shijian/fullbody-v1.png",
+      "sha256": "b7c81b20940a7601709c3d8f9471296f0e7ff3868560cf3e5702e291603dbebe",
+      "bytes": 1649246,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "id": "asset-9bbcfa3aea14a270",
+      "owner": "C004",
+      "category": "character",
+      "path": "public/draft/wen-shijian/props-v1.png",
+      "sha256": "06674000ce574ab96e32593424d6740a1a9178771b8cf1778e1b4d1d434f0b8a",
+      "bytes": 2202553,
+      "usage": [
+        "src/content/wenArt.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-617fd007d9f013c4",
+      "owner": "C004",
+      "category": "character",
+      "path": "public/draft/wen-shijian/question-v1.png",
+      "sha256": "d5c3e4e43c5724ce88d47cccd75edba1113fff09e2b40cb5e8cbcc05e44ac4b9",
+      "bytes": 1805308,
+      "usage": [
+        "src/content/encounters.ts",
+        "src/content/playerRoster.ts",
+        "src/content/wenArt.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1359,
+        1157
+      ]
+    },
+    {
       "id": "asset-d01c0b41b0eb5eca",
       "owner": "C001",
       "category": "character",
@@ -3953,8 +4069,8 @@
       "owner": "shared",
       "category": "audio-source",
       "path": "src/audio/battleAudio.ts",
-      "sha256": "bfaee74d28c51c5580f775cba3497a067a4ed953decc08ac3fb51e41b93b95ea",
-      "bytes": 7704,
+      "sha256": "7745999b92b319e3c46c95fec787a489dddecc55f94189c37b070ace81223c4f",
+      "bytes": 8514,
       "usage": [
         "programmatic-runtime-source"
       ],
@@ -4105,6 +4221,21 @@
       "path": "src/ui/skillEffects.ts",
       "sha256": "67f1b3e49c6db661a7296e255cd7eb1a11e1bbe0f4aff95917efa59bc6e71d68",
       "bytes": 3832,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-18b31a749b412810",
+      "owner": "shared",
+      "category": "compositor-or-effect-source",
+      "path": "src/ui/wenPresentation.ts",
+      "sha256": "0c355c9343aae886de10c1fcf4de1fdd2f294d17a5bfa7a0bd49fef6ee663710",
+      "bytes": 4566,
       "usage": [
         "programmatic-runtime-source"
       ],

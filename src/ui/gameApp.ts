@@ -51,9 +51,9 @@ export function mountGameApp(host: HTMLElement): () => void {
       shell.innerHTML=`
         <header class="home-top"><span class="brand-seal">政</span><span>POLITICAL STORM</span><span class="edition">ORB CLASH</span></header>
         <div class="home-scene" aria-hidden="true"></div><div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
-        <div class="home-heading"><p class="eyebrow">一場風暴，三種主場。</p><h1><span>政壇</span><span>風暴</span></h1><p class="subtitle"><i></i>轉 珠 攻 防 戰<i></i></p></div>
+        <div class="home-heading"><p class="eyebrow">一場風暴，四種主場。</p><h1><span>政壇</span><span>風暴</span></h1><p class="subtitle"><i></i>轉 珠 攻 防 戰<i></i></p></div>
         <div class="ensemble" aria-label="三位對手集合主視覺"><div class="hero-radiance"></div><div class="hero-strike"></div></div>
-        <div class="home-bottom"><div class="roster-signature"><span>小洋洋</span><b>小心心</b><span>小灣灣</span></div><p class="home-hook">你的下一步，掀起下一場風暴。</p><button class="primary start-button" type="button">開始遊戲 <span aria-hidden="true">↗</span></button><p class="home-caption">自由挑戰三位對手 · 三種難度任你選</p><footer>政治戲仿・虛構角色與招式</footer></div>`;
+        <div class="home-bottom"><div class="roster-signature"><span>小洋洋</span><b>小心心</b><span>小灣灣</span><span>問世間</span></div><p class="home-hook">你的下一步，掀起下一場風暴。</p><button class="primary start-button" type="button">開始遊戲 <span aria-hidden="true">↗</span></button><p class="home-caption">自由挑戰四位對手 · 三種難度任你選</p><footer>政治戲仿・虛構角色與招式</footer></div>`;
       const header=shell.querySelector<HTMLElement>('.home-top')!;
       header.querySelector('.edition')?.remove();
       mountAudioSettings(header);

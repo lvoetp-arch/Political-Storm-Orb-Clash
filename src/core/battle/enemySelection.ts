@@ -7,6 +7,7 @@ export function queueEnemyAction(battle:Battle,seed:number,lastUsed:EnemySelecti
  const pool=ENEMY_SKILL_POOLS[battle.stage][battle.phase].map(skill=>({...skill}));
  const base:EnemySelection={version:ENEMY_CONFIG_VERSION,seed,resolvedTurn:battle.phaseTurn,queued:'normal',lastUsed:{...lastUsed},pool};
  if(battle.outcome!=='playing'||battle.transitionPending)return {...base,queued:'none'};
+ if(battle.stage==='wen'&&battle.charging)return {...base,queued:'stand-hit'};
  if(battle.stage==='chiang'&&battle.charging)return {...base,queued:'alarm'};
  const nextTurn=battle.phaseTurn+1;
  if(nextTurn<=2)return base;

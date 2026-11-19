@@ -43,9 +43,22 @@
     "programmedEffects": [
       "src/ui/skillEffects.ts",
       "src/ui/citySkillEffects.ts",
-      "src/ui/shenPresentation.ts"
+      "src/ui/shenPresentation.ts",
+      "src/ui/wenPresentation.ts"
     ],
     "audio": "src/audio/battleAudio.ts"
   },
-  "currentScreenshots": "docs/acceptance/handoff-current; use with source layers, not as editable masters"
+  "currentScreenshots": "docs/acceptance/handoff-current; use with source layers, not as editable masters",
+  "wen": {
+    "displayName": "問世間",
+    "bundle": "art/working/bosses/wen-shijian/bundle.json",
+    "portrait": "public/draft/wen-shijian/question-v1.png",
+    "actions": "public/draft/wen-shijian/actions-v1.png",
+    "expressions": "public/draft/wen-shijian/expressions-v1.png",
+    "props": "public/draft/wen-shijian/props-v1.png",
+    "background": "public/draft/wen-shijian/chamber-v1.png",
+    "compositor": "src/ui/wenPresentation.ts",
+    "text": "src/content/wenArt.ts",
+    "gameplay": "src/core/battle/round.ts; vows before player damage; props/suitcase at enemy impact only"
+  }
 }

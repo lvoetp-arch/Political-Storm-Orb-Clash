@@ -14,7 +14,7 @@ try{
  const open=()=>page.goto(`${base}/?screen=team&stage=chiang&difficulty=hard`);
  const selected=()=>page.locator('.team-member[aria-pressed=true]').count();
  const ready=async()=>{await page.locator('canvas[data-battle]').waitFor();if(!production)await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);else await page.waitForLoadState('networkidle');};
- await open();assert.equal(await selected(),0);assert.equal(await page.locator('.team-member').count(),5);assert.equal(await page.locator('.team-start').isDisabled(),true);
+ await open();assert.equal(await selected(),0);assert.equal(await page.locator('.team-member').count(),6);assert.equal(await page.locator('.team-start').isDisabled(),true);
  await page.locator('[data-member=oversight]').focus();await page.keyboard.press('Enter');await page.locator('[data-member=procedure]').click();await page.locator('[data-member=voice]').click();
  assert.equal(await selected(),3);assert.equal(await page.locator('[data-member=knowledge]').isDisabled(),true);assert.equal(await page.locator('.team-slots button').count(),3);
  await page.getByRole('button',{name:'移除第 2 位 小灣灣・市政西裝'}).click();assert.equal(await selected(),2);assert.equal(await page.locator('.team-start').isDisabled(),true);await page.locator('[data-member=participation]').click();
@@ -32,7 +32,7 @@ try{
  await page.reload();assert.equal(await selected(),3);
  // Corruption and unavailable old IDs never hide any roster members or gate a new team.
  for(const raw of ['bad json',JSON.stringify({version:1,members:['removed','voice','oversight']})]){
-  await page.evaluate(({key,raw})=>localStorage.setItem(key,raw),{key,raw});await page.reload();assert.equal(await selected(),0);assert.equal(await page.locator('.team-member:not(:disabled)').count(),5);
+  await page.evaluate(({key,raw})=>localStorage.setItem(key,raw),{key,raw});await page.reload();assert.equal(await selected(),0);assert.equal(await page.locator('.team-member:not(:disabled)').count(),6);
  }
  // Storage denied: play still starts and provides a non-blocking notice.
  const blocked=await browser.newPage({viewport:{width:390,height:844}});await blocked.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Blocked','SecurityError');}}));

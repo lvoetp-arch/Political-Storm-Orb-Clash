@@ -1,0 +1,53 @@
+{
+  "observed": [
+    {
+      "turn": 1,
+      "action": "normal",
+      "hp": 214560,
+      "obstacles": 0
+    },
+    {
+      "turn": 2,
+      "action": "vow",
+      "hp": 214560,
+      "obstacles": 0
+    },
+    {
+      "turn": 3,
+      "action": "gift",
+      "hp": 214560,
+      "obstacles": 3
+    },
+    {
+      "turn": 4,
+      "action": "normal",
+      "hp": 190560,
+      "obstacles": 3
+    },
+    {
+      "turn": 5,
+      "action": "suitcase",
+      "hp": 190560,
+      "obstacles": 3
+    },
+    {
+      "turn": 6,
+      "action": "stand",
+      "hp": 190560,
+      "obstacles": 2
+    },
+    {
+      "turn": 7,
+      "action": "stand-hit",
+      "hp": 130560,
+      "obstacles": 2
+    },
+    {
+      "turn": 8,
+      "action": "normal",
+      "hp": 106560,
+      "obstacles": 2
+    }
+  ],
+  "errors": []
+}

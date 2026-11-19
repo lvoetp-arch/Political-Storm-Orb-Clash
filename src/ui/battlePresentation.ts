@@ -1,3 +1,5 @@
+import {paintWenPortrait,wenPortrait,type WenImages} from './wenPresentation';
+import {WEN_DIALOGUE} from '../content/wenArt';
 import {teamSlot} from './battleTeamLayout';
 import {playerPortrait} from './playerPortrait';
 import { normalizeTeam, playerMember } from '../content/playerRoster';
@@ -12,6 +14,8 @@ import { cleanPortraitAlpha, paintPortraitRig, EXPRESSION_LABELS, type Expressio
 import { sharpenPortrait } from "./portraitSharpen";
 /** Presentation regions follow the user's 1–8 component diagram. Coordinates are logical 390×844. */
 export type BattleArt = {
+  wen:WenImages;
+  combat?:{phase:string;round:{action:import('../core/battle/round').EnemyAction}}|null;
   team?:readonly string[];
   shenSuitPortrait:HTMLImageElement;
   shenChamber:HTMLImageElement;
@@ -117,7 +121,7 @@ function microphone(ctx: Ctx,x: number,y: number,rotation: number,label: string,
 // Region 8: distinct backdrop, light, character, foreground and vignette layers.
 export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
   ctx.fillStyle='#13061c';ctx.fillRect(0,0,390,844);
-  const background=art.battle.stage==='shen'?(art.battle.phase===1?art.shenChamber:art.shenBackground):art.battle.stage==='chiang'?art.cityBackground:art.background;
+  const background=art.battle.stage==='wen'?art.wen.background:art.battle.stage==='shen'?(art.battle.phase===1?art.shenChamber:art.shenBackground):art.battle.stage==='chiang'?art.cityBackground:art.background;
   if(ready(background)) {
     ctx.save();
     if(art.look === 'balanced')ctx.filter='brightness(90%)';
@@ -132,7 +136,9 @@ export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
   ctx.restore();
   energy(ctx);
   const portrait=art.portraits[art.expression];
-  if(art.battle.stage==='shen') {
+  if(art.battle.stage==='wen') {
+    paintWenPortrait(ctx,art.wen,art.battle,art.combat?.round.action??'none',art.combat?.phase==='windup'||art.combat?.phase==='impact');
+  } else if(art.battle.stage==='shen') {
     paintShenPortrait(ctx,art.battle.phase===1?art.shenSuitPortrait:art.shenPortrait,art.look==='baseline'?0:.2,art.battle.phase);
   } else if(art.battle.stage==='chiang') {
     if(art.battle.phase===2)paintCityAdvisor(ctx,art.cityAdvisor);
@@ -155,7 +161,7 @@ export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
     }
     ctx.restore();
   }
-  if(art.battle.stage!=='shen') {
+  if(art.battle.stage!=='shen'&&art.battle.stage!=='wen') {
   microphone(ctx,252,278,-.46,'PRESS','#ad183c',1.25);
   microphone(ctx,304,278,.27,'TV','#2847a2',1.3);
   microphone(ctx,355,279,.52,'NEWS','#234e81',1.35);
@@ -167,7 +173,7 @@ export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
 
 // Regions 1 & 2. All interactive hit targets stay at their previously verified coordinates.
 export function paintBattleControls(ctx: Ctx, art: BattleArt): void {
-  metalFrame(ctx,8,8,73,30,'#d982ff',7);text(ctx,(art.battle.stage==='chiang'||art.battle.stage==='shen')?`階段 ${art.battle.phase}/2`:'關卡 1-1',44,28,13,'','center',true);
+  metalFrame(ctx,8,8,73,30,'#d982ff',7);text(ctx,(art.battle.stage==='chiang'||art.battle.stage==='shen')?`階段 ${art.battle.phase}/2`:art.battle.stage==='wen'?'關卡 4-1':'關卡 1-1',44,28,13,'','center',true);
   text(ctx,'◆ '+sceneName(art.battle),12,52,10,'#fff0d5');
   text(ctx,DIFFICULTIES[art.battle.difficulty].name,377,52,10,'#fff0d5','right');
   metalFrame(ctx,88,8,39,26,'#e19cff',8);text(ctx,'重來',107.5,26,11,'#fff9e9','center');
@@ -185,7 +191,7 @@ export function paintBattleIdentity(ctx: Ctx,art: BattleArt): void {
   ctx.save();ctx.translate(315,72);ctx.rotate(-.09);
   plaque(ctx,art,-74,-32,148,63);
   text(ctx,bossName(art.battle),0,6,27,'','center',true);
-  text(ctx,art.battle.stage==='shen'?(art.battle.phase===1?'立 院 學 霸':'洋 流 演 說 家'):art.battle.stage==='chiang'?(art.battle.phase===1?'市 政 戰 將':'王 冠 主 場'):'立 法 戰 將',0,30,10,'#fff1dc','center');
+  text(ctx,art.battle.stage==='wen'?'承 諾 戰 將':art.battle.stage==='shen'?(art.battle.phase===1?'立 院 學 霸':'洋 流 演 說 家'):art.battle.stage==='chiang'?(art.battle.phase===1?'市 政 戰 將':'王 冠 主 場'):'立 法 戰 將',0,30,10,'#fff1dc','center');
   text(ctx,'★★★★★',0,46,15,'','center',true);ctx.restore();
 
   // Comic speech burst sits in the negative space beside the face, never on top of it.
@@ -202,6 +208,11 @@ export function paintBattleIdentity(ctx: Ctx,art: BattleArt): void {
     ctx.fillText('照片牌發動！',0,-12);
     ctx.fillText('輿論風暴',0,6);
     ctx.fillText('開場！',0,24);
+  } else if(art.battle.stage==='wen') {
+    ctx.font=`900 11px ${FONT}`;
+    const quote=art.battle.vowResult==='met'?WEN_DIALOGUE.fulfilled:art.battle.charging?WEN_DIALOGUE.ultimate:art.combat?.round.action==='suitcase'?WEN_DIALOGUE.suitcase:WEN_DIALOGUE.idle;
+    const lines=art.battle.vowTarget?['承諾挑戰！',`${art.battle.vowTarget} Combo 撤盾`]:quote===WEN_DIALOGUE.ultimate?['Over My','Dead Body!!']:quote.match(/.{1,8}/gu)??[];
+    lines.forEach((line,i)=>ctx.fillText(line,0,-10+i*17));
   } else if(art.battle.stage==='shen') {
     ctx.font=`900 10.5px ${FONT}`;
     ['這不是單一事件！','而是系統性的','認知作戰威脅！'].forEach((line,i)=>ctx.fillText(line,0,-12+i*18));
@@ -216,7 +227,7 @@ export function paintBattleIdentity(ctx: Ctx,art: BattleArt): void {
   ctx.restore();
 
   metalFrame(ctx,8,201,83,29,'#bc6ef1',6);text(ctx,'戰鬥回合',15,220,10);text(ctx,String(art.battle.turn+1),84,222,23,'','right',true);
-  const rows:[string,string,string][]=[['◷',`轉珠${moveDuration(art.battle)/1000}秒${art.battle.shortMoveTurns?' · 1回合':''}`,art.battle.shortMoveTurns?'#ff96dc':'#69c9ff'],['✦',art.battle.stage==='shen'&&art.battle.counterReady?'A+ 待命 · 受擊反擊':art.battle.stage==='shen'&&art.battle.englishTurns?'英文遮蔽 · 1 回合':art.battle.charging?'警報蓄力 · 下回合':art.battle.shield?(art.battle.stage==='chiang'?'鮮乳護盾 · 減傷':'戰鬥藍：減傷 50%'):art.board.cells.flat().includes('OBSTACLE')?`障礙${art.board.cells.flat().filter(k=>k==='OBSTACLE').length} · 鄰消清除`:'八方向連續交換','#cf8aff']];
+  const rows:[string,string,string][]=[['◷',`轉珠${moveDuration(art.battle)/1000}秒${art.battle.shortMoveTurns?' · 1回合':''}`,art.battle.shortMoveTurns?'#ff96dc':'#69c9ff'],['✦',art.battle.stage==='shen'&&art.battle.counterReady?'A+ 待命 · 受擊反擊':art.battle.stage==='shen'&&art.battle.englishTurns?'英文遮蔽 · 1 回合':art.battle.charging?(art.battle.stage==='wen'?'最後防線 · 下回合':'警報蓄力 · 下回合'):art.battle.vowTarget?`${art.battle.vowTarget} Combo 履約撤盾`:art.battle.shield?(art.battle.stage==='chiang'?'鮮乳護盾 · 減傷':'戰鬥藍：減傷 50%'):art.board.cells.flat().includes('OBSTACLE')?`障礙${art.board.cells.flat().filter(k=>k==='OBSTACLE').length} · 鄰消清除`:'八方向連續交換','#cf8aff']];
   rows.forEach(([icon,label,color],i)=>{
     const y=236+i*18;metalFrame(ctx,8,y,106,15,color,4);
     text(ctx,icon,17,y+11,11,color);text(ctx,label,30,y+11,9.5,'#f2e6f8');
@@ -283,10 +294,10 @@ export function paintBattleBanner(ctx: Ctx,art: BattleArt,forecast:EnemyForecast
   // Wide illustrated enamel and gold scrolls; copy and portrait are separate layers.
   plaque(ctx,art,0,735,390,102);
   const avatar=art.portraits[art.expression];
-  const cityAvatar=art.battle.stage==='shen'?keyedSprite(art.battle.phase===1?art.shenSuitPortrait:art.shenPortrait):art.battle.stage==='chiang'?keyedSprite(art.cityBodies[art.battle.phase===1?'suit':'crown']):null;
+  const cityAvatar=art.battle.stage==='wen'?wenPortrait(art.wen,art.battle):art.battle.stage==='shen'?keyedSprite(art.battle.phase===1?art.shenSuitPortrait:art.shenPortrait):art.battle.stage==='chiang'?keyedSprite(art.cityBodies[art.battle.phase===1?'suit':'crown']):null;
   if(cityAvatar||ready(avatar)) {
     ctx.save();ctx.beginPath();ctx.moveTo(12,745);ctx.lineTo(98,745);ctx.lineTo(80,824);ctx.lineTo(12,824);ctx.closePath();ctx.clip();
-    if(cityAvatar&&art.battle.stage==='shen')ctx.drawImage(cityAvatar,cityAvatar.width*(art.battle.phase===1?.12:.15),cityAvatar.height*(art.battle.phase===1?.04:0),cityAvatar.width*(art.battle.phase===1?.76:.64),cityAvatar.height*(art.battle.phase===1?.77:.55),7,738,93,104);else if(cityAvatar)ctx.drawImage(cityAvatar,cityAvatar.width*(art.battle.phase===1?.34:.26),cityAvatar.height*(art.battle.phase===1?0:.04),cityAvatar.width*.43,cityAvatar.height*.48,7,738,93,104);else ctx.drawImage(avatar,460,65,650,780,7,738,93,104);ctx.restore();
+    if(cityAvatar&&art.battle.stage==='wen')ctx.drawImage(cityAvatar,0,0,cityAvatar.width,cityAvatar.height,7,738,93,93);else if(cityAvatar&&art.battle.stage==='shen')ctx.drawImage(cityAvatar,cityAvatar.width*(art.battle.phase===1?.12:.15),cityAvatar.height*(art.battle.phase===1?.04:0),cityAvatar.width*(art.battle.phase===1?.76:.64),cityAvatar.height*(art.battle.phase===1?.77:.55),7,738,93,104);else if(cityAvatar)ctx.drawImage(cityAvatar,cityAvatar.width*(art.battle.phase===1?.34:.26),cityAvatar.height*(art.battle.phase===1?0:.04),cityAvatar.width*.43,cityAvatar.height*.48,7,738,93,104);else ctx.drawImage(avatar,460,65,650,780,7,738,93,104);ctx.restore();
   }
   // Skill, effect and timing have their own lines; the portrait is never used as text.
   ctx.save();

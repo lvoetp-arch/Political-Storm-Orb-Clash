@@ -7,13 +7,13 @@ const production=process.argv.includes('--production'),port=production?5193:5192
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js',...(production?['preview']:[]),'--host','127.0.0.1','--port',String(port),'--strictPort'],{stdio:'pipe'});
 let output='';server.stdout.on('data',d=>output+=d);server.stderr.on('data',d=>output+=d);
 let browser;
-const base=`http://127.0.0.1:${port}`,names={xu:'小心心',chiang:'小灣灣',shen:'小洋洋'};
+const base=`http://127.0.0.1:${port}`,names={xu:'小心心',chiang:'小灣灣',shen:'小洋洋',wen:'問世間'};
 const errors=[];
 const monitor=page=>{page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});};
 const settled=async(page,stage)=>{
  try{await page.waitForFunction(id=>{
   const picker=document.querySelector('.opponent-picker'),track=document.querySelector('.opponent-carousel');
-  return picker?.dataset.selected===id&&picker.dataset.moving==='false'&&Math.abs(track.scrollLeft/track.clientWidth-({xu:0,chiang:1,shen:2})[id])<.005;
+  return picker?.dataset.selected===id&&picker.dataset.moving==='false'&&Math.abs(track.scrollLeft/track.clientWidth-({xu:0,chiang:1,shen:2,wen:3})[id])<.005;
  },stage);}catch(error){
   console.error('Unsettled carousel',stage,await page.evaluate(()=>({url:location.href,picker:{...document.querySelector('.opponent-picker')?.dataset},left:document.querySelector('.opponent-carousel')?.scrollLeft,width:document.querySelector('.opponent-carousel')?.clientWidth})));
   throw error;
@@ -21,7 +21,7 @@ const settled=async(page,stage)=>{
 };
 const open=async(page,stage='xu')=>{
  await page.goto(`${base}/?screen=select&stage=${stage}&difficulty=hard`);
- await page.waitForFunction(()=>document.querySelectorAll('.carousel-portrait[data-ready=true]').length===3);
+ await page.waitForFunction(()=>document.querySelectorAll('.carousel-portrait[data-ready=true]').length===4);
  await settled(page,stage);
 };
 try{
@@ -60,14 +60,16 @@ try{
  assert.equal(await page.evaluate(()=>window.__originalTrack===document.querySelector('.opponent-carousel')),true,'no rerender during selection');
  await page.screenshot({path:`${evidence}/chiang-393.png`});
  await swipe('left','shen');await page.screenshot({path:`${evidence}/shen-393.png`});
- await swipe('left','shen'); // Native resistance at the last character.
+ await swipe('left','wen');await page.screenshot({path:`${evidence}/wen-393.png`});
+ await swipe('left','wen'); // Native resistance at the fourth character.
+ await swipe('right','shen');
  await swipe('right','chiang');await swipe('right','xu');await swipe('right','xu');
  assert.equal(await page.getByRole('button',{name:'挑戰小心心',exact:true}).getAttribute('aria-pressed'),'true');
  // Portrait taps, rapid arrow requests and the dot alternative never recreate the track.
  await page.mouse.click(180,240);await settled(page,'xu');
  await page.getByRole('button',{name:'下一位對手',exact:true}).click();await page.getByRole('button',{name:'下一位對手',exact:true}).click();await settled(page,'shen');
  await page.getByRole('button',{name:'挑戰小心心',exact:true}).click();await settled(page,'xu');
- for(const stage of ['chiang','shen']){
+ for(const stage of ['chiang','shen','wen']){
   await page.getByRole('button',{name:`挑戰${names[stage]}`,exact:true}).click();await settled(page,stage);
   await page.getByRole('button',{name:`開始挑戰${names[stage]}・困難`,exact:true}).click();await startTeam(page);
   await page.locator('canvas[data-battle]').waitFor();
@@ -77,7 +79,7 @@ try{
  }
  // Rotation keeps the selected character and every control within the visible viewport.
  for(const viewport of [{width:360,height:640},{width:780,height:393},{width:393,height:780},{width:393,height:900}]){
-  await page.setViewportSize(viewport);await settled(page,'shen');
+  await page.setViewportSize(viewport);await settled(page,'wen');
   for(const selector of ['.opponent-picker','.difficulty-options','.challenge-button']){
    const box=await page.locator(selector).boundingBox();assert.ok(box.x>=-1&&box.y>=-1&&box.x+box.width<=viewport.width+1&&box.y+box.height<=viewport.height+1,`${selector} fits ${viewport.width}x${viewport.height}`);
   }
@@ -91,7 +93,7 @@ try{
  };
  await drag(260);await settled(desktop,'chiang');await drag(-260);await settled(desktop,'xu');
  await drag(5);await settled(desktop,'xu');
- await desktop.locator('.opponent-carousel').focus();await desktop.keyboard.press('End');await settled(desktop,'shen');await desktop.keyboard.press('ArrowLeft');await settled(desktop,'chiang');await desktop.keyboard.press('Home');await settled(desktop,'xu');
+ await desktop.locator('.opponent-carousel').focus();await desktop.keyboard.press('End');await settled(desktop,'wen');await desktop.keyboard.press('ArrowLeft');await settled(desktop,'shen');await desktop.keyboard.press('Home');await settled(desktop,'xu');
  const reduced=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});monitor(reduced);await open(reduced,'chiang');
  await reduced.getByRole('button',{name:'下一位對手',exact:true}).click();await settled(reduced,'shen');
  await reduced.screenshot({path:`${evidence}/reduced-motion-390.png`});

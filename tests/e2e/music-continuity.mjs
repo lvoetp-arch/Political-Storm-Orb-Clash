@@ -7,7 +7,7 @@ try{
   localStorage.setItem('political-storm.audio-preferences',JSON.stringify({musicVolume:1,effectsVolume:1,musicMuted:false}));localStorage.setItem('political-storm.sound-muted','false');window.loops=[];
   const Native=window.AudioContext;window.AudioContext=new Proxy(Native,{construct(t,a){const ctx=Reflect.construct(t,a),make=ctx.createBufferSource.bind(ctx);ctx.createBufferSource=()=>{const source=make(),entry={source,ctx,started:0,stopped:0,bus:null},start=source.start.bind(source),stop=source.stop.bind(source),connect=source.connect.bind(source);source.start=(...args)=>{entry.started++;return start(...args);};source.stop=(...args)=>{entry.stopped++;return stop(...args);};source.connect=node=>{entry.bus=node;return connect(node);};window.loops.push(entry);return source;};return ctx;}});
  });
- await page.goto(base+'/?stage=xu');await page.waitForLoadState('networkidle');await page.waitForFunction(()=>window.loops.some(e=>e.started&&e.source.loop));
+ await page.goto(base+(process.argv.includes('--wen')?'/?stage=wen':'/?stage=xu'));await page.waitForLoadState('networkidle');await page.waitForFunction(()=>window.loops.some(e=>e.started&&e.source.loop));
  const original=await page.evaluate(()=>{window.music=window.loops.find(e=>e.started&&e.source.loop);return {gain:window.music.bus.gain.value,duration:window.music.source.buffer.duration};});
  for(let turn=0;turn<3;turn++){
   const move=await page.evaluate(async()=>{const {findOneMatchingMove}=await import('/src/core/board/index.ts');return findOneMatchingMove({cells:document.querySelector('canvas[data-battle]').__boardSnapshot().cells});});assert.ok(move);

@@ -21,8 +21,14 @@ export const ENCOUNTERS = [
     portrait: '/draft/shen-boyang/legislature-professional-closeup-v2.png',
     background: '/draft/shen-boyang/legislature-chamber-v1.png', accent: '#c7a0ff',
   },
+  { id: 'wen', name: CHARACTER_NAMES.wen, tag: '承諾攻防', title: '敢問，也敢認帳',
+    intro: '破解承諾挑戰讓對手撤盾；拆除禮物，留意行李箱換珠與最後防線。',
+    features: ['承諾挑戰', '送禮障礙', '行李箱換珠', '最後防線'], phases: ['議場・承諾攻防'],
+    portrait: '/draft/wen-shijian/question-v1.png',
+    background: '/draft/wen-shijian/chamber-v1.png', accent: '#f3ba66',
+  },
 ] as const;
 export function encounter(id: StageId) { return ENCOUNTERS.find(item => item.id === id)!; }
 export function parseStage(value: string | null): StageId {
-  return value === 'chiang' || value === 'shen' ? value : 'xu';
+  return value === 'chiang' || value === 'shen' || value === 'wen' ? value : 'xu';
 }

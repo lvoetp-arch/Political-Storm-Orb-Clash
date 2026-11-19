@@ -7,6 +7,16 @@ type Note = { hz:number; end?:number; at:number; length:number; gain:number; wav
 const note=(hz:number,at=0,length=.16,gain=.22,end?:number):Note=>({hz,at,length,gain,end});
 function score(cue:SoundCue):Note[] {
   switch(cue) {
+    case 'vow-windup':return [note(330,0,.2,.16),note(494,.18,.22,.16)];
+    case 'vow-impact':return [note(659,0,.3,.18),note(330,.12,.25,.14)];
+    case 'gift-windup':return [note(523,0,.12,.15),note(659,.13,.14,.15)];
+    case 'gift-impact':return [note(784,0,.12,.18),note(392,.12,.18,.14)];
+    case 'suitcase-windup':return [note(130,0,.45,.18,390),note(195,.15,.3,.12,585)];
+    case 'suitcase-impact':return [note(587,0,.18,.16),note(440,.14,.18,.16),note(330,.28,.2,.16)];
+    case 'stand-windup':return [note(147,0,.55,.2,294),note(220,.25,.4,.16,440)];
+    case 'stand-impact':return [note(294,0,.35,.18),note(440,.1,.3,.16)];
+    case 'stand-hit-windup':return [note(220,0,.45,.2,880),note(330,.15,.4,.16,990)];
+    case 'stand-hit-impact':return [note(145,0,.35,.3,50),note(587,.05,.28,.18,147)];
     case 'counter-windup':return [note(392,0,.2,.16),note(587,.16,.2,.16)];
     case 'counter-impact':return [note(784,0,.25,.18),note(988,.08,.2,.15)];
     case 'english-windup':return [note(440,0,.16,.14),note(554,.14,.16,.14),note(659,.28,.16,.14)];

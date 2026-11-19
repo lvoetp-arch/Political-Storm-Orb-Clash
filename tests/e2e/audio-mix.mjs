@@ -10,7 +10,7 @@ try{
   const render=async(cue,old=false)=>{const ctx=new OfflineAudioContext(1,48000,24000),g=ctx.createGain();g.gain.value=old ? .42 : AUDIO_MIX.effects;g.connect(ctx.destination);synthesizeCue(ctx,g,cue,0);return (await ctx.startRendering()).getChannelData(0);};
   const rms=(s,start,end)=>{let e=0;for(let i=start;i<end;i++)e+=s[i]*s[i];return Math.sqrt(e/(end-start));};
   const metrics=[];
-  for(const cue of ['match','normal-impact','shock-impact','ocean-impact','heal','ultimate-windup']){const s=await render(cue),old=await render(cue,true);metrics.push({cue,peak:Math.max(...s.map(Math.abs)),rms:rms(s,0,24000),previousGainRms:rms(old,0,24000),edge:Math.max(...s.slice(1).map((n,i)=>Math.abs(n-s[i])))});}
+  for(const cue of ['match','normal-impact','shock-impact','ocean-impact','heal','ultimate-windup',...['vow','gift','suitcase','stand','stand-hit'].flatMap(a=>[a+'-windup',a+'-impact'])]){const s=await render(cue),old=await render(cue,true);metrics.push({cue,peak:Math.max(...s.map(Math.abs)),rms:rms(s,0,24000),previousGainRms:rms(old,0,24000),edge:Math.max(...s.slice(1).map((n,i)=>Math.abs(n-s[i])))});}
   return {mix:AUDIO_MIX,metrics};
  });
  for(const m of result.metrics){assert.ok(m.peak>0&&m.peak<1,'full-scale cue remains below clipping');assert.ok(Math.abs(20*Math.log10(m.rms/m.previousGainRms)-10)<.001,'effects exactly +10 dB versus 0587721');assert.ok(m.edge/result.mix.effects<.1/.42,'gain-normalized transient continuity');}
