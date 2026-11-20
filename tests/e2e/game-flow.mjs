@@ -25,6 +25,14 @@ try {
   assert.equal(await page.locator('canvas[data-battle]').count(),0);
   assert.equal(await page.title(),'政治轉圈圈');
   assert.ok(!/徐巧芯|許小心|徐小心|講灣灣|沉波羊|請別再傳|王世堅|蔡英文/.test(await page.locator('main').innerText()));
+  const hook=await page.locator('.home-hook').boundingBox();
+  const caption=await page.locator('.home-caption').boundingBox();
+  const start=await page.getByRole('button',{name:/開始遊戲/}).boundingBox();
+  const footer=await page.locator('.home-bottom footer').boundingBox();
+  const credit=await page.locator('.home-credit').boundingBox();
+  assert.ok(hook&&caption&&start&&footer&&credit);
+  assert.ok(hook.y<caption.y&&caption.y<start.y&&start.y+start.height<footer.y&&footer.y<credit.y);
+  assert.match(await page.locator('.home-credit').innerText(),/獨立製作/);
   await page.screenshot({path:`${evidence}/home-390.png`});
   for(const size of [{width:393,height:780},{width:360,height:640},{width:844,height:390},{width:1440,height:900},{width:390,height:844}]){
     await page.setViewportSize(size);if(size.width>size.height&&Math.min(size.width,size.height)<=600){await page.locator('.portrait-orientation').waitFor({state:'visible'});continue;}await page.locator('.portrait-orientation').waitFor({state:'hidden'});
