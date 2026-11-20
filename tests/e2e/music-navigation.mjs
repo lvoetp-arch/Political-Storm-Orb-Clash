@@ -5,12 +5,13 @@ try{
  let ready=false;for(let i=0;i<100;i++){try{if((await fetch(base)).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,100));}assert.ok(ready);
  const executablePath=process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||(process.platform==='linux'?'/usr/bin/chromium':undefined);
  // First prove homepage starts without a gesture when the browser permits autoplay.
- browser=await chromium.launch({headless:true,executablePath,args:['--autoplay-policy=no-user-gesture-required']});let page=await browser.newPage({viewport:{width:393,height:740},hasTouch:true});await page.addInitScript(observe);await page.goto(base);
- await page.waitForFunction(()=>window.audioLog.starts>0);assert.equal(await page.locator('.home-music-unlock').isVisible(),false);await browser.close();
+ browser=await chromium.launch({headless:true,executablePath,args:['--autoplay-policy=no-user-gesture-required']});let page=await browser.newPage({viewport:{width:393,height:740},hasTouch:true}); await page.addInitScript(observe);await page.goto(base);
+ const homePlaying=()=>{const el=document.querySelector('#home-bgm');return !!el&&!el.paused&&el.currentTime>0;};
+ await page.waitForFunction(homePlaying);assert.equal(await page.locator('.home-music-unlock').isVisible(),false);await browser.close();
  // Then test the real restriction: first gesture unlocks and audio survives all page transitions.
  browser=await chromium.launch({headless:true,executablePath,args:['--autoplay-policy=user-gesture-required']});page=await browser.newPage({viewport:{width:393,height:740},hasTouch:true});const errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.addInitScript(observe,true);await page.goto(base);
- await page.waitForLoadState('networkidle');assert.equal(await page.locator('.home-music-unlock').count(),0);assert.equal(await page.evaluate(()=>window.audioLog.starts),0);
- await page.locator('.start-button').tap();await page.waitForFunction(()=>window.audioLog.starts>0);await page.locator('.challenge-button').tap();for(const id of ['voice','knowledge','procedure'])await page.locator(`[data-member="${id}"]`).tap();
+ await page.waitForLoadState('networkidle');assert.equal(await page.locator('.home-music-unlock').count(),0);assert.equal(await page.evaluate(()=>{const el=document.querySelector('#home-bgm');return window.audioLog.starts===0&&(!el||el.paused);}),true);
+ await page.locator('.start-button').tap();await page.waitForFunction(()=>{const el=document.querySelector('#home-bgm');return !!el&&!el.paused;});await page.locator('.challenge-button').tap();for(const id of ['voice','knowledge','procedure'])await page.locator(`[data-member="${id}"]`).tap();
  await page.locator('.team-start').tap();await page.waitForLoadState('networkidle');const initial=await page.evaluate(()=>({contexts:window.audioLog.contexts.length,starts:window.audioLog.starts,time:window.audioLog.contexts[0].currentTime}));
  await page.waitForTimeout(900);const played=await page.evaluate(()=>({contexts:window.audioLog.contexts.length,starts:window.audioLog.starts,running:window.audioLog.contexts[0].state,time:window.audioLog.contexts[0].currentTime,active:window.audioLog.loops.filter(e=>e.source.loop&&!e.stopped).length}));
  assert.equal(played.contexts,1,'one unlocked context shared through all screens');assert.ok(played.starts>=initial.starts&&played.active===1,'one native music loop plays without board input');assert.ok(played.time>initial.time+.6);assert.equal(played.running,'running');

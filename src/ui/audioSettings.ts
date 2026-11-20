@@ -13,6 +13,6 @@ export function mountAudioSettings(host:HTMLElement):void{
  }
  const row=document.createElement('label'),mute=document.createElement('input');mute.type='checkbox';mute.checked=prefs.musicMuted;
  mute.addEventListener('change',()=>{prefs.musicMuted=mute.checked;saveAudioPreferences(prefs);window.dispatchEvent(new Event('game:audio-preferences')); });row.append(mute,' 背景音樂靜音');details.append(row);
- const note=document.createElement('small');note.textContent='音樂音量立即套用；首頁為原創熱血合成曲。戰鬥上方音效鍵獨立控制音效。';details.append(document.createElement('br'),note);
+  const note=document.createElement('small');note.textContent='音樂音量立即套用。戰鬥上方音效鍵獨立控制音效。';details.append(document.createElement('br'),note);
  const version=document.createElement('small');version.textContent=`版本 ${import.meta.env.VITE_BUILD_REVISION??'dev'}`;version.style.display='block';details.append(version);host.append(details);
 }

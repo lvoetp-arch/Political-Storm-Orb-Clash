@@ -1,25 +1,22 @@
 {
   "status": "local-listening-candidate",
   "source": "src/audio/music.ts",
-  "method": "Original note arrays and synthesized oscillators, authored in this project on 2026-11-18; no downloaded or sampled recordings",
+  "method": "Local mp3 files in Audio/BGM, decoded once and looped; home uses HTML audio so a phone can start on entry",
   "tracks": [
-    "corridor",
-    "question",
-    "shuffle"
+    "bgm_funny_02",
+    "bgm_funny_03",
+    "bgm_funny_04"
   ],
-  "rotation": "Sequential without adjacent repeats, same encounter keeps the same track across phases",
+  "rotation": "Random without adjacent repeats, including the next visit in the same tab; same encounter keeps the same track across phases",
   "effectsSource": "src/audio/battleAudio.ts",
   "voiceActing": false,
   "sampledLaughter": false,
   "paidApi": false,
   "review": "Requires human listening on HTC U23 Pro Chrome; not marked approved or final mastered music",
   "homeTrack": {
-    "id": "storm-rising",
-    "source": "src/audio/heroMusic.ts",
-    "bpm": 160,
-    "steps": 128,
-    "loopSeconds": 24,
-    "method": "Original synthesized score; no external soundtrack, sample or voice",
+    "id": "bgm_funny_01",
+    "source": "Audio/BGM/bgm_funny_01.mp3",
+    "method": "Local file, starts when the home screen is entered; first touch retries if the phone blocks autoplay",
     "review": "listening-candidate"
   },
   "lifecycleSource": "src/audio/appAudio.ts",

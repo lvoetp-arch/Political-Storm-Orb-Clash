@@ -1,4 +1,4 @@
-import {AUDIO_MIX} from './mix';
+import {AUDIO_MIX,musicBusGain} from './mix';
 import {MusicPlayer,nextMusicTrack,readAudioPreferences,MUSIC_TRACKS} from './music';
 import type { EnemyAction } from '../core/battle/round';
 
@@ -84,7 +84,8 @@ export class BattleAudio {
   private musicBus:GainNode|null=null;
   private musicLevel=0;
   private music:MusicPlayer|null=null;
-  private track=nextMusicTrack();
+  private track=0;
+  private trackChosen=false;
   private lastPlayedAt=-Infinity;
   private musicFinished=false;
   private voices=new Set<OscillatorNode>();
@@ -98,7 +99,8 @@ export class BattleAudio {
     const prefs=readAudioPreferences();
     if(this.paused||!this.available||(this.muted&&(prefs.musicMuted||prefs.musicVolume===0))) return;
     try {
-      if(!this.ctx||this.ctx.state==='closed'||!this.master||!this.musicBus) {this.music?.stop();this.master?.disconnect();this.musicBus?.disconnect();this.ctx=this.contextProvider?this.contextProvider():new AudioContext();if(!this.ctx)return;this.master=this.ctx.createGain();this.master.gain.value=AUDIO_MIX.effects*prefs.effectsVolume;this.master.connect(this.ctx.destination);this.musicBus=this.ctx.createGain();this.musicLevel=prefs.musicMuted?0:AUDIO_MIX.music*prefs.musicVolume;this.musicBus.gain.value=this.musicLevel;this.musicBus.connect(this.ctx.destination);this.music=new MusicPlayer(this.ctx,this.musicBus,this.track);}
+      if(!this.trackChosen){this.track=nextMusicTrack();this.trackChosen=true;}
+      if(!this.ctx||this.ctx.state==='closed'||!this.master||!this.musicBus) {this.music?.stop();this.master?.disconnect();this.musicBus?.disconnect();this.ctx=this.contextProvider?this.contextProvider():new AudioContext();if(!this.ctx)return;this.master=this.ctx.createGain();this.master.gain.value=AUDIO_MIX.effects*prefs.effectsVolume;this.master.connect(this.ctx.destination);this.musicBus=this.ctx.createGain();this.musicLevel=prefs.musicMuted?0:musicBusGain(prefs.musicVolume);this.musicBus.gain.value=this.musicLevel;this.musicBus.connect(this.ctx.destination);this.music=new MusicPlayer(this.ctx,this.musicBus,this.track);}
       if(this.master)this.master.gain.value=AUDIO_MIX.effects*prefs.effectsVolume;
       if(this.ctx.state!=='closed') void this.ctx.resume().then(()=>{if(!this.paused&&!this.musicFinished&&!prefs.musicMuted&&prefs.musicVolume>0)this.music?.start();}).catch(()=>{});
     } catch {this.stop();}
@@ -129,7 +131,7 @@ export class BattleAudio {
       this.played++;this.lastCue=cue;
     } catch {this.stop();}
   }
-  newEncounter():void {this.musicFinished=false;this.music?.stop();this.track=nextMusicTrack();if(this.ctx&&this.musicBus)this.music=new MusicPlayer(this.ctx,this.musicBus,this.track);}
+  newEncounter():void {this.musicFinished=false;this.music?.stop();this.track=nextMusicTrack();this.trackChosen=true;if(this.ctx&&this.musicBus)this.music=new MusicPlayer(this.ctx,this.musicBus,this.track);}
   finishEncounter():void {this.musicFinished=true;this.music?.stop();}
   dispose():void {
     this.paused=true;this.music?.stop();this.stop();

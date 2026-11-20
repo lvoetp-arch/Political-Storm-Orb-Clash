@@ -1,37 +1,94 @@
+import {loadMusicBytes} from './fileLoop';
+import {musicBusGain} from './mix';
 import {readAudioPreferences} from './music';
-import {AUDIO_MIX} from './mix';
-import {HeroMusic} from './heroMusic';
-/** One audio context survives home → selection → team → battle. Never requires a board gesture. */
+import {HOME_TRACK, STAGE_TRACKS} from './tracks';
+
+/** One audio context survives home → selection → team → battle. Home music starts with the page. */
 export class AppAudio {
- private ctx:AudioContext|null=null;private home:HeroMusic|null=null;private bus:GainNode|null=null;
- private screen='home';private disposed=false;private listeners=new AbortController();
- constructor(){
-  const unlock=()=>this.unlock();document.addEventListener('pointerdown',unlock,{capture:true,signal:this.listeners.signal});document.addEventListener('keydown',unlock,{capture:true,signal:this.listeners.signal});
-  window.addEventListener('game:audio-preferences',unlock,{signal:this.listeners.signal});
-  window.addEventListener('game:orientation-blocked',unlock,{signal:this.listeners.signal});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)this.home?.stop();else this.unlock();},{signal:this.listeners.signal});
- }
- context=():AudioContext|null=>{
-  if(this.disposed||typeof AudioContext==='undefined')return null;
-  try{if(!this.ctx||this.ctx.state==='closed'){
-   this.home?.stop();this.bus?.disconnect();this.ctx=new AudioContext();this.bus=this.ctx.createGain();this.bus.connect(this.ctx.destination);this.home=new HeroMusic(this.ctx,this.bus);
-   this.ctx.addEventListener('statechange',()=>{if(!this.disposed)this.sync();});
-  }return this.ctx;}catch{return null;}
- };
- setScreen(screen:string):void{this.screen=screen;if(screen==='battle')this.home?.stop();this.unlock();}
- unlock=():void=>{
-  if(this.disposed)return;
-  if(document.hidden||document.documentElement.dataset.portraitBlocked==='true'){this.home?.stop();return;}
-  const ctx=this.context();if(!ctx)return;
-  if(ctx.state!=='running')void ctx.resume().then(()=>this.sync()).catch(()=>this.sync());
-  this.sync();
- };
- private sync():void{
-  if(this.disposed)return;
-  const prefs=readAudioPreferences(),audible=!prefs.musicMuted&&prefs.musicVolume>0;
-  if(this.bus)this.bus.gain.setTargetAtTime(audible?AUDIO_MIX.music*prefs.musicVolume:0,this.ctx?.currentTime??0,.025);
-  const visible=!document.hidden&&document.documentElement.dataset.portraitBlocked!=='true';
-  if(this.screen!=='battle'&&audible&&visible&&this.ctx?.state==='running')this.home?.start();else this.home?.stop();
- }
- dispose():void{this.disposed=true;this.listeners.abort();this.home?.stop();this.bus?.disconnect();if(this.ctx&&this.ctx.state!=='closed')void this.ctx.close().catch(()=>{});this.ctx=null;}
+  private ctx: AudioContext | null = null;
+  private element: HTMLAudioElement | null = null;
+  private screen = 'home';
+  private disposed = false;
+  private preloadStarted = false;
+  private listeners = new AbortController();
+  constructor() {
+    const unlock = () => this.unlock();
+    const signal = this.listeners.signal;
+    for (const type of ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'click', 'keydown'] as const) {
+      document.addEventListener(type, unlock, {capture: true, signal});
+    }
+    window.addEventListener('game:audio-preferences', unlock, {signal});
+    window.addEventListener('game:orientation-blocked', unlock, {signal});
+    window.addEventListener('pageshow', unlock, {signal});
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) this.element?.pause();
+      else this.unlock();
+    }, {signal});
+  }
+  context = (): AudioContext | null => {
+    if (this.disposed || typeof AudioContext === 'undefined') return null;
+    try {
+      if (!this.ctx || this.ctx.state === 'closed') {
+        this.ctx = new AudioContext();
+        this.ctx.addEventListener('statechange', () => { if (!this.disposed) this.syncHome(); });
+      }
+      return this.ctx;
+    } catch { return null; }
+  };
+  setScreen(screen: string): void {
+    this.screen = screen;
+    if (screen === 'battle') this.element?.pause();
+    this.preloadStages();
+    this.unlock();
+  }
+  /** Resume on entry. Phone browsers that block sound until contact start on the first touch. */
+  unlock = (): void => {
+    if (this.disposed) return;
+    if (document.hidden || document.documentElement.dataset.portraitBlocked === 'true') {
+      this.element?.pause();
+      return;
+    }
+    this.syncHome();
+    const ctx = this.context();
+    if (ctx && ctx.state !== 'running') void ctx.resume().catch(() => {});
+  };
+  private syncHome(): void {
+    const prefs = readAudioPreferences();
+    const menu = this.screen !== 'battle' && !prefs.musicMuted && prefs.musicVolume > 0;
+    if (!menu) { this.element?.pause(); return; }
+    const audio = this.ensureElement();
+    audio.volume = musicBusGain(prefs.musicVolume);
+    audio.autoplay = true;
+    void audio.play().catch(() => {});
+  }
+  private ensureElement(): HTMLAudioElement {
+    if (this.element) return this.element;
+    const audio = document.createElement('audio');
+    audio.id = 'home-bgm';
+    audio.dataset.homeBgm = HOME_TRACK.id;
+    audio.loop = true;
+    audio.preload = 'auto';
+    audio.setAttribute('playsinline', '');
+    audio.setAttribute('webkit-playsinline', '');
+    audio.src = HOME_TRACK.url;
+    document.body.append(audio);
+    return this.element = audio;
+  }
+  private preloadStages(): void {
+    if (this.preloadStarted) return;
+    this.preloadStarted = true;
+    const run = () => { for (const track of STAGE_TRACKS) void loadMusicBytes(track.url); };
+    const idle = window.requestIdleCallback;
+    if (idle) idle(run, {timeout: 1500});
+    else window.setTimeout(run, 400);
+  }
+  dispose(): void {
+    this.disposed = true;
+    this.listeners.abort();
+    this.element?.pause();
+    this.element?.remove();
+    this.element = null;
+    if (this.ctx && this.ctx.state !== 'closed') void this.ctx.close().catch(() => {});
+    this.ctx = null;
+  }
 }
