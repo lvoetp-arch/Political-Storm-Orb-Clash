@@ -2,7 +2,7 @@ import type {Battle,EnemyAction} from '../core/battle/round';
 export type XuImages={actions:HTMLImageElement;props:HTMLImageElement};
 /** Pose already holds the prop. Overlays stay small and off the face. */
 export const XU_SKILL_OVERLAY={
- mic:72,papers:84,tissue:104,badger:124,flute:92,chevrons:2,
+ papers:84,tissue:104,badger:124,flute:92,chevrons:2,
 } as const;
 let cache=new WeakMap<HTMLImageElement,Map<number,HTMLCanvasElement>>();
 export function clearXuCache():void {cache=new WeakMap();}
@@ -43,8 +43,7 @@ export function paintXuSkill(ctx:CanvasRenderingContext2D,images:XuImages,action
   prop(ctx,images.props,4,312,236-p*16,phase==='impact'?XU_SKILL_OVERLAY.papers:72);
   for(let i=0;i<XU_SKILL_OVERLAY.chevrons;i++)chevron(ctx,28+i*36,96-i*16-p*12,22,40,i?'#8dff4a':'#ffd23a');
  }else if(action==='normal'){
-  prop(ctx,images.props,3,78,248,XU_SKILL_OVERLAY.mic);
-  const center=phase==='windup'?248:320;for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(195,center+i*16+p*18,26+i*12,8+i*2,0,0,Math.PI*2);ctx.stroke();}
+  const center=phase==='windup'?268:330;for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(195,center+i*16+p*18,26+i*12,8+i*2,0,0,Math.PI*2);ctx.stroke();}
  }else if(action==='defense'){
   prop(ctx,images.props,2,46,268,72);
   ctx.beginPath();ctx.moveTo(28,150);ctx.bezierCurveTo(18,210,36,270,70,286);ctx.stroke();
