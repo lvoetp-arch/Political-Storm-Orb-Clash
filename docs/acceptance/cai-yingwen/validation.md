@@ -19,6 +19,8 @@
 
 `observed.json` 為八回合實際出招記錄；各回合 windup／impact 是直接擷取遊戲 canvas。本輪未跑 production preview、`package:art`、真機實測。
 
+2026-11-20：使用者四張技能設定表與三姿勢半身已入 `art/references/bosses/cai-yingwen/`；人物封裝對照見 `art/working/bosses/cai-yingwen/KIT.md`，打包指令 `npm run package:character-kit -- --character=cai`。問世間截圖不收入辣台妹來源夾。
+
 ## 可檢查素材與已知限制
 
 指向普攻、六動作、六表情、六道具、全身稿及獨立指揮廳已集中；實際 PNG 尺寸／SHA256／atlas 格子見 `art/working/bosses/cai-yingwen/bundle.json`。新人物 PNG 非前四人素材的替身；粉圓冰與貓奴分開演出。

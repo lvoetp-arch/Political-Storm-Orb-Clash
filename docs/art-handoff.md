@@ -29,6 +29,17 @@ explorer downloads\art-handoff
 
 腳本只讀選定圖片／規格／程式，寫入 `downloads/art-handoff/`；不收 `.env`、`.git`、node_modules 或其他私人硬碟目錄。不進行 Netlify 操作。
 
+## 單一角色封裝包（原圖＋重製＋遊戲圖）
+
+完整交接包會帶共用規格與程式快照，本地資料夾看起來會很雜。若只要把**一個人物**的來源與重製收成一包：
+
+```bat
+npm.cmd run package:character-kit -- --character=cai
+explorer downloads\character-kits
+```
+
+目前支援 `--character=cai`。ZIP 內五層：你提供的原圖、遊戲實際載入的 PNG、重製紀錄、規格、實機畫面。先開 `00_從這裡開始.md`。倉庫內對照見 `art/README.md` 與 `art/working/bosses/cai-yingwen/KIT.md`。不搬其他角色既有資料夾。
+
 
 ## 2026-11-19 C004 問世間任務授權（north-star v1.8）
 

@@ -95,6 +95,8 @@
         "台灣隊長"
       ],
       "runtimeSources": "art/working/bosses/cai-yingwen/bundle.json",
+      "userSources": "art/references/bosses/cai-yingwen/sources.json",
+      "kit": "art/working/bosses/cai-yingwen/KIT.md",
       "requirements": {
         "fullbody": "setting-preview",
         "battleBust": "runtime-preview",

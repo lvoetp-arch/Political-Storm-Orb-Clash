@@ -58,7 +58,7 @@ const people = [
     skills:['冷靜論述','爬山大絕梗','貓奴召喚','社群海巡・吃粉圓冰','台灣隊長・四重戰略（蓄勢→強攻）'],
     friendly:'隊長應援：最多4顆其他攻擊珠轉動員珠；保留回復與障礙，CD4，木屬專長+25%（試玩值）。',
     notes:'以本輪文字需求優先於參考圖內效果。粉圓冰與貓奴是虛構遊戲機制。不使用現實國旗或政黨徽記。人物／道具／背景／特效獨立，手臂仍在各人物姿勢內，不假稱PSD或骨架拆件。512格圖集座標與SHA256見bundle.json。C005仍保留給魯彥彥。',
-    extra:['art/working/bosses/cai-yingwen','docs/bosses/C006-cai-yingwen.md','src/content/caiArt.ts','src/ui/caiPresentation.ts'],screenshots:['cai-yingwen']},
+    extra:['art/working/bosses/cai-yingwen','art/references/bosses/cai-yingwen','docs/bosses/C006-cai-yingwen.md','src/content/caiArt.ts','src/ui/caiPresentation.ts'],screenshots:['cai-yingwen']},
 ];
 const requested=process.argv.find(a=>a.startsWith('--character='))?.split('=')[1];
 if(requested&&!people.some(p=>p.code===requested))throw Error('Unknown character '+requested);
