@@ -214,5 +214,37 @@
         ]
       }
     ]
+  },
+  "mountain-v1.png": {
+    "bytes": 1898075,
+    "sha256": "b84ef16507828a09d1e98271027b65dc77e4283329bfb5b5dd96cea468262e81",
+    "dimensions": [
+      1280,
+      720
+    ]
+  },
+  "crowd-v1.png": {
+    "bytes": 460643,
+    "sha256": "fc30d63d62440fdbeeb031e73a6436153b909cb19503af75733ce232edf29f61",
+    "dimensions": [
+      1280,
+      720
+    ]
+  },
+  "ring-v1.png": {
+    "bytes": 992452,
+    "sha256": "d9a16f98c03bebe5a2bddbc9d2895622034d1d2aedfef921a30aa046a6004143",
+    "dimensions": [
+      1024,
+      1024
+    ]
+  },
+  "arrows-v1.png": {
+    "bytes": 527676,
+    "sha256": "f423fdc82bac787f7f973eea8108df05d91dd3524f8409f60dbfe96ebf8d47c5",
+    "dimensions": [
+      1024,
+      1024
+    ]
   }
 }
