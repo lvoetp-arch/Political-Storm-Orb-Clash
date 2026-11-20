@@ -12,7 +12,7 @@ try{
   const measurement=await page.evaluate(async()=>{
    const card=document.querySelector('[data-member=knowledge]'),canvas=card.querySelector('canvas'),r=canvas.getBoundingClientRect(),label=card.querySelector('.team-member-copy em').getBoundingClientRect();
    // Anatomical mouth landmark at 60% source height, independently checked against source image.
-   const mouth=.60*canvas.height,scale=Math.min(r.width/canvas.width,r.height/canvas.height);
+   const mouth=.60*canvas.height,fit=getComputedStyle(canvas).objectFit,scale=fit==='cover'?Math.max(r.width/canvas.width,r.height/canvas.height):Math.min(r.width/canvas.width,r.height/canvas.height);
    if(canvas.width!==canvas.height)throw Error('Selection card must sample the full square source, not the shared battle crop');
    const position=parseFloat(getComputedStyle(canvas).objectPosition.split(' ')[1])/100;
    return {mouth:r.top+mouth*scale-(canvas.height*scale-r.height)*position,label:label.top};
