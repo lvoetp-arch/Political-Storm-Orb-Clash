@@ -4712,8 +4712,8 @@
       "owner": "shared",
       "category": "compositor-or-effect-source",
       "path": "src/ui/caiPresentation.ts",
-      "sha256": "dd072e56eb140d5cb6a74bc4ac7cc29b7c75b6da225b74e2ec580cfb1fbd89b3",
-      "bytes": 5965,
+      "sha256": "8afe1f860a6f578735cbf07460ca6097ad12fefb50452b0b8015de0f3dfd8b21",
+      "bytes": 5846,
       "usage": [
         "programmatic-runtime-source"
       ],

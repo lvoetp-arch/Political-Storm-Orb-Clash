@@ -11,12 +11,8 @@ export type CaiImages={
  crowd:HTMLImageElement;
  arrows:HTMLImageElement;
 };
-/** A3 storyboard plates: mountain behind hike, arrows at the right, crowd under captain. No covering blob. */
-export const CAI_SKILL_OVERLAY={
- hikeMountain:[8,46,374,276] as const,hikeMountainSrc:[0,1] as const,
- hikeArrows:[272,96,112,152] as const,
- captainCrowd:[8,46,374,276] as const,captainCrowdSrc:[0,1] as const,
-};
+/** Same recipe as cat and ice: the pose already holds the prop; the overlay is a small matching prop plus code motion. */
+export const CAI_SKILL_OVERLAY={hikePack:132,hikePackAt:[78,228] as const,hikeArrows:3,captainCrowd:12};
 let cache=new WeakMap<HTMLImageElement,Map<number,HTMLCanvasElement>>();
 export function clearCaiCache():void {cache=new WeakMap();}
 /** Uniform source rectangles; no recoloring, text removal or redrawing reference art. */
@@ -42,20 +38,24 @@ export function paintCaiPortrait(ctx:CanvasRenderingContext2D,images:CaiImages,b
  ctx.restore();
 }
 function prop(ctx:CanvasRenderingContext2D,image:HTMLImageElement,index:number,x:number,y:number,size:number){const frame=caiFrame(image,index);if(frame)ctx.drawImage(frame,x-size/2,y-size/2,size,size);}
-function scenic(ctx:CanvasRenderingContext2D,image:HTMLImageElement,dest:readonly[number,number,number,number],srcY:readonly[number,number],alpha=1):void {
- if(!image.complete||!image.naturalWidth)return;
- const sw=image.naturalWidth,sh=image.naturalHeight,sy=sh*srcY[0],sH=sh*(srcY[1]-srcY[0]);
- ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(image,0,sy,sw,sH,dest[0],dest[1],dest[2],dest[3]);ctx.restore();
+function drawUpArrow(ctx:CanvasRenderingContext2D,x:number,y:number,w:number,h:number,fill:string):void {
+ ctx.beginPath();
+ ctx.moveTo(x+w*.5,y);ctx.lineTo(x+w,y+h*.4);ctx.lineTo(x+w*.72,y+h*.4);ctx.lineTo(x+w*.72,y+h);
+ ctx.lineTo(x+w*.28,y+h);ctx.lineTo(x+w*.28,y+h*.4);ctx.lineTo(x,y+h*.4);ctx.closePath();
+ ctx.fillStyle=fill;ctx.strokeStyle='#3a2508';ctx.lineWidth=2;ctx.fill();ctx.stroke();
 }
-function redrawPose(ctx:CanvasRenderingContext2D,images:CaiImages,index:number):void {
- const source=caiFrame(images.actions,index);if(!source)return;
- const width=310;
- ctx.drawImage(source,0,0,source.width,source.height,(390-width)/2,48,width,width*source.height/source.width);
+function drawCrowd(ctx:CanvasRenderingContext2D,p:number,reduced:boolean):void {
+ const base=236;
+ for(let i=0;i<CAI_SKILL_OVERLAY.captainCrowd;i++){
+  const x=22+i*30,bob=reduced?0:Math.sin(i+p*6)*3,y=base+bob;
+  ctx.fillStyle=i%2?'#2a1840':'#140e24';
+  ctx.beginPath();ctx.arc(x,y-14,4.5,0,Math.PI*2);ctx.fill();
+  ctx.fillRect(x-5,y-9,10,13);
+  ctx.save();ctx.translate(x,y-8);ctx.rotate(-0.9);ctx.fillRect(-1.6,-11,3.2,11);ctx.rotate(1.8);ctx.fillRect(-1.6,-11,3.2,11);ctx.restore();
+  if(i%2===0){ctx.fillStyle=i%4?'#7ef0ff':'#ffd36a';ctx.beginPath();ctx.arc(x+(i%3)-1,y-24,2,0,Math.PI*2);ctx.fill();}
+ }
 }
-function behindPortrait(ctx:CanvasRenderingContext2D,paint:()=>void):void {
- ctx.save();ctx.beginPath();ctx.rect(8,43,374,282);ctx.clip();paint();ctx.restore();
-}
-/** Character, scenic VFX and props stay separate. Hike/captain redraw the pose on top so scenery never becomes a covering blob. */
+/** Cat and ice keep the office and the pose, then add one prop plus motion. Hike and captain use that same recipe. */
 export function paintCaiSkill(ctx:CanvasRenderingContext2D,images:CaiImages,action:EnemyAction,progress:number,reduced:boolean,phase:'windup'|'impact',board:Board,cells:readonly {row:number;col:number}[]):void {
  const t=Math.max(0,Math.min(1,progress)),p=reduced?1:t;
  ctx.save();ctx.beginPath();ctx.rect(8,43,374,689);ctx.clip();
@@ -63,12 +63,10 @@ export function paintCaiSkill(ctx:CanvasRenderingContext2D,images:CaiImages,acti
  if(action==='normal'){
   const center=phase==='windup'?220:320;for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(195,center+i*18+p*22,28+i*14,8+i*3,0,0,Math.PI*2);ctx.stroke();}
  }else if(action==='hike'){
-  behindPortrait(ctx,()=>{
-   scenic(ctx,images.mountain,CAI_SKILL_OVERLAY.hikeMountain,CAI_SKILL_OVERLAY.hikeMountainSrc,reduced?0.94:0.86+p*0.1);
-   redrawPose(ctx,images,2);
-  });
-  const [ax,ay,aw,ah]=CAI_SKILL_OVERLAY.hikeArrows;
-  scenic(ctx,images.arrows,[ax,ay-p*10,aw,ah],[0,1],reduced?0.95:0.82+p*0.14);
+  const [x,y]=CAI_SKILL_OVERLAY.hikePackAt;
+  prop(ctx,images.props,2,x,y-p*14,phase==='impact'?CAI_SKILL_OVERLAY.hikePack:108);
+  const colors=['#ffd23a','#8dff4a','#ffd23a'];
+  for(let i=0;i<CAI_SKILL_OVERLAY.hikeArrows;i++)drawUpArrow(ctx,292+i*30,168-i*18-p*16,26,52,colors[i]!);
  }else if(action==='cat'){
   prop(ctx,images.props,0,195,210-p*18,phase==='impact'?150:108);
   ctx.fillStyle='#ffd0ef';ctx.font='900 26px sans-serif';ctx.textAlign='center';
@@ -86,11 +84,8 @@ export function paintCaiSkill(ctx:CanvasRenderingContext2D,images:CaiImages,acti
    }
   }
  }else if(action==='captain'||action==='captain-hit'){
-  behindPortrait(ctx,()=>{
-   scenic(ctx,images.crowd,CAI_SKILL_OVERLAY.captainCrowd,CAI_SKILL_OVERLAY.captainCrowdSrc,0.96);
-   redrawPose(ctx,images,3);
-  });
-  if(action==='captain-hit'&&phase==='impact')for(let i=0;i<12;i++){const px=20+i*31;ctx.beginPath();ctx.moveTo(118,108);ctx.lineTo(px,310+p*110);ctx.stroke();}
+  drawCrowd(ctx,p,reduced);
+  if(action==='captain-hit'&&phase==='impact')for(let i=0;i<12;i++){const px=20+i*31;ctx.beginPath();ctx.moveTo(118,118);ctx.lineTo(px,300+p*90);ctx.stroke();}
  }
  ctx.restore();
 }

@@ -1,30 +1,23 @@
 import {describe,it,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {CAI_SKILL_OVERLAY} from '../../src/ui/caiPresentation';
-import {CAI_ART} from '../../src/content/caiArt';
 describe('C006 hike and captain overlays',()=>{
- it('uses A3 storyboard plates instead of a covering wind-shield blob',()=>{
-  expect(CAI_SKILL_OVERLAY.hikeMountain[3]).toBeLessThan(290);
-  expect(CAI_SKILL_OVERLAY.captainCrowd[3]).toBeLessThan(290);
-  expect(CAI_SKILL_OVERLAY.hikeArrows[0]).toBeGreaterThan(220);
-  expect(CAI_SKILL_OVERLAY.hikeArrows[2]).toBeLessThan(160);
-  expect(CAI_ART.mountain).toBe('/draft/cai-yingwen/mountain-v1.png');
-  expect(CAI_ART.crowd).toBe('/draft/cai-yingwen/crowd-v1.png');
-  expect(CAI_ART.arrows).toBe('/draft/cai-yingwen/arrows-v1.png');
-  expect(CAI_ART).not.toHaveProperty('ring');
+ it('keeps hike and captain on the cat/ice recipe: a small prop and code motion, not a covering plate',()=>{
+  expect(CAI_SKILL_OVERLAY.hikePack).toBeLessThan(170);
+  expect(CAI_SKILL_OVERLAY.hikeArrows).toBe(3);
+  expect(CAI_SKILL_OVERLAY.captainCrowd).toBeGreaterThanOrEqual(8);
+  expect(CAI_SKILL_OVERLAY.hikePackAt[0]).toBeLessThan(120);
  });
- it('does not stamp the opaque atlas wind-shield on hike or captain',()=>{
+ it('does not stamp a scenery plate or the opaque wind-shield over the bust',()=>{
   const source=readFileSync('src/ui/caiPresentation.ts','utf8');
   const hike=source.slice(source.indexOf("else if(action==='hike')"),source.indexOf("else if(action==='cat')"));
   const captain=source.slice(source.indexOf("else if(action==='captain'"));
+  expect(hike).toContain('props,2');
+  expect(hike).toContain('drawUpArrow');
+  expect(captain).toContain('drawCrowd');
+  expect(hike).not.toMatch(/images\.(mountain|arrows|crowd|ring)/);
+  expect(captain).not.toMatch(/images\.(mountain|arrows|crowd|ring)/);
   expect(hike).not.toMatch(/props,\s*5/);
   expect(captain).not.toMatch(/props,\s*5/);
-  expect(hike).not.toMatch(/\bring\b/);
-  expect(captain).not.toMatch(/\bring\b/);
-  expect(hike).toContain('redrawPose');
-  expect(captain).toContain('redrawPose');
-  expect(hike).toContain('images.mountain');
-  expect(hike).toContain('images.arrows');
-  expect(captain).toContain('images.crowd');
  });
 });
