@@ -4410,8 +4410,8 @@
       "owner": "C001",
       "category": "character",
       "path": "public/draft/xu-qiaoxin/actions-v1.png",
-      "sha256": "4df38dcdc688ce57b72df995cef17427469681c56a220ff3873b95f929d12bd3",
-      "bytes": 1283735,
+      "sha256": "3299a9b8780a0c74c667f957c8ae1c31f0ed2a2c0b7105597527333c3ffe530a",
+      "bytes": 1297663,
       "usage": [
         "src/content/xuArt.ts"
       ],
@@ -4881,8 +4881,8 @@
       "owner": "shared",
       "category": "compositor-or-effect-source",
       "path": "src/ui/xuPresentation.ts",
-      "sha256": "1bcf0f4ce22f9d1115ae9e690dbeac20f6e1ad2ef3f1d52de3f64b56542b75a0",
-      "bytes": 4230,
+      "sha256": "b1fef8e318ba402f3a770a41d8cd2c219b531f7a6f53360e0f4973085727d6b5",
+      "bytes": 4121,
       "usage": [
         "programmatic-runtime-source"
       ],
