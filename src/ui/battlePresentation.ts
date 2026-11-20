@@ -38,6 +38,22 @@ type Ctx = CanvasRenderingContext2D;
 const W = 390;
 const FONT = '"Microsoft JhengHei", "Noto Sans TC", sans-serif';
 const ready = (image: HTMLImageElement) => image.complete && image.naturalWidth > 0;
+let portraitWork: HTMLCanvasElement | null = null;
+function portraitScratch(scale: number): CanvasRenderingContext2D | null {
+  const width = Math.round(390 * scale);
+  const height = Math.round(325 * scale);
+  portraitWork ??= document.createElement('canvas');
+  if (portraitWork.width !== width || portraitWork.height !== height) {
+    portraitWork.width = width;
+    portraitWork.height = height;
+  }
+  const painter = portraitWork.getContext('2d', {willReadFrequently: true});
+  if (!painter) return null;
+  painter.setTransform(1, 0, 0, 1, 0, 0);
+  painter.clearRect(0, 0, width, height);
+  painter.scale(scale, scale);
+  return painter;
+}
 
 function gradient(ctx: Ctx, y: number, h: number, stops: [number, string][]): CanvasGradient {
   const g = ctx.createLinearGradient(0, y, 0, y + h);
@@ -141,17 +157,16 @@ export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
   } else if(ready(portrait)) {
     ctx.save();ctx.beginPath();ctx.rect(0,0,390,322);ctx.clip();
     const scale=ctx.getTransform().a;
-    const surface=document.createElement('canvas');
-    surface.width=Math.round(390*scale);surface.height=Math.round(325*scale);
-    const painter=surface.getContext('2d');
-    if(painter) {
-      painter.scale(scale,scale);
+    const painter=portraitScratch(scale);
+    if(painter && portraitWork) {
       paintPortraitRig(painter,art.boss,portrait);
-      const pixels=painter.getImageData(0,0,surface.width,surface.height);
-      cleanPortraitAlpha(pixels.data);
-      if(art.look !== 'baseline')sharpenPortrait(pixels.data,surface.width,surface.height,.2);
-      painter.putImageData(pixels,0,0);
-      ctx.drawImage(surface,0,0,390,325);
+      try {
+        const pixels=painter.getImageData(0,0,portraitWork.width,portraitWork.height);
+        cleanPortraitAlpha(pixels.data);
+        if(art.look !== 'baseline')sharpenPortrait(pixels.data,portraitWork.width,portraitWork.height,.2);
+        painter.putImageData(pixels,0,0);
+      } catch { /* Keep the uncleaned portrait if GPU readback fails. */ }
+      ctx.drawImage(portraitWork,0,0,390,325);
     }
     ctx.restore();
   }

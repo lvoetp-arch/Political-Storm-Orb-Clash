@@ -19,6 +19,7 @@ import { paintSkillEffect } from './skillEffects';
 import { createBattle, playerRound, enemyAction, spawnObstacles, moveDuration, enterNextPhase, convertCityOrbs, shuffleCrowdBoard, bossName, sceneName, actionName, TUNING, type StageId, type Battle, type Round } from '../core/battle/round';
 import { nextExpression, type Expression, type Portraits } from "./portraitRig";
 import { renderScale } from "./renderScale";
+import { beginLayer, invalidateLayer, releaseLayer, reuseLayer, type CachedLayer } from "./layerCache";
 import { paintBattleStage, paintBattleControls, paintBattleIdentity, paintBattleTitle, paintBattleTeam, paintBattlePlayerHp, paintVitalBar, paintBoardTrim, paintBattleBanner } from "./battlePresentation";
 import { beginGesture, moveGesture, type Gesture } from "../core/board/gesture";
 import {
@@ -134,6 +135,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
   canvas.style.maxWidth = "100%";
   canvas.style.maxHeight = "100%";
   canvas.style.touchAction = "none";
+  canvas.style.background = "#101018";
   canvas.setAttribute("aria-label", `角色戰鬥預覽，三人隊伍，六乘五符石盤，按住拖曳交換，第一次交換後五秒結算`);
   canvas.setAttribute("role", "img");
   host.appendChild(canvas);
@@ -194,7 +196,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     previewStartedAt: null,
     boss: load("/draft/xu-qiaoxin/idle.png"),
   };
-  runtime.team.forEach(id=>{playerImage(id);void portraitReady(id).then(()=>hudCache.clear()).catch(()=>{});});
+  runtime.team.forEach(id=>{playerImage(id);void portraitReady(id).then(()=>{hudLayer=invalidateLayer(hudLayer);}).catch(()=>{});});
   deal(runtime);
   // An actual button supports keyboard and assistive technology independently of canvas.
   const muteButton=document.createElement('button');muteButton.type='button';
@@ -271,7 +273,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     if(!result.event){runtime.hint=result.reason;runtime.hintUntil=performance.now()+1200;return;}
     runtime.battle=result.battle;runtime.board=result.board;appendEvents(runtime,[result.event]);runtime.endingStats.healing+=result.event.effect==='heal'?result.event.amount:0;
     runtime.hint=`${PLAYER_ABILITIES[id].name}！${result.event.effect==='heal'?` +${result.event.amount.toLocaleString('en-US')}`:' 已生效'}`;runtime.hintUntil=performance.now()+1600;
-    runtime.audio.play(result.event.effect==='heal'?'heal':'player-hit');hudCache.clear();bannerCache=null;
+    runtime.audio.play(result.event.effect==='heal'?'heal':'player-hit');hudLayer=invalidateLayer(hudLayer);bannerLayer=invalidateLayer(bannerLayer);
   };
   const skillButtons=runtime.team.map(id=>{const button=document.createElement('button');button.type='button';button.className='player-skill-button';button.dataset.playerSkill=id;button.setAttribute('aria-keyshortcuts','F1');button.setAttribute('aria-description','短按施放，長按或 F1 查看說明');host.append(button);return button;});
   const skillPresses=skillButtons.map((button,i)=>bindSkillPress(button,{busy:skillBusy,cast:()=>castSkill(runtime.team[i]!),show:()=>showInfo(runtime.team[i]!,button),hide:hideInfo}));
@@ -281,6 +283,46 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
   const endResume=(event:PointerEvent)=>{if(resumePointer!==event.pointerId)return;event.preventDefault();event.stopPropagation();resumePointer=null;if(pauseResume.hasPointerCapture(event.pointerId))pauseResume.releasePointerCapture(event.pointerId);pauseResume.hidden=true;};
   pauseResume.addEventListener('pointerup',endResume);pauseResume.addEventListener('pointercancel',endResume);
   pauseResume.addEventListener('click',event=>{event.preventDefault();if(event.detail===0&&runtime.paused){togglePause();pauseResume.hidden=true;}});
+  const paintFrame = (now: number): void => {
+    ctx.setTransform(runtime.renderScale, 0, 0, runtime.renderScale, 0, 0);
+    paint(ctx, runtime, runtime.paused ? runtime.pausedAt : now);
+    if(runtime.phaseTransition)paintPhaseTransition(ctx,runtime,runtime.paused?runtime.pausedAt:now);
+    if (runtime.paused) {
+      ctx.fillStyle = "rgba(7,3,18,.8)"; ctx.fillRect(0, 48, GAME_W, GAME_H - 48);
+      ctx.fillStyle = "#ffe7a0"; ctx.font = "bold 26px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("已暫停", GAME_W / 2, GAME_H / 2);
+      ctx.font = "14px sans-serif"; ctx.fillText("觸碰畫面繼續", GAME_W / 2, GAME_H / 2 + 32);
+      ctx.textAlign = "left";
+    }
+  };
+  let restoring = false;
+  const kickLoop = (): void => {
+    if (disposed) return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(loop);
+  };
+  const restoreSurface = (): void => {
+    if (disposed || restoring) return;
+    restoring = true;
+    try {
+      const width = canvas.width;
+      const height = canvas.height;
+      if (width > 0 && height > 0) {
+        canvas.width = width;
+        canvas.height = height;
+        ctx.setTransform(runtime.renderScale, 0, 0, runtime.renderScale, 0, 0);
+      }
+      hudLayer = invalidateLayer(hudLayer);
+      stageLayer = invalidateLayer(stageLayer);
+      bannerLayer = invalidateLayer(bannerLayer);
+      endingLayer = invalidateLayer(endingLayer);
+      try { paintFrame(runtime.paused ? runtime.pausedAt : performance.now()); }
+      catch { /* Next animation frame retries. */ }
+      kickLoop();
+    } finally {
+      restoring = false;
+    }
+  };
   const resize = () => {
     skillPresses.forEach(press=>press.cancel());
     const rect=canvas.getBoundingClientRect();const cssScale=rect.width/GAME_W;
@@ -298,6 +340,13 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
       canvas.width = width; canvas.height = height;
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
       runtime.renderScale = scale;
+      hudLayer = invalidateLayer(hudLayer);
+      stageLayer = invalidateLayer(stageLayer);
+      bannerLayer = invalidateLayer(bannerLayer);
+      endingLayer = invalidateLayer(endingLayer);
+      // ResizeObserver can fire after this frame's paint; redraw immediately so the buffer is never left blank.
+      try { paintFrame(runtime.paused ? runtime.pausedAt : performance.now()); }
+      catch { /* Loop recovery still runs. */ }
     }
   };
   resize();
@@ -421,8 +470,15 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
   canvas.addEventListener("lostpointercapture", endDrag);
   window.addEventListener("blur", () => { if (runtime.dragging) finishMove(runtime); }, {signal:lifetime.signal});
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden && !runtime.paused) togglePause();
+    if (document.hidden) {
+      if (!runtime.paused) togglePause();
+      return;
+    }
+    restoreSurface();
   }, {signal:lifetime.signal});
+  window.addEventListener("pageshow", () => restoreSurface(), {signal:lifetime.signal});
+  canvas.addEventListener("contextlost", event => event.preventDefault(), {signal:lifetime.signal});
+  canvas.addEventListener("contextrestored", () => restoreSurface(), {signal:lifetime.signal});
   // Development-only snapshot for repeatable browser acceptance, never exposed in production.
   if (import.meta.env.DEV) Object.defineProperty(canvas, "__boardSnapshot", { value: () => ({
     disposed, renderedFrames, cells: runtime.board.cells.map(row => row.slice()), turn: runtime.turn,
@@ -438,8 +494,10 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     artReady: (runtime.stageId==='shen'?[runtime.plaque,runtime.shenBackground,runtime.shenPortrait,runtime.shenSuitPortrait,runtime.shenChamber,runtime.shenOcean,runtime.reference]:runtime.stageId==='chiang'?[runtime.plaque,runtime.cityBackground,runtime.reference,runtime.cityAdvisor,...Object.values(runtime.cityBodies)]:[runtime.plaque, runtime.background, runtime.reference, runtime.boss, ...Object.values(runtime.portraits)]).every(ready),
   }) });
 
-  const loop = (now: number): void => {
+  function loop(now: number): void {
+    frame = 0;
     if(disposed)return;
+    try {
     renderedFrames++;
     if (!runtime.paused && runtime.dragging && !runtime.locked && runtime.moveEndsAt > 0 && now >= runtime.moveEndsAt) {
       finishMove(runtime, now);
@@ -483,23 +541,22 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     const lastHealth=latestHealthEvent(runtime.events);
     const readableLabel=accessibleLabel+`。敵人提示：${forecastForRuntime(runtime).name}，${forecastForRuntime(runtime).timing}`+(lastHealth?`。最近戰況：${eventSummary(lastHealth)}`:'');
     if(canvas.getAttribute('aria-label')!==readableLabel)canvas.setAttribute('aria-label',readableLabel);
-    paint(ctx, runtime, runtime.paused ? runtime.pausedAt : now);
-    if(runtime.phaseTransition)paintPhaseTransition(ctx,runtime,runtime.paused?runtime.pausedAt:now);
-    if (runtime.paused) {
-      ctx.fillStyle = "rgba(7,3,18,.8)"; ctx.fillRect(0, 48, GAME_W, GAME_H - 48);
-      ctx.fillStyle = "#ffe7a0"; ctx.font = "bold 26px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText("已暫停", GAME_W / 2, GAME_H / 2);
-      ctx.font = "14px sans-serif"; ctx.fillText("觸碰畫面繼續", GAME_W / 2, GAME_H / 2 + 32);
-      ctx.textAlign = "left";
+    paintFrame(now);
+    } catch {
+      if (!restoring) restoreSurface();
     }
-    frame=requestAnimationFrame(loop);
-  };
-  frame=requestAnimationFrame(loop);
+    if(!disposed && frame===0)frame=requestAnimationFrame(loop);
+  }
+  kickLoop();
   return () => {
     if(disposed)return;
     disposed=true;cancelAnimationFrame(frame);observer.disconnect();lifetime.abort();
     if(runtime.gesture&&canvas.hasPointerCapture(runtime.gesture.pointerId))canvas.releasePointerCapture(runtime.gesture.pointerId);
-    runtime.audio.dispose();endingCache=null;bannerCache=null;hudCache.clear();stageCache.clear();
+    runtime.audio.dispose();
+    releaseLayer(endingLayer);endingLayer=null;
+    releaseLayer(bannerLayer);bannerLayer=null;
+    releaseLayer(hudLayer);hudLayer=null;
+    releaseLayer(stageLayer);stageLayer=null;
     if(leaveDialog.open)leaveDialog.close();if(reportDialog.open)reportDialog.close();skillPresses.forEach(press=>press.dispose());
     for(const node of [canvas,muteButton,retryButton,freshButton,returnButton,leaveDialog,reportButton,reportDialog,tooltip,pauseResume,...skillButtons])node.remove();
   };
@@ -516,7 +573,10 @@ function deal(runtime: Runtime): void {
   // Decode Shen's large artwork only when this character is selected.
   if(runtime.stageId==='shen'&&!runtime.shenPortrait.src){runtime.shenPortrait.src='/draft/shen-boyang/rally-speaker-v1.png';runtime.shenBackground.src='/draft/shen-boyang/rally-plaza-v1.png';runtime.shenOcean.src='/draft/shen-boyang/civic-ocean-v2.png';runtime.shenSuitPortrait.src='/draft/shen-boyang/legislature-professional-closeup-v2.png';runtime.shenChamber.src='/draft/shen-boyang/legislature-chamber-v1.png';}
   runtime.audio.stop();
-  endingCache=null;
+  endingLayer=invalidateLayer(endingLayer);
+  hudLayer=invalidateLayer(hudLayer);
+  bannerLayer=invalidateLayer(bannerLayer);
+  stageLayer=invalidateLayer(stageLayer);
   runtime.endingStats={bestCombo:0,healing:0};runtime.events=[];
   const generated = generateOpeningBoard(createMulberry32(runtime.seed));
   runtime.board = generated.board;
@@ -697,33 +757,55 @@ function forecastForRuntime(runtime:Runtime):EnemyForecast {
   const play=runtime.combat;
   return enemyForecast(runtime.battle,play?{phase:play.phase,action:play.round.action,damage:play.damage,healing:play.healing,counterDamage:play.round.counterDamage}:null);
 }
-let bannerCache:{key:string;surface:HTMLCanvasElement}|null=null;
+let bannerLayer: CachedLayer | null = null;
+let hudLayer: CachedLayer | null = null;
+let endingLayer: CachedLayer | null = null;
+let stageLayer: CachedLayer | null = null;
 function paintForecast(ctx:CanvasRenderingContext2D,runtime:Runtime):void {
   const forecast=forecastForRuntime(runtime);
   const last=latestHealthEvent(runtime.events,'player');
   const receipt=last?`上次${CATEGORY_NAMES[last.category]} ${eventAmount(last)}`:'';
   const key=[runtime.renderScale,runtime.stageId,runtime.battle.phase,runtime.expression,JSON.stringify(forecast),receipt,ready(runtime.plaque),ready(runtime.shenPortrait),ready(runtime.shenSuitPortrait),...Object.values(runtime.cityBodies).map(ready),...Object.values(runtime.portraits).map(ready)].join(':');
-  if(bannerCache?.key!==key){
-    const surface=document.createElement('canvas');surface.width=Math.round(390*runtime.renderScale);surface.height=Math.round(109*runtime.renderScale);
-    const painter=surface.getContext('2d');if(!painter)return;
-    painter.scale(runtime.renderScale,runtime.renderScale);painter.translate(0,-735);
-    paintBattleBanner(painter,runtime,forecast,receipt);bannerCache={key,surface};
+  const acquired=reuseLayer(bannerLayer,key,Math.round(390*runtime.renderScale),Math.round(109*runtime.renderScale));
+  bannerLayer=acquired.layer;
+  if(!acquired.hit){
+    const painter=beginLayer(bannerLayer.canvas,runtime.renderScale);
+    if(!painter){paintBattleBanner(ctx,runtime,forecast,receipt);return;}
+    painter.translate(0,-735);
+    paintBattleBanner(painter,runtime,forecast,receipt);
   }
-  ctx.drawImage(bannerCache.surface,0,735,390,109);
+  ctx.drawImage(bannerLayer.canvas,0,735,390,109);
 }
 
-const hudCache = new Map<string, HTMLCanvasElement>();
-let endingCache:{key:string;surface:HTMLCanvasElement}|null=null;
 function isEnding(runtime:Runtime):boolean {return runtime.battle.outcome!=='playing'&&runtime.combat===null&&runtime.resolvePlay===null&&runtime.phaseTransition===null;}
+function paintHud(target:CanvasRenderingContext2D,runtime:Runtime):void {
+  paintBattleControls(target, runtime);
+  paintBattleIdentity(target, runtime);
+  paintBattleTitle(target, runtime);
+  paintBattleTeam(target, runtime);
+  paintBoardTrim(target, runtime);
+}
+function endingArt(runtime:Runtime) {
+  return {
+    background:runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenChamber:runtime.shenBackground):runtime.stageId==='chiang'?runtime.cityBackground:runtime.background,
+    portrait:runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenSuitPortrait:runtime.shenPortrait):runtime.stageId==='chiang'?runtime.cityBodies[runtime.battle.phase===1?'suit':'crown']:undefined,
+  };
+}
 function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): void {
   if(isEnding(runtime)) {
     const key=[runtime.stageId,runtime.battle.difficulty,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,...Object.values(runtime.cityBodies).map(ready),runtime.renderScale,runtime.events.length,runtime.battle.outcome,runtime.battle.turn,runtime.battle.bossHp,runtime.endingStats.bestCombo,runtime.endingStats.healing,ready(runtime.background),...Object.values(runtime.portraits).map(ready)].join(':');
-    if(endingCache?.key!==key) {
-      const surface=document.createElement('canvas');surface.width=Math.round(GAME_W*runtime.renderScale);surface.height=Math.round(GAME_H*runtime.renderScale);
-      const painter=surface.getContext('2d');
-      if(painter) {painter.scale(runtime.renderScale,runtime.renderScale);paintBattleEnding(painter,runtime.battle,runtime.endingStats,runtime.portraits,runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenChamber:runtime.shenBackground):runtime.stageId==='chiang'?runtime.cityBackground:runtime.background,runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenSuitPortrait:runtime.shenPortrait):runtime.stageId==='chiang'?runtime.cityBodies[runtime.battle.phase===1?'suit':'crown']:undefined,runtime.events);endingCache={key,surface};}
+    const acquired=reuseLayer(endingLayer,key,Math.round(GAME_W*runtime.renderScale),Math.round(GAME_H*runtime.renderScale));
+    endingLayer=acquired.layer;
+    if(!acquired.hit) {
+      const painter=beginLayer(endingLayer.canvas,runtime.renderScale);
+      const art=endingArt(runtime);
+      if(painter) paintBattleEnding(painter,runtime.battle,runtime.endingStats,runtime.portraits,art.background,art.portrait,runtime.events);
     }
-    if(endingCache)ctx.drawImage(endingCache.surface,0,0,GAME_W,GAME_H);
+    if(endingLayer.canvas.width>0) ctx.drawImage(endingLayer.canvas,0,0,GAME_W,GAME_H);
+    else {
+      const art=endingArt(runtime);
+      paintBattleEnding(ctx,runtime.battle,runtime.endingStats,runtime.portraits,art.background,art.portrait,runtime.events);
+    }
     return;
   }
   ctx.save();
@@ -733,40 +815,35 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
   }
   paintStage(ctx, runtime);ctx.restore();
   const key = [runtime.stageId,runtime.battle.difficulty,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,runtime.battle.phaseTurn,runtime.battle.charging,...Object.values(runtime.cityBodies).map(ready),runtime.renderScale, runtime.expression, runtime.paused, runtime.team.join(','), runtime.lastCombo, runtime.debug, runtime.battle.turn, runtime.battle.shield, runtime.battle.outcome, runtime.battle.shortMoveTurns, runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length, ready(runtime.plaque), ready(runtime.reference), ...Object.values(runtime.portraits).map(ready)].join(":");
-  let hud = hudCache.get(key);
-  if (!hud) {
-    hud = document.createElement("canvas"); hud.width = Math.round(GAME_W * runtime.renderScale); hud.height = Math.round(GAME_H * runtime.renderScale);
-    const painter = hud.getContext("2d");
-    if (!painter) return;
-    painter.scale(runtime.renderScale, runtime.renderScale);
-    paintBattleControls(painter, runtime);
-    paintBattleIdentity(painter, runtime);
-    paintBattleTitle(painter, runtime);
-    paintBattleTeam(painter, runtime);
-
-    paintBoardTrim(painter, runtime);
-    if (hudCache.size >= 3) hudCache.clear();
-    hudCache.set(key, hud);
+  const acquired=reuseLayer(hudLayer,key,Math.round(GAME_W * runtime.renderScale),Math.round(GAME_H * runtime.renderScale));
+  hudLayer=acquired.layer;
+  if (!acquired.hit) {
+    const painter = beginLayer(hudLayer.canvas, runtime.renderScale);
+    if (!painter) {
+      paintHud(ctx, runtime);
+      paintBoard(ctx, runtime, now);
+      paintCombat(ctx, runtime, now);
+      paintForecast(ctx,runtime);
+      return;
+    }
+    paintHud(painter, runtime);
   }
-  ctx.drawImage(hud, 0, 0, GAME_W, GAME_H);
+  ctx.drawImage(hudLayer.canvas, 0, 0, GAME_W, GAME_H);
   paintBoard(ctx, runtime, now);
   paintCombat(ctx, runtime, now);
   paintForecast(ctx,runtime);
 }
 
-const stageCache = new Map<string, HTMLCanvasElement>();
 function paintStage(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
   const key = [runtime.stageId,runtime.battle.difficulty,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,ready(runtime.cityAdvisor),ready(runtime.cityBackground),...Object.values(runtime.cityBodies).map(ready),runtime.look, runtime.renderScale, runtime.expression, ready(runtime.background), ready(runtime.boss), ...Object.values(runtime.portraits).map(ready)].join(":");
-  let surface = stageCache.get(key);
-  if (!surface) {
-    surface = document.createElement("canvas"); surface.width = Math.round(GAME_W * runtime.renderScale); surface.height = Math.round(GAME_H * runtime.renderScale);
-    const painter = surface.getContext("2d");
-    if (!painter) return;
-    painter.scale(runtime.renderScale, runtime.renderScale); paintBattleStage(painter, runtime);
-    if (stageCache.size >= 3) stageCache.clear();
-    stageCache.set(key, surface);
+  const acquired=reuseLayer(stageLayer,key,Math.round(GAME_W * runtime.renderScale),Math.round(GAME_H * runtime.renderScale));
+  stageLayer=acquired.layer;
+  if (!acquired.hit) {
+    const painter = beginLayer(stageLayer.canvas, runtime.renderScale);
+    if (!painter) { paintBattleStage(ctx, runtime); return; }
+    paintBattleStage(painter, runtime);
   }
-  ctx.drawImage(surface, 0, 0, GAME_W, GAME_H);
+  ctx.drawImage(stageLayer.canvas, 0, 0, GAME_W, GAME_H);
 }
 
 function cellCenter(col: number, row: number): { x: number; y: number } {
