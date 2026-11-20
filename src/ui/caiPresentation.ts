@@ -9,14 +9,13 @@ export type CaiImages={
  background:HTMLImageElement;
  mountain:HTMLImageElement;
  crowd:HTMLImageElement;
- ring:HTMLImageElement;
+ arrows:HTMLImageElement;
 };
-/** Scenic plates fill the portrait; rings stay off the face so hike/captain never become a covering blob. */
+/** A3 storyboard plates: mountain behind hike, arrows at the right, crowd under captain. No covering blob. */
 export const CAI_SKILL_OVERLAY={
- hikeRing:96,hikeRingY:256,
- hikeMountain:[8,46,374,276] as const,hikeMountainSrc:[0.22,1] as const,
- captainCrowd:[4,188,382,168] as const,captainCrowdSrc:[0.48,1] as const,
- captainRing:92,captainRingX:122,captainRingY:96,
+ hikeMountain:[8,46,374,276] as const,hikeMountainSrc:[0,1] as const,
+ hikeArrows:[272,96,112,152] as const,
+ captainCrowd:[8,46,374,276] as const,captainCrowdSrc:[0,1] as const,
 };
 let cache=new WeakMap<HTMLImageElement,Map<number,HTMLCanvasElement>>();
 export function clearCaiCache():void {cache=new WeakMap();}
@@ -48,10 +47,6 @@ function scenic(ctx:CanvasRenderingContext2D,image:HTMLImageElement,dest:readonl
  const sw=image.naturalWidth,sh=image.naturalHeight,sy=sh*srcY[0],sH=sh*(srcY[1]-srcY[0]);
  ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(image,0,sy,sw,sH,dest[0],dest[1],dest[2],dest[3]);ctx.restore();
 }
-function ring(ctx:CanvasRenderingContext2D,image:HTMLImageElement,size:number,x:number,y:number,alpha=.88):void {
- if(!image.complete||!image.naturalWidth)return;
- ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(image,x-size/2,y-size/2,size,size);ctx.restore();
-}
 function redrawPose(ctx:CanvasRenderingContext2D,images:CaiImages,index:number):void {
  const source=caiFrame(images.actions,index);if(!source)return;
  const width=310;
@@ -69,12 +64,11 @@ export function paintCaiSkill(ctx:CanvasRenderingContext2D,images:CaiImages,acti
   const center=phase==='windup'?220:320;for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(195,center+i*18+p*22,28+i*14,8+i*3,0,0,Math.PI*2);ctx.stroke();}
  }else if(action==='hike'){
   behindPortrait(ctx,()=>{
-   scenic(ctx,images.mountain,CAI_SKILL_OVERLAY.hikeMountain,CAI_SKILL_OVERLAY.hikeMountainSrc,reduced?0.94:0.82+p*0.12);
+   scenic(ctx,images.mountain,CAI_SKILL_OVERLAY.hikeMountain,CAI_SKILL_OVERLAY.hikeMountainSrc,reduced?0.94:0.86+p*0.1);
    redrawPose(ctx,images,2);
   });
-  ring(ctx,images.ring,CAI_SKILL_OVERLAY.hikeRing+(phase==='impact'?8:p*6),195,CAI_SKILL_OVERLAY.hikeRingY,0.8);
-  ctx.fillStyle='#ffd36a';ctx.font='900 26px sans-serif';ctx.textAlign='center';
-  for(let i=0;i<3;i++){ctx.fillText('↑',46,170+i*34-p*14);ctx.fillText('↑',344,170+i*34-p*14);}
+  const [ax,ay,aw,ah]=CAI_SKILL_OVERLAY.hikeArrows;
+  scenic(ctx,images.arrows,[ax,ay-p*10,aw,ah],[0,1],reduced?0.95:0.82+p*0.14);
  }else if(action==='cat'){
   prop(ctx,images.props,0,195,210-p*18,phase==='impact'?150:108);
   ctx.fillStyle='#ffd0ef';ctx.font='900 26px sans-serif';ctx.textAlign='center';
@@ -96,8 +90,7 @@ export function paintCaiSkill(ctx:CanvasRenderingContext2D,images:CaiImages,acti
    scenic(ctx,images.crowd,CAI_SKILL_OVERLAY.captainCrowd,CAI_SKILL_OVERLAY.captainCrowdSrc,0.96);
    redrawPose(ctx,images,3);
   });
-  ring(ctx,images.ring,CAI_SKILL_OVERLAY.captainRing+(action==='captain-hit'?8:p*6),CAI_SKILL_OVERLAY.captainRingX,CAI_SKILL_OVERLAY.captainRingY,0.84);
-  if(action==='captain-hit'&&phase==='impact')for(let i=0;i<12;i++){const px=20+i*31;ctx.beginPath();ctx.moveTo(CAI_SKILL_OVERLAY.captainRingX,CAI_SKILL_OVERLAY.captainRingY+18);ctx.lineTo(px,310+p*110);ctx.stroke();}
+  if(action==='captain-hit'&&phase==='impact')for(let i=0;i<12;i++){const px=20+i*31;ctx.beginPath();ctx.moveTo(118,108);ctx.lineTo(px,310+p*110);ctx.stroke();}
  }
  ctx.restore();
 }

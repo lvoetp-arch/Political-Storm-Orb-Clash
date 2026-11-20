@@ -2,14 +2,14 @@
 
 日期：2026-11-20（Asia/Taipei）；基底 commit 19e2791（`improve/xu-battle-preview`）。本資料是程式／預覽驗收，不是正式美術或 P6 發行簽核。測試使用 Linux Google Chrome headless；手機尺寸模擬不是 Android／iOS 真機保證。
 
-本輪只重做爬山／台灣隊長畫面：拿掉實心風場大圖塊，改為山景在人物後方、群眾在腰線以下、空心小環不蓋臉。
+本輪爬山／台灣隊長特效改從使用者 A3「發動／效果」格取材：山徑日出在人物後方、三支上箭頭在右側、群眾剪影在下方；設定表國旗與台灣地圖不進遊戲。
 
 | 命令 | 本輪實際結果 |
 |---|---|
 | `npx tsc --noEmit` | PASS |
 | `npx vitest run` | PASS，26 files、164 tests |
 | `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/local/bin/google-chrome npm run test:cai` | PASS，第五位對手、獨立隊友「隊長應援」、三難度、五招＋必殺兩段、真實拖曳勝／敗／重試、手機390×844與桌面1440×900；無瀏覽器／HTTP錯誤 |
-| `npm run validate:assets` | PASS，259 files；正式 release 資產 0，不宣稱 release-ready |
+| `npm run validate:assets` | PASS，283 files；正式 release 資產 0，不宣稱 release-ready |
 | `npm run build` | PASS，TypeScript strict + Vite production build |
 
 `observed.json` 為八回合實際出招記錄；各回合 windup／impact 是直接擷取遊戲 canvas。對照 `2-hike-impact.png`、`6-captain-impact.png`、`7-captain-hit-impact.png`。本輪未重跑 `test:wen`／flow／carousel／allies／team／enemy-selection／audio-mix，未跑 production preview、`package:art`、真機實測。
