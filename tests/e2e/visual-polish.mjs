@@ -1,4 +1,4 @@
-import {startTeam} from './team-flow-helper.mjs';
+import {dismissHomeNotice,startTeam} from './team-flow-helper.mjs';
 import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -58,7 +58,7 @@ try{
  else await page.waitForLoadState('networkidle');
  await page.screenshot({path:`${folder}/battle-orbs-393.png`});
  await page.getByRole('button',{name:'返回選擇對手',exact:true}).click();await page.getByRole('button',{name:'放棄本場並返回',exact:true}).click();
- await page.getByRole('button',{name:'返回首頁',exact:true}).click();await page.getByRole('button',{name:/開始遊戲/}).waitFor();
+ await page.getByRole('button',{name:'返回首頁',exact:true}).click();await dismissHomeNotice(page);await page.getByRole('button',{name:/開始遊戲/}).waitFor();
  await writeFile(`${folder}/rendered-color-metrics.json`,JSON.stringify(metrics,null,2)+'\n');
  assert.deepEqual(errors,[]);console.log(`PASS ${production?'built':'dev'} warm red vs light pink at actual 54/64px, full-bleed character, floating Home, visible difficulty/Start and unchanged battle entry/exit`);
 }finally{await browser?.close();server.kill();}

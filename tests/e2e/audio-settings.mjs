@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';import {spawn} from 'node:child_process';import {mkdir} from 'node:fs/promises';
+import {dismissHomeNotice} from './team-flow-helper.mjs';
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','5236','--strictPort'],{stdio:'pipe'});let browser;
 try{
  let ready=false;for(let i=0;i<100;i++){try{if((await fetch('http://127.0.0.1:5236')).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,100));}assert.ok(ready);
  browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:process.platform==='linux'?{executablePath:'/usr/bin/chromium'}:{})});
  const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];page.on('pageerror',e=>errors.push(String(e)));
- await page.goto('http://127.0.0.1:5236');await page.getByText('聲音設定',{exact:true}).click();
+ await page.goto('http://127.0.0.1:5236');await dismissHomeNotice(page);await page.getByText('聲音設定',{exact:true}).click();
  await page.getByRole('slider',{name:'背景音樂音量'}).fill('.2');await page.getByRole('slider',{name:'戰鬥音效音量'}).fill('.6');
  await page.getByLabel('背景音樂靜音').check();await page.reload();await page.getByText('聲音設定',{exact:true}).click();
  assert.equal(await page.getByRole('slider',{name:'背景音樂音量'}).inputValue(),'0.2');assert.equal(await page.getByLabel('背景音樂靜音').isChecked(),true);

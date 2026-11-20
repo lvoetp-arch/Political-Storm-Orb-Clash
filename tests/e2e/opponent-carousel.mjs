@@ -1,4 +1,4 @@
-import {startTeam} from './team-flow-helper.mjs';
+import {dismissHomeNotice,startTeam} from './team-flow-helper.mjs';
 import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
 import {mkdir} from 'node:fs/promises';
@@ -101,7 +101,7 @@ try{
  await reduced.screenshot({path:`${evidence}/reduced-motion-390.png`});
  // Clean disposal on leaving selection even when a snap animation is in flight.
  await reduced.getByRole('button',{name:'挑戰小心心',exact:true}).click();await reduced.getByRole('button',{name:'返回首頁',exact:true}).click();
- await reduced.getByRole('button',{name:/開始遊戲/}).waitFor();await reduced.waitForTimeout(250);
+ await dismissHomeNotice(reduced);await reduced.getByRole('button',{name:/開始遊戲/}).waitFor();await reduced.waitForTimeout(250);
  assert.equal(await reduced.locator('.opponent-carousel').count(),0);assert.deepEqual(errors,[]);
  console.log(`PASS ${production?'built':'dev'} carousel: real touch intermediate movement/snap, boundaries, taps, rapid navigation, no rerender, correct battle/difficulty, rotation fit, mouse drag, keyboard, reduced motion, exit cleanup; no browser/HTTP errors`);
 }finally{await browser?.close();server.kill();}
