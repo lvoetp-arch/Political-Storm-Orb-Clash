@@ -133,8 +133,16 @@ type Runtime = {
 };
 
 export type BattleViewOptions = { stage: StageId; difficulty: Difficulty; team?:readonly string[]; audioContext?:()=>AudioContext|null; onReturn: () => void };
+function openingSeed(): number {
+  const raw = new URLSearchParams(location.search).get('seed');
+  if (raw !== null && /^\d+$/.test(raw)) return Number(raw);
+  try { return crypto.getRandomValues(new Uint32Array(1))[0]!; }
+  catch { return Math.floor(Math.random() * 2 ** 32); }
+}
+
 export function mountBoardView(host: HTMLElement, options: BattleViewOptions): () => void {
   const lifetime = new AbortController();
+  const openingSeedValue = openingSeed();
   let disposed = false;
   let frame = 0;
   let renderedFrames = 0;
@@ -175,9 +183,9 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     events: [],
     battle: createBattle(options.stage, options.difficulty,options.team??normalizeTeam(undefined)), combat: null,
     debug: import.meta.env.DEV && new URLSearchParams(location.search).get('debug') === '1',
-    board: generateOpeningBoard(createMulberry32(1)).board,
+    board: generateOpeningBoard(createMulberry32(openingSeedValue)).board,
     renderScale: dpr,
-    seed: options.difficulty==='hard'?crypto.getRandomValues(new Uint32Array(1))[0]!:1,
+    seed: openingSeedValue,
     dragging: false,
     lastCell: null,
     swapped: false,

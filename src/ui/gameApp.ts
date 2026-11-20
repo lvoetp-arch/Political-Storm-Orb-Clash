@@ -10,7 +10,7 @@ import { mountBoardView } from './boardView';
 import { portraitLayer } from './foyerArtwork';
 import { mountOpponentCarousel } from './opponentCarousel';
 import './gameApp.css';
-import ensembleCover from '../../art/concepts/home/ensemble-cover-light-v2.png';
+import ensembleCover from '../../art/concepts/home/ensemble-cover-five-v3.jpg';
 
 type Screen = 'home' | 'select' | 'team' | 'battle';
 export function mountGameApp(host: HTMLElement): () => void {
@@ -49,16 +49,16 @@ export function mountGameApp(host: HTMLElement): () => void {
     host.append(shell);
     if(screen==='home') {
       shell.innerHTML=`
-        <header class="home-top"><span class="brand-seal">政</span><span>POLITICAL STORM</span><span class="edition">ORB CLASH</span></header>
+        <header class="home-top"><span class="brand-seal">政</span><span>政治轉圈圈</span><span class="edition">ORB CLASH</span></header>
         <div class="home-scene" aria-hidden="true"></div><div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
-        <div class="home-heading"><p class="eyebrow">一場風暴，五種主場。</p><h1><span>政壇</span><span>風暴</span></h1><p class="subtitle"><i></i>轉 珠 攻 防 戰<i></i></p></div>
-        <div class="ensemble" aria-label="三位對手集合主視覺"><div class="hero-radiance"></div><div class="hero-strike"></div></div>
-        <div class="home-bottom"><div class="roster-signature"><span>小洋洋</span><b>小心心</b><span>小灣灣</span><span>問世間</span><span>辣台妹</span></div><p class="home-hook">你的下一步，掀起下一場風暴。</p><button class="primary start-button" type="button">開始遊戲 <span aria-hidden="true">↗</span></button><p class="home-caption">自由挑戰五位對手 · 三種難度任你選</p><footer>政治戲仿・虛構角色與招式</footer></div>`;
+        <div class="home-heading"><h1><span>政治</span><span>轉圈圈</span></h1><p class="subtitle"><i></i>風向隨你轉，民調我來扛!<i></i></p></div>
+        <div class="ensemble" aria-label="五位對手集合主視覺"><div class="hero-radiance"></div><div class="hero-strike"></div></div>
+        <div class="home-bottom"><p class="home-hook">你的下一步，掀起下一場風暴。</p><button class="primary start-button" type="button">開始遊戲 <span aria-hidden="true">↗</span></button><p class="home-caption">自由挑選對手 跟你喜歡的人物一起組隊吧</p><footer>政治戲仿・虛構角色與招式</footer></div>`;
       const header=shell.querySelector<HTMLElement>('.home-top')!;
       header.querySelector('.edition')?.remove();
       mountAudioSettings(header);
       const hero=shell.querySelector('.ensemble')!;
-      const artwork=new Image();artwork.className='ensemble-art';artwork.alt='小心心、小灣灣與小洋洋交鋒的集合主視覺';
+      const artwork=new Image();artwork.className='ensemble-art';artwork.alt='小心心、小灣灣、小洋洋、問世間與辣台妹的集合主視覺';
       artwork.addEventListener('error',()=>{
         artwork.remove();
         hero.append(portraitLayer(encounter('shen').portrait,'hero-shen','小洋洋・立院西裝'),portraitLayer(encounter('chiang').portrait,'hero-chiang','小灣灣・西裝'),portraitLayer(encounter('xu').portrait,'hero-xu','小心心'));

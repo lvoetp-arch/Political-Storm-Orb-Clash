@@ -23,7 +23,7 @@ try {
   const evidence=production?'test-results/game-flow-production':'docs/acceptance/game-flow';await mkdir(evidence,{recursive:true});
   await page.goto(base);await page.locator('.ensemble-art').evaluate(img=>img.decode());
   assert.equal(await page.locator('canvas[data-battle]').count(),0);
-  assert.equal(await page.title(),'政壇風暴：轉珠攻防戰');
+  assert.equal(await page.title(),'政治轉圈圈');
   assert.ok(!/徐巧芯|許小心|徐小心|講灣灣|沉波羊|請別再傳|王世堅|蔡英文/.test(await page.locator('main').innerText()));
   await page.screenshot({path:`${evidence}/home-390.png`});
   for(const size of [{width:393,height:780},{width:360,height:640},{width:844,height:390},{width:1440,height:900},{width:390,height:844}]){
