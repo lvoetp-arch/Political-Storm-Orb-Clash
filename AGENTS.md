@@ -1,5 +1,5 @@
 # AGENTS.md — AI 開發代理工程規範
-版本：P0 v1.1｜2026-11-13｜上位依據：`docs/north-star.md` v1.9｜狀態：規格基線（尚未完成程式實作）
+版本：P0 v1.1｜2026-11-13｜上位依據：`docs/north-star.md` v1.10｜狀態：規格基線（尚未完成程式實作）
 
 ## 2026-11-17 使用者本地優先規則（持續有效）
 
@@ -15,6 +15,7 @@
 2. 先輸出：目標、受影響檔案、不可變項、實作步驟、驗收命令、風險。
 3. 僅實作當前階段；禁止自行跳站、重構無關模組、刪除已核准美術。
 4. 如無可用工具、來源照片或審核紀錄，明確標註 BLOCKED，不可假稱已完成。
+5. 美術調閱：先讀 `art/README.md` 與 `art/registry.json`，再讀該角色 `art/working/bosses/<slug>/KIT.md`。禁止搬移既有 boss 資料夾，禁止另建平行根目錄。新角色未授權不得開夾；已授權用 `npm run scaffold:character-kit`。
 
 ## 2. 北極星不可變項
 以下為 `docs/north-star.md` 摘要，出入時以 north-star 為準。
@@ -45,7 +46,7 @@ art-production/{00_style_master,01_prompt_library,07_asset_registry}/  # 已存�
 docs/{north-star.md,art-bible.md,asset-pipeline.md,bosses/,acceptance/,decisions/}
 tests/{unit,integration,e2e,performance}/
 ```
-`art-production/02–06` 舊站別與 `art/` 的對照見 `docs/asset-pipeline.md` §3；不得為對齊範例而搬移、改名既有資料夾。Boss 資料夾 slug（如 `xu-qiaoxin`）與 `C001` 等 ID 的對照見 `docs/G0-03-Fictional-Names-v1.0.md`。
+`art-production/02–06` 舊站別與 `art/` 的對照見 `docs/asset-pipeline.md` §3；不得為對齊範例而搬移、改名既有資料夾。Boss 資料夾 slug（如 `xu-qiaoxin`）與 `C001` 等 ID 的對照見 `docs/G0-03-Fictional-Names-v1.0.md`。人物素材調閱入口：`art/README.md`。
 
 ## 5. 分階段 Gate 與禁止跳站
 | Gate | 可交付 | 最低證據 |
@@ -95,6 +96,7 @@ tests/{unit,integration,e2e,performance}/
 - docs/art-bible.md
 - docs/asset-pipeline.md
 - docs/bosses/G0-03-Boss-Art-Production-Spec-v1.2.md
+- art/README.md（人物四層調閱；再讀該角色 KIT.md）
 
 未經使用者批准，不得將 AI 生成的角色圖
 視為正式遊戲素材。
@@ -116,3 +118,5 @@ tests/{unit,integration,e2e,performance}/
 2026-11-19 本輪使用者明確授權 C004 問世間參考資料加工及第四位角色可玩整合。以 north-star v1.8／ADR-009 為本輪依據，替代先前該角色暫停限制；只交付測試分支，不作正式美術批准、main 合併或 Netlify 發布。
 
 2026-11-19 本輪使用者明確授權 C006 辣台妹參考資料加工及第五位角色可玩整合。以 north-star v1.9／ADR-010 為本輪依據；C005 仍保留給魯彥彥。只交付測試分支，不作正式美術批准、main 合併或 Netlify 發布。玩家可見名稱為辣台妹。
+
+2026-11-20 使用者要求一次訂好人物素材調閱與封裝。以 north-star v1.10 為準：先讀 `art/README.md` 與 `art/registry.json`，再讀該角色 `KIT.md`。禁止搬既有 boss 資料夾。產品範圍不變。

@@ -1,15 +1,18 @@
 # C006 辣台妹｜可玩預覽與美術交付 v1
 
-上位依據：north-star v1.9；使用者 2026-11-19 明確授權第五位角色可玩。內部原型僅作取材，玩家一律顯示「辣台妹」。
+上位依據：north-star v1.10；使用者 2026-11-19 明確授權第五位角色可玩。內部原型僅作取材，玩家一律顯示「辣台妹」。2026-11-20：原圖已入 references、調閱見 `art/README.md`。
 
 角色為冷靜沉著的戰略指揮官，以穩健應對局勢、團結隊伍，在關鍵時刻給予支援與反擊。人物以使用者本輪設定圖與三姿勢半身為主要參考，文字需求優先於圖內舊說明。臉型、短髮、眼鏡與深藍西裝不套其他角色；不引入真實國旗、政黨徽記或配音。
 
 ## 素材入口
 
+- `art/working/bosses/cai-yingwen/KIT.md`：單一角色封裝對照（原圖 ↔ 重製 ↔ 遊戲圖）。
+- `art/references/bosses/cai-yingwen/`：使用者本輪提供的四張技能設定表與三姿勢半身；雜湊見 `sources.json`。遊戲不載入。
 - `public/draft/cai-yingwen/`：全身稿、指向普攻、6 動作、6 表情、6 道具與獨立指揮廳。
 - `art/working/bosses/cai-yingwen/bundle.json`：檔案 ID、SHA256、尺寸、圖集格子、來源與限制。
 - `art/working/bosses/cai-yingwen/prompts-v1.json`：6 次實際生成指令與使用的參考鏈。
 - `src/content/caiArt.ts`：素材 URL 與獨立台詞；`src/ui/caiPresentation.ts`：角色／道具／特效合成。
+- 打包：`npm run package:character-kit -- --character=cai` → `downloads/character-kits/C006_辣台妹_character-kit.zip`。
 - 所有圖都沒有姓名、招式、血條或符石 UI；文字由遊戲繪製。PNG 圖集 3×2，每格 512×512，座標見 bundle。全身稿是設定交付，不當成戰鬥大頭替代品。
 - 人物、道具、背景、特效可分開載入；各姿勢手臂仍烘焙於人物圖。**沒有宣稱已完成 PSD、肩肘骨架、三視圖或逐幀動畫**。正式美術簽核仍待使用者驗收，預覽授權不等於 released。
 

@@ -10,19 +10,16 @@
   "modelVersion": null,
   "sources": [
     {
-      "id": "user-skill-sheet",
-      "description": "本輪技能／分鏡設定圖，動作、道具與招式構圖參考；圖中文字衝突時以文字需求與 ADR-010 為準。"
-    },
-    {
-      "id": "user-three-pose",
-      "description": "本輪三姿勢半身，臉、短髮、眼鏡與深藍西裝依據。"
+      "id": "user-provided-sheets",
+      "path": "art/references/bosses/cai-yingwen/sources.json",
+      "description": "本輪四張技能設定表與三姿勢半身原檔；動作、道具與招式構圖參考。圖中文字衝突時以文字需求與 ADR-010 為準。"
     },
     {
       "id": "user-wen-live",
-      "description": "使用者提供問世間已進遊戲的選關／戰鬥截圖與 live URL，作為第四位可玩模式的對照，不複製其專屬姿勢。"
+      "description": "使用者提供問世間已進遊戲的選關／戰鬥截圖與 live URL，作為第四位可玩模式的對照，不複製其專屬姿勢，也不收入辣台妹來源夾。"
     }
   ],
-  "sourceAvailability": "使用者設定表已收入 art/references/bosses/cai-yingwen/。爬山／隊長特效從 A3 發動／效果格取材後放大重製；國旗與台灣地圖不進遊戲圖。",
+  "sourceAvailability": "2026-11-20 已將四張技能設定表、三姿勢半身與 A3 分鏡裁切納入 art/references/bosses/cai-yingwen/，雜湊見 sources.json。重製 PNG 以本 bundle 的 SHA256 追溯。爬山／隊長遊戲畫面沿用貓與粉圓冰的做法：人物姿勢加小道具與程式動畫，不鋪整張風景；國旗與台灣地圖不進遊戲圖。",
   "generationRounds": {
     "round1": [
       "pointing-v1.png",

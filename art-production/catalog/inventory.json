@@ -299,6 +299,19 @@
       "bakedText": "not-audited"
     },
     {
+      "id": "asset-a1ef7591c55a2801",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/references/bosses/cai-yingwen/three-pose-halfbody.jpg",
+      "sha256": "d94082b680fe4d052ba90e249e54f25fb4de4deec80550938615ad666b72a4c6",
+      "bytes": 214017,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
       "id": "asset-11d1ff9868981d5d",
       "owner": "C002",
       "category": "character",
@@ -4607,8 +4620,8 @@
       "owner": "shared",
       "category": "audio-source",
       "path": "src/audio/appAudio.ts",
-      "sha256": "d60b7037eba03968e0a4b95df6abfda0bfd1b0fc65156da7a2f6f68eeed77f9e",
-      "bytes": 2528,
+      "sha256": "90f8f8f1c78fad3ba740088afcb87d134af25e537179b7372521cf069cdfeeb8",
+      "bytes": 3580,
       "usage": [
         "programmatic-runtime-source"
       ],
@@ -4622,8 +4635,8 @@
       "owner": "shared",
       "category": "audio-source",
       "path": "src/audio/battleAudio.ts",
-      "sha256": "4d1109455a7502dcc40ac382ea9c7c0a0180e6870bd4ae06fd2182813d5f58ab",
-      "bytes": 9355,
+      "sha256": "c758b269ba43e37aff224a0ad45be471f6917deed78a62b03a445f921a1ab702",
+      "bytes": 9482,
       "usage": [
         "programmatic-runtime-source"
       ],
@@ -4667,8 +4680,8 @@
       "owner": "shared",
       "category": "audio-source",
       "path": "src/audio/mix.ts",
-      "sha256": "8fbadf8291f16211e3ac02a19ea19cc3f76759a40069300e831c3197d8b5f7eb",
-      "bytes": 185,
+      "sha256": "cbb9dd1c4a9afaab18bd9e9990b79dd3a7b736fe1997600a8f63c837d8fc75ab",
+      "bytes": 358,
       "usage": [
         "programmatic-runtime-source"
       ],
@@ -4682,8 +4695,8 @@
       "owner": "shared",
       "category": "audio-source",
       "path": "src/audio/music.ts",
-      "sha256": "e2c191a9ab5a9d6b346eefd3a30c8f7789c1210ff0be0a09f64c931fde2c5d7c",
-      "bytes": 2822,
+      "sha256": "f98f4bc627a913548dbf947de1168673b3d0e71215cf89f3a630a4f9f118fbbd",
+      "bytes": 2458,
       "usage": [
         "programmatic-runtime-source"
       ],

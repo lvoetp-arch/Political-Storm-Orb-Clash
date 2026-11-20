@@ -29,6 +29,17 @@ explorer downloads\art-handoff
 
 腳本只讀選定圖片／規格／程式，寫入 `downloads/art-handoff/`；不收 `.env`、`.git`、node_modules 或其他私人硬碟目錄。不進行 Netlify 操作。
 
+## 單一角色封裝包（原圖＋重製＋遊戲圖）
+
+完整交接包會帶共用規格與程式快照，本地資料夾看起來會很雜。若只要把**一個人物**的來源與重製收成一包：
+
+```bat
+npm.cmd run package:character-kit -- --character=cai
+explorer downloads\character-kits
+```
+
+目前支援 `--character=cai`。ZIP 內五層：你提供的原圖、遊戲實際載入的 PNG、重製紀錄、規格、實機畫面。先開 `00_從這裡開始.md`。倉庫內對照見 `art/README.md` 與該角色 `KIT.md`。不搬其他角色既有資料夾。新角色空殼：`npm run scaffold:character-kit`。
+
 
 ## 2026-11-19 C004 問世間任務授權（north-star v1.8）
 
@@ -46,3 +57,10 @@ explorer downloads\art-handoff
 五招為冷靜論述、爬山大絕梗、貓奴召喚、社群海巡・吃粉圓冰、台灣隊長・四重戰略（蓄勢／強攻屬同一招）。爬山為減傷＋下一次普攻強化；貓奴為敵方回復不加永久護盾；粉圓冰把部分攻擊珠改為心珠。詳 [C006 規格與素材](bosses/C006-cai-yingwen.md)／[ADR-010](decisions/ADR-010-cai-playable.md)。所有數值為本地試玩值。
 
 新生成輸出留在 public/draft/cai-yingwen，以 bundle.json 記錄來源、SHA256、圖集座標與分層限制；本任務明確授權引用試玩素材，但不代表人工正式美術核准或 P6 發行通過。不覆寫前四人批准母版。僅推 GitHub 測試分支；不合併 main、不部署或重啟 Netlify 自動發布。粉圓冰與貓奴為明示虛構遊戲機制，引述候選仍待查核，不宣稱真實歷史事件。不使用現實政黨徽記或國旗作為正式識別。
+
+## 2026-11-20 人物素材調閱與封裝（north-star v1.10）
+
+產品範圍不變：五位可玩預覽、C005 魯彥彥仍僅命名、非正式發行。使用者要求一次訂好人物資料夾，避免後續 agent 找不到檔或搬亂舊角色。
+
+調閱入口：`art/README.md`、`art/registry.json`，再讀該角色 `art/working/bosses/<slug>/KIT.md`。四層為 `art/references/bosses/<slug>/`（你給的原圖，遊戲不載入）→ `art/working/bosses/<slug>/`（KIT／Prompt／bundle）→ `public/draft/<slug>/`（預覽 PNG／圖集）→ `public/assets/bosses/<slug>/`＋asset-manifest（released）。禁止搬移 C001–C003 歷史拆件，禁止另建平行根目錄。C006 五張使用者原圖已入 `art/references/bosses/cai-yingwen/`。人物包：`npm run package:character-kit -- --character=cai`。新角色未授權不得開夾；已授權用 `npm run scaffold:character-kit`。可玩預覽為去 UI 圖集＋程式特效；未交付 PSD、肩肘骨架或每招分件 PNG，KIT 不得宣稱這些已存在。
+

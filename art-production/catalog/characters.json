@@ -7,6 +7,7 @@
       "variants": [
         "議場風暴"
       ],
+      "kit": "art/working/bosses/xu-qiaoxin/KIT.md",
       "runtimeSources": "inventory.json: usage 非空的本角色項目",
       "requirements": {
         "fullbody": "existing-reference-quality-varies",
@@ -29,6 +30,7 @@
         "市政西裝",
         "王冠主場"
       ],
+      "kit": "art/working/bosses/chiang-wanan/KIT.md",
       "runtimeSources": "inventory.json: usage 非空的本角色項目",
       "requirements": {
         "fullbody": "existing-reference-quality-varies",
@@ -51,6 +53,7 @@
         "立院西裝",
         "群眾便服"
       ],
+      "kit": "art/working/bosses/shen-boyang/KIT.md",
       "runtimeSources": "inventory.json: usage 非空的本角色項目",
       "requirements": {
         "fullbody": "existing-reference-quality-varies",
@@ -72,6 +75,7 @@
       "variants": [
         "承諾攻防"
       ],
+      "kit": "art/working/bosses/wen-shijian/KIT.md",
       "runtimeSources": "art/working/bosses/wen-shijian/bundle.json",
       "requirements": {
         "fullbody": "setting-preview",
@@ -95,6 +99,8 @@
         "台灣隊長"
       ],
       "runtimeSources": "art/working/bosses/cai-yingwen/bundle.json",
+      "userSources": "art/references/bosses/cai-yingwen/sources.json",
+      "kit": "art/working/bosses/cai-yingwen/KIT.md",
       "requirements": {
         "fullbody": "setting-preview",
         "battleBust": "runtime-preview",

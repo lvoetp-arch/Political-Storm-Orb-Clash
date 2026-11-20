@@ -27,6 +27,8 @@
     "test:legislator-portrait": "node tests/e2e/legislator-portrait.mjs",
     "test:touch": "node tests/e2e/battle-touch.mjs",
     "package:art": "node scripts/package-art.mjs",
+    "package:character-kit": "node scripts/package-character-kit.mjs",
+    "scaffold:character-kit": "node scripts/scaffold-character-kit.mjs",
     "assets:index": "node scripts/asset-inventory.mjs",
     "validate:release-assets": "node scripts/validate-assets.mjs --release",
     "assets:capture": "node scripts/capture-art-current.mjs",

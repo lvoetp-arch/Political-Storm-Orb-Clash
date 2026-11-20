@@ -11,3 +11,7 @@
 成本：image_gen 訂閱工具共六次，分兩輪各三張，無額外付費 API。生成來源、指令、檔案雜湊與圖集座標集中在 bundle／prompts。
 
 交付 GitHub 測試分支，不合併 main、不部署或重新啟用 Netlify。回滾本次提交即可移除第五位與新素材；曾保存 rally 的三人隊在回滾舊版時由既有無效隊伍回退處理。
+
+## 2026-11-20 來源入庫與調閱（north-star v1.10）
+
+使用者五張原圖已入 `art/references/bosses/cai-yingwen/`（遊戲不載入）。人物封裝：`npm run package:character-kit -- --character=cai`。全角色調閱見 `art/README.md`。可玩預覽仍為圖集＋程式特效，非正式分件母版。產品範圍不變。
