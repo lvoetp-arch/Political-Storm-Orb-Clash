@@ -33,6 +33,11 @@
       "office-v1.png",
       "props-v1.png",
       "fullbody-v1.png"
+    ],
+    "round3": [
+      "mountain-v1.png",
+      "crowd-v1.png",
+      "ring-v1.png"
     ]
   },
   "assets": [
@@ -293,13 +298,50 @@
       "releaseApproval": null,
       "promptVersion": "C006-v1",
       "bakedText": false
+    },
+    {
+      "id": "C006-mountain-v1",
+      "path": "public/draft/cai-yingwen/mountain-v1.png",
+      "sourceOutput": "cai-hike-mountain-v1.jpg",
+      "sha256": "ff03c1eea7842d9d42ddf21c7dc24b95aa4b0ef453a5cdb4d5c5932e37a9c088",
+      "bytes": 730019,
+      "dimensions": [1280, 720],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-hike-captain-v1",
+      "bakedText": false
+    },
+    {
+      "id": "C006-crowd-v1",
+      "path": "public/draft/cai-yingwen/crowd-v1.png",
+      "sourceOutput": "cai-captain-crowd-v1.jpg",
+      "sha256": "9d6796f33419c6c717d313cf22d0b52d596966843475a4c74e1b433d3c82a7f7",
+      "bytes": 476781,
+      "dimensions": [1280, 720],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-hike-captain-v1",
+      "bakedText": false
+    },
+    {
+      "id": "C006-ring-v1",
+      "path": "public/draft/cai-yingwen/ring-v1.png",
+      "sourceOutput": "cai-wind-ring-v1.jpg",
+      "sha256": "d9a16f98c03bebe5a2bddbc9d2895622034d1d2aedfef921a30aa046a6004143",
+      "bytes": 992452,
+      "dimensions": [1024, 1024],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-hike-captain-v1",
+      "bakedText": false
     }
   ],
   "layers": {
     "character": "pointing PNG + action/expression atlas frames; independent character layer",
     "props": "props atlas; independent cat/phone/backpack/ice/papers/wind-shield",
+    "scenic": "mountain-v1.png cropped past transparent sky and painted behind hike pose; crowd-v1.png lower-third silhouettes under captain pose; character redrawn on top",
     "background": "office-v1.png",
-    "effects": "src/ui/caiPresentation.ts",
+    "effects": "src/ui/caiPresentation.ts uses hollow ring-v1.png at backpack/fist, not over the face; hike/captain must not cover the bust with the old filled wind-shield cell",
     "dialogue": "src/content/caiArt.ts",
     "limitation": "非 PSD／骨架檔；手臂仍在各姿勢人物圖中，未交付可獨立旋轉的肩肘拆件。圖集為固定512格。指揮廳背景偏寫實，屬預覽場景層，非正式 B2-R 定稿。"
   },

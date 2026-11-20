@@ -156,7 +156,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
 
   const runtime: Runtime = {
     wen:{question:new Image(),actions:new Image(),expressions:new Image(),props:new Image(),background:new Image()},
-    cai:{pointing:new Image(),actions:new Image(),expressions:new Image(),props:new Image(),background:new Image()},
+    cai:{pointing:new Image(),actions:new Image(),expressions:new Image(),props:new Image(),background:new Image(),mountain:new Image(),crowd:new Image(),ring:new Image()},
     suitcasePlan:null,
     icePlan:null,
     team:normalizeTeam(options.team),

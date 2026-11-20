@@ -7,7 +7,7 @@ import {PLAYER_ROSTER} from '../../src/content/playerRoster';
 const bundle=JSON.parse(readFileSync('art/working/bosses/cai-yingwen/bundle.json','utf8')) as {name:string;characterId:string;releaseApproval?:unknown;assets:{id:string;path:string;sha256:string;bytes:number;dimensions:[number,number];frames?:{name:string;rect:[number,number,number,number]}[]}[]};
 describe('C006 current art handoff integrity',()=>{
  it('uses the current name and includes every live URL and settings source with exact original bytes',()=>{
-  expect(bundle.characterId).toBe('C006');expect(bundle.name).toBe(CHARACTER_NAMES.cai);expect(new Set(bundle.assets.map(a=>a.id)).size).toBe(6);
+  expect(bundle.characterId).toBe('C006');expect(bundle.name).toBe(CHARACTER_NAMES.cai);expect(new Set(bundle.assets.map(a=>a.id)).size).toBe(bundle.assets.length);expect(bundle.assets.length).toBeGreaterThanOrEqual(9);
   for(const url of Object.values(CAI_ART))expect(bundle.assets.some(a=>a.path===`public${url}`)).toBe(true);
   const ally=PLAYER_ROSTER.find(a=>a.character==='cai')!;expect(ally.name).toBe(bundle.name);expect(Object.values(CAI_ART)).toContain(ally.portrait);expect(bundle.assets.some(a=>a.path.endsWith('fullbody-v1.png'))).toBe(true);
   for(const asset of bundle.assets){const bytes=readFileSync(asset.path);expect(bytes.length).toBe(asset.bytes);expect(createHash('sha256').update(bytes).digest('hex')).toBe(asset.sha256);expect([bytes.readUInt32BE(16),bytes.readUInt32BE(20)]).toEqual(asset.dimensions);}

@@ -3474,6 +3474,25 @@
       ]
     },
     {
+      "id": "asset-f7f8ac7c01f42399",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/crowd-v1.png",
+      "sha256": "9d6796f33419c6c717d313cf22d0b52d596966843475a4c74e1b433d3c82a7f7",
+      "bytes": 476781,
+      "usage": [
+        "src/content/caiArt.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
       "id": "asset-33ca94ce3131313f",
       "owner": "C006",
       "category": "character",
@@ -3507,6 +3526,25 @@
       "dimensions": [
         378,
         1147
+      ]
+    },
+    {
+      "id": "asset-9bd51ce5d134202a",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/mountain-v1.png",
+      "sha256": "ff03c1eea7842d9d42ddf21c7dc24b95aa4b0ef453a5cdb4d5c5932e37a9c088",
+      "bytes": 730019,
+      "usage": [
+        "src/content/caiArt.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1280,
+        720
       ]
     },
     {
@@ -3567,6 +3605,25 @@
       "bakedText": "not-audited",
       "dimensions": [
         1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-c31c82636990bc4d",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/ring-v1.png",
+      "sha256": "d9a16f98c03bebe5a2bddbc9d2895622034d1d2aedfef921a30aa046a6004143",
+      "bytes": 992452,
+      "usage": [
+        "src/content/caiArt.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1024,
         1024
       ]
     },
@@ -4275,8 +4332,8 @@
       "owner": "shared",
       "category": "compositor-or-effect-source",
       "path": "src/ui/caiPresentation.ts",
-      "sha256": "ed5c255cb31dddc929a8652f51cd7a07898ed2289a7ea05dbb8ad6083277ad06",
-      "bytes": 4465,
+      "sha256": "e25275ca91873fb0222ff3e0963106910ea58d3a85cf00cf2ebe06043a1f858c",
+      "bytes": 6645,
       "usage": [
         "programmatic-runtime-source"
       ],
