@@ -179,6 +179,126 @@
       ]
     },
     {
+      "id": "asset-c2412b82d896c357",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/references/bosses/cai-yingwen/a3-user-skill-01-calm-storyboard.png",
+      "sha256": "e4a55560890c6c8d9f9bdf7ee98e2ccef5325eeff73ec61b75a2633e26ff3a87",
+      "bytes": 521017,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        545,
+        354
+      ]
+    },
+    {
+      "id": "asset-8798957afa458e74",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/references/bosses/cai-yingwen/a3-user-skill-02-entrance-storyboard.png",
+      "sha256": "15c9eda27411ad46aa00a39dba40d01ba64c5e9358287f3642ec38a463018ed8",
+      "bytes": 534976,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        541,
+        376
+      ]
+    },
+    {
+      "id": "asset-548cc6f41a6a5c10",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/references/bosses/cai-yingwen/a3-user-skill-03-reform-storyboard.png",
+      "sha256": "11572818615d9a9ba63972e757268f2c329f1875d242b1f988e20e24fdacdbcb",
+      "bytes": 476695,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        536,
+        317
+      ]
+    },
+    {
+      "id": "asset-7813a4a0a3286faa",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/references/bosses/cai-yingwen/a3-user-skill-04-boba-storyboard.png",
+      "sha256": "4e0d381c32eac9d47a5194dccf585b8c21f4ebfd9806520a039b0be7a9da973a",
+      "bytes": 540514,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        551,
+        389
+      ]
+    },
+    {
+      "id": "asset-342e64273c2e4ea9",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/references/bosses/cai-yingwen/skill-sheet-01-calm-command.jpg",
+      "sha256": "e60096c3d2244c291c70fd8625f506ba040b7829c503ccbe2a003dbdab3decd4",
+      "bytes": 372461,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-1c542000b253c8bb",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/references/bosses/cai-yingwen/skill-sheet-02-entrance.jpg",
+      "sha256": "6b50dc58ba1fa2b04c272c88d0daa098b36120a70a3bba8bfbb44b15d07670ed",
+      "bytes": 360663,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-dc0ff7e00ca5b731",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/references/bosses/cai-yingwen/skill-sheet-03-reform.jpg",
+      "sha256": "d74ad31e8855f4bb6f0460615b7eccc3d26809818cdf16ce4abb4efe9bd8a7e8",
+      "bytes": 377328,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-6d1560984dbcf26a",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/references/bosses/cai-yingwen/skill-sheet-04-boba.jpg",
+      "sha256": "db7158c3caed3664f76a2447fd3733ffb5b6dcb5d476f59440a1d3a9876f7a06",
+      "bytes": 351201,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
       "id": "asset-11d1ff9868981d5d",
       "owner": "C002",
       "category": "character",
@@ -755,6 +875,249 @@
         942,
         1670
       ]
+    },
+    {
+      "id": "asset-11a310016ededc4b",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/a-captain-crowd-only.png",
+      "sha256": "6a47a2a88cf6c46f892a7e337bdd496de91aac0ff731c79db8e65d45dea9536e",
+      "bytes": 16724,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        230,
+        42
+      ]
+    },
+    {
+      "id": "asset-8c50ef7afc671509",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/a-captain-effect.png",
+      "sha256": "897e616d2ea43a88a00fb8c6905bd72d6288acd7c02aa0047a5ac53d0fdf9c99",
+      "bytes": 49381,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        295,
+        80
+      ]
+    },
+    {
+      "id": "asset-cb58d53a398967aa",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/a-hike-arrows.png",
+      "sha256": "2c040913eb2a3bd272446dfc2bb994345ea68040617f4addd128b8df39f848f8",
+      "bytes": 11140,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        85,
+        64
+      ]
+    },
+    {
+      "id": "asset-9353c1c00af6ed21",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/a-hike-mountain.png",
+      "sha256": "4ceeaa2dcf3b72347adf0332dc03093af7bf954bf7c88c55fa5b4dcecd23fe7f",
+      "bytes": 16757,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        110,
+        64
+      ]
+    },
+    {
+      "id": "asset-5404b4c799ef78f8",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/a-hike-pose.png",
+      "sha256": "ce447a3755754fed040dcd18f4e98a07801ea2b76ce7d8a780e76ef7a5247d6d",
+      "bytes": 15078,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        100,
+        64
+      ]
+    },
+    {
+      "id": "asset-e33258ed2e97a794",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/b-hike-arrows.png",
+      "sha256": "72495d8ebb34c35c195782b8cef63301ad6e0c207fe3ffada31319ae44d1735d",
+      "bytes": 13721,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        100,
+        55
+      ]
+    },
+    {
+      "id": "asset-2fb89db57119da7c",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/b-hike-mountain.png",
+      "sha256": "4aacd20f3415e57d9838037ac2ea1939a8e97ee2009c1b66620ea8a6105ad649",
+      "bytes": 20987,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        150,
+        55
+      ]
+    },
+    {
+      "id": "asset-c773ec4dbdb77ea5",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/c-captain-crowd-only.png",
+      "sha256": "30eba116a52c4e243ce22d8fadf5257d30a2e22df5dd3ca409d52ead2413f512",
+      "bytes": 13905,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        150,
+        38
+      ]
+    },
+    {
+      "id": "asset-f7a5a9a5a1839fd9",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/c-captain-effect.png",
+      "sha256": "30d8d33c51d3c1c9b73f59093d746e4021e727f854f156d9dcadc49f1f9b86f7",
+      "bytes": 42191,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        220,
+        80
+      ]
+    },
+    {
+      "id": "asset-46af89e678b28cda",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/c-hike-arrows.png",
+      "sha256": "8ccd37418d98423f3b304b43d8e5ccf51668ee4626273d0c4c3e22cfda351108",
+      "bytes": 10212,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        70,
+        64
+      ]
+    },
+    {
+      "id": "asset-07a478fb7c69c9fb",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/c-hike-mountain.png",
+      "sha256": "39374f619c39526915f445454b71f20cbe95bc83759807b0125d818bb7b5ac1a",
+      "bytes": 16101,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        105,
+        64
+      ]
+    },
+    {
+      "id": "asset-b240e08d2e40c3ec",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/c-hike-pose.png",
+      "sha256": "e061f463b273f5d306ef6b95a84cf2580ef64acc573ee23f01e1d80869d5fa9c",
+      "bytes": 14714,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        90,
+        64
+      ]
+    },
+    {
+      "id": "asset-c9eefd0fa6ad84a1",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/cai-captain-crowd-from-a3.jpg",
+      "sha256": "535b3059a4196566308b444b21b2f324d852b92d35dd97e4648e837e76833bac",
+      "bytes": 127963,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-d7ce2ead7326dd76",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/cai-hike-arrows-from-a3.jpg",
+      "sha256": "6fca525926f718c2cbaea275d2fb624d8e5f0ec49695cf71d6a318c833e7979e",
+      "bytes": 143122,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-725bd8caafdfe219",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/cai-hike-mountain-from-a3.jpg",
+      "sha256": "b612675c6a96060acf0d6086b0584726157c5582338501255d8ef8a56d12ddd7",
+      "bytes": 485036,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
     },
     {
       "id": "asset-265f99b58fcfbb55",
@@ -3474,6 +3837,44 @@
       ]
     },
     {
+      "id": "asset-25686c205ad09ba8",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/arrows-v1.png",
+      "sha256": "f423fdc82bac787f7f973eea8108df05d91dd3524f8409f60dbfe96ebf8d47c5",
+      "bytes": 527676,
+      "usage": [
+        "src/content/caiArt.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "asset-f7f8ac7c01f42399",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/crowd-v1.png",
+      "sha256": "fc30d63d62440fdbeeb031e73a6436153b909cb19503af75733ce232edf29f61",
+      "bytes": 460643,
+      "usage": [
+        "src/content/caiArt.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
       "id": "asset-33ca94ce3131313f",
       "owner": "C006",
       "category": "character",
@@ -3507,6 +3908,25 @@
       "dimensions": [
         378,
         1147
+      ]
+    },
+    {
+      "id": "asset-9bd51ce5d134202a",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/mountain-v1.png",
+      "sha256": "b84ef16507828a09d1e98271027b65dc77e4283329bfb5b5dd96cea468262e81",
+      "bytes": 1898075,
+      "usage": [
+        "src/content/caiArt.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1280,
+        720
       ]
     },
     {
@@ -3567,6 +3987,23 @@
       "bakedText": "not-audited",
       "dimensions": [
         1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-c31c82636990bc4d",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/ring-v1.png",
+      "sha256": "d9a16f98c03bebe5a2bddbc9d2895622034d1d2aedfef921a30aa046a6004143",
+      "bytes": 992452,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1024,
         1024
       ]
     },
@@ -4275,8 +4712,8 @@
       "owner": "shared",
       "category": "compositor-or-effect-source",
       "path": "src/ui/caiPresentation.ts",
-      "sha256": "ed5c255cb31dddc929a8652f51cd7a07898ed2289a7ea05dbb8ad6083277ad06",
-      "bytes": 4465,
+      "sha256": "8afe1f860a6f578735cbf07460ca6097ad12fefb50452b0b8015de0f3dfd8b21",
+      "bytes": 5846,
       "usage": [
         "programmatic-runtime-source"
       ],

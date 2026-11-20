@@ -5,6 +5,9 @@ export const CAI_ART={
  expressions:'/draft/cai-yingwen/expressions-v1.png',
  props:'/draft/cai-yingwen/props-v1.png',
  background:'/draft/cai-yingwen/office-v1.png',
+ mountain:'/draft/cai-yingwen/mountain-v1.png',
+ crowd:'/draft/cai-yingwen/crowd-v1.png',
+ arrows:'/draft/cai-yingwen/arrows-v1.png',
 } as const;
 export const CAI_DIALOGUE={
  idle:'冷靜布局，團結向前。',

@@ -4,7 +4,7 @@
   "stage": "cai",
   "slug": "cai-yingwen",
   "version": 1,
-  "date": "2026-11-19",
+  "date": "2026-11-20",
   "authorization": "使用者本輪明確要求開分支把辣台妹設定圖編成可玩關卡與招式特效。僅本地／GitHub 測試整合；非正式發行簽核。C005 仍保留給魯彥彥。",
   "tool": "image_gen.imagegen",
   "modelVersion": null,
@@ -22,7 +22,7 @@
       "description": "使用者提供問世間已進遊戲的選關／戰鬥截圖與 live URL，作為第四位可玩模式的對照，不複製其專屬姿勢。"
     }
   ],
-  "sourceAvailability": "設定圖與三姿勢已於對話檢視；工具未提供可下載原檔路徑，因此不偽稱已將附件原始位元組納入 Git。保存本輪實際生成輸出，SHA256 可追溯。",
+  "sourceAvailability": "使用者設定表已收入 art/references/bosses/cai-yingwen/。爬山／隊長特效從 A3 發動／效果格取材後放大重製；國旗與台灣地圖不進遊戲圖。",
   "generationRounds": {
     "round1": [
       "pointing-v1.png",
@@ -33,6 +33,16 @@
       "office-v1.png",
       "props-v1.png",
       "fullbody-v1.png"
+    ],
+    "round3": [
+      "mountain-v1.png",
+      "crowd-v1.png",
+      "ring-v1.png"
+    ],
+    "round4": [
+      "mountain-v1.png",
+      "arrows-v1.png",
+      "crowd-v1.png"
     ]
   },
   "assets": [
@@ -293,13 +303,78 @@
       "releaseApproval": null,
       "promptVersion": "C006-v1",
       "bakedText": false
+    },
+    {
+      "id": "C006-mountain-v1",
+      "path": "public/draft/cai-yingwen/mountain-v1.png",
+      "sourceOutput": "cai-hike-mountain-from-a3.jpg",
+      "sha256": "b84ef16507828a09d1e98271027b65dc77e4283329bfb5b5dd96cea468262e81",
+      "bytes": 1898075,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-a3-extract-v1",
+      "bakedText": false,
+      "sourceCells": "art/references/bosses/cai-yingwen A3 hike mountain cells"
+    },
+    {
+      "id": "C006-crowd-v1",
+      "path": "public/draft/cai-yingwen/crowd-v1.png",
+      "sourceOutput": "cai-captain-crowd-from-a3.jpg",
+      "sha256": "fc30d63d62440fdbeeb031e73a6436153b909cb19503af75733ce232edf29f61",
+      "bytes": 460643,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-a3-extract-v1",
+      "bakedText": false,
+      "sourceCells": "art/references/bosses/cai-yingwen A3 captain crowd, flags/maps excluded"
+    },
+    {
+      "id": "C006-ring-v1",
+      "path": "public/draft/cai-yingwen/ring-v1.png",
+      "sourceOutput": "cai-wind-ring-v1.jpg",
+      "sha256": "d9a16f98c03bebe5a2bddbc9d2895622034d1d2aedfef921a30aa046a6004143",
+      "bytes": 992452,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "status": "unused-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-hike-captain-v1",
+      "bakedText": false,
+      "notes": "Previous covering-ring experiment; hike/captain no longer load this file."
+    },
+    {
+      "id": "C006-arrows-v1",
+      "path": "public/draft/cai-yingwen/arrows-v1.png",
+      "sourceOutput": "cai-hike-arrows-from-a3.jpg",
+      "sha256": "f423fdc82bac787f7f973eea8108df05d91dd3524f8409f60dbfe96ebf8d47c5",
+      "bytes": 527676,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-a3-extract-v1",
+      "bakedText": false,
+      "sourceCells": "A3 hike arrow cells from user skill sheets"
     }
   ],
   "layers": {
     "character": "pointing PNG + action/expression atlas frames; independent character layer",
     "props": "props atlas; independent cat/phone/backpack/ice/papers/wind-shield",
+    "scenic": "A3 hike mountain plate behind backpack pose; A3 gold/green arrows at the right; A3 crowd silhouettes under captain pose; character redrawn on top",
     "background": "office-v1.png",
-    "effects": "src/ui/caiPresentation.ts",
+    "effects": "src/ui/caiPresentation.ts paints A3-sourced mountain/arrows/crowd. Does not stamp props[5] wind-shield or ring-v1 over the bust.",
     "dialogue": "src/content/caiArt.ts",
     "limitation": "非 PSD／骨架檔；手臂仍在各姿勢人物圖中，未交付可獨立旋轉的肩肘拆件。圖集為固定512格。指揮廳背景偏寫實，屬預覽場景層，非正式 B2-R 定稿。"
   },
