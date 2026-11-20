@@ -9,6 +9,7 @@ import type { StageId } from '../core/battle/round';
 import { mountBoardView } from './boardView';
 import { portraitLayer } from './foyerArtwork';
 import { mountOpponentCarousel } from './opponentCarousel';
+import { mountHomeNotice } from './homeNotice';
 import './gameApp.css';
 import ensembleCover from '../../art/concepts/home/ensemble-cover-five-v3.jpg';
 
@@ -47,13 +48,14 @@ export function mountGameApp(host: HTMLElement): () => void {
     }
     const shell=document.createElement('main');shell.className=`foyer ${screen}-screen`;
     host.append(shell);
+    let openHomeNotice:(()=>void)|undefined;
     if(screen==='home') {
       shell.innerHTML=`
         <header class="home-top"><span class="brand-seal">政</span><span>政治轉圈圈</span><span class="edition">ORB CLASH</span></header>
         <div class="home-scene" aria-hidden="true"></div><div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
         <div class="home-heading"><h1><span>政治</span><span>轉圈圈</span></h1><p class="subtitle"><i></i>風向隨你轉，民調我來扛!<i></i></p></div>
         <div class="ensemble" aria-label="五位對手集合主視覺"><div class="hero-radiance"></div><div class="hero-strike"></div></div>
-        <div class="home-bottom"><p class="home-hook">你的下一步，掀起下一場風暴。</p><button class="primary start-button" type="button">開始遊戲 <span aria-hidden="true">↗</span></button><p class="home-caption">自由挑選對手 跟你喜歡的人物一起組隊吧</p><footer>政治戲仿・虛構角色與招式</footer></div>`;
+        <div class="home-bottom"><p class="home-hook">你的下一步，掀起下一場風暴。</p><p class="home-caption">自由挑選對手 跟你喜歡的人物一起組隊吧</p><button class="primary start-button" type="button">開始遊戲 <span aria-hidden="true">↗</span></button><footer>政治戲仿・虛構角色與招式</footer><button class="home-credit" type="button">一個人做的・非正式發行</button></div>`;
       const header=shell.querySelector<HTMLElement>('.home-top')!;
       header.querySelector('.edition')?.remove();
       mountAudioSettings(header);
@@ -65,6 +67,7 @@ export function mountGameApp(host: HTMLElement): () => void {
       },{once:true});
       artwork.src=ensembleCover;hero.append(artwork);
       shell.querySelector('.start-button')!.addEventListener('click',()=>navigate('select'));
+      openHomeNotice=mountHomeNotice(shell,storage);
     } else {
       shell.innerHTML=`
         <header class="select-top"><button class="back-home" type="button" aria-label="返回首頁"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg><span>首頁</span></button><h1 class="sr-only">選擇你的對手</h1></header>
@@ -99,6 +102,7 @@ export function mountGameApp(host: HTMLElement): () => void {
     // Screen title announces navigation without moving focus when changing difficulty.
     shell.querySelector<HTMLElement>('h1')?.setAttribute('tabindex','-1');
     shell.querySelector<HTMLElement>('h1')?.focus({preventScroll:true});
+    openHomeNotice?.();
   };
   const readLocation=()=>{
     activeUrl=location.href;

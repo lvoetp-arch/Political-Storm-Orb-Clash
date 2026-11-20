@@ -3,6 +3,7 @@ import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
 import {mkdir,readFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
+import {dismissHomeNotice} from './team-flow-helper.mjs';
 const port=5241,base=`http://127.0.0.1:${port}`;
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port',String(port),'--strictPort'],{stdio:'pipe'});let browser;
 try{
@@ -12,7 +13,7 @@ try{
  browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:process.platform==='linux'?{executablePath:'/usr/bin/chromium'}:{})});
  for(const [width,height] of [[390,844],[384,704],[844,390]]){
   const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:2,isMobile:true,hasTouch:true});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
-  await page.goto(base);const entry=page.locator('.home-top .audio-settings summary');await entry.waitFor({state:'visible'});
+  await page.goto(base);await dismissHomeNotice(page);const entry=page.locator('.home-top .audio-settings summary');await entry.waitFor({state:'visible'});
   const box=await entry.boundingBox();assert.ok(box.x>=0&&box.y>=0&&box.x+box.width<=width&&box.y+box.height<=height);
   await entry.tap();await page.getByText(`版本 ${info.revision.slice(0,7)}`,{exact:true}).waitFor();await page.getByRole('slider',{name:'背景音樂音量'}).fill('.25');await page.getByRole('slider',{name:'戰鬥音效音量'}).fill('.5');await page.getByLabel('背景音樂靜音').check();
   await page.reload();await entry.tap();assert.equal(await page.getByRole('slider',{name:'背景音樂音量'}).inputValue(),'0.25');assert.equal(await page.getByLabel('背景音樂靜音').isChecked(),true);

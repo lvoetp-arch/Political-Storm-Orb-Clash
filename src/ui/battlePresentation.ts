@@ -13,6 +13,7 @@ import {paintCityAdvisor,paintCityAdvisorTag} from './cityAdvisor';
 import {paintShenPortrait} from './shenPresentation';
 import {drawOrbShape} from '../orbs/drawOrb';
 import { paintCityPortrait, keyedSprite } from './keyedSprite';
+import { battleBannerCopy } from './battleBannerLayout';
 import { bossName, sceneName, moveDuration } from '../core/battle/round';
 import { cleanPortraitAlpha, paintPortraitRig, EXPRESSION_LABELS, type Expression, type Portraits } from "./portraitRig";
 import { sharpenPortrait } from "./portraitSharpen";
@@ -318,12 +319,11 @@ export function paintBattleBanner(ctx: Ctx,art: BattleArt,forecast:EnemyForecast
   }
   // Skill, effect and timing have their own lines; the portrait is never used as text.
   ctx.save();
-  text(ctx,forecast.danger?'危險預告':'敵人預告',104,752,11,forecast.danger?'#ffb48e':'#dfc48a');
-  text(ctx,forecast.timing,373,752,10,'#ddd1e5','right');
-  text(ctx,forecast.name,104,776,Math.min(21,265/Math.max(1,forecast.name.length)),forecast.danger?'#ffdf9b':'#fff0b9','left',true);
-  text(ctx,forecast.details[0],104,794,12,'#fff6e9');
-  text(ctx,forecast.details[1],104,811,11.5,'#ddd5e5');
-  const status=forecast.warnings.length?forecast.warnings.join('・'):receipt;
-  text(ctx,status,104,828,status.length>26?9.5:10.5,forecast.warnings.length?'#8ee6ff':'#e6cba1');
+  const copy=battleBannerCopy(forecast,receipt);
+  text(ctx,copy.label.text,copy.label.x,copy.label.y,copy.label.size,copy.label.color,copy.label.align);
+  text(ctx,copy.timing.text,copy.timing.x,copy.timing.y,copy.timing.size,copy.timing.color,copy.timing.align);
+  text(ctx,copy.name.text,copy.name.x,copy.name.y,copy.name.size,copy.name.color,copy.name.align,copy.name.gold);
+  for(const line of copy.details)text(ctx,line.text,line.x,line.y,line.size,line.color,line.align);
+  if(copy.status)text(ctx,copy.status.text,copy.status.x,copy.status.y,copy.status.size,copy.status.color,copy.status.align);
   ctx.restore();
 }
