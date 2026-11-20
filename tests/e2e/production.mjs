@@ -63,6 +63,24 @@ try {
     await phone.close();
   }
   console.log('PASS fractional DPR portrait/landscape/portrait: stable dimensions, visible pixels and viewport fit');
+  const recover=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
+  recover.on('pageerror',e=>errors.push(String(e)));
+  await recover.goto('http://127.0.0.1:5178/?battle=1');await recover.waitForLoadState('networkidle');
+  await recover.waitForFunction(() => {
+    const canvas=document.querySelector('canvas[data-battle]');
+    if(!canvas?.width)return false;
+    return canvas.getContext('2d').getImageData(Math.floor(canvas.width/2),Math.floor(canvas.height/2),1,1).data[3]===255;
+  });
+  await recover.evaluate(() => {
+    const canvas = document.querySelector('canvas[data-battle]');
+    canvas.width = canvas.width;
+    Object.defineProperty(document, 'hidden', {configurable: true, get: () => false});
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  assert.equal(await recover.locator('canvas[data-battle]').evaluate(c => c.getContext('2d').getImageData(Math.floor(c.width/2), Math.floor(c.height/2), 1, 1).data[3]), 255, 'returning to the tab restores a discarded production canvas');
+  assert.equal(await recover.getByRole('button', {name: /音效|靜音/}).isVisible(), true);
+  await recover.close();
+  console.log('PASS production battle canvas recovers after a discarded buffer');
   await page.goto('http://127.0.0.1:5178/?stage=chiang');await page.waitForLoadState('networkidle');
   await noInBattleSelector(page);assert.match(await page.locator('canvas[data-battle]').getAttribute('aria-label'),/小灣灣/);
   assert.equal(await page.locator('canvas').evaluate(c=>c.getContext('2d').getImageData(c.width/2,c.height/2,1,1).data[3]),255);
