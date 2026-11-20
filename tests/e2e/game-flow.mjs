@@ -32,7 +32,7 @@ try {
   const credit=await page.locator('.home-credit').boundingBox();
   assert.ok(hook&&caption&&start&&footer&&credit);
   assert.ok(hook.y<caption.y&&caption.y<start.y&&start.y+start.height<footer.y&&footer.y<credit.y);
-  assert.match(await page.locator('.home-credit').innerText(),/獨立製作/);
+  assert.match(await page.locator('.home-credit').innerText(),/一個人做的/);
   await page.screenshot({path:`${evidence}/home-390.png`});
   for(const size of [{width:393,height:780},{width:360,height:640},{width:844,height:390},{width:1440,height:900},{width:390,height:844}]){
     await page.setViewportSize(size);if(size.width>size.height&&Math.min(size.width,size.height)<=600){await page.locator('.portrait-orientation').waitFor({state:'visible'});continue;}await page.locator('.portrait-orientation').waitFor({state:'hidden'});
