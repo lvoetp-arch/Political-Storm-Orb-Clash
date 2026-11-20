@@ -60,7 +60,7 @@ try {
   await page.screenshot({path:'test-results/ending-defeat.png'});
   for(const viewport of [{width:780,height:393},{width:360,height:740}]) {
     await page.setViewportSize(viewport);await page.waitForTimeout(100);
-    for(const name of ['再戰同一局','換個盤面再戰']) {
+    for(const name of ['再戰同一局','換個盤面再戰','返回首頁']) {
       const r=await page.getByRole('button',{name}).boundingBox();assert.ok(r&&r.x>=0&&r.y>=0&&r.x+r.width<=viewport.width+1&&r.y+r.height<=viewport.height+1);
     }
   }

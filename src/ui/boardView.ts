@@ -122,7 +122,7 @@ type Runtime = {
   previewStartedAt: number | null;
 };
 
-export type BattleViewOptions = { stage: StageId; difficulty: Difficulty; team?:readonly string[]; onReturn: () => void };
+export type BattleViewOptions = { stage: StageId; difficulty: Difficulty; team?:readonly string[]; onReturn: () => void; onHome?: () => void };
 export function mountBoardView(host: HTMLElement, options: BattleViewOptions): () => void {
   const lifetime = new AbortController();
   let disposed = false;
@@ -242,6 +242,11 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
   const reportButton=document.createElement('button');reportButton.type='button';reportButton.textContent='戰況紀錄';reportButton.setAttribute('aria-label','查看本場戰況紀錄');
   Object.assign(reportButton.style,{position:'fixed',zIndex:'2',padding:'0',border:'1px solid #d5b36f',borderRadius:'7px',background:'linear-gradient(#47304e,#1c142b)',color:'#fff1bf',fontWeight:'800',cursor:'pointer',touchAction:'manipulation'});
   host.appendChild(reportButton);
+  const homeButton=document.createElement('button');homeButton.type='button';homeButton.textContent='首頁';
+  homeButton.setAttribute('aria-label','返回首頁');homeButton.hidden=true;
+  Object.assign(homeButton.style,{position:'fixed',zIndex:'2',padding:'0',border:'1px solid #d5b36f',borderRadius:'7px',background:'linear-gradient(#47304e,#1c142b)',color:'#fff1bf',fontWeight:'800',cursor:'pointer',touchAction:'manipulation'});
+  host.appendChild(homeButton);
+  homeButton.addEventListener('click',()=>{if(isEnding(runtime))options.onHome?.();});
   const reportDialog=document.createElement('dialog');reportDialog.className='combat-report';reportDialog.setAttribute('aria-labelledby','combat-report-title');host.appendChild(reportDialog);
   let resumeAfterReport=false;
   const closeReport=()=>{reportDialog.close();if(resumeAfterReport&&runtime.paused)togglePause();resumeAfterReport=false;reportButton.focus();};
@@ -332,6 +337,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     }
     Object.assign(returnButton.style,{left:`${rect.left+(isEnding(runtime)?42:183)*cssScale}px`,top:`${rect.top+(isEnding(runtime)?788:8)*cssScale}px`,width:`${(isEnding(runtime)?306:59)*cssScale}px`,height:`${(isEnding(runtime)?34:28)*cssScale}px`,fontSize:`${(isEnding(runtime)?14:10)*cssScale}px`});
     Object.assign(reportButton.style,{left:`${rect.left+(isEnding(runtime)?14:12)*cssScale}px`,top:`${rect.top+(isEnding(runtime)?8:802)*cssScale}px`,width:`${(isEnding(runtime)?99:78)*cssScale}px`,height:`${32*cssScale}px`,fontSize:`${11*cssScale}px`});
+    Object.assign(homeButton.style,{left:`${rect.left+327*cssScale}px`,top:`${rect.top+8*cssScale}px`,width:`${59*cssScale}px`,height:`${32*cssScale}px`,fontSize:`${11*cssScale}px`});
     skillButtons.forEach((button,i)=>{const slot=teamSlot(i);Object.assign(button.style,{left:`${rect.left+slot.x*cssScale}px`,top:`${rect.top+slot.y*cssScale}px`,width:`${slot.width*cssScale}px`,height:`${slot.height*cssScale}px`,fontSize:`${10*cssScale}px`,paddingTop:`${39*cssScale}px`,borderWidth:`${2*cssScale}px` });button.style.setProperty('--skill-label-top',`${41*cssScale}px`);});
     const scale = renderScale(rect.width, GAME_W, window.devicePixelRatio || 1);
     const width = Math.round(GAME_W * scale);
@@ -531,13 +537,13 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     reportButton.hidden=runtime.phaseTransition!==null;
     const showEnding=isEnding(runtime)&&!runtime.paused;
     if(retryButton.hidden===showEnding) {
-      retryButton.hidden=!showEnding;freshButton.hidden=!showEnding;
+      retryButton.hidden=!showEnding;freshButton.hidden=!showEnding;homeButton.hidden=!showEnding||!options.onHome;
       resize();
 
       const buttonColor=runtime.battle.outcome==='won'?'linear-gradient(#78502d,#30203c)':'linear-gradient(#613266,#25152f)';
       retryButton.style.background=buttonColor;freshButton.style.background=buttonColor;
     }
-    const accessibleLabel=showEnding?`${runtime.battle.outcome==='won'?'戰鬥勝利':'挑戰失敗'}，${bossName(runtime.battle)}，戰鬥 ${runtime.battle.turn} 回合，最高 ${runtime.endingStats.bestCombo} Combo。${endingSummaryLabel(runtime)}可選再戰同一局、換個盤面再戰或返回選擇對手。`:`${bossName(runtime.battle)}，${DIFFICULTIES[runtime.battle.difficulty].name}難度，${sceneName(runtime.battle)}，三人隊伍，六乘五符石盤，按住拖曳交換，第一次交換後開始計時${runtime.battle.englishTurns?'。英文遮蔽一回合，八格仍顯示公民屬性標籤':''}`;
+    const accessibleLabel=showEnding?`${runtime.battle.outcome==='won'?'戰鬥勝利':'挑戰失敗'}，${bossName(runtime.battle)}，戰鬥 ${runtime.battle.turn} 回合，最高 ${runtime.endingStats.bestCombo} Combo。${endingSummaryLabel(runtime)}可選再戰同一局、換個盤面再戰、返回選擇對手或返回首頁。`:`${bossName(runtime.battle)}，${DIFFICULTIES[runtime.battle.difficulty].name}難度，${sceneName(runtime.battle)}，三人隊伍，六乘五符石盤，按住拖曳交換，第一次交換後開始計時${runtime.battle.englishTurns?'。英文遮蔽一回合，八格仍顯示公民屬性標籤':''}`;
     const lastHealth=latestHealthEvent(runtime.events);
     const readableLabel=accessibleLabel+`。敵人提示：${forecastForRuntime(runtime).name}，${forecastForRuntime(runtime).timing}`+(lastHealth?`。最近戰況：${eventSummary(lastHealth)}`:'');
     if(canvas.getAttribute('aria-label')!==readableLabel)canvas.setAttribute('aria-label',readableLabel);
@@ -558,7 +564,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     releaseLayer(hudLayer);hudLayer=null;
     releaseLayer(stageLayer);stageLayer=null;
     if(leaveDialog.open)leaveDialog.close();if(reportDialog.open)reportDialog.close();skillPresses.forEach(press=>press.dispose());
-    for(const node of [canvas,muteButton,retryButton,freshButton,returnButton,leaveDialog,reportButton,reportDialog,tooltip,pauseResume,...skillButtons])node.remove();
+    for(const node of [canvas,muteButton,retryButton,freshButton,returnButton,leaveDialog,reportButton,homeButton,reportDialog,tooltip,pauseResume,...skillButtons])node.remove();
   };
 }
 
