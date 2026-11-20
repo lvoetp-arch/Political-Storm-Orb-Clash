@@ -38,7 +38,7 @@ npm.cmd run package:character-kit -- --character=cai
 explorer downloads\character-kits
 ```
 
-目前支援 `--character=cai`。ZIP 內五層：你提供的原圖、遊戲實際載入的 PNG、重製紀錄、規格、實機畫面。先開 `00_從這裡開始.md`。倉庫內對照見 `art/README.md` 與 `art/working/bosses/cai-yingwen/KIT.md`。不搬其他角色既有資料夾。
+目前支援 `--character=cai`。ZIP 內五層：你提供的原圖、遊戲實際載入的 PNG、重製紀錄、規格、實機畫面。先開 `00_從這裡開始.md`。倉庫內對照見 `art/README.md` 與該角色 `KIT.md`。不搬其他角色既有資料夾。新角色空殼：`npm run scaffold:character-kit`。
 
 
 ## 2026-11-19 C004 問世間任務授權（north-star v1.8）

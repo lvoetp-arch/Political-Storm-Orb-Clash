@@ -15,6 +15,7 @@
 2. 先輸出：目標、受影響檔案、不可變項、實作步驟、驗收命令、風險。
 3. 僅實作當前階段；禁止自行跳站、重構無關模組、刪除已核准美術。
 4. 如無可用工具、來源照片或審核紀錄，明確標註 BLOCKED，不可假稱已完成。
+5. 美術調閱：先讀 `art/README.md` 與 `art/registry.json`，再讀該角色 `art/working/bosses/<slug>/KIT.md`。禁止搬移既有 boss 資料夾，禁止另建平行根目錄。新角色未授權不得開夾；已授權用 `npm run scaffold:character-kit`。
 
 ## 2. 北極星不可變項
 以下為 `docs/north-star.md` 摘要，出入時以 north-star 為準。
@@ -45,7 +46,7 @@ art-production/{00_style_master,01_prompt_library,07_asset_registry}/  # 已存�
 docs/{north-star.md,art-bible.md,asset-pipeline.md,bosses/,acceptance/,decisions/}
 tests/{unit,integration,e2e,performance}/
 ```
-`art-production/02–06` 舊站別與 `art/` 的對照見 `docs/asset-pipeline.md` §3；不得為對齊範例而搬移、改名既有資料夾。Boss 資料夾 slug（如 `xu-qiaoxin`）與 `C001` 等 ID 的對照見 `docs/G0-03-Fictional-Names-v1.0.md`。
+`art-production/02–06` 舊站別與 `art/` 的對照見 `docs/asset-pipeline.md` §3；不得為對齊範例而搬移、改名既有資料夾。Boss 資料夾 slug（如 `xu-qiaoxin`）與 `C001` 等 ID 的對照見 `docs/G0-03-Fictional-Names-v1.0.md`。人物素材調閱入口：`art/README.md`。
 
 ## 5. 分階段 Gate 與禁止跳站
 | Gate | 可交付 | 最低證據 |

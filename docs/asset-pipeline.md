@@ -33,7 +33,7 @@
 | F 匯出加工 | `art/working/{bosses,effects}/` | `06_game_exports` |
 | G 整合 | `public/assets/{bosses/<slug>,backgrounds,effects,orbs,ui}/`＋`art-production/07_asset_registry/asset-manifest.json` | 同左 |
 
-`<slug>` 為現有資料夾名（`xu-qiaoxin`、`chiang-wanan`、`shen-boyang`）；資產檔名仍使用 `C001-ERA01-EVENT001-...` 格式。`art/references/` 與 `art/concepts/` 如權利未明，應放私有／存取受控空間；公共 Git 僅保留不侵權的 metadata、來源連結與核准輸出。
+`<slug>` 為現有資料夾名（`xu-qiaoxin`、`chiang-wanan`、`shen-boyang`）；資產檔名仍使用 `C001-ERA01-EVENT001-...` 格式。`art/references/` 與 `art/concepts/` 如權利未明，應放私有／存取受控空間；公共 Git 僅保留不侵權的 metadata、來源連結與核准輸出。人物四層與 agent 調閱見 `art/README.md`、`art/registry.json`；不得為整齊而搬既有 boss 資料夾。
 
 ## 4. Prompt 版本管理
 每次生成保存：
