@@ -11,3 +11,9 @@
 | 規格 | `src/content/characterNames.ts`、戰鬥台詞在 `src/ui/battlePresentation.ts` | 尚無獨立 `docs/bosses/C001-*.md` |
 
 玩家可見名稱：小心心。slug：`xu-qiaoxin`。不要改資料夾名。
+
+## 對戰預覽（2026-11-20）
+
+選角、首頁與隊友頭像仍用 `art/approved/bosses/xu-qiaoxin/C001-expression-idle-master-v001.png`，不要換。
+
+對戰立繪只讀 `public/draft/xu-qiaoxin/actions-v1.png`（3×2：追擊、衛生紙、蜜獾、直笛、空戰、勝利）與 `props-v1.png`（蜜獾、直笛、衛生紙、麥克風、白紙、小火花）。腳本仍是普攻、護盾、障礙、縮時；強化普攻顯示為空戰突襲。畫面不要放大第 6 格火花，也不要加國旗。

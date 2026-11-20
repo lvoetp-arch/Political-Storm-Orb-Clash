@@ -20,7 +20,15 @@ export function moveDuration(battle: Battle): number {return battle.shortMoveTur
 export type Round = { battle: Battle; damage: number; healing: number; counterDamage:number; action: EnemyAction };
 export const CHIANG_TUNING={suitHp:600_000,crownHp:750_000,transitionHeal:.15} as const;
 export function bossName(battle:Battle):string {return CHARACTER_NAMES[battle.stage];}
-export function actionName(battle:Battle,action:EnemyAction):string {return action==='normal'?(battle.stage==='cai'?'冷靜論述':battle.stage==='wen'?'議場直球':battle.stage==='shen'?'學霸論述':battle.stage==='chiang'?'市長發言':ACTION_NAMES.normal):ACTION_NAMES[action];}
+export function actionName(battle:Battle,action:EnemyAction):string {
+  if(battle.stage==='xu'){
+    if(action==='normal')return battle.boosted?'空戰突襲':'追擊指控';
+    if(action==='defense')return '衛生紙神盾';
+    if(action==='shock')return '蜜獾突擊';
+    if(action==='ultimate')return '走音直笛';
+  }
+  return action==='normal'?(battle.stage==='cai'?'冷靜論述':battle.stage==='wen'?'議場直球':battle.stage==='shen'?'學霸論述':battle.stage==='chiang'?'市長發言':ACTION_NAMES.normal):ACTION_NAMES[action];
+}
 export function sceneName(battle:Battle):string {return battle.stage==='cai'?'隊長指揮廳':battle.stage==='wen'?'議場・承諾攻防':battle.stage==='shen'?(battle.phase===1?'立院攻防・學霸質詢':'群眾集會・洋流廣場'):battle.stage==='chiang'?(battle.phase===1?'市政發布中心':'王冠主場'):'戰鬥議場';}
 export function actionForBattle(battle:Battle):EnemyAction {
   if(battle.outcome!=='playing'||battle.transitionPending)return 'none';

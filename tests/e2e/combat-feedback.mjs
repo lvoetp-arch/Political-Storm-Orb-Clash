@@ -27,7 +27,7 @@ try{
  if(production){
   await open('xu');await miss();await page.waitForTimeout(2100);await report();
   const dialog=page.getByRole('dialog',{name:'本場戰況紀錄'});await dialog.waitFor();
-  assert.match(await dialog.innerText(),/我方・普攻/);assert.match(await dialog.innerText(),/24,000/);assert.match(await dialog.innerText(),/言語攻擊/);
+  assert.match(await dialog.innerText(),/我方・普攻/);assert.match(await dialog.innerText(),/24,000/);assert.match(await dialog.innerText(),/追擊指控/);
   const before=await page.locator('canvas').evaluate(c=>c.toDataURL());await page.waitForTimeout(400);assert.equal(await page.locator('canvas').evaluate(c=>c.toDataURL()),before,'open report freezes battle rendering');
   await page.screenshot({path:`${evidence}/report-built.png`});
   await closeReport();await page.getByRole('button',{name:'返回選擇對手',exact:true}).click();await page.getByRole('button',{name:'放棄本場並返回'}).click();
@@ -44,9 +44,9 @@ try{
   await miss();await pauseAt('windup','defense');assert.equal((await state()).forecast.action,'defense');assert.match((await state()).forecast.timing,/準備/);assert.equal((await state()).events.length,2,'windup has no prematurely applied status');await resume();await idle();
   assert.equal((await state()).forecast.damage,36000);await miss();await idle();
   assert.equal((await state()).forecast.action,'shock');await page.screenshot({path:`${evidence}/shock-warning.png`});
-  await miss();await pauseAt('windup','shock');const pending=await state();assert.equal(pending.events.filter(e=>e.source==='中指衝擊波').length,0);
+  await miss();await pauseAt('windup','shock');const pending=await state();assert.equal(pending.events.filter(e=>e.source==='蜜獾突擊').length,0);
   await page.screenshot({path:`${evidence}/skill-callout.png`});await report();await page.waitForTimeout(500);assert.equal((await state()).events.length,pending.events.length);await closeReport();await resume();await idle();
-  const shock=await state();assert.equal(shock.events.filter(e=>e.source==='中指衝擊波').length,1);assert.equal(shock.events.at(-1).category,'skill');assert.equal(shock.events.at(-1).amount,28000);
+  const shock=await state();assert.equal(shock.events.filter(e=>e.source==='蜜獾突擊').length,1);assert.equal(shock.events.at(-1).category,'skill');assert.equal(shock.events.at(-1).amount,28000);
   while((await state()).battle.outcome==='playing'){await miss();await idle();}
   const lost=await state();assert.equal(lost.events.filter(e=>e.target==='player'&&e.effect==='damage').reduce((sum,e)=>sum+e.amount,0),238560);
   assert.match(await page.locator('canvas[data-battle]').getAttribute('aria-label'),/實際受傷 238,560/);await page.screenshot({path:`${evidence}/ending-summary.png`});

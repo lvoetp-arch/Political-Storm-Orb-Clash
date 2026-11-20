@@ -160,16 +160,29 @@
       ]
     },
     {
+      "id": "asset-cac63134893114bf",
+      "owner": "shared",
+      "category": "home",
+      "path": "art/concepts/home/ensemble-cover-five-v3.jpg",
+      "sha256": "5a928b55e107370bb5ad5fd5d1a1d5c8d1e84745a625a73fb6d49401c72a0c91",
+      "bytes": 373883,
+      "usage": [
+        "src/ui/gameApp.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
       "id": "asset-8260b36ed5130a2e",
       "owner": "shared",
       "category": "home",
       "path": "art/concepts/home/ensemble-cover-light-v2.png",
       "sha256": "c508a7dac62af98309976492c199a599f14d1d1af230fbca54d3f2866a103b3e",
       "bytes": 2396448,
-      "usage": [
-        "src/ui/gameApp.ts"
-      ],
-      "status": "runtime-preview",
+      "usage": [],
+      "status": "reference-or-candidate",
       "releaseApproval": null,
       "licenseStatus": "unverified",
       "bakedText": "not-audited",
@@ -4393,6 +4406,25 @@
       ]
     },
     {
+      "id": "asset-341b31660376c284",
+      "owner": "C001",
+      "category": "character",
+      "path": "public/draft/xu-qiaoxin/actions-v1.png",
+      "sha256": "4df38dcdc688ce57b72df995cef17427469681c56a220ff3873b95f929d12bd3",
+      "bytes": 1283735,
+      "usage": [
+        "src/content/xuArt.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1152,
+        864
+      ]
+    },
+    {
       "id": "asset-d01c0b41b0eb5eca",
       "owner": "C001",
       "category": "character",
@@ -4443,6 +4475,25 @@
       "dimensions": [
         1272,
         3072
+      ]
+    },
+    {
+      "id": "asset-2c001930d76864d8",
+      "owner": "C001",
+      "category": "character",
+      "path": "public/draft/xu-qiaoxin/props-v1.png",
+      "sha256": "8d090d9bb97d288f53329b98bd8107be6195ba3fa7d5fd0107674721730ae0fe",
+      "bytes": 390116,
+      "usage": [
+        "src/content/xuArt.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1152,
+        864
       ]
     },
     {
@@ -4817,6 +4868,21 @@
       "path": "src/ui/wenPresentation.ts",
       "sha256": "0c355c9343aae886de10c1fcf4de1fdd2f294d17a5bfa7a0bd49fef6ee663710",
       "bytes": 4566,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-1f55fc5635409afb",
+      "owner": "shared",
+      "category": "compositor-or-effect-source",
+      "path": "src/ui/xuPresentation.ts",
+      "sha256": "1bcf0f4ce22f9d1115ae9e690dbeac20f6e1ad2ef3f1d52de3f64b56542b75a0",
+      "bytes": 4230,
       "usage": [
         "programmatic-runtime-source"
       ],
