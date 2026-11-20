@@ -3,7 +3,8 @@
 之後每個 session 做人物，先讀這份，再打開該角色的 `KIT.md`。  
 **不要搬既有 boss 資料夾，也不要另建一套平行目錄。** 舊角色看起來亂，是歷史拆件；用 KIT 當地圖，不要整理檔案。
 
-機器可讀總表：`art/registry.json`。顯示名／slug：`docs/G0-03-Fictional-Names-v1.0.md`。
+機器可讀總表：`art/registry.json`。顯示名／slug：`docs/G0-03-Fictional-Names-v1.0.md`。  
+產品依據：`docs/north-star.md` v1.10（2026-11-20 人物素材調閱與封裝）。
 
 ## 每個角色固定四層
 
