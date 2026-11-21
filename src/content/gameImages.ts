@@ -32,6 +32,12 @@ export const GAME_IMAGES = {
     props: '/assets/game/wen/props.webp',
     chamber: '/assets/game/wen/chamber.webp',
   },
+  miao: {
+    inquiry: '/assets/game/miao/inquiry.webp',
+    stream: '/assets/game/miao/stream.webp',
+    actions: '/assets/game/miao/actions.webp',
+    chamber: '/assets/game/miao/chamber.webp',
+  },
   cai: {
     pointing: '/assets/game/cai/pointing.webp',
     actions: '/assets/game/cai/actions.webp',

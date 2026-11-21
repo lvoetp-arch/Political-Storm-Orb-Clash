@@ -16,7 +16,7 @@ try{
  const gesture=async(path)=>{const box=await page.locator('canvas[data-battle]').boundingBox(),s=box.width/390;const xy=c=>({x:box.x+(45+c.col*60)*s,y:box.y+(458+c.row*60)*s});await page.mouse.move(xy(path[0]).x,xy(path[0]).y);await page.mouse.down();for(const c of path.slice(1))await page.mouse.move(xy(c).x,xy(c).y);await page.mouse.up();};
  await page.goto(base+'/?screen=select&stage=wen');await page.waitForFunction(()=>document.querySelector('.carousel-wen[data-ready=true]'));await page.screenshot({path:`${evidence}/selection-390.png`});
  assert.equal(await page.getByRole('button',{name:'挑戰問世間',exact:true}).count(),1);
- await page.getByRole('button',{name:/開始挑戰問世間/}).click();await page.waitForFunction(()=>document.querySelectorAll('.team-roster .team-portrait[data-ready=true]').length===7);
+ await page.getByRole('button',{name:/開始挑戰問世間/}).click();await page.waitForFunction(()=>document.querySelectorAll('.team-roster .team-portrait[data-ready=true]').length===9);
  for(const id of ['promise','voice','knowledge'])await page.locator(`[data-member=${id}]`).click();assert.equal(await page.locator('.team-start').isEnabled(),true);
  await page.locator('[data-member=promise]').scrollIntoViewIfNeeded();assert.ok(await page.locator('#game').evaluate(e=>e.scrollHeight<=e.clientHeight+1));await page.screenshot({path:`${evidence}/team-390.png`});await page.locator('.team-start').click();await readyBattle();
  assert.deepEqual((await state()).team,['promise','voice','knowledge']);await page.locator('[data-player-skill=promise]').click();assert.match((await state()).events.at(-1).source,/承諾直球/);

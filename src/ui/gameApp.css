@@ -25,7 +25,7 @@ body{background:#e5f1f4}body:has(#game[data-screen=battle]){background:#101018}.
 .opponent-scene{position:absolute;inset:0;background-position:center 30%;background-size:cover;opacity:.58;filter:saturate(.8) brightness(1.25)}
 .opponent-slide:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#f6fcfc 0%,#f6fcfcd9 15%,#f6fcfc22 35%,transparent 50%);z-index:3;pointer-events:none}
 .carousel-light{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 24%,#fff8,transparent 65%);pointer-events:none}
-.carousel-portrait{inset:0 -5% 0;z-index:2;width:auto;transform:none;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 3px 8px #213f5822)}
+.carousel-portrait{inset:0 -5% 0;z-index:2;width:auto;overflow:hidden;transform:none;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 3px 8px #213f5822)}
 .carousel-portrait canvas{height:100%;width:100%;object-fit:cover;object-position:50% 0}
 .carousel-xu canvas{object-position:78% 0}.carousel-chiang canvas{object-position:62% 0}
 .opponent-name{position:absolute;left:65px;right:65px;bottom:73px;text-align:center;z-index:4;pointer-events:none}
@@ -39,7 +39,8 @@ body{background:#e5f1f4}body:has(#game[data-screen=battle]){background:#101018}.
 .carousel-dot{display:grid;place-items:center;width:35px;height:32px;border:0;padding:0;background:none}
 .carousel-dot:before{content:'';width:6px;height:6px;border-radius:50%;background:#bdd5de;transition:width .22s ease,background .22s ease}
 .carousel-dot[aria-pressed=true]:before{width:22px;background:#178c9e}
-.challenge-controls{position:relative;flex:0 0 auto;background:linear-gradient(180deg,#f6fcfc,#fffaf0);padding:10px 23px max(18px,env(safe-area-inset-bottom));box-shadow:0 -1px #d5c4996b}
+.challenge-controls{position:relative;z-index:8;flex:0 0 auto;background:linear-gradient(180deg,#f6fcfc,#fffaf0);padding:10px 23px max(18px,env(safe-area-inset-bottom));box-shadow:0 -1px #d5c4996b}
+.challenge-controls button{touch-action:manipulation}
 .difficulty-options{display:flex;gap:9px}
 .difficulty-options button{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-height:47px;border:1px solid #cbb68c;border-radius:12px;background:linear-gradient(160deg,#fffefb 0%,#f6f7ef 50%,#d9e8e8 100%);color:#466b7b;font-weight:800;font-size:13px;text-shadow:0 1px #fff;box-shadow:inset 0 0 0 2px #fffefa,inset 0 -5px 9px #7d9f9b18,0 2px 0 #aab7b570,0 4px 7px #457a8010}
 .difficulty-options button:before{content:'';position:absolute;pointer-events:none;inset:3px;border:1px solid #d4c3a66b;border-radius:8px;background:linear-gradient(172deg,#fff9,transparent 48%);z-index:-1}

@@ -26,18 +26,18 @@ describe('roster-independent three-member selection foundation',()=>{
 import {PLAYER_ROSTER,PLAYER_IDS,DEFAULT_TEAM,normalizeTeam,playerMember} from '../../src/content/playerRoster';
 describe('player roster integration',()=>{
  it('normalizes invalid saved parties into a fresh three-member compatibility party',()=>{
-  expect(new Set(PLAYER_IDS).size).toBe(7);expect(normalizeTeam(['voice','oversight','procedure'])).toEqual(['voice','oversight','procedure']);
+  expect(new Set(PLAYER_IDS).size).toBe(9);expect(normalizeTeam(['voice','oversight','procedure'])).toEqual(['voice','oversight','procedure']);
   const fallback=normalizeTeam(['unknown','voice','oversight']);expect(fallback).toEqual(DEFAULT_TEAM);fallback.pop();expect(DEFAULT_TEAM).toHaveLength(3);
  });
  it('uses five distinct specialties across four opponent identities',()=>{
-  expect(new Set(PLAYER_IDS.map(id=>playerMember(id).character))).toEqual(new Set(['xu','chiang','shen','wen','cai']));expect(new Set(PLAYER_IDS.map(id=>playerMember(id).kind)).size).toBe(5);
+  expect(new Set(PLAYER_IDS.map(id=>playerMember(id).character))).toEqual(new Set(['xu','chiang','shen','wen','cai','miao']));expect(new Set(PLAYER_IDS.map(id=>playerMember(id).kind)).size).toBe(5);
  });
 });
 
 describe('opponent identity party correction',()=>{
  it('maps every party slot to an existing opponent costume and source art',()=>{
-  expect(new Set(PLAYER_ROSTER.map(row=>row.name))).toEqual(new Set(['小心心','小灣灣','小洋洋','問世間','辣台妹']));
-  expect(new Set(PLAYER_ROSTER.map(row=>row.name+row.variant)).size).toBe(7);
+  expect(new Set(PLAYER_ROSTER.map(row=>row.name))).toEqual(new Set(['小心心','小灣灣','小洋洋','問世間','辣台妹','喵雅雅']));
+  expect(new Set(PLAYER_ROSTER.map(row=>row.name+row.variant)).size).toBe(9);
   for(const row of PLAYER_ROSTER){expect(row.portrait).not.toContain('atlas');expect(row.portrait).not.toContain('team-and-rail');expect(row.crop).toHaveLength(4);}
  });
  it('default preview party contains all three opponents, and distinct costumes can share a character',()=>{

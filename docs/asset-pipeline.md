@@ -140,3 +140,6 @@
 
 調閱入口：`art/README.md`、`art/registry.json`，再讀該角色 `art/working/bosses/<slug>/KIT.md`。四層為 `art/references/bosses/<slug>/`（你給的原圖，遊戲不載入）→ `art/working/bosses/<slug>/`（KIT／Prompt／bundle）→ `public/draft/<slug>/`（預覽 PNG／圖集）→ `public/assets/bosses/<slug>/`＋asset-manifest（released）。禁止搬移 C001–C003 歷史拆件，禁止另建平行根目錄。C006 五張使用者原圖已入 `art/references/bosses/cai-yingwen/`。人物包：`npm run package:character-kit -- --character=cai`。新角色未授權不得開夾；已授權用 `npm run scaffold:character-kit`。可玩預覽為去 UI 圖集＋程式特效；未交付 PSD、肩肘骨架或每招分件 PNG，KIT 不得宣稱這些已存在。
 
+## 2026-11-21 C007 喵雅雅任務授權（north-star v1.14）
+
+使用者要求「以王世堅的製作方式製作喵雅雅」。准許 C007／miao／miao-yaya 依問世間的四層素材與可玩預覽加工，並交付測試分支。玩家可見名稱為喵雅雅。同關兩階段為議會質詢與深夜直播。六位對手、九種造型任選三人。C005 魯彥彥仍僅命名。選擇頁與戰鬥場景改為無文字議場，質詢與直播人像已去背。非正式美術簽核，不合併 main，不部署。詳 [C007](bosses/C007-miao-yaya.md) 與 [ADR-013](decisions/ADR-013-miao-playable.md)。

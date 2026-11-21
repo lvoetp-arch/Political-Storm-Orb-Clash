@@ -1,0 +1,27 @@
+{
+  "characterId": "C007",
+  "promptVersion": "C007-v1",
+  "date": "2026-11-21",
+  "limit": "v1 三張人像。v2 補議場，並把質詢、直播改成綠幕後去背。",
+  "references": [
+    "art/references/bosses/miao-yaya/user-boards/board-suit-kit.png",
+    "art/references/bosses/miao-yaya/user-boards/board-two-phase.png",
+    "art/references/bosses/miao-yaya/user-boards/board-phase2-skills.png",
+    "art/references/bosses/miao-yaya/user-boards/board-layers.png"
+  ],
+  "outputs": [
+    {
+      "file": "inquiry-v1.source.jpg",
+      "ask": "質詢半身：短髮、方框眼鏡、深藍西裝、右手指向觀者、左手空白文件。紫底。不要文字、標誌、UI。"
+    },
+    {
+      "file": "actions-v1.source.jpg",
+      "ask": "要求 3×2 動作表。實際輸出是 3×3：黑板、紅印章、放大鏡；三個待機；麥克風、拍手、空白光框。放大鏡文件上有無法辨讀的線條。",
+      "grid": "3x3"
+    },
+    {
+      "file": "stream-v1.source.jpg",
+      "ask": "直播半身：同一人、紫帽T、頭戴耳機、麥克風、石虎足球。不要文字、彈幕、UI。"
+    }
+  ]
+}

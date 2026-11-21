@@ -9,4 +9,6 @@ export const PLAYER_ABILITIES={
  oversight:{name:'王冠整備',cooldown:4,description:'清除縮時、英文遮蔽，並將最多 3 顆障礙轉為監督珠。',effect:'cleanse'},
  promise:{name:'承諾直球',cooldown:4,description:'將最多 4 顆其他攻擊珠轉為法務珠，保留回復與障礙；放手後才結算。',effect:'convert',target:'LIGHT'},
  rally:{name:'隊長應援',cooldown:4,description:'將最多 4 顆其他攻擊珠轉為動員珠，保留回復與障礙；放手後才結算。',effect:'convert',target:'WOOD'},
+ pages:{name:'一頁一頁翻給你看',cooldown:4,description:'撕掉盤面鎖定標籤，並將最多 4 顆干擾珠變成木珠。',effect:'pages'},
+ soccer:{name:'石虎足球・逆轉絕殺球',cooldown:5,description:'回復共享血量上限的 20%，並讓木珠與心珠大量落下；放手後才結算。',effect:'soccer'},
 } as const satisfies Record<PlayerId,{name:string;cooldown:number;description:string;effect:string;target?:string}>;

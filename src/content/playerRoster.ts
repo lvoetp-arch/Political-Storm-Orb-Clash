@@ -11,6 +11,8 @@ export const PLAYER_ROSTER=[
  {id:'oversight',name:CHARACTER_NAMES.chiang,variant:'王冠主場',character:'chiang',kind:'DARK',color:'#8a4dd9',portrait:GAME_IMAGES.chiang.crown,background:GAME_IMAGES.chiang.background,crop:[.12,0,.75,.84]},
  {id:'promise',name:CHARACTER_NAMES.wen,variant:'承諾攻防',character:'wen',kind:'LIGHT',color:'#e1a441',portrait:GAME_IMAGES.wen.question,background:GAME_IMAGES.wen.chamber,crop:[.1,0,.8,.92]},
  {id:'rally',name:CHARACTER_NAMES.cai,variant:'台灣隊長',character:'cai',kind:'WOOD',color:'#2aa37a',portrait:GAME_IMAGES.cai.pointing,background:GAME_IMAGES.cai.office,crop:[.08,0,.84,.92]},
+ {id:'pages',name:CHARACTER_NAMES.miao,variant:'質詢西裝',character:'miao',kind:'LIGHT',color:'#c9a227',portrait:GAME_IMAGES.miao.inquiry,background:GAME_IMAGES.miao.chamber,crop:[.12,0,.76,.92]},
+ {id:'soccer',name:CHARACTER_NAMES.miao,variant:'深夜直播',character:'miao',kind:'WOOD',color:'#7a4dff',portrait:GAME_IMAGES.miao.stream,background:GAME_IMAGES.miao.chamber,crop:[.1,0,.8,.92]},
 ] as const satisfies readonly {id:string;name:string;variant:string;character:string;kind:CivicKind;color:string;portrait:string;background:string;crop:readonly [number,number,number,number]}[];
 export type PlayerId=typeof PLAYER_ROSTER[number]['id'];
 export const PLAYER_IDS:readonly string[]=PLAYER_ROSTER.map(member=>member.id);

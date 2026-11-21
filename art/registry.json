@@ -70,6 +70,15 @@
       "kit": "art/working/bosses/cai-yingwen/KIT.md",
       "status": "preview-kit",
       "notes": "四層已對齊；人物封裝 npm run package:character-kit -- --character=cai。"
+    },
+    {
+      "id": "C007",
+      "name": "喵雅雅",
+      "slug": "miao-yaya",
+      "stage": "miao",
+      "kit": "art/working/bosses/miao-yaya/KIT.md",
+      "status": "preview-kit",
+      "notes": "可玩預覽。使用者五張設定表在 references；本輪三張去字圖與程式色塊場景。非正式發行。"
     }
   ]
 }

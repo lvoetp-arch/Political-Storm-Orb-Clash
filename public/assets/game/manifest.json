@@ -377,6 +377,74 @@
       "quality": 78
     },
     {
+      "id": "miao-inquiry",
+      "master": "public/draft/miao-yaya/inquiry-v2.png",
+      "dest": "public/assets/game/miao/inquiry.webp",
+      "url": "/assets/game/miao/inquiry.webp",
+      "master_sha256": "90d03ad4de891bbd3e32334e754adce1f5cda004c47cba17ee2cfb450917825a",
+      "dest_sha256": "2aae2214c25a8bd8bff4dcdb290f4b62321c869ed20fa654a1f2233c5eb19b6d",
+      "master_bytes": 1099175,
+      "dest_bytes": 67168,
+      "master_size": [
+        864,
+        1152
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "miao-stream",
+      "master": "public/draft/miao-yaya/stream-v2.png",
+      "dest": "public/assets/game/miao/stream.webp",
+      "url": "/assets/game/miao/stream.webp",
+      "master_sha256": "e85af3c747491340cd4fd78fd578e9930195a07365be100a920ae2cf933d79cb",
+      "dest_sha256": "6537127726144e771702fefdb1ba2d7f974894b707857ba12de3ea6e144243a6",
+      "master_bytes": 1575337,
+      "dest_bytes": 97162,
+      "master_size": [
+        864,
+        1152
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "miao-actions",
+      "master": "public/draft/miao-yaya/actions-v1.png",
+      "dest": "public/assets/game/miao/actions.webp",
+      "url": "/assets/game/miao/actions.webp",
+      "master_sha256": "3e708eb8010b5a346056bdf2a051923c451f12e93719170e1eac0605544e1867",
+      "dest_sha256": "e80f56c32eb51d43c52517626eb27f6761488e05d7b8766d69f44e55f71cbcc9",
+      "master_bytes": 1167352,
+      "dest_bytes": 88800,
+      "master_size": [
+        1280,
+        720
+      ],
+      "max_edge": 1600,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "miao-chamber",
+      "master": "public/draft/miao-yaya/chamber-v2.png",
+      "dest": "public/assets/game/miao/chamber.webp",
+      "url": "/assets/game/miao/chamber.webp",
+      "master_sha256": "aca30527d59a28e1842e0cc1ec67c1a489e7124220874277fa87d7704c82a82a",
+      "dest_sha256": "f051950d23804f7cdd46baa1cf903020ca759b331fa6a658fdd1eeac3501d302",
+      "master_bytes": 2095844,
+      "dest_bytes": 114528,
+      "master_size": [
+        1280,
+        720
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 78
+    },
+    {
       "id": "cai-pointing",
       "master": "public/draft/cai-yingwen/pointing-v1.png",
       "dest": "public/assets/game/cai/pointing.webp",

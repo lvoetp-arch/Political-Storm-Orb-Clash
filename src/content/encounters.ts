@@ -28,6 +28,12 @@ export const ENCOUNTERS = [
     portrait: GAME_IMAGES.wen.question,
     background: GAME_IMAGES.wen.chamber, accent: '#f3ba66',
   },
+  { id: 'miao', name: CHARACTER_NAMES.miao, tag: '質詢與補課', title: '把政治變成課堂',
+    intro: '先拆質詢主場的標價與退件，再進深夜直播。留意 35 分鐘回血、石虎亂盤，以及搜尋必殺。',
+    features: ['真實數學題', '退件反擊', '標價鎖定', '同場雙階段'], phases: ['西裝・議會質詢', '便服・深夜直播'],
+    portrait: GAME_IMAGES.miao.inquiry,
+    background: GAME_IMAGES.miao.chamber, accent: '#b388ff',
+  },
   { id: 'cai', name: CHARACTER_NAMES.cai, tag: '隊長指揮', title: '冷靜布局，團結向前',
     intro: '拆穿控場論述，留意爬山強化、貓奴回血、粉圓冰改心珠，以及台灣隊長的預告強攻。',
     features: ['爬山強化', '貓奴回血', '粉圓冰改心珠', '隊長強攻'], phases: ['隊長指揮廳'],
@@ -37,5 +43,5 @@ export const ENCOUNTERS = [
 ] as const;
 export function encounter(id: StageId) { return ENCOUNTERS.find(item => item.id === id)!; }
 export function parseStage(value: string | null): StageId {
-  return value === 'chiang' || value === 'shen' || value === 'wen' || value === 'cai' ? value : 'xu';
+  return value === 'chiang' || value === 'shen' || value === 'wen' || value === 'cai' || value === 'miao' ? value : 'xu';
 }
