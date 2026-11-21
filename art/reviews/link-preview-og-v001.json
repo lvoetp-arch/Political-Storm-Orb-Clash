@@ -1,0 +1,25 @@
+{
+  "asset_id": "HOME-link-preview-og-v001",
+  "method": "Composite of the existing ensemble home cover into a 1200x630 Open Graph card; no new character generation",
+  "source": "art/concepts/home/ensemble-cover-light-v2.png",
+  "outputs": {
+    "public/og-image.png": {
+      "bytes": 760849,
+      "sha256": "0dd36e534f2953717e5f1c3c3344cfe7227fa91fa4a938db8406d1ce8900e9ab",
+      "width": 1200,
+      "height": 630
+    },
+    "public/apple-touch-icon.png": {
+      "bytes": 5660,
+      "sha256": "07adc602b2412c0eb4a883ee6ad8bf0b38cae67462a4e00820437a9d4b10bb82",
+      "width": 180,
+      "height": 180
+    },
+    "public/favicon.png": {
+      "bytes": 1189,
+      "sha256": "52e83d0e918b30eb5da9a455604bd9021aad344cf79ff391e70071ddb9dbe68b",
+      "width": 32,
+      "height": 32
+    }
+  }
+}
