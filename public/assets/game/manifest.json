@@ -596,6 +596,108 @@
       "max_edge": 1400,
       "format": "webp",
       "quality": 80
+    },
+    {
+      "id": "han-rally",
+      "master": "public/draft/han-xiaoyu/rally-v1.png",
+      "dest": "public/assets/game/han/rally.webp",
+      "url": "/assets/game/han/rally.webp",
+      "master_sha256": "0e0f20c509ef2ff454f416f5ee5b0b06bba8e916c115856a52423e86dd4ed6d4",
+      "dest_sha256": "627fc1df85630e70fbadb9268ec7153bfca815506c19593cf38a55ebd871692b",
+      "master_bytes": 1325761,
+      "dest_bytes": 75518,
+      "master_size": [
+        864,
+        1152
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "han-hall",
+      "master": "public/draft/han-xiaoyu/hall-v1.png",
+      "dest": "public/assets/game/han/hall.webp",
+      "url": "/assets/game/han/hall.webp",
+      "master_sha256": "cb006b9b3e5669dbe83d6feb03b8851c32356a39f541c84905b886ef83638078",
+      "dest_sha256": "df895dd54108f85922620eb6bb26fffd07feafac9c1470e73051554b75848927",
+      "master_bytes": 1184199,
+      "dest_bytes": 72746,
+      "master_size": [
+        864,
+        1152
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "han-plaza",
+      "master": "public/draft/han-xiaoyu/plaza-v1.png",
+      "dest": "public/assets/game/han/plaza.webp",
+      "url": "/assets/game/han/plaza.webp",
+      "master_sha256": "f7330539932846d752c2d532720aaa81191b3b19fce0623281d1fe99341e9d86",
+      "dest_sha256": "f1aa13fcd02c8c68bfa773677456e867c53407624af2b9426ed37ca22c9967bd",
+      "master_bytes": 1798028,
+      "dest_bytes": 81730,
+      "master_size": [
+        1280,
+        720
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 78
+    },
+    {
+      "id": "han-actions",
+      "master": "public/draft/han-xiaoyu/actions-v1.png",
+      "dest": "public/assets/game/han/actions.webp",
+      "url": "/assets/game/han/actions.webp",
+      "master_sha256": "c509e1a7dced354be23521739d05d9ab040c596558b24ee657f05ce383830d8d",
+      "dest_sha256": "75d9d333fc9b24aecb85f73c7b67fad17f0dcef3b1bf8226c402814b0584c2ea",
+      "master_bytes": 1325403,
+      "dest_bytes": 92548,
+      "master_size": [
+        1280,
+        720
+      ],
+      "max_edge": 1600,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "han-expressions",
+      "master": "public/draft/han-xiaoyu/expressions-v1.png",
+      "dest": "public/assets/game/han/expressions.webp",
+      "url": "/assets/game/han/expressions.webp",
+      "master_sha256": "9ac1cd42d52018d6b6696a7580e55b2bfab76505c30751b12542ea7e791b8a82",
+      "dest_sha256": "c7b5700afa45cfacb6957689b19674987cc32c36053b4aa4f93a3d9a06a14394",
+      "master_bytes": 1046666,
+      "dest_bytes": 71818,
+      "master_size": [
+        1280,
+        720
+      ],
+      "max_edge": 1600,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "han-props",
+      "master": "public/draft/han-xiaoyu/props-v1.png",
+      "dest": "public/assets/game/han/props.webp",
+      "url": "/assets/game/han/props.webp",
+      "master_sha256": "77bcc2e8e527ea5730cd009d5f44d45427fe55ba588475efe8e55614e61f794d",
+      "dest_sha256": "7782bebf85e2ab4911dd7279617003c978dc1f3709a030266bebc59aa24dc166",
+      "master_bytes": 843074,
+      "dest_bytes": 58546,
+      "master_size": [
+        1280,
+        720
+      ],
+      "max_edge": 1600,
+      "format": "webp",
+      "quality": 80
     }
   ]
 }

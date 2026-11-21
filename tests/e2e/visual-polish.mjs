@@ -38,7 +38,7 @@ try{
  },production);
  console.log('Rendered red/pink hue gaps:',metrics.map(m=>`${m.mode}/${m.size}px ${m.hueGap.toFixed(1)}°`).join(', '));
  for(const row of metrics){assert.ok(row.hueGap>=45,`red/pink hue separation at ${row.mode}/${row.size}px must be ≥45°, got ${row.hueGap.toFixed(1)}°`);assert.ok(row.orbs[1].luma>row.orbs[0].luma*1.15,'pink body is visibly lighter than red body');}
- await page.waitForFunction(()=>document.querySelectorAll('.carousel-portrait[data-ready=true]').length===6&&document.querySelector('.opponent-picker').dataset.moving==='false');
+ await page.waitForFunction(()=>document.querySelectorAll('.carousel-portrait[data-ready=true]').length===7&&document.querySelector('.opponent-picker').dataset.moving==='false');
  const folder=production?'test-results/visual-polish-production':'docs/acceptance/visual-polish';await mkdir(folder,{recursive:true});
  await page.screenshot({path:`${folder}/selector-393.png`});
  for(const viewport of [{width:393,height:780},{width:360,height:640},{width:780,height:393},{width:393,height:780}]){

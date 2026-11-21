@@ -10,7 +10,7 @@ const server=spawn(process.execPath,['node_modules/vite/bin/vite.js',...(product
 let output='';server.stdout.on('data',d=>output+=d);server.stderr.on('data',d=>output+=d);
 let browser;
 const base=`http://127.0.0.1:${port}`;
-const names={xu:'小心心',chiang:'小灣灣',shen:'小洋洋',wen:'問世間',cai:'辣台妹',miao:'喵雅雅'};
+const names={xu:'小心心',chiang:'小灣灣',shen:'小洋洋',wen:'問世間',cai:'辣台妹',miao:'喵雅雅',han:'韓小魚'};
 try {
   let ready=false;for(let i=0;i<100;i++){
     if(server.exitCode!==null)throw Error(output);
@@ -66,13 +66,13 @@ try {
     await page.getByRole('heading',{name:'選擇你的對手',exact:false}).waitFor();
   };
   // Every opponent/difficulty is immediately usable; exiting clears the old runtime.
-  for(const stage of ['xu','chiang','shen','wen','cai','miao'])for(const difficulty of ['easy','normal','hard']){
+  for(const stage of ['xu','chiang','shen','wen','cai','miao','han'])for(const difficulty of ['easy','normal','hard']){
     await enter(stage,difficulty);
     assert.equal(await page.getByRole('combobox').count(),0);
     assert.match(await page.locator('canvas[data-battle]').getAttribute('aria-label'),new RegExp(names[stage]));
     if(!production){
       const initial=await state();assert.equal(initial.battle.difficulty,difficulty);assert.equal(initial.battle.stage,stage);
-      assert.equal(initial.battle.bossHp,Math.floor((stage==='miao'?720000:stage==='xu'||stage==='wen'||stage==='cai'?1250000:600000)*({easy:.7,normal:1,hard:1.25})[difficulty]));
+      assert.equal(initial.battle.bossHp,Math.floor((stage==='han'?650000:stage==='miao'?720000:stage==='xu'||stage==='wen'||stage==='cai'?1250000:600000)*({easy:.7,normal:1,hard:1.25})[difficulty]));
       await page.getByRole('button',{name:'返回選擇對手',exact:true}).click();assert.equal((await state()).paused,true);
       await page.getByRole('button',{name:'繼續戰鬥',exact:true}).click();assert.equal((await state()).paused,false);assert.equal((await state()).turn,0);
       await page.evaluate(()=>{window.__oldSnapshot=document.querySelector('canvas[data-battle]').__boardSnapshot;});

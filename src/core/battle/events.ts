@@ -14,7 +14,7 @@ export function playerEvents(round:Round,waves:ResolveWave[],before?:Battle):Pen
   return events;
 }
 export function counterEvent(round:Round):PendingEvent|null {
-  return round.counterDamage>0?{...frame(round.battle),target:'player',effect:'damage',category:'counter',source:round.battle.stage==='miao'?'退件反擊':'問 A 答 A+',amount:round.counterDamage,detail:'敵方存活且本次受傷後觸發'}:null;
+  return round.counterDamage>0?{...frame(round.battle),target:'player',effect:'damage',category:'counter',source:round.battle.stage==='han'?(round.battle.phase===2?'突襲反擊':'膝蓋反擊'):round.battle.stage==='miao'?'退件反擊':'問 A 答 A+',amount:round.counterDamage,detail:'敵方存活且本次受傷後觸發'}:null;
 }
 export function enemyEvents(before:Battle,after:Battle,action:EnemyAction,damage:number):PendingEvent[]{
   if(before.outcome!=='playing'||before.transitionPending||action==='none'||((action==='alarm'||action==='stand-hit'||action==='captain-hit')&&!before.charging))return [];
@@ -22,9 +22,10 @@ export function enemyEvents(before:Battle,after:Battle,action:EnemyAction,damage
   if(damage>0){
     const events:PendingEvent[]=[{...frame(after),target:'player',effect:'damage',category:action==='normal'?'normal':'skill',source,amount:damage,detail:after.outcome!=='playing'?'實際扣血・本場結束':action==='convert'?'附帶五色循環換色':action==='shock'?'附帶障礙珠':action==='ultimate'?'下次轉珠縮為 3 秒':action==='ocean'?'原有 30 珠洗牌':action==='google'?'並將盤面排序，不自動消除':before.stage==='miao'&&before.phase===1&&action==='normal'?'真實傷害，不受減傷':'本次實際扣血'}];
     if(before.stage==='miao'&&before.phase===2&&action==='normal')events.push({...frame(after),target:'enemy',effect:'heal',category:'skill',source,amount:Math.max(0,after.bossHp-before.bossHp),detail:after.bossHp===before.bossHp?'已滿血，實際回復 0':'回復不超過最大 HP'});
+    if(before.stage==='han'&&before.phase===1&&action==='normal')events.push({...frame(after),target:'enemy',effect:'heal',category:'skill',source,amount:Math.max(0,after.bossHp-before.bossHp),detail:after.bossHp===before.bossHp?'已滿血，實際回復 0':'回復不超過最大 HP'});
     return events;
   }
-  if(action==='heal'||action==='cat')return [{...frame(after),target:'enemy',effect:'heal',category:'skill',source,amount:Math.max(0,after.bossHp-before.bossHp),detail:action==='cat'?(after.bossHp===before.bossHp?'已滿血，實際回復 0':'回復不超過最大 HP・虛構貓奴應援'):after.bossHp===before.bossHp?'已滿血，實際回復 0・減傷 50%':'回復不超過最大 HP・減傷 50%'}];
+  if(action==='heal'||action==='cat'||action==='fortune')return [{...frame(after),target:'enemy',effect:'heal',category:'skill',source,amount:Math.max(0,after.bossHp-before.bossHp),detail:action==='fortune'?(after.bossHp===before.bossHp?'已滿血，實際回復 0':'元寶還在時，每回合再回復'):action==='cat'?(after.bossHp===before.bossHp?'已滿血，實際回復 0':'回復不超過最大 HP・虛構貓奴應援'):after.bossHp===before.bossHp?'已滿血，實際回復 0・減傷 50%':'回復不超過最大 HP・減傷 50%'}];
   const detail=action==='vow'?`下次 ${after.vowTarget} Combo 撤盾；未達標僅本回合減傷 50%`:action==='gift'?'送入可鄰消拆除的禮物障礙（虛構道具）':action==='suitcase'?'收走最多 6 顆攻擊珠並替換；不自動消除':action==='ice'?'部分攻擊珠改為心珠；不自動消除':action==='stand'?'最後防線蓄勢，下次敵行動必定強攻':action==='captain'?'隊長蓄勢，下次敵行動必定強攻':action==='hike'?'減傷 50%・下一次普攻強化 50%':action==='counter'?'減傷 50%・受擊反擊待命（啟動不扣血）':action==='english'?'8 格圖案遮蔽，持續 1 次有效轉珠':action==='charge'?'蓄力中，下次敵方行動爆發':action==='defense'?'減傷 50%・下一次普攻強化 50%':action==='stamp'?'撕掉減傷，受擊才反擊':action==='audit'?'6 顆標價鎖定 1 回合':action==='formula'?'8 顆改為上一回合主色，不自動消除':action==='leopard'?'重排 8 顆，下回合少 1 秒':action==='applause'?'6 顆改為心珠並鎖定 1 回合':'本次沒有 HP 變化';
   return [{...frame(after),target:'enemy',effect:'status',category:'status',source,amount:0,detail}];
 }

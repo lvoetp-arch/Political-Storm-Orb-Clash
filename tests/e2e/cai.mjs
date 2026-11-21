@@ -16,7 +16,7 @@ try{
  const gesture=async(path)=>{const box=await page.locator('canvas[data-battle]').boundingBox(),s=box.width/390;const xy=c=>({x:box.x+(45+c.col*60)*s,y:box.y+(458+c.row*60)*s});await page.mouse.move(xy(path[0]).x,xy(path[0]).y);await page.mouse.down();for(const c of path.slice(1))await page.mouse.move(xy(c).x,xy(c).y);await page.mouse.up();};
  await page.goto(base+'/?screen=select&stage=cai');await page.waitForFunction(()=>document.querySelector('.carousel-cai[data-ready=true]'));await page.screenshot({path:`${evidence}/selection-390.png`});
  assert.equal(await page.getByRole('button',{name:'挑戰辣台妹',exact:true}).count(),1);
- await page.getByRole('button',{name:/開始挑戰辣台妹/}).click();await page.waitForFunction(()=>document.querySelectorAll('.team-roster .team-portrait[data-ready=true]').length===9);
+ await page.getByRole('button',{name:/開始挑戰辣台妹/}).click();await page.waitForFunction(()=>document.querySelectorAll('.team-roster .team-portrait[data-ready=true]').length===11);
  for(const id of ['rally','voice','knowledge'])await page.locator(`[data-member=${id}]`).click();assert.equal(await page.locator('.team-start').isEnabled(),true);
  await page.locator('[data-member=rally]').scrollIntoViewIfNeeded();assert.ok(await page.locator('#game').evaluate(e=>e.scrollHeight<=e.clientHeight+1));await page.screenshot({path:`${evidence}/team-390.png`});await page.locator('.team-start').click();await readyBattle();
  assert.deepEqual((await state()).team,['rally','voice','knowledge']);await page.locator('[data-player-skill=rally]').click();assert.match((await state()).events.at(-1).source,/隊長應援/);

@@ -40,8 +40,14 @@ export const ENCOUNTERS = [
     portrait: GAME_IMAGES.cai.pointing,
     background: GAME_IMAGES.cai.office, accent: '#4ec6a6',
   },
+  { id: 'han', name: CHARACTER_NAMES.han, tag: '造勢與議事', title: '庶民造勢，進了議場',
+    intro: '先拆造勢場的月亮與元寶，再進議事殿堂。留意受擊反擊、全場封印，以及老牛洗牌。',
+    features: ['月亮清障', '元寶回血', '受擊反擊', '同場雙階段'], phases: ['捲袖・庶民造勢', '西裝・國會殿堂'],
+    portrait: GAME_IMAGES.han.rally,
+    background: GAME_IMAGES.han.plaza, accent: '#f0b429',
+  },
 ] as const;
 export function encounter(id: StageId) { return ENCOUNTERS.find(item => item.id === id)!; }
 export function parseStage(value: string | null): StageId {
-  return value === 'chiang' || value === 'shen' || value === 'wen' || value === 'cai' || value === 'miao' ? value : 'xu';
+  return value === 'chiang' || value === 'shen' || value === 'wen' || value === 'cai' || value === 'miao' || value === 'han' ? value : 'xu';
 }

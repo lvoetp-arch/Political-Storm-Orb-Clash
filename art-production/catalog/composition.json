@@ -84,5 +84,15 @@
     "compositor": "src/ui/caiPresentation.ts",
     "text": "src/content/caiArt.ts",
     "gameplay": "src/core/battle/round.ts; hike shield+boost; cat heal without lasting shield; ice hearts at enemy impact only"
+  },
+  "han": {
+    "displayName": "韓小魚",
+    "bundle": "art/working/bosses/han-xiaoyu/bundle.json",
+    "portrait": "public/draft/han-xiaoyu/rally-v1.png",
+    "hall": "public/draft/han-xiaoyu/hall-v1.png",
+    "background": "public/draft/han-xiaoyu/plaza-v1.png",
+    "compositor": "src/ui/hanPresentation.ts",
+    "text": "src/content/hanArt.ts",
+    "gameplay": "src/core/battle/round.ts; bottle heals; moon clears obstacles; knee counters a connecting hit; fortune ingots linger; hall gavel boosts the next normal; ink seals; bull shuffles"
   }
 }
