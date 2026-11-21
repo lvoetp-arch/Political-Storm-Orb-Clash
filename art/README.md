@@ -35,6 +35,7 @@
 | 魯彥彥 | C005 | （沒有素材夾） | 僅命名 |
 | 辣台妹 | C006 | `art/working/bosses/cai-yingwen/KIT.md` | 四層已對齊，可打人物包 |
 | 喵雅雅 | C007 | `art/working/bosses/miao-yaya/KIT.md` | 可玩預覽；本輪三張去字圖 |
+| 韓小魚 | C008 | `art/working/bosses/han-xiaoyu/KIT.md` | 可玩預覽；兩張去背人像與夜間廣場 |
 
 ## 新角色怎麼開夾
 

@@ -53,6 +53,18 @@ function score(cue:SoundCue):Note[] {
     case 'applause-impact': return [note(784,0,.16,.14),note(988,.1,.14,.12)];
     case 'google-windup': return [note(440,0,.2,.14),note(880,.16,.24,.14)];
     case 'google-impact': return [note(220,0,.3,.2,660),note(880,.08,.22,.16)];
+    case 'moon-windup': return [note(392,0,.22,.14),note(523,.16,.24,.12)];
+    case 'moon-impact': return [note(659,0,.28,.14),note(784,.1,.22,.1)];
+    case 'knee-windup': return [note(196,0,.16,.16),note(146,.12,.18,.16)];
+    case 'knee-impact': return [note(110,0,.2,.22,55),note(330,.08,.12,.12)];
+    case 'fortune-windup': return [note(523,0,.12,.16),note(659,.1,.14,.16),note(784,.2,.16,.14)];
+    case 'fortune-impact': return [note(880,0,.18,.16),note(1046,.08,.16,.12)];
+    case 'ambush-windup': return [note(440,0,.1,.14),note(880,.08,.12,.12)];
+    case 'ambush-impact': return [note(160,0,.18,.24,50),note(660,.04,.1,.1)];
+    case 'ink-windup': return [note(220,0,.24,.14),note(174,.16,.22,.12)];
+    case 'ink-impact': return [note(130,0,.28,.18,70)];
+    case 'bull-windup': return [note(98,0,.3,.2,196),note(146,.18,.24,.16)];
+    case 'bull-impact': return [note(73,0,.32,.28,40),note(220,.06,.16,.12)];
     case 'match': return [note(660,0,.09,.16),note(990,.055,.1,.12)];
     case 'heal': return [note(523,0,.18,.15),note(659,.09,.2,.12),note(784,.18,.22,.1)];
     case 'player-hit': return [note(190,0,.18,.3,60),note(760,0,.07,.08,280)];

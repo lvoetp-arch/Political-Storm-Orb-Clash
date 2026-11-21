@@ -15,6 +15,8 @@ export function skillUnavailable(battle:Battle,board:Board,id:PlayerId):string{
  if(id==='procedure'&&battle.party.ward)return '減傷仍在生效';
  if(id==='oversight'&&!battle.shortMoveTurns&&!battle.englishTurns&&!board.cells.flat().includes('OBSTACLE'))return '目前沒有可清除的異常';
  if(id==='pages'&&!(battle.sealTurns&&battle.seals?.length)&&!board.cells.flat().includes('OBSTACLE'))return '目前沒有可翻掉的標籤或干擾珠';
+ if(id==='cores'&&!board.cells.flat().includes('OBSTACLE')&&(battle.recoverTurns??0)>0)return '沒有干擾珠，治療加強仍在';
+ if(id==='mind'&&battle.playerHp>=TUNING.playerHp&&!(battle.sealTurns&&battle.seals?.length)&&(battle.trimTurns??0)===0&&(battle.shortMoveTurns??0)===0)return '目前已滿血，也沒有可撕掉的限制';
  return '';
 }
 export function castPlayerSkill(previous:Battle,board:Board,id:PlayerId,rng:Rng):{battle:Battle;board:Board;event:PendingEvent|null;reason:string}{
@@ -29,6 +31,13 @@ export function castPlayerSkill(previous:Battle,board:Board,id:PlayerId,rng:Rng)
  }else if(id==='pages'){
   let removed=0;next.cells=next.cells.map(row=>row.map(kind=>kind==='OBSTACLE'&&removed++<ABILITY_TUNING.convertCount?'WOOD':kind));
   battle={...battle,seals:[],sealTurns:0};detail=`撕掉鎖定標籤・${Math.min(removed,ABILITY_TUNING.convertCount)} 顆干擾珠改為木珠`;
+ }else if(id==='cores'){
+  let count=0;next.cells=next.cells.map(row=>row.map(kind=>kind==='OBSTACLE'?(count++, 'LIGHT'):kind));
+  battle={...battle,recoverTurns:2};detail=`${count} 顆干擾珠改為光珠・接下來 2 回合心珠治療 ×1.5`;
+ }else if(id==='mind'){
+  amount=Math.min(TUNING.playerHp-previous.playerHp,Math.floor(TUNING.playerHp*ABILITY_TUNING.healRatio));
+  battle={...battle,playerHp:previous.playerHp+amount,seals:[],sealTurns:0,trimTurns:0,shortMoveTurns:0,openMoveTurns:1};
+  detail=`回復 ${amount}・撕掉鎖定・下一次轉珠 5 秒`;
  }else if(id==='soccer'){
   amount=Math.min(TUNING.playerHp-previous.playerHp,Math.floor(TUNING.playerHp*ABILITY_TUNING.healRatio));
   battle={...battle,playerHp:previous.playerHp+amount};
@@ -43,5 +52,5 @@ export function castPlayerSkill(previous:Battle,board:Board,id:PlayerId,rng:Rng)
   let removed=0;next.cells=next.cells.map(row=>row.map(kind=>kind==='OBSTACLE'&&removed++<ABILITY_TUNING.cleanseCount?'DARK':kind));
   const count=Math.min(removed,ABILITY_TUNING.cleanseCount);battle={...battle,shortMoveTurns:0,englishTurns:0};detail=[...(previous.shortMoveTurns?['清除縮時']:[]),...(previous.englishTurns?['清除英文遮蔽']:[]),...(count?[`移除 ${count} 顆障礙（轉監督珠）`]:[])].join('・');
  }
- return {battle,board:next,event:{turn:previous.turn+1,phase:previous.phase,target:'player',effect:id==='participation'||id==='soccer'?'heal':'status',category:'player-skill',source:ability.name,amount,detail},reason:''};
+ return {battle,board:next,event:{turn:previous.turn+1,phase:previous.phase,target:'player',effect:id==='participation'||id==='soccer'||id==='mind'?'heal':'status',category:'player-skill',source:ability.name,amount,detail},reason:''};
 }

@@ -16,7 +16,7 @@ it('keeps art masters byte-identical and only writes a separate game set',()=>{
   expect(manifest.assets.map(asset=>asset.id)).toEqual(expect.arrayContaining([
     'home-cover','xu-idle','chiang-suit','shen-closeup','wen-question','cai-pointing','plaque',
   ]));
-  expect(manifest.assets).toHaveLength(35);
+  expect(manifest.assets).toHaveLength(41);
   for(const asset of manifest.assets){
     expect(asset.dest.startsWith('public/assets/game/')).toBe(true);
     expect(asset.dest.includes('art/')).toBe(false);

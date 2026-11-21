@@ -10,5 +10,6 @@ export const ENEMY_SKILL_POOLS:Record<StageId,Record<1|2,readonly EnemySkill[]>>
  wen:{1:[normal,skill('vow',3,3),skill('gift',3,3),skill('suitcase',3,4),skill('stand',5,6)],2:[]},
  cai:{1:[normal,skill('hike',3,3),skill('cat',3,3),skill('ice',3,4),skill('captain',5,6)],2:[]},
  miao:{1:[normal,skill('stamp',3,2),skill('audit',3,3),skill('formula',4,4)],2:[normal,skill('leopard',3,2),skill('applause',3,3),skill('google',5,5)]},
+ han:{1:[normal,skill('moon',3,2),skill('knee',3,3),skill('fortune',4,4)],2:[normal,skill('ambush',3,2),skill('ink',4,3),skill('bull',5,5)]},
  shen:{1:[normal,skill('counter',3,3),skill('english',3,4)],2:[normal,skill('counter',3,3),skill('english',3,4),skill('ocean',5,5)]},
 };

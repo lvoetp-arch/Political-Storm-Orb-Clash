@@ -1,0 +1,6 @@
+{
+  "characterId": "C008",
+  "name": "韓小魚",
+  "note": "使用者提供的五張設定表。只作內部對照，不進遊戲包，不把板上的政治內容當成已核實事實。",
+  "files": ["board-overview.png", "board-poses.png", "board-phase1.png", "board-phase2.png", "board-layers.png"]
+}
