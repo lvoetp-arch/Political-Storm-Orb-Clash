@@ -33,7 +33,7 @@ export function mountGameApp(host: HTMLElement): () => void {
   const render = (screen: Screen) => {
     disposeBattle?.();disposeBattle=undefined;disposeSelection?.();disposeSelection=undefined;host.replaceChildren();host.dataset.screen=screen;
     if(screen === 'battle') {
-      disposeBattle=mountBoardView(host,{stage,difficulty,team:normalizeTeam(selectedTeam),onReturn:()=>navigate('select',true)});
+      disposeBattle=mountBoardView(host,{stage,difficulty,team:normalizeTeam(selectedTeam),onReturn:()=>navigate('select',true),onHome:()=>navigate('home',true)});
       return;
     }
     if(screen==='team'){
