@@ -1,4 +1,4 @@
-/** Dismiss the first-visit home notice so later screens stay clickable. */
+/** Dismiss the start-button home notice so later screens stay clickable. */
 export async function dismissHomeNotice(page){
  const notice=page.locator('dialog.home-notice');
  try{await notice.waitFor({state:'attached',timeout:3000});}catch{return;}

@@ -18,7 +18,7 @@ try{
   await entry.tap();await page.getByText(`版本 ${info.revision.slice(0,7)}`,{exact:true}).waitFor();await page.getByRole('slider',{name:'背景音樂音量'}).fill('.25');await page.getByRole('slider',{name:'戰鬥音效音量'}).fill('.5');await page.getByLabel('背景音樂靜音').check();
   await page.reload();await entry.tap();assert.equal(await page.getByRole('slider',{name:'背景音樂音量'}).inputValue(),'0.25');assert.equal(await page.getByLabel('背景音樂靜音').isChecked(),true);
   await mkdir('test-results/audio-production',{recursive:true});await page.screenshot({path:`test-results/audio-production/${width}x${height}.png`});
-  await entry.tap();await page.getByRole('button',{name:'開始遊戲'}).click();await page.getByRole('button',{name:'返回首頁'}).click();assert.equal(await entry.count(),1);await entry.tap();await page.getByLabel('背景音樂靜音').waitFor({state:'visible'});assert.deepEqual(errors,[]);await context.close();
+  await entry.tap();await page.getByRole('button',{name:'開始遊戲'}).click();await dismissHomeNotice(page);await page.getByRole('button',{name:'返回首頁'}).click();assert.equal(await entry.count(),1);await entry.tap();await page.getByLabel('背景音樂靜音').waitFor({state:'visible'});assert.deepEqual(errors,[]);await context.close();
  }
  console.log('PASS built production: mobile touch entry, independent saved volume/mute, reload/home reentry, portrait and landscape');
 }finally{await browser?.close();server.kill();}

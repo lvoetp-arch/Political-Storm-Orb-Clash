@@ -15,11 +15,13 @@ describe('home notice copy',()=>{
   expect(text).not.toMatch(/徐巧芯|許小心|徐小心|講灣灣|沉波羊|請別再傳|王世堅|蔡英文/);
   expect(HOME_NOTICE_STORAGE_KEY).toContain('home-notice-seen');
  });
- it('opens from the maker credit and remembers dismissal in storage',()=>{
+ it('opens from Start Game, not on first paint, and can reopen from the maker credit',()=>{
   const source=readFileSync('src/ui/gameApp.ts','utf8')+readFileSync('src/ui/homeNotice.ts','utf8');
   expect(source).toContain('button class="home-credit"');
   expect(source).toContain('mountHomeNotice');
+  expect(source).toContain('requestStart');
   expect(source).toContain('showModal');
   expect(source).toContain('HOME_NOTICE_STORAGE_KEY');
+  expect(source).not.toMatch(/openHomeNotice\?\.\(\)/);
  });
 });

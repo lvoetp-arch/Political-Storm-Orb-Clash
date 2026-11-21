@@ -24,12 +24,8 @@ try {
   await page.goto(base);await page.locator('.ensemble-art').evaluate(img=>img.decode());
   assert.equal(await page.locator('canvas[data-battle]').count(),0);
   assert.equal(await page.title(),'政治轉圈圈');
-  const notice=page.getByRole('dialog',{name:'遊戲聲明與版權公告'});
-  await notice.waitFor();
-  assert.match(await notice.innerText(),/akashicnavi@gmail.com/);
-  assert.ok(!/徐巧芯|許小心|徐小心|講灣灣|沉波羊|請別再傳|王世堅|蔡英文/.test(await notice.innerText()));
-  await page.screenshot({path:`${evidence}/home-notice.png`});
-  await dismissHomeNotice(page);
+  const notice=page.locator('dialog.home-notice');
+  assert.equal(await notice.evaluate(el=>el instanceof HTMLDialogElement&&el.open),false);
   assert.ok(!/徐巧芯|許小心|徐小心|講灣灣|沉波羊|請別再傳|王世堅|蔡英文/.test(await page.locator('main').innerText()));
   const hook=await page.locator('.home-hook').boundingBox();
   const caption=await page.locator('.home-caption').boundingBox();
@@ -46,6 +42,11 @@ try {
     assert.ok(bounds&&bounds.x>=0&&bounds.y>=0&&bounds.y+bounds.height<=size.height&&bounds.x+bounds.width<=size.width);
   }
   await page.getByRole('button',{name:/開始遊戲/}).click();
+  await notice.waitFor();
+  assert.match(await notice.innerText(),/akashicnavi@gmail.com/);
+  assert.ok(!/徐巧芯|許小心|徐小心|講灣灣|沉波羊|請別再傳|王世堅|蔡英文/.test(await notice.innerText()));
+  await page.screenshot({path:`${evidence}/home-notice.png`});
+  await dismissHomeNotice(page);
   assert.equal(await page.getByRole('group',{name:'選擇對手'}).getByRole('button').count(),5);
   assert.equal(await page.getByRole('group',{name:'選擇難度'}).getByRole('button').count(),3);
   const state=()=>page.locator('canvas[data-battle]').evaluate(c=>c.__boardSnapshot());

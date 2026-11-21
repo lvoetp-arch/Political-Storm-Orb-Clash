@@ -8,7 +8,9 @@ function markSeen(storage: TeamStorage | undefined): void {
   try { storage?.setItem(HOME_NOTICE_STORAGE_KEY, '1'); } catch { /* Play stays available. */ }
 }
 
-export function mountHomeNotice(shell: HTMLElement, storage: TeamStorage | undefined): () => void {
+export function mountHomeNotice(shell: HTMLElement, storage: TeamStorage | undefined): {
+  requestStart(proceed: () => void): void;
+} {
   const dialog = document.createElement('dialog');
   dialog.className = 'home-notice';
   dialog.setAttribute('aria-labelledby', 'home-notice-title');
@@ -35,23 +37,43 @@ export function mountHomeNotice(shell: HTMLElement, storage: TeamStorage | undef
     </footer>`;
   shell.append(dialog);
 
-  const close = () => {
+  let pendingStart: (() => void) | undefined;
+  const hide = () => { if (dialog.open) dialog.close(); };
+  const accept = () => {
     markSeen(storage);
-    if (dialog.open) dialog.close();
+    hide();
+    const proceed = pendingStart;
+    pendingStart = undefined;
+    proceed?.();
   };
-  dialog.querySelector('[data-close-notice]')!.addEventListener('click', close);
-  dialog.addEventListener('cancel', () => markSeen(storage));
+  const abort = () => {
+    pendingStart = undefined;
+    hide();
+  };
+
+  dialog.querySelector('[data-close-notice]')!.addEventListener('click', accept);
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    abort();
+  });
   dialog.addEventListener('click', event => {
-    if (event.target === dialog) close();
+    if (event.target === dialog) accept();
   });
 
   const credit = shell.querySelector<HTMLButtonElement>('.home-credit');
   credit?.addEventListener('click', () => {
+    pendingStart = undefined;
     if (!dialog.open) dialog.showModal();
   });
 
-  return () => {
-    if (seen(storage)) return;
-    dialog.showModal();
+  return {
+    requestStart(proceed) {
+      if (seen(storage)) {
+        proceed();
+        return;
+      }
+      pendingStart = proceed;
+      if (!dialog.open) dialog.showModal();
+    },
   };
 }
