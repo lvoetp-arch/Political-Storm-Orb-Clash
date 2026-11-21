@@ -2,7 +2,6 @@ import {describe,it,expect} from 'vitest';
 import {createBattle,playerRound,enemyAction,forecastAction,shuffleCrowdBoard,enterRallyPhase,moveDuration,actionName,TUNING} from '../../src/core/battle/round';
 import {MOVE_TIME_MS} from '../../src/core/board';
 import {ENEMY_SKILL_POOLS} from '../../src/content/enemySkills';
-import {shenSkillStaysOffBoard,SHEN_SKILL_STAGE} from '../../src/ui/shenPresentation';
 import {SHEN_LINES} from '../../src/content/shenArt';
 import {generateOpeningBoard,hasMatch,findOneMatchingMove,type ResolveWave} from '../../src/core/board';
 import {createMulberry32} from '../../src/core/rng';
@@ -62,6 +61,4 @@ it('restores the attached skill names, phase-2 counter, and the hard-only meme p
  expect(moveDuration(playerRound(meme.battle,[]).battle)).toBe(MOVE_TIME_MS);
  expect(ENEMY_SKILL_POOLS.shen[1].some(skill=>skill.action==='meme')).toBe(true);
  expect(ENEMY_SKILL_POOLS.shen[2].some(skill=>skill.action==='meme')).toBe(false);
- expect(shenSkillStaysOffBoard()).toBe(true);
- expect(SHEN_SKILL_STAGE.y+SHEN_SKILL_STAGE.h).toBeLessThan(428);
 });

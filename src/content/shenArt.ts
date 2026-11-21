@@ -1,8 +1,3 @@
-import { GAME_IMAGES } from './gameImages';
-
-/** Pixel crops of the supplied skill tables. Portraits stay on their existing files. */
-export const SHEN_SKILL_ART = GAME_IMAGES.shen.skills;
-
 export const SHEN_LINES = {
   1: {
     normal: '「我們先把法條跟邏輯定義清楚，一條一條來檢視！」',
@@ -22,5 +17,3 @@ export const SHEN_LINES = {
   },
   transition: '「我本來就不是以外表取勝——對手可能比我帥，但論能力我不會輸！」',
 } as const;
-
-export type ShenSkillKey = keyof typeof SHEN_SKILL_ART;

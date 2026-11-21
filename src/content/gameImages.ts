@@ -24,18 +24,6 @@ export const GAME_IMAGES = {
     rallySpeaker: '/assets/game/shen/rally-speaker.webp',
     plaza: '/assets/game/shen/rally-plaza.webp',
     ocean: '/assets/game/shen/civic-ocean.webp',
-    skills: {
-      suitNormal: '/assets/game/shen/skills/suit-normal.png',
-      suitCounter: '/assets/game/shen/skills/suit-counter.png',
-      suitEnglish: '/assets/game/shen/skills/suit-english.png',
-      suitMeme: '/assets/game/shen/skills/suit-meme.png',
-      suitNotes: '/assets/game/shen/skills/suit-notes.png',
-      rallyNormal: '/assets/game/shen/skills/rally-normal.png',
-      rallyCounter: '/assets/game/shen/skills/rally-counter.png',
-      rallyEnglish: '/assets/game/shen/skills/rally-english.png',
-      rallyOcean: '/assets/game/shen/skills/rally-ocean.png',
-      rallyHeart: '/assets/game/shen/skills/rally-heart.png',
-    },
   },
   wen: {
     question: '/assets/game/wen/question.webp',
