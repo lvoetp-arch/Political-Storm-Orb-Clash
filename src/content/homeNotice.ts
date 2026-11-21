@@ -1,4 +1,4 @@
-export const HOME_NOTICE_STORAGE_KEY = 'political-storm:home-notice-seen:v1';
+export const HOME_NOTICE_STORAGE_KEY = 'political-storm:home-notice-seen:v2';
 
 export const HOME_NOTICE = {
   kicker: '政治轉圈圈',

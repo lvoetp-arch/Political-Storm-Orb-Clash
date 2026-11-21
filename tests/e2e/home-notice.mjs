@@ -20,23 +20,29 @@ try {
   const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true});
   await mkdir('docs/acceptance/layout-pass',{recursive:true});
   await page.goto(base);
-  const notice=page.getByRole('dialog',{name:'遊戲聲明與版權公告'});
-  await notice.waitFor();
+  const notice=page.locator('dialog.home-notice');
+  await page.getByRole('button',{name:/開始遊戲/}).waitFor();
+  assert.equal(await notice.evaluate(el=>el instanceof HTMLDialogElement&&el.open),false);
+  await page.getByRole('button',{name:/開始遊戲/}).click();
+  await page.getByRole('dialog',{name:'遊戲聲明與版權公告'}).waitFor();
   assert.match(await notice.innerText(),/一個人透過 AI/);
   assert.match(await notice.innerText(),/akashicnavi@gmail.com/);
   assert.equal(await notice.getByRole('link',{name:'akashicnavi@gmail.com'}).getAttribute('href'),'mailto:akashicnavi@gmail.com');
   await page.screenshot({path:'docs/acceptance/layout-pass/home-notice.png'});
   await dismissHomeNotice(page);
   await notice.waitFor({state:'hidden'});
-  await page.reload();
+  await page.getByRole('heading',{name:'選擇你的對手'}).waitFor();
+  await page.getByRole('button',{name:'返回首頁'}).click();
+  await page.getByRole('button',{name:/開始遊戲/}).click();
   await notice.waitFor({state:'hidden'});
+  await page.getByRole('heading',{name:'選擇你的對手'}).waitFor();
+  await page.getByRole('button',{name:'返回首頁'}).click();
   await page.getByRole('button',{name:'一個人做的・非正式發行'}).click();
   await notice.waitFor();
   await page.screenshot({path:'docs/acceptance/layout-pass/home-notice-reopen.png'});
   await dismissHomeNotice(page);
-  await page.getByRole('button',{name:/開始遊戲/}).click();
-  await page.getByRole('heading',{name:'選擇你的對手'}).waitFor();
-  console.log('PASS home notice auto-opens once, stores dismissal, and reopens from the maker credit');
+  await page.getByRole('button',{name:/開始遊戲/}).waitFor();
+  console.log('PASS home notice opens from Start Game once, then continues, and reopens from the maker credit');
 } finally {
   await browser?.close();server.kill();
 }
