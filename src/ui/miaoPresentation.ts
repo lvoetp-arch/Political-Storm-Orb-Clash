@@ -65,11 +65,10 @@ export function paintMiaoPortrait(ctx:CanvasRenderingContext2D,images:MiaoImages
  if(!w||!h){ctx.restore();return;}
  if(acting&&source instanceof HTMLCanvasElement){
   const box=opaqueBox(source);
-  const raised=action==='applause';
-  const frame=raised?{x:78,y:40,w:250,h:150}:{x:24,y:52,w:342,h:236};
+  const frame={x:24,y:52,w:342,h:236};
   const scale=Math.min(frame.w/box.w,frame.h/box.h);
   const dw=box.w*scale,dh=box.h*scale;
-  ctx.drawImage(source,box.x,box.y,box.w,box.h,frame.x+(frame.w-dw)/2,raised?frame.y:frame.y+(frame.h-dh)/2,dw,dh);
+  ctx.drawImage(source,box.x,box.y,box.w,box.h,frame.x+(frame.w-dw)/2,frame.y+(frame.h-dh)/2,dw,dh);
  }else{
   const width=310;
   ctx.drawImage(source,0,0,w,h,(390-width)/2,48,width,width*h/w);
@@ -85,7 +84,8 @@ function opaqueBox(frame:HTMLCanvasElement):{x:number;y:number;w:number;h:number
  if(!ctx)return fallback;
  const data=ctx.getImageData(0,0,frame.width,frame.height).data;
  let minX=frame.width,minY=frame.height,maxX=0,maxY=0;
- for(let y=0;y<frame.height;y++)for(let x=0;x<frame.width;x++){
+ const edge=6;
+ for(let y=edge;y<frame.height-edge;y++)for(let x=edge;x<frame.width-edge;x++){
   if((data[(y*frame.width+x)*4+3]??0)>24){if(x<minX)minX=x;if(y<minY)minY=y;if(x>maxX)maxX=x;if(y>maxY)maxY=y;}
  }
  const box=maxX<minX?fallback:{x:minX,y:minY,w:maxX-minX+1,h:maxY-minY+1};
@@ -148,7 +148,7 @@ export function paintMiaoSkill(ctx:CanvasRenderingContext2D,action:EnemyAction,p
   ctx.fillStyle='#ff4f93';ctx.strokeStyle='#fff';ctx.lineWidth=2;
   cells.forEach((cell,i)=>{
    const x=45+cell.col*60,y=458+cell.row*60;
-   const hx=168+(x-168)*travel,hy=168+(y-168)*travel-Math.sin(i+p*4)*6;
+   const hx=195+(x-195)*travel,hy=186+(y-186)*travel-Math.sin(i+p*4)*6;
    ctx.beginPath();ctx.moveTo(hx,hy-12);ctx.bezierCurveTo(hx-16,hy-26,hx-22,hy-4,hx,hy+12);ctx.bezierCurveTo(hx+22,hy-4,hx+16,hy-26,hx,hy-12);ctx.fill();ctx.stroke();
   });
  }else if(action==='formula'){
@@ -157,7 +157,7 @@ export function paintMiaoSkill(ctx:CanvasRenderingContext2D,action:EnemyAction,p
   ctx.strokeStyle='#d7b0ff';ctx.lineWidth=3;
   for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(195,210,18+i*16+p*10,-.8,.8);ctx.stroke();}
  }else if(action==='leopard'){
-  paintCat(ctx,phase==='windup'?-70+p*180:90+p*250,590,p);
+  paintCat(ctx,phase==='windup'?40+p*155:195+p*150,578,p);
  }else if(action==='google'){
   const order=['#3ecf4a','#4aa3ff','#ffe14a','#b06bff','#ff5fa2','#ff6a3a'];
   board.cells.forEach((line,row)=>line.forEach((_,col)=>{
