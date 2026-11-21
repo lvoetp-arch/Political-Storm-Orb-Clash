@@ -25,7 +25,10 @@ it('uses only home-screen copy on the share image card',()=>{
 });
 
 it('exposes Open Graph and Twitter card tags for link previews',()=>{
-  expect(html).toMatch(/<meta property="og:title" content="政治轉圈圈"/);
+  expect(html).toContain('<title>政治轉圈圈｜風向隨你轉，民調我來扛！</title>');
+  expect(html).toMatch(/<meta property="og:title" content="政治轉圈圈 — 台灣政壇五巨頭轉珠攻防戰"/);
+  expect(html).toContain('content="5 秒極限轉珠帶風向！挑戰政治人物，你能撐過幾回合？"');
+  expect(html).toMatch(/<meta name="twitter:title" content="政治轉圈圈 — 台灣政壇五巨頭轉珠攻防戰"/);
   expect(html).toMatch(/<meta property="og:image" content="\/og-image\.png"/);
   expect(html).toMatch(/<meta property="og:image:width" content="1200"/);
   expect(html).toMatch(/<meta property="og:image:height" content="630"/);
