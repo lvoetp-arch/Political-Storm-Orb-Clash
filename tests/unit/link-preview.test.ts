@@ -11,6 +11,19 @@ function pngSize(path:string){
 
 const html=readFileSync('index.html','utf8');
 
+it('uses only home-screen copy on the share image card',()=>{
+  const card=readFileSync('scripts/og-card.html','utf8');
+  expect(card).toContain('政治');
+  expect(card).toContain('轉圈圈');
+  expect(card).toContain('風向隨你轉，民調我來扛!');
+  expect(card).toContain('你的下一步，掀起下一場風暴。');
+  expect(card).toContain('自由挑選對手 跟你喜歡的人物一起組隊吧');
+  expect(card).not.toContain('POLITICAL STORM');
+  expect(card).not.toContain('ORB CLASH');
+  expect(card).not.toContain('小心心');
+  expect(card).not.toContain('組三人隊伍');
+});
+
 it('exposes Open Graph and Twitter card tags for link previews',()=>{
   expect(html).toMatch(/<meta property="og:title" content="政治轉圈圈"/);
   expect(html).toMatch(/<meta property="og:image" content="\/og-image\.png"/);
@@ -18,8 +31,11 @@ it('exposes Open Graph and Twitter card tags for link previews',()=>{
   expect(html).toMatch(/<meta property="og:image:height" content="630"/);
   expect(html).toMatch(/<meta name="twitter:card" content="summary_large_image"/);
   expect(html).toMatch(/<meta name="twitter:image" content="\/og-image\.png"/);
-  expect(html).toContain('手機直式政治諷刺轉珠 RPG');
-  expect(html).toContain('小心心、小灣灣、小洋洋、問世間與辣台妹');
+  expect(html).toContain('風向隨你轉，民調我來扛!');
+  expect(html).toContain('你的下一步，掀起下一場風暴。');
+  expect(html).toContain('自由挑選對手 跟你喜歡的人物一起組隊吧');
+  expect(html).not.toContain('POLITICAL STORM');
+  expect(html).not.toContain('組三人隊伍，挑戰');
   expect(html).toContain('href="/favicon.png"');
   expect(html).toContain('href="/apple-touch-icon.png"');
 });
