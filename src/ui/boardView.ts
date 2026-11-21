@@ -1,7 +1,7 @@
 import {WEN_ART} from '../content/wenArt';
 import {clearWenCache,paintWenSkill,paintGiftOrb,wenPortrait,type WenImages} from './wenPresentation';
 import {clearMiaoCache,paintMiaoSkill,type MiaoImages} from './miaoPresentation';
-import {paintHanSkill,hanPortrait,type HanImages} from './hanPresentation';
+import {paintHanSkill,hanPortrait,paintHanIngot,paintHanSeal,clearHanCache,type HanImages} from './hanPresentation';
 import {MIAO_ART} from '../content/miaoArt';
 import {HAN_ART} from '../content/hanArt';
 import {CAI_ART} from '../content/caiArt';
@@ -29,7 +29,7 @@ import {paintShenSkill} from './shenPresentation';
 import { paintBattleEnding, type EndingStats } from './battleEnding';
 import { BattleAudio } from '../audio/battleAudio';
 import { paintSkillEffect } from './skillEffects';
-import { createBattle, playerRound, enemyAction, spawnObstacles, moveDuration, enterNextPhase, convertCityOrbs, shuffleCrowdBoard, packSuitcase, lureHearts, lureHeartCount, sealPriceTags, recolorFormula, shuffleLeopard, sortClassroom, moonGlow, dropIngots, sealChamber, bossName, sceneName, actionName, TUNING, type StageId, type Battle, type Round } from '../core/battle/round';
+import { createBattle, playerRound, enemyAction, spawnObstacles, moveDuration, enterNextPhase, convertCityOrbs, shuffleCrowdBoard, packSuitcase, lureHearts, lureHeartCount, sealPriceTags, recolorFormula, shuffleLeopard, sortClassroom, moonGlow, dropIngots, sealInk, bossName, sceneName, actionName, TUNING, type StageId, type Battle, type Round } from '../core/battle/round';
 import { nextExpression, type Expression, type Portraits } from "./portraitRig";
 import { renderScale } from "./renderScale";
 import { paintBattleStage, paintBattleControls, paintBattleIdentity, paintBattleTitle, paintBattleTeam, paintBattlePlayerHp, paintVitalBar, paintBoardTrim, paintBattleBanner } from "./battlePresentation";
@@ -177,7 +177,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
 
   const runtime: Runtime = {
     wen:{question:new Image(),actions:new Image(),expressions:new Image(),props:new Image(),background:new Image()},
-    han:{rally:new Image(),hall:new Image(),background:new Image()},
+    han:{rally:new Image(),hall:new Image(),background:new Image(),actions:new Image(),expressions:new Image(),props:new Image()},
     miao:{inquiry:new Image(),stream:new Image(),actions:new Image(),background:new Image()},
     miaoPlan:null,
     cai:{pointing:new Image(),actions:new Image(),expressions:new Image(),props:new Image(),background:new Image(),mountain:new Image(),crowd:new Image(),arrows:new Image()},
@@ -345,7 +345,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
   const observer = new ResizeObserver(resize);observer.observe(canvas);
   canvas.addEventListener('contextlost',event=>{event.preventDefault();lostContext=true;if(!runtime.paused)togglePause();},{signal:lifetime.signal});
   canvas.addEventListener('contextrestored',()=>{
-    clearSpriteCache();clearPlayerPortraitCache();clearOrbCache();clearWenCache();clearMiaoCache();clearCaiCache();clearXuCache();
+    clearSpriteCache();clearPlayerPortraitCache();clearOrbCache();clearWenCache();clearMiaoCache();clearCaiCache();clearXuCache();clearHanCache();
     hudCache.clear();stageCache.clear();endingCache=null;bannerCache=null;
     lostContext=false;resize();runtime.audio.setPaused(runtime.paused);
   },{signal:lifetime.signal});
@@ -748,7 +748,7 @@ function tickCombat(runtime: Runtime, now: number): void {
     const hanRng=()=>createMulberry32(`han-${play.round.action}-${runtime.seed}-${runtime.turn}`);
     if(play.round.action==='moon')runtime.miaoPlan=moonGlow(runtime.board,hanRng()).cells;
     if(play.round.action==='fortune')runtime.miaoPlan=dropIngots(runtime.board,hanRng()).cells;
-    if(play.round.action==='ink')runtime.miaoPlan=sealChamber(runtime.board);
+    if(play.round.action==='ink')runtime.miaoPlan=sealInk(runtime.board,hanRng());
     if(play.round.action==='audit')runtime.miaoPlan=sealPriceTags(runtime.board,miaoRng());
     if(play.round.action==='formula')runtime.miaoPlan=recolorFormula(runtime.board,miaoRng(),runtime.battle.lastKind??'WOOD').cells;
     if(play.round.action==='leopard')runtime.miaoPlan=shuffleLeopard(runtime.board,miaoRng()).cells;
@@ -773,7 +773,7 @@ function tickCombat(runtime: Runtime, now: number): void {
       const rng=createMulberry32(`han-${play.round.action}-${runtime.seed}-${runtime.turn}`);
       if(play.round.action==='moon'){const changed=moonGlow(runtime.board,rng);runtime.board=changed.board;runtime.miaoPlan=changed.cells;}
       if(play.round.action==='fortune'){const dropped=dropIngots(runtime.board,rng);runtime.board=dropped.board;runtime.miaoPlan=dropped.cells;}
-      if(play.round.action==='ink'){const seals=sealChamber(runtime.board);runtime.miaoPlan=seals;runtime.battle={...runtime.battle,seals,sealTurns:1};}
+      if(play.round.action==='ink'){const seals=sealInk(runtime.board,rng);runtime.miaoPlan=seals;runtime.battle={...runtime.battle,seals,sealTurns:1};}
       if(play.round.action==='bull')runtime.board=shuffleCrowdBoard(runtime.board,rng);
     }
     if(runtime.stageId==='miao'&&runtime.battle.outcome==='playing'){
@@ -831,7 +831,7 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
     if(endingCache?.key!==key) {
       const surface=document.createElement('canvas');surface.width=Math.round(GAME_W*runtime.renderScale);surface.height=Math.round(GAME_H*runtime.renderScale);
       const painter=surface.getContext('2d');
-      if(painter) {painter.scale(runtime.renderScale,runtime.renderScale);paintBattleEnding(painter,runtime.battle,runtime.endingStats,runtime.portraits,runtime.stageId==='han'?runtime.han.background:runtime.stageId==='miao'?runtime.miao.background:runtime.stageId==='cai'?runtime.cai.background:runtime.stageId==='wen'?runtime.wen.background:runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenChamber:runtime.shenBackground):runtime.stageId==='chiang'?runtime.cityBackground:runtime.background,runtime.stageId==='han'?hanPortrait(runtime.han,runtime.battle):runtime.stageId==='miao'?(runtime.battle.phase===1?runtime.miao.inquiry:runtime.miao.stream):runtime.stageId==='cai'?caiPortrait(runtime.cai,runtime.battle)??undefined:runtime.stageId==='wen'?wenPortrait(runtime.wen,runtime.battle)??undefined:runtime.stageId==='xu'?xuPortrait(runtime.xu,runtime.battle)??undefined:runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenSuitPortrait:runtime.shenPortrait):runtime.stageId==='chiang'?runtime.cityBodies[runtime.battle.phase===1?'suit':'crown']:undefined,runtime.events);endingCache={key,surface};}
+      if(painter) {painter.scale(runtime.renderScale,runtime.renderScale);paintBattleEnding(painter,runtime.battle,runtime.endingStats,runtime.portraits,runtime.stageId==='han'?runtime.han.background:runtime.stageId==='miao'?runtime.miao.background:runtime.stageId==='cai'?runtime.cai.background:runtime.stageId==='wen'?runtime.wen.background:runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenChamber:runtime.shenBackground):runtime.stageId==='chiang'?runtime.cityBackground:runtime.background,runtime.stageId==='han'?hanPortrait(runtime.han,runtime.battle)??undefined:runtime.stageId==='miao'?(runtime.battle.phase===1?runtime.miao.inquiry:runtime.miao.stream):runtime.stageId==='cai'?caiPortrait(runtime.cai,runtime.battle)??undefined:runtime.stageId==='wen'?wenPortrait(runtime.wen,runtime.battle)??undefined:runtime.stageId==='xu'?xuPortrait(runtime.xu,runtime.battle)??undefined:runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenSuitPortrait:runtime.shenPortrait):runtime.stageId==='chiang'?runtime.cityBodies[runtime.battle.phase===1?'suit':'crown']:undefined,runtime.events);endingCache={key,surface};}
     }
     if(endingCache)ctx.drawImage(endingCache.surface,0,0,GAME_W,GAME_H);
     return;
@@ -951,8 +951,13 @@ function paintBoard(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number
       const flashing = flashCells.has(`${col},${row}`);
       const radius = flashing ? 25 + Math.sin(now / 45) * 3 : 27;
       if (flashing) ctx.globalAlpha = 0.55 + 0.45 * Math.abs(Math.sin(now / 70));
-      if(kind==='OBSTACLE'&&runtime.stageId==='wen')paintGiftOrb(ctx,runtime.wen,cx+CELL/2,cy+CELL/2,radius);else drawOrbShape(ctx, kind, cx + CELL / 2, cy + CELL / 2, radius);
-      if((runtime.battle.seals??[]).some(seal=>seal.col===col&&seal.row===row)){ctx.save();ctx.fillStyle='#ffd76a';ctx.fillRect(cx+CELL-18,cy+6,12,8);ctx.restore();}
+      if(kind==='OBSTACLE'&&runtime.stageId==='wen')paintGiftOrb(ctx,runtime.wen,cx+CELL/2,cy+CELL/2,radius);
+      else if(kind==='OBSTACLE'&&runtime.stageId==='han')paintHanIngot(ctx,runtime.han,cx+CELL/2,cy+CELL/2,radius);
+      else drawOrbShape(ctx, kind, cx + CELL / 2, cy + CELL / 2, radius);
+      if((runtime.battle.seals??[]).some(seal=>seal.col===col&&seal.row===row)){
+        if(runtime.stageId==='han')paintHanSeal(ctx,cx+CELL/2,cy+CELL/2);
+        else {ctx.save();ctx.fillStyle='#ffd76a';ctx.fillRect(cx+CELL-18,cy+6,12,8);ctx.restore();}
+      }
       ctx.globalAlpha = 1;
     }
   }
@@ -1123,7 +1128,7 @@ function paintCombat(ctx: CanvasRenderingContext2D, runtime: Runtime, now: numbe
   if(combat) {
     const defense=combat.round.action==='defense';
     if(combat.phase!=='player'&&combat.phase!=='counter') {
-      if(battle.stage==='han')paintHanSkill(ctx,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,runtime.board,runtime.miaoPlan??[],battle.phase);
+      if(battle.stage==='han')paintHanSkill(ctx,runtime.han,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,runtime.board,runtime.miaoPlan??[],battle.phase);
       else if(battle.stage==='miao')paintMiaoSkill(ctx,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,runtime.board,runtime.miaoPlan??[],battle.phase);
       else if(battle.stage==='cai')paintCaiSkill(ctx,runtime.cai,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,runtime.board,runtime.icePlan?.cells??[]);
       else if(battle.stage==='xu')paintXuSkill(ctx,runtime.xu,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,combat.aerial);

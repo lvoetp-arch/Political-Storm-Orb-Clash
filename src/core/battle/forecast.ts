@@ -51,7 +51,7 @@ export function enemyForecast(battle:Battle,moment:CombatMoment|null=null):Enemy
     case 'knee':details=['本次不扣血，進入反擊狀態',`若這回合打中對手，反擊 ${n(counterDamageValue(battle))}`];break;
     case 'fortune':details=[`先回復 ${n(HAN_TUNING.fortuneHeal)}，再落下 8 顆元寶`,`元寶還在時，每回合再回復 ${n(HAN_TUNING.fortuneHeal)}`];break;
     case 'ambush':details=[`傷害 ${n(damage)}`,'進入反擊狀態，這回合打中才反擊'];break;
-    case 'ink':details=['全場符石貼上墨封，鎖 1 回合','鎖定格不能拖曳，下回合解除'];break;
+    case 'ink':details=['6 顆符石貼上墨封，鎖 1 回合','其餘珠仍可交換，下回合解除'];break;
     case 'bull':details=[`傷害 ${n(damage)}・全盤 30 珠洗牌`,'原有各色數量不變，不自動消除'];break;
     case 'none':details=['本次沒有敵方行動',''];break;
   }
@@ -70,7 +70,7 @@ export function enemyForecast(battle:Battle,moment:CombatMoment|null=null):Enemy
   if(battle.vowTarget)warnings.push(`承諾：本次 ${battle.vowTarget} Combo 撤盾`);
   if(battle.vowResult==='met')warnings.push('達標・履約撤盾');
   if(battle.shield)warnings.push('敵方減傷 50%');
-  if((battle.sealTurns??0)>0)warnings.push('標價鎖定・1 回合');
+  if((battle.sealTurns??0)>0)warnings.push(battle.stage==='han'?'墨封 6 顆・其餘仍可轉':'標價鎖定・1 回合');
   if((battle.trimTurns??0)>0)warnings.push('轉珠少 1 秒');
   return {action,name:actionName(battle,action),timing:moment?.phase==='windup'?'準備發動・命中時生效':moment?.phase==='impact'?'已生效・顯示本次實際結果':moment?.phase==='player'?'我方結算後・敵方存活才發動':'本次消除後・敵方存活才發動',details,warnings,damage,danger:action==='captain'||action==='captain-hit'||action==='stand'||action==='stand-hit'||action==='alarm'||action==='ocean'||action==='ultimate'||action==='google'||action==='bull'};
 }

@@ -36,6 +36,9 @@ export const GAME_IMAGES = {
     rally: '/assets/game/han/rally.webp',
     hall: '/assets/game/han/hall.webp',
     plaza: '/assets/game/han/plaza.webp',
+    actions: '/assets/game/han/actions.webp',
+    expressions: '/assets/game/han/expressions.webp',
+    props: '/assets/game/han/props.webp',
   },
   miao: {
     inquiry: '/assets/game/miao/inquiry.webp',

@@ -647,6 +647,57 @@
       "max_edge": 1400,
       "format": "webp",
       "quality": 78
+    },
+    {
+      "id": "han-actions",
+      "master": "public/draft/han-xiaoyu/actions-v1.png",
+      "dest": "public/assets/game/han/actions.webp",
+      "url": "/assets/game/han/actions.webp",
+      "master_sha256": "c509e1a7dced354be23521739d05d9ab040c596558b24ee657f05ce383830d8d",
+      "dest_sha256": "75d9d333fc9b24aecb85f73c7b67fad17f0dcef3b1bf8226c402814b0584c2ea",
+      "master_bytes": 1325403,
+      "dest_bytes": 92548,
+      "master_size": [
+        1280,
+        720
+      ],
+      "max_edge": 1600,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "han-expressions",
+      "master": "public/draft/han-xiaoyu/expressions-v1.png",
+      "dest": "public/assets/game/han/expressions.webp",
+      "url": "/assets/game/han/expressions.webp",
+      "master_sha256": "9ac1cd42d52018d6b6696a7580e55b2bfab76505c30751b12542ea7e791b8a82",
+      "dest_sha256": "c7b5700afa45cfacb6957689b19674987cc32c36053b4aa4f93a3d9a06a14394",
+      "master_bytes": 1046666,
+      "dest_bytes": 71818,
+      "master_size": [
+        1280,
+        720
+      ],
+      "max_edge": 1600,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "han-props",
+      "master": "public/draft/han-xiaoyu/props-v1.png",
+      "dest": "public/assets/game/han/props.webp",
+      "url": "/assets/game/han/props.webp",
+      "master_sha256": "77bcc2e8e527ea5730cd009d5f44d45427fe55ba588475efe8e55614e61f794d",
+      "dest_sha256": "7782bebf85e2ab4911dd7279617003c978dc1f3709a030266bebc59aa24dc166",
+      "master_bytes": 843074,
+      "dest_bytes": 58546,
+      "master_size": [
+        1280,
+        720
+      ],
+      "max_edge": 1600,
+      "format": "webp",
+      "quality": 80
     }
   ]
 }

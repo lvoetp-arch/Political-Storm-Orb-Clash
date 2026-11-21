@@ -30,7 +30,8 @@ export function actionName(battle:Battle,action:EnemyAction):string {
     if(action==='shock')return '蜜獾突擊';
     if(action==='ultimate')return '走音直笛';
   }
-  return action==='normal'?(battle.stage==='han'?(battle.phase===1?'一瓶礦泉水，一碗滷肉飯':'議事槌敲醒・氣氛融洽點'):battle.stage==='miao'?(battle.phase===1?'數學題：1+1等於多少？':'給我坐下聽 35 分鐘！'):battle.stage==='cai'?'冷靜論述':battle.stage==='wen'?'議場直球':battle.stage==='shen'?'學霸論述':battle.stage==='chiang'?'市長發言':ACTION_NAMES.normal):ACTION_NAMES[action];
+  if(battle.stage==='han')return action==='normal'?(battle.phase===1?'一瓶礦泉水，一碗滷肉飯':'議事槌敲醒・氣氛融洽點'):action==='moon'||action==='knee'||action==='fortune'||action==='ambush'||action==='ink'||action==='bull'?ACTION_NAMES[action]:'韓小魚';
+  return action==='normal'?(battle.stage==='miao'?(battle.phase===1?'數學題：1+1等於多少？':'給我坐下聽 35 分鐘！'):battle.stage==='cai'?'冷靜論述':battle.stage==='wen'?'議場直球':battle.stage==='shen'?'學霸論述':battle.stage==='chiang'?'市長發言':ACTION_NAMES.normal):ACTION_NAMES[action];
 }
 export function sceneName(battle:Battle):string {return battle.stage==='han'?(battle.phase===1?'庶民造勢・捲袖藍衫':'國會殿堂・金句議事'):battle.stage==='miao'?(battle.phase===1?'議會質詢・西裝':'深夜直播・補課'):battle.stage==='cai'?'隊長指揮廳':battle.stage==='wen'?'議場・承諾攻防':battle.stage==='shen'?(battle.phase===1?'立院攻防・學霸質詢':'群眾集會・洋流廣場'):battle.stage==='chiang'?(battle.phase===1?'市政發布中心':'王冠主場'):'戰鬥議場';}
 export function actionForBattle(battle:Battle):EnemyAction {
@@ -252,8 +253,15 @@ export function dropIngots(board:Board,rng:Rng,count=8){
   for(let i=0,n=Math.min(count,pool.length);i<n;i++){const cell=pool.splice(rng.int(pool.length),1)[0]!;selected.push(cell);next.cells[cell.row]![cell.col]='OBSTACLE';}
   return {board:next,cells:selected};
 }
-/** Every occupied cell, for a one-turn chamber seal. */
-export function sealChamber(board:Board){return boardCells(board,()=>true);}
+/** Seals up to six cells and always leaves one legal swap uncovered. */
+export function sealInk(board:Board,rng:Rng,count=6){
+  const move=findOneMatchingMove(board);
+  const reserved=new Set(move?[`${move.a.col},${move.a.row}`,`${move.b.col},${move.b.row}`]:[]);
+  const pool=boardCells(board,()=>true).filter(cell=>!reserved.has(`${cell.col},${cell.row}`));
+  const selected:{row:number;col:number}[]=[];
+  for(let i=0,n=Math.min(count,pool.length);i<n;i++)selected.push(pool.splice(rng.int(pool.length),1)[0]!);
+  return selected;
+}
 /** Sorts the existing orbs into classroom order without spawning or resolving. */
 export function sortClassroom(board:Board):Board {
   const tokens=board.cells.flat().slice().sort((a,b)=>CLASSROOM_ORDER.indexOf((a??'OBSTACLE') as typeof CLASSROOM_ORDER[number])-CLASSROOM_ORDER.indexOf((b??'OBSTACLE') as typeof CLASSROOM_ORDER[number]));

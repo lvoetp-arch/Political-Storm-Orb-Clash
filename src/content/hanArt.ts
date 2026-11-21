@@ -5,6 +5,9 @@ export const HAN_ART={
   rally:GAME_IMAGES.han.rally,
   hall:GAME_IMAGES.han.hall,
   background:GAME_IMAGES.han.plaza,
+  actions:GAME_IMAGES.han.actions,
+  expressions:GAME_IMAGES.han.expressions,
+  props:GAME_IMAGES.han.props,
 } as const;
 
 export const HAN_DIALOGUE={

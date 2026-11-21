@@ -1,5 +1,6 @@
 import {describe,it,expect} from 'vitest';
-import {createBattle,playerRound,enemyAction,forecastAction,enemyDamageValue,counterDamageValue,enterNextPhase,moonGlow,dropIngots,sealChamber,moveDuration,HAN_TUNING,TUNING,type EnemyAction} from '../../src/core/battle/round';
+import {createBattle,playerRound,enemyAction,forecastAction,enemyDamageValue,counterDamageValue,enterNextPhase,moonGlow,dropIngots,sealInk,moveDuration,actionName,HAN_TUNING,TUNING,type EnemyAction} from '../../src/core/battle/round';
+import {findOneMatchingMove} from '../../src/core/board/drag';
 import {generateOpeningBoard,type ResolveWave,type Board} from '../../src/core/board';
 import {createMulberry32} from '../../src/core/rng';
 import {castPlayerSkill,skillUnavailable} from '../../src/core/battle/playerSkills';
@@ -49,8 +50,14 @@ describe('C008 two-phase rally encounter',()=>{
   expect(glow.board.cells.flat().includes('OBSTACLE')).toBe(false);
   expect(glow.cells).toHaveLength(8);
   const trimmed=enemyAction(createBattle('han'),'moon').battle;expect(moveDuration(trimmed)).toBe(4000);
-  expect(sealChamber(board)).toHaveLength(30);
+  const ink=sealInk(board,createMulberry32(8));
+  expect(ink).toHaveLength(6);
+  const move=findOneMatchingMove(board);
+  expect(move).not.toBeNull();
+  expect(ink.some(cell=>(cell.col===move!.a.col&&cell.row===move!.a.row)||(cell.col===move!.b.col&&cell.row===move!.b.row))).toBe(false);
   expect(enemyDamageValue(createBattle('han'),'ink')).toBe(0);
+  expect(actionName(createBattle('han'),'convert' as EnemyAction)).toBe('韓小魚');
+  expect(actionName(createBattle('han'),'ink')).toBe('君子務本');
   const hall={...createBattle('han'),phase:2 as const};
   expect(enemyAction(hall,'bull').damage).toBe(HAN_TUNING.bullDamage);
   expect(enemyAction(hall,'ambush').battle.counterReady).toBe(true);
