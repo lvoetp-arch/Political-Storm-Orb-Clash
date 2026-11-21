@@ -16,7 +16,7 @@ export const HAN_DIALOGUE={
   moon:'月亮出來了。',
   knee:'用膝蓋走路。',
   fortune:'發大財！',
-  shift:'現在進議場。',
+  shift:'江湖完了，現在進議場。',
   gavel:'氣氛融洽點。',
   ambush:'你是不是來亂的？',
   ink:'君子務本。',

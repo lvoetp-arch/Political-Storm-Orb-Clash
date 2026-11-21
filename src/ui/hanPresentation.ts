@@ -26,31 +26,25 @@ function actionFrame(action:EnemyAction,phase:1|2):number {
   if(action==='moon')return 1;
   if(action==='knee')return 2;
   if(action==='fortune')return 3;
-  if(action==='bull'||action==='ambush')return 5;
+  if(action==='bull')return 5;
   if((action==='normal'&&phase===2)||action==='ink')return 4;
   return 0;
 }
 
-let expressionBeat=0;
-let expressionBeatAt=0;
-function expressionFrame(battle:Battle,action:EnemyAction,acting:boolean,now:number):number {
-  if(!acting){
-    if(expressionBeatAt===0)expressionBeatAt=now;
-    if(now-expressionBeatAt>1100){expressionBeatAt=now;expressionBeat=(expressionBeat+1)%3;}
-    return (battle.phase===2?3:0)+expressionBeat;
-  }
+function expressionFrame(battle:Battle,action:EnemyAction):number {
   if(action==='ambush')return 3;
   if(action==='knee')return 2;
   if(battle.phase===2)return 5;
   return 1;
 }
 
-/** Idle cycles the expression sheet. Windup shows that skill's face, impact shows its pose. */
-export function hanPortrait(images:HanImages,battle:Battle,action:EnemyAction='none',acting=false,moment:'idle'|'windup'|'impact'='idle',now=0):HTMLCanvasElement|HTMLImageElement|null {
+/** Idle keeps the standing portrait. A skill first shows its face, then its pose. */
+export function hanPortrait(images:HanImages,battle:Battle,action:EnemyAction='none',acting=false,moment:'idle'|'windup'|'impact'='idle'):HTMLCanvasElement|HTMLImageElement|null {
   const live=battle.phase===2?images.hall:images.rally;
-  if(battle.outcome!=='playing')return live;
-  if(acting&&moment==='impact')return hanFrame(images.actions,actionFrame(action,battle.phase))??live;
-  return hanFrame(images.expressions,expressionFrame(battle,action,acting,now))??live;
+  if(battle.outcome!=='playing'||!acting)return live;
+  if(action==='ambush')return hanFrame(images.expressions,3)??live;
+  if(moment==='impact')return hanFrame(images.actions,actionFrame(action,battle.phase))??live;
+  return hanFrame(images.expressions,expressionFrame(battle,action))??live;
 }
 
 const boxes=new WeakMap<HTMLCanvasElement,{x:number;y:number;w:number;h:number}>();
@@ -80,12 +74,16 @@ function paintFitted(ctx:CanvasRenderingContext2D,source:HTMLCanvasElement|HTMLI
 }
 
 export function paintHanPortrait(ctx:CanvasRenderingContext2D,images:HanImages,battle:Battle,action:EnemyAction,acting:boolean,now:number,moment:'idle'|'windup'|'impact'):void {
-  const source=hanPortrait(images,battle,action,acting,moment,now);if(!source)return;
+  const source=hanPortrait(images,battle,action,acting,moment);if(!source)return;
   ctx.save();
-  if(moment==='impact'){
+  if(!acting||moment==='idle'){
+    ctx.beginPath();ctx.rect(0,43,390,282);ctx.clip();
+    const w=source instanceof HTMLImageElement?source.naturalWidth:source.width;
+    const h=source instanceof HTMLImageElement?source.naturalHeight:source.height;
+    if(w&&h){const width=310;ctx.drawImage(source,0,0,w,h,(390-width)/2,48,width,width*h/w);}
+  }else if(moment==='impact'&&action!=='ambush'){
     ctx.beginPath();ctx.rect(0,40,390,384);ctx.clip();
-    const bob=Math.sin(now/140)*5;
-    paintFitted(ctx,source,8,46+bob,374,368,'bottom');
+    paintFitted(ctx,source,8,46+Math.sin(now/140)*5,374,368,'bottom');
   }else{
     ctx.beginPath();ctx.rect(0,44,390,230);ctx.clip();
     paintFitted(ctx,source,48,46,294,220,'center');
@@ -120,14 +118,51 @@ export function paintHanSkill(ctx:CanvasRenderingContext2D,images:HanImages,acti
     const center=phase==='windup'?340:460;
     for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(195,center+i*16+p*18,26+i*14,8+i*2,0,0,Math.PI*2);ctx.stroke();}
   }else if(action==='ambush'){
-    const y=90+p*280;
-    ctx.fillStyle='#ff7ad1';ctx.beginPath();ctx.ellipse(195,y,48,32,0,0,Math.PI*2);ctx.fill();
+    const y=phase==='windup'?8+p*62:70+Math.sin(p*Math.PI)*-10;
+    paintCamera(ctx,230,y,phase==='impact'?1.05:.9);
+    if(phase==='impact'){
+      ctx.fillStyle='#f3c7a2';ctx.strokeStyle='#8a5a3a';ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(195,58,9+p*6,Math.PI,0);ctx.fill();ctx.stroke();
+    }
   }else if(action==='ink'){
     for(const cell of cells)fly(5,45+cell.col*60,458+cell.row*60,46);
   }else if(action==='bull'){
-    prop(ctx,images.props,3,80+p*220,300,86);
-    ctx.strokeStyle='#e2b657';ctx.lineWidth=5;
-    for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(20,430+i*36);ctx.lineTo(20+p*340,448+i*36);ctx.stroke();}
+    const x=phase==='windup'?20+p*120:90+p*140;
+    paintOx(ctx,x,545,p);
+    prop(ctx,images.props,4,x+96,500,78);
+  }
+  ctx.restore();
+}
+
+function paintCamera(ctx:CanvasRenderingContext2D,x:number,y:number,scale:number):void {
+  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+  ctx.fillStyle='#242a33';ctx.strokeStyle='#0d1116';ctx.lineWidth=3;
+  ctx.beginPath();ctx.roundRect(-34,-20,68,40,8);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#111418';ctx.beginPath();ctx.arc(12,0,14,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#8fd0ff';ctx.beginPath();ctx.arc(12,0,7,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#d5dbe3';ctx.fillRect(-24,-30,18,12);
+  ctx.fillStyle='#e23b3b';ctx.beginPath();ctx.arc(-18,-6,4,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+}
+
+function paintOx(ctx:CanvasRenderingContext2D,x:number,y:number,p:number):void {
+  ctx.save();ctx.translate(x,y);ctx.scale(1.45,1.45);
+  ctx.strokeStyle='#5c3b10';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-50,-2);ctx.quadraticCurveTo(-74,-20,-66,10);ctx.stroke();
+  ctx.fillStyle='#f6c14a';ctx.strokeStyle='#5c3b10';ctx.lineWidth=3;
+  ctx.beginPath();ctx.ellipse(-8,0,50,28,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.ellipse(40,-12,24,18,.15,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.ellipse(62,-4,14,9,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#5c3b10';
+  ctx.beginPath();ctx.arc(56,-4,1.7,0,Math.PI*2);ctx.arc(66,-4,1.7,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(46,-16,2.4,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#fff1c4';ctx.lineWidth=6;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(30,-26);ctx.quadraticCurveTo(16,-52,2,-34);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(44,-28);ctx.quadraticCurveTo(62,-56,80,-30);ctx.stroke();
+  ctx.strokeStyle='#5c3b10';ctx.lineWidth=6;
+  for(const [lx,step] of [[-36,0],[-14,1],[8,0],[28,1]] as const){
+    const lift=Math.max(0,Math.sin(p*14+step*Math.PI))*14;
+    ctx.beginPath();ctx.moveTo(lx,18);ctx.lineTo(lx+10,42-lift);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(lx+4,42-lift);ctx.lineTo(lx+16,42-lift);ctx.stroke();
   }
   ctx.restore();
 }

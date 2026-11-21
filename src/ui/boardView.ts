@@ -2,14 +2,14 @@ import {WEN_ART} from '../content/wenArt';
 import {clearWenCache,paintWenSkill,paintGiftOrb,wenPortrait,type WenImages} from './wenPresentation';
 import {clearMiaoCache,paintMiaoSkill,type MiaoImages} from './miaoPresentation';
 import {paintHanSkill,paintHanPortrait,hanPortrait,paintHanIngot,paintHanSeal,clearHanCache,type HanImages} from './hanPresentation';
-import {MIAO_ART} from '../content/miaoArt';
-import {HAN_ART} from '../content/hanArt';
+import {MIAO_ART,MIAO_DIALOGUE} from '../content/miaoArt';
+import {HAN_ART,HAN_DIALOGUE} from '../content/hanArt';
 import {CAI_ART} from '../content/caiArt';
 import {XU_ART} from '../content/xuArt';
 import {CHARACTER_NAMES} from '../content/characterNames';
 import {clearCaiCache,paintCaiSkill,caiPortrait,type CaiImages} from './caiPresentation';
 import {clearXuCache,paintXuSkill,xuPortrait,type XuImages} from './xuPresentation';
-import {clearSpriteCache} from './keyedSprite';
+import {clearSpriteCache,keyedSprite} from './keyedSprite';
 import {clearOrbCache} from '../orbs/drawOrb';
 import {teamSlot} from './battleTeamLayout';
 import {bindSkillPress} from './skillPress';
@@ -1145,7 +1145,7 @@ function paintCombat(ctx: CanvasRenderingContext2D, runtime: Runtime, now: numbe
     if(combat.phase==='counter'){
       paintShenSkill(ctx,'counter',1,runtime.reducedMotion,'impact');
     }
-    const label=combat.phase==='counter'?`反擊 −${combat.round.counterDamage.toLocaleString('en-US')}・${battle.stage==='han'?'膝蓋':battle.stage==='miao'?'退件':'問 A 答 A+'}`:combat.phase==='player'?(combat.damage?`我方攻擊 −${combat.damage.toLocaleString('en-US')}`:'我方未造成傷害'):combat.phase==='windup'?actionName(battle,combat.round.action):combat.round.action==='heal'?`敵方回復 +${combat.healing.toLocaleString('en-US')}・生生有鮮乳`:combat.round.action==='cat'?`敵方回復 +${combat.healing.toLocaleString('en-US')}・貓奴召喚`:combat.round.action==='counter'?'問 A 答 A+・反擊待命':combat.round.action==='english'?'英文遮蔽・持續 1 次轉珠':combat.round.action==='charge'?'蓄力完成・下次敵方行動爆發':defense||combat.round.action==='hike'?'減傷／強化':(battle.stage==='wen'||battle.stage==='cai'||battle.stage==='han')&&!combat.damage?enemyForecast(battle,{phase:'impact',action:combat.round.action,damage:0,healing:combat.healing,counterDamage:0}).details[0]:`${combat.round.action==='normal'&&!combat.aerial?'普攻':'技能'} −${combat.damage.toLocaleString('en-US')}・${combat.aerial&&combat.round.action==='normal'?'空戰突襲':actionName(battle,combat.round.action)}`;
+    const label=combat.phase==='counter'?`反擊 −${combat.round.counterDamage.toLocaleString('en-US')}・${battle.stage==='han'?(battle.phase===2?'突襲':'膝蓋'):battle.stage==='miao'?'退件':'問 A 答 A+'}`:combat.phase==='player'?(combat.damage?`我方攻擊 −${combat.damage.toLocaleString('en-US')}`:'我方未造成傷害'):combat.phase==='windup'?actionName(battle,combat.round.action):combat.round.action==='heal'?`敵方回復 +${combat.healing.toLocaleString('en-US')}・生生有鮮乳`:combat.round.action==='cat'?`敵方回復 +${combat.healing.toLocaleString('en-US')}・貓奴召喚`:combat.round.action==='counter'?'問 A 答 A+・反擊待命':combat.round.action==='english'?'英文遮蔽・持續 1 次轉珠':combat.round.action==='charge'?'蓄力完成・下次敵方行動爆發':defense||combat.round.action==='hike'?'減傷／強化':(battle.stage==='wen'||battle.stage==='cai'||battle.stage==='han')&&!combat.damage?enemyForecast(battle,{phase:'impact',action:combat.round.action,damage:0,healing:combat.healing,counterDamage:0}).details[0]:`${combat.round.action==='normal'&&!combat.aerial?'普攻':'技能'} −${combat.damage.toLocaleString('en-US')}・${combat.aerial&&combat.round.action==='normal'?'空戰突襲':actionName(battle,combat.round.action)}`;
     if(combat.phase==='windup'||combat.phase==='counter') {
       paintSkillCallout(ctx,actionName(battle,combat.phase==='counter'?'counter':combat.round.action),Math.max(0,Math.min(1,1-(combat.endsAt-now)/combat.duration)),runtime.reducedMotion,combat.round.action==='captain'||combat.round.action==='captain-hit'||combat.round.action==='stand'||combat.round.action==='stand-hit'||combat.round.action==='ultimate'||combat.round.action==='alarm'||combat.round.action==='ocean');
     }
@@ -1183,17 +1183,48 @@ function paintSkillCallout(ctx:CanvasRenderingContext2D,name:string,progress:num
   const ink=ctx.createLinearGradient(0,-33,0,7);ink.addColorStop(0,'#fffef3');ink.addColorStop(.5,ultimate?'#ffe078':'#e6fcff');ink.addColorStop(1,color);ctx.fillStyle=ink;ctx.fillText(name,0,0,350);ctx.restore();
 }
 
+function shiftCopy(stage:Runtime['stageId']):{title:string;sub:string;lines:readonly string[];notes:readonly string[]} {
+  if(stage==='han')return {title:'造勢收場',sub:'捲袖藍衫 → 議事金句',lines:[HAN_DIALOGUE.shift,'各位委員請就座。'],notes:['清除第一階段殘留效果','保留盤面與 HP，第二階段才算勝']};
+  if(stage==='miao')return {title:'質詢下班',sub:'議場質詢 → 直播主場',lines:[MIAO_DIALOGUE.shift],notes:['清除標價與縮時','保留盤面與 HP，第二階段才算勝']};
+  if(stage==='shen')return {title:'從議場到廣場',sub:'西裝立院篇 → 便服群眾篇',lines:['下一題，讓大家一起回答！'],notes:['保留盤面與目前 HP','清除狀態，群眾階段即將開始']};
+  return {title:'真正的主場',sub:'西裝退場 · 王冠登場',lines:['市長的主場，現在才開始。'],notes:['保留盤面與 HP，回復最多 15%','清除負面狀態，皇冠階段即將開始']};
+}
+
+function shiftPortraits(runtime:Runtime):[(HTMLImageElement|HTMLCanvasElement)|null,(HTMLImageElement|HTMLCanvasElement)|null] {
+  if(runtime.stageId==='han')return [runtime.han.rally,runtime.han.hall];
+  if(runtime.stageId==='miao')return [runtime.miao.inquiry,runtime.miao.stream];
+  if(runtime.stageId==='shen')return [keyedSprite(runtime.shenSuitPortrait),keyedSprite(runtime.shenPortrait)];
+  if(runtime.stageId==='chiang')return [keyedSprite(runtime.cityBodies.suit),keyedSprite(runtime.cityBodies.crown)];
+  return [null,null];
+}
+
+function drawWalker(ctx:CanvasRenderingContext2D,source:HTMLImageElement|HTMLCanvasElement|null,x:number,y:number,w:number,h:number,bob:number):void {
+  if(!source)return;
+  const sw=source instanceof HTMLImageElement?source.naturalWidth:source.width;
+  const sh=source instanceof HTMLImageElement?source.naturalHeight:source.height;
+  if(!sw||!sh)return;
+  const scale=Math.min(w/sw,h/sh),dw=sw*scale,dh=sh*scale;
+  ctx.drawImage(source,x+(w-dw)/2,y+h-dh+bob,dw,dh);
+}
+
 function paintPhaseTransition(ctx:CanvasRenderingContext2D,runtime:Runtime,now:number):void {
   const p=runtime.reducedMotion?1:Math.max(0,Math.min(1,1-(runtime.phaseTransition!.endsAt-now)/2200));
+  const copy=shiftCopy(runtime.stageId);
+  const [leaving,arriving]=shiftPortraits(runtime);
+  const step=runtime.reducedMotion?0:Math.sin(p*Math.PI*8)*8;
   ctx.save();ctx.fillStyle='rgba(17,4,35,.94)';ctx.fillRect(0,0,390,844);
   ctx.fillStyle='#ffe5aa';ctx.font='bold 12px sans-serif';ctx.textAlign='right';ctx.fillText(runtime.paused?'繼續 ▶':'暫停 Ⅱ',374,28);
-  ctx.strokeStyle='#d6a44d';ctx.lineWidth=2;
-  ctx.beginPath();ctx.arc(195,310,85+20*p,0,Math.PI*2);ctx.stroke();
-  ctx.font='900 68px serif';ctx.textAlign='center';ctx.fillStyle='#ffe39b';ctx.fillText(runtime.stageId==='shen'?'A+':'♛',195,337);
-  ctx.font='900 30px sans-serif';ctx.fillText(runtime.stageId==='shen'?'從議場到廣場':'真正的主場',195,424);
-  ctx.font='900 18px sans-serif';ctx.fillStyle='#e8bbff';ctx.fillText(runtime.stageId==='shen'?'西裝立院篇 → 便服群眾篇':'西裝退場 · 王冠登場',195,468);
-  ctx.font='14px sans-serif';ctx.fillStyle='#fff0dc';ctx.fillText(runtime.stageId==='shen'?'「下一題，讓大家一起回答！」':'「市長的主場，現在才開始。」',195,514);
-  ctx.fillText(runtime.stageId==='shen'?'保留盤面與目前 HP':'保留盤面與 HP · 回復最多 15% HP',195,564);
-  ctx.fillText(runtime.stageId==='shen'?'清除狀態 · 群眾階段即將開始':'清除負面狀態 · 皇冠階段即將開始',195,590);
+  ctx.textAlign='center';ctx.fillStyle='#ffe39b';ctx.font='900 28px sans-serif';ctx.fillText(copy.title,195,92);
+  ctx.save();ctx.beginPath();ctx.rect(8,110,374,280);ctx.clip();
+  drawWalker(ctx,leaving,24-p*36,118,156,250,step);
+  drawWalker(ctx,arriving,198+(1-p)*96,118,156,250,-step);
+  ctx.restore();
+  ctx.save();ctx.translate(186,230);ctx.globalAlpha=Math.min(1,p*1.6);ctx.fillStyle='#f0c14a';
+  ctx.beginPath();ctx.moveTo(0,-18);ctx.lineTo(34,0);ctx.lineTo(0,18);ctx.lineTo(8,0);ctx.closePath();ctx.fill();ctx.restore();
+  ctx.fillStyle='#e8bbff';ctx.font='900 16px sans-serif';ctx.fillText(copy.sub,195,414);
+  ctx.fillStyle='#fff0dc';ctx.font='700 16px sans-serif';
+  copy.lines.forEach((line,i)=>ctx.fillText(line,195,452+i*26));
+  ctx.font='14px sans-serif';ctx.fillStyle='#d9c7ea';
+  copy.notes.forEach((line,i)=>ctx.fillText(line,195,530+i*26));
   ctx.restore();
 }

@@ -6,7 +6,7 @@ export type EnemyForecast = { action:EnemyAction; name:string; timing:string; de
 const n=(value:number)=>value.toLocaleString('en-US');
 /** UI-only forecast. Never advances a turn, consumes a shield, rolls RNG or mutates the battle. */
 export function enemyForecast(battle:Battle,moment:CombatMoment|null=null):EnemyForecast {
-  if(moment&&(moment.phase==='counter'||(moment.phase==='player'&&moment.counterDamage>0)))return {action:'counter',name:battle.stage==='han'?'膝蓋反擊':battle.stage==='miao'?'退件反擊':'問 A 答 A+・反擊',timing:moment.phase==='counter'?'受擊後反擊結算':'我方攻擊後・敵方存活才反擊',details:[`我方受傷 ${n(moment.counterDamage)}`,'反擊結束後，存活才繼續敵方行動'],warnings:[],damage:moment.counterDamage,danger:true};
+  if(moment&&(moment.phase==='counter'||(moment.phase==='player'&&moment.counterDamage>0)))return {action:'counter',name:battle.stage==='han'?(battle.phase===2?'突襲反擊':'膝蓋反擊'):battle.stage==='miao'?'退件反擊':'問 A 答 A+・反擊',timing:moment.phase==='counter'?'受擊後反擊結算':'我方攻擊後・敵方存活才反擊',details:[`我方受傷 ${n(moment.counterDamage)}`,'反擊結束後，存活才繼續敵方行動'],warnings:[],damage:moment.counterDamage,danger:true};
   if(battle.transitionPending)return {action:'none',name:battle.stage==='han'?'造勢收場 → 議事殿堂':battle.stage==='miao'?'質詢下班 → 直播主場':battle.stage==='shen'?'立院篇 → 群眾篇':'西裝篇 → 皇冠篇',timing:'階段轉換・本次不出招',details:['保留盤面與目前 HP',battle.stage==='chiang'?'回復最多 15% HP，清除負面狀態':battle.stage==='miao'?'清除標價與縮時，第二階段擊倒才通關':battle.stage==='han'?'清除封印與縮時，第二階段擊倒才通關':'清除狀態，第二階段擊倒才通關'],warnings:[],damage:0,danger:false};
   const acting=moment?.phase==='windup'||moment?.phase==='impact';
   if(battle.outcome!=='playing'&&!acting)return {action:'none',name:battle.outcome==='won'?'戰鬥勝利':'挑戰結束',timing:'本場已結束',details:['可查看本場戰況紀錄','重試或返回選擇對手'],warnings:[],damage:0,danger:false};

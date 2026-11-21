@@ -14,7 +14,7 @@ export function playerEvents(round:Round,waves:ResolveWave[],before?:Battle):Pen
   return events;
 }
 export function counterEvent(round:Round):PendingEvent|null {
-  return round.counterDamage>0?{...frame(round.battle),target:'player',effect:'damage',category:'counter',source:round.battle.stage==='han'?'膝蓋反擊':round.battle.stage==='miao'?'退件反擊':'問 A 答 A+',amount:round.counterDamage,detail:'敵方存活且本次受傷後觸發'}:null;
+  return round.counterDamage>0?{...frame(round.battle),target:'player',effect:'damage',category:'counter',source:round.battle.stage==='han'?(round.battle.phase===2?'突襲反擊':'膝蓋反擊'):round.battle.stage==='miao'?'退件反擊':'問 A 答 A+',amount:round.counterDamage,detail:'敵方存活且本次受傷後觸發'}:null;
 }
 export function enemyEvents(before:Battle,after:Battle,action:EnemyAction,damage:number):PendingEvent[]{
   if(before.outcome!=='playing'||before.transitionPending||action==='none'||((action==='alarm'||action==='stand-hit'||action==='captain-hit')&&!before.charging))return [];
