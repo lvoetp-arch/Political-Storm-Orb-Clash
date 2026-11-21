@@ -39,8 +39,8 @@ const favicon = await toFile(page, sealHtml(32, 2, 7, 20), "public/favicon.png",
 await browser.close();
 
 const receipt = {
-  asset_id: "HOME-link-preview-og-v003",
-  method: "Composite of the five-person ensemble home cover into a 1200x630 Open Graph card; larger left-column title uses the empty cream panel; no new character generation",
+  asset_id: "HOME-link-preview-og-v004",
+  method: "Composite of the five-person ensemble home cover into a 1200x630 Open Graph card; left copy is only home-screen wording; no new character generation",
   source: "art/concepts/home/ensemble-cover-five-v3.jpg",
   title: "政治轉圈圈",
   outputs: {
@@ -50,5 +50,5 @@ const receipt = {
   },
 };
 await mkdir("art/reviews", { recursive: true });
-await writeFile("art/reviews/link-preview-og-v003.json", `${JSON.stringify(receipt, null, 2)}\n`);
+await writeFile("art/reviews/link-preview-og-v004.json", `${JSON.stringify(receipt, null, 2)}\n`);
 console.log(`Wrote ${path.resolve("public/og-image.png")} (${og.length} bytes)`);

@@ -9,7 +9,7 @@
 - 母版：`art/` 與尚未入 `art/` 的使用者原檔、以及 `public/draft/` 預覽拷貝，禁止就地壓縮、覆寫或刪去換成小圖。
 - 遊戲套：`npm run export:game-images` 另存 WebP 到 `public/assets/game/`，執行期只讀這套。
 - 進站 `#boot` 只等當前畫面（首頁封面或該關戰場），不預載五人全套。
-- 連結預覽：1200×630 `public/og-image.png`，標題為政治轉圈圈，五位對手文案。
+- 連結預覽：1200×630 `public/og-image.png`，文案只使用首頁已出現的字（政治轉圈圈、風向隨你轉，民調我來扛!、你的下一步，掀起下一場風暴。、自由挑選對手 跟你喜歡的人物一起組隊吧）。
 - 正式 `dist/` 省略 `draft/` 與 `showcase/`。
 - 寫入當下未批准合併 `main` 或部署 Netlify；同日稍後由 ADR-012 授權併回 `main` 並發布。
 

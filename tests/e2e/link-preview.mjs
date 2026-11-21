@@ -44,7 +44,7 @@ try {
   </style></head><body><div class="chat"><article class="bubble">
     <img src="http://127.0.0.1:5188/og-image.png" alt="連結預覽圖">
     <div class="meta"><strong>政治轉圈圈</strong>
-    <p>手機直式政治諷刺轉珠 RPG。組三人隊伍，挑戰小心心、小灣灣、小洋洋、問世間與辣台妹。</p>
+    <p>風向隨你轉，民調我來扛! 你的下一步，掀起下一場風暴。自由挑選對手 跟你喜歡的人物一起組隊吧</p>
     <span>127.0.0.1:5188</span></div></article></div></body></html>`);
   await page.waitForFunction(() => document.querySelector("img")?.naturalWidth > 0);
   await mkdir("docs/acceptance/link-preview", { recursive: true });
