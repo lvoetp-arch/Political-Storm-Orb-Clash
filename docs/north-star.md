@@ -1,5 +1,6 @@
 # North Star — 政治諷刺轉珠 RPG
-版本：P0 v1.11｜依企劃書 v1.1 拆解｜狀態：G0-03 局部決策已批准，整體 P0 Gate 仍待簽核
+版本：P0 v1.12｜依企劃書 v1.1 拆解｜狀態：G0-03 局部決策已批准，整體 P0 Gate 仍待簽核
+v1.12 變更（2026-11-21）：使用者核定「母版原圖保留、遊戲另存壓縮套」，並要求把壓圖／進站 loading／連結預覽接到五人可玩預覽線（政治轉圈圈），不得回退成三人版。AI／使用者原圖不得就地壓縮或覆寫；印刷、貼紙、贊助用母版。遊戲只讀獨立匯出檔。此為規格＋本地匯出實作授權，不代表印刷完稿或正式美術 Gate。
 v1.11 變更（2026-11-20）：使用者要求小心心只重製對戰畫面，選角圖維持已核准待機母圖。腳本槽位與數值不變：衛生紙神盾仍是減傷加下次普攻強化，蜜獾突擊仍是傷害加障礙，走音直笛仍是傷害加縮短下次轉珠。強化後的普攻顯示為空戰突襲；勝利立繪是大罷免收尾，不另加一段傷害。
 v1.10 變更（2026-11-20）：使用者要求一次訂好人物素材調閱與封裝，避免後續 agent 找不到檔或搬亂舊角色。產品範圍不變（五位可玩預覽、C005 仍僅命名）。入口：`art/README.md`、`art/registry.json`、每角 `KIT.md`。詳本文件 2026-11-20 節。
 v1.9 變更（2026-11-19）：使用者明確授權第五位角色辣台妹可玩預覽（C006／cai／cai-yingwen；內部原型僅作取材）。五位對手、七種造型任選三人；C005 魯彥彥仍僅命名。詳 ADR-010。此為本輪授權與測試整合，非正式美術簽核或 P6 發行。
@@ -58,6 +59,30 @@ v1.6 變更（2026-11-17，Asia/Taipei）：依使用者本輪指示，已推出
 4. 不得把小灣灣版本的幕後黑影、前伸手勢等元素套給小洋洋或其他角色。
 5. UI 與符石由程式繪製，角色／背景／特效分層，正式畫面不可只是 AI 生成的整張假 UI。
 6. 任何角色素材須經人工批准才可成為發行資產。
+7. **母版與遊戲檔分離：** AI 生成及使用者提供的原圖是母版，永久保留全解析度；遊戲用圖必須另存匯出，禁止把母版壓成小檔後覆寫回去。
+
+## 母版與遊戲匯出（2026-11-21 已批准）
+
+使用者確認：現階段角色、招式、道具、場景、台詞畫面等多為 AI 生成原圖（單張約 2MB）。這些原圖之後可能用於贊助貼紙／印刷，**必須當母版留著**。遊戲內載入過大造成流量與手機負擔，只允許另做一套較小的遊戲檔。
+
+後續代理必須遵守：
+
+| 層 | 路徑 | 可否壓縮／縮小 | 用途 |
+|---|---|---|---|
+| 母版 | `art/approved/`、`art/working/`、`art/concepts/`、以及尚未搬進 `art/` 的使用者原檔 | **禁止就地壓縮、禁止覆寫、禁止刪去以換成小圖** | 印刷、貼紙、贊助、重匯出、審核對照 |
+| 遊戲匯出 | `public/assets/game/`（正式發行另見 `public/assets/{bosses,backgrounds,effects}`） | 必須另存：縮小長邊＋WebP 或壓縮 PNG，並記錄母版路徑與 hash | 進站、戰鬥、Netlify 流量 |
+| 預覽拷貝 | `public/draft/`、`public/showcase/` | 不得當作母版，也不得拿來印貼紙；正式建置預設不打包進 `dist/` | 歷史預覽／對照，將逐步停用 |
+
+執行規則：
+
+1. 新人物／新圖進專案時，先把原圖放進 `art/`（或使用者指定的母版位置），**原尺寸、原檔名、原 hash 保留**。
+2. 再執行遊戲匯出，寫入 `public/assets/game/` 的新檔；程式、Vite、Netlify 只引用匯出檔，不得 `import` 母版 PNG／JPG 進線上包。
+3. 匯出須可重跑、可回溯：每張遊戲檔記錄 `master_path`、母版 sha256、輸出 sha256、長邊上限、格式。缺母版時標 BLOCKED，不得用已壓縮檔充當母版。
+4. 去背、裁切座標、分層、程式 UI／珠子／台詞，都不構成「可以壓掉母版」。執行期銳化只影響畫面，不改檔。
+5. 遊戲匯出不升格為印刷完稿，也不等於正式美術 Gate；貼紙／商品仍以母版另評 dpi、出血、授權。
+6. 進站可顯示載入進度，但只等待**當前畫面需要的圖**（首頁等封面；戰鬥等該關與出戰隊員）。禁止為了 loading 而預載五位 Boss 全套原圖。
+7. `showcase/` 與未使用的 `draft/` 大圖不得作為玩家進站必載資源。
+8. 產品現況是五位可玩預覽、首頁品牌為政治轉圈圈；不得為了接入壓圖而把遊戲回退成三人「政壇風暴」舊線。
 
 ## 玩家流程
 ```text
@@ -258,4 +283,8 @@ G0-03 美術階段（A0–A6，定義見 A0 治理文件）與開發 Gate 的關
 
 產品範圍不變：五位可玩預覽、C005 魯彥彥仍僅命名、非正式發行。使用者要求一次訂好人物資料夾，避免後續 agent 找不到檔或搬亂舊角色。
 
-調閱入口：`art/README.md`、`art/registry.json`，再讀該角色 `art/working/bosses/<slug>/KIT.md`。四層為 `art/references/bosses/<slug>/`（你給的原圖，遊戲不載入）→ `art/working/bosses/<slug>/`（KIT／Prompt／bundle）→ `public/draft/<slug>/`（預覽 PNG／圖集）→ `public/assets/bosses/<slug>/`＋asset-manifest（released）。禁止搬移 C001–C003 歷史拆件，禁止另建平行根目錄。C006 五張使用者原圖已入 `art/references/bosses/cai-yingwen/`。人物包：`npm run package:character-kit -- --character=cai`。新角色未授權不得開夾；已授權用 `npm run scaffold:character-kit`。可玩預覽為去 UI 圖集＋程式特效；未交付 PSD、肩肘骨架或每招分件 PNG，KIT 不得宣稱這些已存在。
+調閱入口：`art/README.md`、`art/registry.json`，再讀該角色 `art/working/bosses/<slug>/KIT.md`。四層為 `art/references/bosses/<slug>/`（你給的原圖，遊戲不載入）→ `art/working/bosses/<slug>/`（KIT／Prompt／bundle）→ `public/draft/<slug>/`（預覽 PNG／圖集，母版級，不直接給玩家下載）→ `public/assets/game/`（另存 WebP 遊戲套）＋日後 `public/assets/bosses/<slug>/`＋asset-manifest（released）。禁止搬移 C001–C003 歷史拆件，禁止另建平行根目錄。C006 五張使用者原圖已入 `art/references/bosses/cai-yingwen/`。人物包：`npm run package:character-kit -- --character=cai`。新角色未授權不得開夾；已授權用 `npm run scaffold:character-kit`。可玩預覽為去 UI 圖集＋程式特效；未交付 PSD、肩肘骨架或每招分件 PNG，KIT 不得宣稱這些已存在。
+
+## 2026-11-21 母版保留與五人線壓圖（north-star v1.12）
+
+使用者確認原圖要留著印貼紙／贊助，遊戲內另壓一套；同時要把散落的五人預覽、音量／進場音樂、壓圖與連結預覽收到同一最新狀態。產品範圍不變：五位可玩預覽、三人出戰、政治轉圈圈品牌、C005 仍僅命名。`npm run export:game-images` 只寫 `public/assets/game/`，不覆寫 `art/` 或 `public/draft/`。進站 `#boot` 只等當前畫面。貼網址用 1200×630 `public/og-image.png`。未批准 Netlify 發布，不合併 main。

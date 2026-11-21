@@ -1,10 +1,12 @@
-/** C004 preview bundle. Text and gameplay are independent of these no-text PNGs. */
+import { GAME_IMAGES } from './gameImages';
+
+/** C004 preview bundle. Text and gameplay are independent of these no-text files. */
 export const WEN_ART={
- question:'/draft/wen-shijian/question-v1.png',
- actions:'/draft/wen-shijian/actions-v1.png',
- expressions:'/draft/wen-shijian/expressions-v1.png',
- props:'/draft/wen-shijian/props-v1.png',
- background:'/draft/wen-shijian/chamber-v1.png',
+ question:GAME_IMAGES.wen.question,
+ actions:GAME_IMAGES.wen.actions,
+ expressions:GAME_IMAGES.wen.expressions,
+ props:GAME_IMAGES.wen.props,
+ background:GAME_IMAGES.wen.chamber,
 } as const;
 export const WEN_DIALOGUE={
  idle:'敢問，也敢認帳。',

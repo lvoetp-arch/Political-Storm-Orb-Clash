@@ -1,7 +1,9 @@
 import {describe,it,expect} from 'vitest';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 import {XU_SKILL_OVERLAY} from '../../src/ui/xuPresentation';
 import {actionForTurn,actionName,createBattle} from '../../src/core/battle/round';
+import {GAME_IMAGES} from '../../src/content/gameImages';
+import {ENCOUNTERS} from '../../src/content/encounters';
 describe('C001 battle presentation',()=>{
  it('keeps the scripted slots and shows the sheet names',()=>{
   const battle=createBattle('xu');
@@ -13,8 +15,8 @@ describe('C001 battle presentation',()=>{
   expect(actionName(battle,'ultimate')).toBe('走音直笛');
  });
  it('keeps the approved selection portrait',()=>{
-  const encounters=readFileSync('src/content/encounters.ts','utf8');
-  expect(encounters).toContain('C001-expression-idle-master-v001.png');
+  expect(existsSync('art/approved/bosses/xu-qiaoxin/C001-expression-idle-master-v001.png')).toBe(true);
+  expect(ENCOUNTERS[0]!.portrait).toBe(GAME_IMAGES.xu.idle);
  });
  it('uses a small prop beside the bust and does not stamp the spark plate',()=>{
   expect(XU_SKILL_OVERLAY.badger).toBeLessThan(140);

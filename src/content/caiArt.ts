@@ -1,13 +1,15 @@
-/** C006 preview bundle. Text and gameplay are independent of these no-text PNGs. */
+import { GAME_IMAGES } from './gameImages';
+
+/** C006 preview bundle. Text and gameplay are independent of these no-text files. */
 export const CAI_ART={
- pointing:'/draft/cai-yingwen/pointing-v1.png',
- actions:'/draft/cai-yingwen/actions-v1.png',
- expressions:'/draft/cai-yingwen/expressions-v1.png',
- props:'/draft/cai-yingwen/props-v1.png',
- background:'/draft/cai-yingwen/office-v1.png',
- mountain:'/draft/cai-yingwen/mountain-v1.png',
- crowd:'/draft/cai-yingwen/crowd-v1.png',
- arrows:'/draft/cai-yingwen/arrows-v1.png',
+ pointing:GAME_IMAGES.cai.pointing,
+ actions:GAME_IMAGES.cai.actions,
+ expressions:GAME_IMAGES.cai.expressions,
+ props:GAME_IMAGES.cai.props,
+ background:GAME_IMAGES.cai.office,
+ mountain:GAME_IMAGES.cai.mountain,
+ crowd:GAME_IMAGES.cai.crowd,
+ arrows:GAME_IMAGES.cai.arrows,
 } as const;
 export const CAI_DIALOGUE={
  idle:'冷靜布局，團結向前。',

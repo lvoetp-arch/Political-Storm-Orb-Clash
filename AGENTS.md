@@ -1,5 +1,5 @@
 # AGENTS.md — AI 開發代理工程規範
-版本：P0 v1.1｜2026-11-13｜上位依據：`docs/north-star.md` v1.10｜狀態：規格基線（尚未完成程式實作）
+版本：P0 v1.1｜2026-11-13｜上位依據：`docs/north-star.md` v1.12｜狀態：規格基線（尚未完成程式實作）
 
 ## 2026-11-17 使用者本地優先規則（持續有效）
 
@@ -24,7 +24,8 @@
 - **共用畫風、UI、轉珠核心；不共用人物專屬姿勢、表情、場景、政治梗、技能演出。**
 - 不把盤面、文字、血條、按鈕烘焙進角色立繪；遊戲 UI 必須可互動。
 - 未經人工核准的資產不得發行；未核實政治指控不得當作事實。
-- MVP 3 Boss × 每人 1 時期、各自採可擴充技能庫，不設 1＋3 數量上限；未批准不得加抽卡、3D、後端帳號或多人。
+- MVP 五位可玩預覽 Boss（小心心、小灣灣、小洋洋、問世間、辣台妹）× 每人 1 時期、各自採可擴充技能庫，不設 1＋3 數量上限；C005 魯彥彥仍僅命名。未批准不得加抽卡、3D、後端帳號或多人。
+- **母版與遊戲檔分離（north-star v1.12）：** 不得就地壓縮或覆寫 `art/` 與使用者原圖；遊戲只讀 `public/assets/game/` 另存匯出。進站 loading 只等當前畫面。不得為壓圖把產品回退成三人舊線。
 
 - 2026-11-18 已授權：既有與新增角色皆可擴充技能庫，每場可選配及受條件約束隨機出招；遵守 seed 重播、冷卻與預告一致性，詳 north-star v1.7。文件更新不代表程式完成。
 
@@ -40,7 +41,7 @@
 src/core/{board,battle,rng}/
 src/content/{characters,variants,skills,stages,dialogue}/
 src/scenes/  src/ui/  src/effects/
-public/assets/{backgrounds,bosses/<slug>,effects,orbs,ui}/   # 已存在；audio/ 待需要時新增
+public/assets/{game,backgrounds,bosses/<slug>,effects,orbs,ui}/   # game/ 為另存壓縮套；audio/ 待需要時新增
 art/{references,concepts,approved,working,reviews}/          # 已存在；美術工作區（GOV-01）
 art-production/{00_style_master,01_prompt_library,07_asset_registry}/  # 已存在；風格、Prompt、資產登錄
 docs/{north-star.md,art-bible.md,asset-pipeline.md,bosses/,acceptance/,decisions/}
@@ -120,3 +121,5 @@ tests/{unit,integration,e2e,performance}/
 2026-11-19 本輪使用者明確授權 C006 辣台妹參考資料加工及第五位角色可玩整合。以 north-star v1.9／ADR-010 為本輪依據；C005 仍保留給魯彥彥。只交付測試分支，不作正式美術批准、main 合併或 Netlify 發布。玩家可見名稱為辣台妹。
 
 2026-11-20 使用者要求一次訂好人物素材調閱與封裝。以 north-star v1.10 為準：先讀 `art/README.md` 與 `art/registry.json`，再讀該角色 `KIT.md`。禁止搬既有 boss 資料夾。產品範圍不變。
+
+2026-11-21 使用者核定母版不就地壓縮，遊戲另存 WebP；壓圖與 loading 接到五人政治轉圈圈預覽線。以 north-star v1.12 為準。不合併 main、不部署 Netlify。

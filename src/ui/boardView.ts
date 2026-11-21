@@ -45,6 +45,8 @@ import {
 } from "../core/board";
 import { createMulberry32 } from "../core/rng";
 import { drawOrbShape } from "../orbs/drawOrb";
+import { GAME_IMAGES } from "../content/gameImages";
+import { hideBoot, setBootProgress, showBoot } from "./boot";
 
 const GAME_W = 390;
 const GAME_H = 844;
@@ -144,6 +146,7 @@ function openingSeed(): number {
 }
 
 export function mountBoardView(host: HTMLElement, options: BattleViewOptions): () => void {
+  showBoot("載入戰場", 45);
   const lifetime = new AbortController();
   const openingSeedValue = openingSeed();
   let disposed = false;
@@ -179,8 +182,8 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     shenBackground:new Image(),
     shenPortrait:new Image(),
     cityAdvisor:new Image(),
-    cityBackground:load('/draft/chiang-wanan/civic-press-preview.png'),
-    cityBodies:{suit:load('/draft/chiang-wanan/suit-upper-preview.png'),crown:load('/draft/chiang-wanan/crown-upper-preview.png')},
+    cityBackground:new Image(),
+    cityBodies:{suit:new Image(),crown:new Image()},
     phaseTransition:null,
     audio: new BattleAudio(options.audioContext),
     endingStats: {bestCombo:0,healing:0},
@@ -209,17 +212,17 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     paused: false,
     pausedAt: 0,
     look: new URLSearchParams(window.location.search).get('look') === 'baseline' ? 'baseline' : new URLSearchParams(window.location.search).get('look') === 'crisp' ? 'crisp' : 'balanced',
-    plaque: load("/draft/ui/laurel-plaque-candidate-v3.png"),
-    background: load("/draft/scenes/press-storm-candidate-v3.png"),
-    reference: load("/assets/ui/team-and-rail-atlas-v2.png"),
+    plaque: load(GAME_IMAGES.plaque),
+    background: new Image(),
+    reference: load(GAME_IMAGES.atlas),
     expression: "idle",
     portraits: {
-      idle: load(new URL('../../art/approved/bosses/xu-qiaoxin/C001-expression-idle-master-v001.png', import.meta.url).href),
-      attack: load(new URL('../../art/approved/bosses/xu-qiaoxin/C001-expression-attack-master-v001.png', import.meta.url).href),
-      forceful: load(new URL('../../art/approved/bosses/xu-qiaoxin/C001-expression-forceful-master-v001.png', import.meta.url).href),
+      idle: new Image(),
+      attack: new Image(),
+      forceful: new Image(),
     },
     previewStartedAt: null,
-    boss: load("/draft/xu-qiaoxin/idle.png"),
+    boss: new Image(),
   };
   runtime.team.forEach(id=>{playerImage(id);void portraitReady(id).then(()=>hudCache.clear()).catch(()=>{});});
   deal(runtime);
@@ -389,7 +392,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     if(isEnding(runtime)) return;
     const { x, y } = toLocal(event);
     if (hit(x, y, 336, 6, 46, 30)) { togglePause(); return; }
-    if (runtime.paused) {togglePause();return;}
+    if (runtime.paused) return;
     if (hit(x,y,86,8,44,28) && !runtime.locked) { runtime.seed++; deal(runtime); return; }
     if (runtime.battle.outcome !== 'playing') return;
     if (runtime.locked) return;
@@ -471,7 +474,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     moveDuration: moveDuration(runtime.battle), obstacles: runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length,
     combatAction: runtime.combat?.round.action ?? null, battle: structuredClone(runtime.battle), combatPhase: runtime.combat?.phase ?? null, debug: runtime.debug,
     expression: runtime.expression, previewing: runtime.previewStartedAt !== null,
-    artReady: (runtime.stageId==='cai'?Object.values(runtime.cai):runtime.stageId==='wen'?Object.values(runtime.wen):runtime.stageId==='shen'?[runtime.plaque,runtime.shenBackground,runtime.shenPortrait,runtime.shenSuitPortrait,runtime.shenChamber,runtime.shenOcean,runtime.reference]:runtime.stageId==='chiang'?[runtime.plaque,runtime.cityBackground,runtime.reference,runtime.cityAdvisor,...Object.values(runtime.cityBodies)]:[runtime.plaque, runtime.background, runtime.reference, runtime.boss, ...Object.values(runtime.portraits), ...Object.values(runtime.xu)]).every(ready),
+    artReady: stageArtReady(runtime),
   }) });
 
   const loop = (now: number): void => {
@@ -481,6 +484,8 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     ctx.setTransform(canvas.width/GAME_W,0,0,canvas.height/GAME_H,0,0);
     ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';
     renderedFrames++;
+    if (stageArtReady(runtime)) hideBoot();
+    else setBootProgress(70, "載入戰場");
     if (!runtime.paused && runtime.dragging && !runtime.locked && runtime.moveEndsAt > 0 && now >= runtime.moveEndsAt) {
       finishMove(runtime, now);
     }
@@ -551,14 +556,30 @@ function load(src: string): HTMLImageElement {
   return img;
 }
 
+function loadStageArt(runtime: Runtime): void {
+  if(runtime.stageId==='xu'){
+    if(!runtime.background.src)runtime.background.src=GAME_IMAGES.xu.background;
+    if(!runtime.boss.src)runtime.boss.src=GAME_IMAGES.xu.body;
+    if(!runtime.portraits.idle.src)runtime.portraits.idle.src=GAME_IMAGES.xu.idle;
+    if(!runtime.portraits.attack.src)runtime.portraits.attack.src=GAME_IMAGES.xu.attack;
+    if(!runtime.portraits.forceful.src)runtime.portraits.forceful.src=GAME_IMAGES.xu.forceful;
+  }
+  if(runtime.stageId==='chiang'){
+    if(!runtime.cityBackground.src)runtime.cityBackground.src=GAME_IMAGES.chiang.background;
+    if(!runtime.cityBodies.suit.src)runtime.cityBodies.suit.src=GAME_IMAGES.chiang.suit;
+    if(!runtime.cityBodies.crown.src)runtime.cityBodies.crown.src=GAME_IMAGES.chiang.crown;
+  }
+}
+
 function deal(runtime: Runtime): void {
+  loadStageArt(runtime);
   if(runtime.stageId==='wen')for(const key of Object.keys(WEN_ART) as (keyof WenImages)[])if(!runtime.wen[key].src)runtime.wen[key].src=WEN_ART[key];
   if(runtime.stageId==='cai')for(const key of Object.keys(CAI_ART) as (keyof CaiImages)[])if(!runtime.cai[key].src)runtime.cai[key].src=CAI_ART[key];
   if(runtime.stageId==='xu')for(const key of Object.keys(XU_ART) as (keyof XuImages)[])if(!runtime.xu[key].src)runtime.xu[key].src=XU_ART[key];
   runtime.suitcasePlan=null;runtime.icePlan=null;
-  if(runtime.stageId==='chiang'&&!runtime.cityAdvisor.src)runtime.cityAdvisor.src='/draft/chiang-wanan/mysterious-advisor-v1.png';
+  if(runtime.stageId==='chiang'&&!runtime.cityAdvisor.src)runtime.cityAdvisor.src=GAME_IMAGES.chiang.advisor;
   // Decode Shen's large artwork only when this character is selected.
-  if(runtime.stageId==='shen'&&!runtime.shenPortrait.src){runtime.shenPortrait.src='/draft/shen-boyang/rally-speaker-v1.png';runtime.shenBackground.src='/draft/shen-boyang/rally-plaza-v1.png';runtime.shenOcean.src='/draft/shen-boyang/civic-ocean-v2.png';runtime.shenSuitPortrait.src='/draft/shen-boyang/legislature-professional-closeup-v2.png';runtime.shenChamber.src='/draft/shen-boyang/legislature-chamber-v1.png';}
+  if(runtime.stageId==='shen'&&!runtime.shenPortrait.src){runtime.shenPortrait.src=GAME_IMAGES.shen.rallySpeaker;runtime.shenBackground.src=GAME_IMAGES.shen.plaza;runtime.shenOcean.src=GAME_IMAGES.shen.ocean;runtime.shenSuitPortrait.src=GAME_IMAGES.shen.suitPortrait;runtime.shenChamber.src=GAME_IMAGES.shen.chamber;}
   runtime.audio.stop();runtime.audio.newEncounter();runtime.audio.unlock();
   endingCache=null;
   runtime.endingStats={bestCombo:0,healing:0};runtime.events=[];
@@ -1022,6 +1043,17 @@ function round(
 ): void {
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, r);
+}
+
+function stageArtReady(runtime: Runtime): boolean {
+  const images = runtime.stageId==='cai' ? Object.values(runtime.cai)
+    : runtime.stageId==='wen' ? Object.values(runtime.wen)
+    : runtime.stageId==='shen' ? [runtime.plaque,runtime.shenBackground,runtime.shenPortrait,runtime.shenSuitPortrait,runtime.shenChamber,runtime.shenOcean,runtime.reference]
+    : runtime.stageId==='chiang' ? [runtime.plaque,runtime.cityBackground,runtime.reference,runtime.cityAdvisor,...Object.values(runtime.cityBodies)]
+    : [runtime.plaque, runtime.background, runtime.reference, runtime.boss, ...Object.values(runtime.portraits), ...Object.values(runtime.xu)];
+  const ok = images.every(ready);
+  if (ok) hideBoot();
+  return ok;
 }
 
 function ready(img: HTMLImageElement): boolean {

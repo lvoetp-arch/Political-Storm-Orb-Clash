@@ -42,11 +42,15 @@
     "test:music-navigation": "node tests/e2e/music-navigation.mjs",
     "test:music-continuity": "node tests/e2e/music-continuity.mjs",
     "test:wen": "node tests/e2e/wen.mjs",
-    "test:cai": "node tests/e2e/cai.mjs"
+    "test:cai": "node tests/e2e/cai.mjs",
+    "test:og": "node tests/e2e/link-preview.mjs",
+    "export:game-images": "node scripts/export-game-images.mjs",
+    "build:og-image": "node scripts/build-og-image.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
     "playwright": "1.65.1",
+    "sharp": "^0.35.5",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
     "vitest": "^5.1.0"
