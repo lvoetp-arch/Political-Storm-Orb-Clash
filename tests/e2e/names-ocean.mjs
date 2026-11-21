@@ -21,7 +21,7 @@ try{
  // Render fixed effect checkpoints on a frozen real game frame; no gameplay state mutation.
  const report=await page.evaluate(async()=>{
   const {paintShenSkill}=await import('/src/ui/shenPresentation.ts');
-  const image=new Image();image.src='/draft/shen-boyang/civic-ocean-v2.png';await image.decode();
+  const image=new Image();image.src='/assets/game/shen/civic-ocean.webp';await image.decode();
   const source=document.querySelector('canvas');const frozen=document.createElement('canvas');frozen.width=390;frozen.height=844;frozen.getContext('2d').drawImage(source,0,0,390,844);
   const before=JSON.stringify(source.__boardSnapshot());const base=frozen.getContext('2d').getImageData(0,305,390,539).data;
   const rows=[['人浪匯聚','windup',.28,false,true],['城市巨浪成形','windup',.88,false,true],['浪頭衝擊','impact',.36,false,true],['浪花退去','impact',.85,false,true],['減少動態效果','impact',.6,true,true],['素材失敗備援','impact',.35,false,false]];

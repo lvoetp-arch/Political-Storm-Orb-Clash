@@ -8,6 +8,41 @@
     />
     <link rel="manifest" href="/manifest.webmanifest" />
     <title>政治轉圈圈</title>
+    <meta
+      name="description"
+      content="手機直式政治諷刺轉珠 RPG。組三人隊伍，挑戰小心心、小灣灣、小洋洋、問世間與辣台妹。"
+    />
+    <meta name="theme-color" content="#17608b" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="政治轉圈圈" />
+    <meta property="og:title" content="政治轉圈圈" />
+    <meta
+      property="og:description"
+      content="手機直式政治諷刺轉珠 RPG。組三人隊伍，挑戰小心心、小灣灣、小洋洋、問世間與辣台妹。"
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="政治轉圈圈 — 小心心、小灣灣、小洋洋、問世間、辣台妹"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="政治轉圈圈" />
+    <meta
+      name="twitter:description"
+      content="手機直式政治諷刺轉珠 RPG。組三人隊伍，挑戰小心心、小灣灣、小洋洋、問世間與辣台妹。"
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="政治轉圈圈 — 小心心、小灣灣、小洋洋、問世間、辣台妹"
+    />
+
     <style>
       html,
       body {
@@ -37,9 +72,78 @@
         width: min(100vw, calc(100dvh * 390 / 844));
         max-width: 100%;
       }
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 10px;
+        background: #fffdf6;
+        color: #17608b;
+        font-family: Georgia, "Noto Serif TC", serif;
+        text-align: center;
+      }
+      #boot[hidden] {
+        display: none !important;
+        pointer-events: none;
+      }
+      .boot-seal {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border: 1.5px solid #c87969;
+        border-radius: 7px;
+        color: #c65b4e;
+        font: 900 26px Georgia, serif;
+        transform: rotate(-5deg);
+      }
+      .boot-title {
+        margin: 8px 0 0;
+        font-size: 28px;
+        font-weight: 900;
+      }
+      .boot-sub {
+        margin: 0;
+        letter-spacing: 0.18em;
+        font-size: 12px;
+        color: #275c75;
+      }
+      #boot [role="progressbar"] {
+        width: min(220px, 70vw);
+        height: 8px;
+        margin-top: 12px;
+        overflow: hidden;
+        border-radius: 99px;
+        background: #d7eef3;
+      }
+      #boot-bar {
+        display: block;
+        width: 8%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #058094, #e47358);
+      }
+      #boot-label {
+        margin: 0;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        color: #427086;
+      }
     </style>
   </head>
   <body>
+    <div id="boot" role="status" aria-live="polite">
+      <div class="boot-seal">政</div>
+      <p class="boot-title">政治轉圈圈</p>
+      <p class="boot-sub">ORB CLASH</p>
+      <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8" aria-label="載入進度">
+        <i id="boot-bar"></i>
+      </div>
+      <p id="boot-label">載入中</p>
+    </div>
     <div id="game"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

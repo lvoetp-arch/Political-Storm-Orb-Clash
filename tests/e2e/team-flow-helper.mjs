@@ -1,5 +1,6 @@
 /** Dismiss the start-button home notice so later screens stay clickable. */
 export async function dismissHomeNotice(page){
+ await page.locator('#boot').waitFor({state:'hidden'}).catch(()=>{});
  const notice=page.locator('dialog.home-notice');
  try{await notice.waitFor({state:'attached',timeout:3000});}catch{return;}
  const open=await notice.evaluate(el=>el instanceof HTMLDialogElement&&el.open).catch(()=>false);

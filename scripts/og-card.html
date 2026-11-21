@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #e8f6fb;
+        font-family: "WenQuanYi Micro Hei", "Droid Sans Fallback", "Noto Sans CJK TC", sans-serif;
+      }
+      .card {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        background: radial-gradient(ellipse at 72% 28%, #d4f7ff, #fffdf6 62%);
+      }
+      .art {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 640px;
+        height: 630px;
+        object-fit: cover;
+        object-position: 50% 18%;
+      }
+      .fade {
+        position: absolute;
+        inset: 0 430px 0 0;
+        background: linear-gradient(90deg, #fffdf6 62%, #fffdf6d4 78%, #fffdf600);
+      }
+      .copy {
+        position: absolute;
+        z-index: 2;
+        left: 56px;
+        top: 64px;
+        width: 520px;
+        color: #17608b;
+      }
+      .seal {
+        display: inline-grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border: 1.5px solid #c87969;
+        border-radius: 7px;
+        transform: rotate(-5deg);
+        color: #c65b4e;
+        font: 900 28px Georgia, "WenQuanYi Micro Hei", serif;
+        background: #fffdf6;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        color: #315770;
+      }
+      .eyebrow b { font-weight: 700; letter-spacing: 0.22em; }
+      .eyebrow span { margin-left: auto; font-size: 12px; letter-spacing: 0.16em; color: #49758c; }
+      h1 {
+        margin: 0;
+        font-family: Georgia, "WenQuanYi Micro Hei", serif;
+        font-size: 68px;
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+        color: #17608b;
+        text-shadow: 2px 3px 0 #fff, 4px 5px 0 #94d6df;
+      }
+      h1 em { font-style: normal; color: #e47358; margin-left: 0.05em; text-shadow: 2px 3px 0 #fff, 4px 5px 0 #f5caa3; }
+      .subtitle { display: flex; align-items: center; gap: 14px; margin-top: 14px; color: #275c75; font-weight: 900; font-size: 20px; letter-spacing: 0.16em; }
+      .subtitle i { width: 36px; height: 2px; background: #6bc5cd; }
+      .names { margin-top: 28px; color: #47748a; font-size: 16px; letter-spacing: 0.08em; }
+      .names b { color: #b84e44; }
+      .hook { margin-top: 12px; color: #427086; font-size: 17px; letter-spacing: 0.04em; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <img class="art" alt="" src="../art/concepts/home/ensemble-cover-five-v3.jpg" />
+      <div class="fade"></div>
+      <div class="copy">
+        <div class="eyebrow">
+          <span class="seal">政</span>
+          <b>POLITICAL STORM</b>
+          <span>ORB CLASH</span>
+        </div>
+        <h1>政治<em>轉圈圈</em></h1>
+        <p class="subtitle"><i></i>風 向 隨 你 轉<i></i></p>
+        <p class="names">小心心　小灣灣　小洋洋　<b>問世間</b>　辣台妹</p>
+        <p class="hook">組三人隊伍，挑戰五位對手。</p>
+      </div>
+    </div>
+  </body>
+</html>

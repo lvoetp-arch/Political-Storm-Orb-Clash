@@ -1,0 +1,26 @@
+{
+  "asset_id": "HOME-link-preview-og-v002",
+  "method": "Composite of the five-person ensemble home cover into a 1200x630 Open Graph card; no new character generation",
+  "source": "art/concepts/home/ensemble-cover-five-v3.jpg",
+  "title": "政治轉圈圈",
+  "outputs": {
+    "public/og-image.png": {
+      "bytes": 759274,
+      "sha256": "122cdd086fc9b25d316eb45e8f1520a7dcff5a504075d19372b43c50c156a8ac",
+      "width": 1200,
+      "height": 630
+    },
+    "public/apple-touch-icon.png": {
+      "bytes": 5660,
+      "sha256": "07adc602b2412c0eb4a883ee6ad8bf0b38cae67462a4e00820437a9d4b10bb82",
+      "width": 180,
+      "height": 180
+    },
+    "public/favicon.png": {
+      "bytes": 1189,
+      "sha256": "52e83d0e918b30eb5da9a455604bd9021aad344cf79ff391e70071ddb9dbe68b",
+      "width": 32,
+      "height": 32
+    }
+  }
+}

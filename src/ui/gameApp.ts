@@ -11,7 +11,8 @@ import { portraitLayer } from './foyerArtwork';
 import { mountOpponentCarousel } from './opponentCarousel';
 import { mountHomeNotice } from './homeNotice';
 import './gameApp.css';
-import ensembleCover from '../../art/concepts/home/ensemble-cover-five-v3.jpg';
+import { GAME_IMAGES } from '../content/gameImages';
+import { hideBoot, setBootProgress } from './boot';
 
 type Screen = 'home' | 'select' | 'team' | 'battle';
 export function mountGameApp(host: HTMLElement): () => void {
@@ -41,6 +42,7 @@ export function mountGameApp(host: HTMLElement): () => void {
       return;
     }
     if(screen==='team'){
+      hideBoot();
       disposeSelection=mountTeamSelection(host,{selected:selectedTeam,opponent:encounter(stage).name,difficulty:DIFFICULTIES[difficulty].name,
         onChange:members=>{selectedTeam=members;},onBack:()=>navigate('select'),
         onStart:members=>{selectedTeam=members;const stored=saveTeam(storage,members,PLAYER_IDS);navigate('battle');if(!stored){const note=document.createElement('p');note.className='team-storage-toast';note.setAttribute('role','status');note.textContent='本場隊伍已套用；瀏覽器無法保存，下次可重新選隊。';host.append(note);}}
@@ -63,11 +65,15 @@ export function mountGameApp(host: HTMLElement): () => void {
       artwork.addEventListener('error',()=>{
         artwork.remove();
         hero.append(portraitLayer(encounter('shen').portrait,'hero-shen','小洋洋・立院西裝'),portraitLayer(encounter('chiang').portrait,'hero-chiang','小灣灣・西裝'),portraitLayer(encounter('xu').portrait,'hero-xu','小心心'));
+        hideBoot();
       },{once:true});
-      artwork.src=ensembleCover;hero.append(artwork);
+      artwork.addEventListener('load',()=>{setBootProgress(100,'完成');hideBoot();},{once:true});
+      artwork.src=GAME_IMAGES.homeCover;hero.append(artwork);
+      if(artwork.complete&&artwork.naturalWidth){setBootProgress(100,'完成');hideBoot();}
       const homeNotice=mountHomeNotice(shell,storage);
       shell.querySelector('.start-button')!.addEventListener('click',()=>homeNotice.requestStart(()=>navigate('select')));
     } else {
+      hideBoot();
       shell.innerHTML=`
         <header class="select-top"><button class="back-home" type="button" aria-label="返回首頁"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg><span>首頁</span></button><h1 class="sr-only">選擇你的對手</h1></header>
         <div class="opponent-picker"></div>

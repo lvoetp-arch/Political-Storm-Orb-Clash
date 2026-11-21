@@ -1,7 +1,9 @@
-/** C001 battle-only preview. Selection still uses the approved idle master. No flags or slogans in these PNGs. */
+import { GAME_IMAGES } from './gameImages';
+
+/** C001 battle-only preview. Selection uses the idle game export. No flags or slogans in these files. */
 export const XU_ART={
- actions:'/draft/xu-qiaoxin/actions-v1.png',
- props:'/draft/xu-qiaoxin/props-v1.png',
+ actions:GAME_IMAGES.xu.actions,
+ props:GAME_IMAGES.xu.props,
 } as const;
 /** Design-sheet game lines, not verified real speech. */
 export const XU_DIALOGUE={

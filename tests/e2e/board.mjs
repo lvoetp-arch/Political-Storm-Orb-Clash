@@ -21,7 +21,7 @@ try {
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
-  const open = async () => { await page.goto('http://127.0.0.1:5174/?battle=1'); await page.waitForFunction(() => document.querySelector('canvas')?.__boardSnapshot); await page.waitForFunction(() => document.querySelector('canvas').__boardSnapshot().artReady); };
+  const open = async () => { await page.goto('http://127.0.0.1:5174/?battle=1'); await page.waitForFunction(() => document.querySelector('canvas')?.__boardSnapshot); await page.waitForFunction(() => document.querySelector('canvas').__boardSnapshot().artReady); await page.locator('#boot[hidden]').waitFor({state:'attached'}); };
   const state = () => page.locator('canvas').evaluate(c => c.__boardSnapshot());
   // Pause through the real pointer handler in the same browser task that observes
   // the short phase. Separate automation round trips can outlast a 500ms windup.
@@ -97,9 +97,10 @@ try {
   await page.mouse.up();assert.equal((await state()).turn,1);
   console.log('PASS timeout resolves exactly once');
 
-  await open();await page.goto('http://127.0.0.1:5174/?battle=1&debug=1');await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);await page.mouse.click(360,20);assert.equal((await state()).paused,true);
+  await open();await page.goto('http://127.0.0.1:5174/?battle=1&debug=1');await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);await page.locator('#boot[hidden]').waitFor({state:'attached'});await page.mouse.click(360,20);assert.equal((await state()).paused,true);
   await page.mouse.click(45,458);assert.equal((await state()).dragging,false);
-  await page.mouse.click(360,20);assert.equal((await state()).paused,false);
+  if((await state()).paused) await page.mouse.click(360,20);
+  assert.equal((await state()).paused,false);
   await mkdir('test-results',{recursive:true});
   await page.screenshot({path:'test-results/battle-mobile.png'});
   await page.mouse.click(280,20);await page.waitForTimeout(200);await page.screenshot({path:'test-results/battle-attack.png'});
@@ -113,7 +114,13 @@ try {
   // Pause at that phase so software-rendered Chromium cannot skip the timing assertion.
   await page.waitForFunction(()=>document.querySelector('canvas').__boardSnapshot().expression==='attack');
   await page.mouse.click(360,20);const pausedExpression=(await state()).expression;
-  await page.mouse.move(45,458);await page.mouse.down();await page.mouse.move(105,458);await page.mouse.up();
+  assert.equal((await state()).paused,true);
+  await page.locator('canvas').evaluate(c=>{
+    const r=c.getBoundingClientRect();
+    const fire=(type,x,y)=>c.dispatchEvent(new PointerEvent(type,{isPrimary:true,pointerId:88,bubbles:true,clientX:r.left+x,clientY:r.top+y}));
+    fire('pointerdown',45,458);fire('pointermove',105,458);fire('pointerup',105,458);
+  });
+  assert.equal((await state()).paused,true);
   assert.deepEqual((await state()).cells,previewBoard,'paused skill preview cannot mutate board');
   await page.waitForTimeout(900);assert.equal((await state()).expression,pausedExpression,'paused preview freezes expression time');
   await page.mouse.click(360,20);

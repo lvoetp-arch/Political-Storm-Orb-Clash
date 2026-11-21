@@ -1,5 +1,5 @@
 # Asset Pipeline — AI 美術資產生產與治理
-版本：P0 v1.1｜上位依據：`docs/north-star.md` v1.10｜狀態：流程規格，未宣稱已取得素材授權或生成正式圖
+版本：P0 v1.1｜上位依據：`docs/north-star.md` v1.12｜狀態：流程規格，未宣稱已取得素材授權或生成正式圖
 
 ## 1. 產線七站與 Gate
 | 站 | 輸入 | 產出 | 不能跳過的檢查 |
@@ -9,7 +9,7 @@
 | C Prompt | 8 個模組（見 `docs/art-production-plan.md`） | prompt.txt、generation.json | 完整 prompt、工具／版本可追溯 |
 | D 生成 | 參考圖、prompt | candidates/ | 先低成本構圖，再正式主圖 |
 | E 審核 | 候選圖、來源 | review.json | 人工批准＋風格／辨識／授權 |
-| F 匯出 | 已核准原圖 | WebP/PNG、hash | 去背、尺寸、透明度、壓縮 |
+| F 匯出 | 已核准原圖（只讀） | 另存 WebP/PNG 於 `public/assets/game/`，hash | 母版不被覆寫；尺寸、透明度、壓縮只寫進匯出檔 |
 | G 整合 | 核准輸出 | asset-manifest.json | 正式包只允許 approved |
 
 ## 2. ID 與檔名
@@ -30,8 +30,8 @@
 | D 生成候選 | `art/concepts/bosses/<slug>/` | `04_generations` |
 | E 審核紀錄 | `art/reviews/` | `07_asset_registry/review-log.csv` |
 | 人工批准母版 | `art/approved/{bosses/<slug>,backgrounds}/` | `05_approved_assets` |
-| F 匯出加工 | `art/working/{bosses,effects}/` | `06_game_exports` |
-| G 整合 | `public/assets/{bosses/<slug>,backgrounds,effects,orbs,ui}/`＋`art-production/07_asset_registry/asset-manifest.json` | 同左 |
+| F 匯出加工 | `art/working/{bosses,effects}/`（加工仍保留母版級檔案）→ 遊戲壓縮套 `public/assets/game/` | `06_game_exports` |
+| G 整合 | `public/assets/{game,bosses/<slug>,backgrounds,effects,orbs,ui}/`＋`art-production/07_asset_registry/asset-manifest.json` | 同左 |
 
 `<slug>` 為現有資料夾名（`xu-qiaoxin`、`chiang-wanan`、`shen-boyang`）；資產檔名仍使用 `C001-ERA01-EVENT001-...` 格式。`art/references/` 與 `art/concepts/` 如權利未明，應放私有／存取受控空間；公共 Git 僅保留不侵權的 metadata、來源連結與核准輸出。人物四層與 agent 調閱見 `art/README.md`、`art/registry.json`；不得為整齊而搬既有 boss 資料夾。
 
@@ -70,7 +70,8 @@
 ## 5. 審核狀態與簽核
 `draft → candidate → review → approved → exported → released`；不合格退回 candidate 或標 rejected。
 - `approved` 必須有人工審核者、時間、圖片 hash、來源使用依據、四項品質分數。
-- `exported` 必須能回溯核准來源原圖及轉檔指令。
+- `exported` 必須能回溯核准來源原圖及轉檔指令；遊戲檔與母版不得同路徑、不得同 hash 充當彼此。
+- 2026-11-21：使用者核定母版不就地壓縮。F 站只**另存**遊戲套；禁止用壓縮結果覆寫 `art/approved/`、`art/working/`、`art/concepts/` 或使用者交付的原 PNG。印刷／貼紙／贊助使用母版。`public/draft/` 若與母版 byte 相同，不得再被遊戲直接載入。
 - `released` 必須有對應 release tag／manifest。
 - 不可用「AI 自行判定通過」取代人類批准。
 
@@ -95,7 +96,7 @@
 ## 9. Git 與儲存
 - Git：四份規範、prompt、metadata、schema、manifest、審核紀錄（移除個資）。
 - 大型原圖：Git LFS 或私有資產儲存；不要把未授權原照放公共 repo。
-- 正式遊戲只讀 `public/assets/` 由核准匯出複製的素材。
+- 正式遊戲只讀 `public/assets/`（現行戰鬥／首頁讀 `public/assets/game/`）由核准匯出產生的素材，不讀 `art/` 母版、不以 Vite 把母版 PNG／JPG 打進線上包。
 - 保留 hash、批准紀錄、版本對照，支持回滾與撤換。
 
 ## 10. P0 實際待辦
