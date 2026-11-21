@@ -1,0 +1,11 @@
+# 公開索引：遊戲首頁可被搜尋引擎收錄。
+# 展示、草稿與符石評圖不是玩家入口。
+User-agent: *
+Allow: /
+
+Disallow: /showcase/
+Disallow: /draft/
+Disallow: /assets/orbs/civic-v1/review.html
+Disallow: /assets/orbs/civic-v2/review.html
+
+Sitemap: https://political-storm.netlify.app/sitemap.xml

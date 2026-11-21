@@ -36,6 +36,11 @@ it('exposes Open Graph and Twitter card tags for link previews',()=>{
   expect(html).toContain('自由挑選對手 跟你喜歡的人物一起組隊吧');
   expect(html).not.toContain('POLITICAL STORM');
   expect(html).not.toContain('組三人隊伍，挑戰');
+  expect(html).toMatch(/<meta name="robots" content="index, follow"/);
+  expect(html).toMatch(/<link rel="canonical" href="https:\/\/political-storm\.netlify\.app\/"/);
+  expect(html).toMatch(/<meta property="og:url" content="https:\/\/political-storm\.netlify\.app\/"/);
+  expect(html).toContain('"@type": "VideoGame"');
+  expect(html).toContain('<h1 class="boot-title">政治轉圈圈</h1>');
   expect(html).toContain('href="/favicon.png"');
   expect(html).toContain('href="/apple-touch-icon.png"');
 });
@@ -47,6 +52,20 @@ it('keeps a 1200x630 share image under 1MB for LINE/Discord crawlers',()=>{
   expect(og.bytes).toBeLessThan(1_000_000);
   expect(pngSize('public/apple-touch-icon.png')).toMatchObject({width:180,height:180});
   expect(pngSize('public/favicon.png')).toMatchObject({width:32,height:32});
+});
+
+it('publishes a sitemap for the game home and keeps review pages out of the index',()=>{
+  const robots=readFileSync('public/robots.txt','utf8');
+  const sitemap=readFileSync('public/sitemap.xml','utf8');
+  expect(robots).toMatch(/User-agent: \*/);
+  expect(robots).toMatch(/Allow: \//);
+  expect(robots).toContain('Disallow: /showcase/');
+  expect(robots).toContain('Disallow: /draft/');
+  expect(robots).toContain('Disallow: /assets/orbs/civic-v1/review.html');
+  expect(robots).toContain('Disallow: /assets/orbs/civic-v2/review.html');
+  expect(robots).toContain('Sitemap: https://political-storm.netlify.app/sitemap.xml');
+  expect(sitemap).toContain('<loc>https://political-storm.netlify.app/</loc>');
+  expect(sitemap).not.toContain('/showcase/');
 });
 
 it('rewrites og:image to an absolute URL when the site origin is known',()=>{
