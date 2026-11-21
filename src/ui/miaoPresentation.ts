@@ -60,14 +60,15 @@ export function miaoPortrait(images:MiaoImages,battle:Battle,action:EnemyAction=
 
 export function paintMiaoPortrait(ctx:CanvasRenderingContext2D,images:MiaoImages,battle:Battle,action:EnemyAction,acting:boolean):void {
  const source=miaoPortrait(images,battle,action,acting);if(!source)return;
- ctx.save();ctx.beginPath();ctx.rect(0,43,390,acting?360:282);ctx.clip();
+ ctx.save();ctx.beginPath();ctx.rect(0,43,390,282);ctx.clip();
  const w=source instanceof HTMLImageElement?source.naturalWidth:source.width,h=source instanceof HTMLImageElement?source.naturalHeight:source.height;
  if(!w||!h){ctx.restore();return;}
  if(acting&&source instanceof HTMLCanvasElement){
   const box=opaqueBox(source);
-  const scale=Math.min(360/box.w,330/box.h);
+  const frame={x:24,y:52,w:342,h:236};
+  const scale=Math.min(frame.w/box.w,frame.h/box.h);
   const dw=box.w*scale,dh=box.h*scale;
-  ctx.drawImage(source,box.x,box.y,box.w,box.h,(390-dw)/2,40+Math.max(0,300-dh),dw,dh);
+  ctx.drawImage(source,box.x,box.y,box.w,box.h,frame.x+(frame.w-dw)/2,frame.y+(frame.h-dh)/2,dw,dh);
  }else{
   const width=310;
   ctx.drawImage(source,0,0,w,h,(390-width)/2,48,width,width*h/w);
@@ -125,7 +126,7 @@ export function paintMiaoSkill(ctx:CanvasRenderingContext2D,action:EnemyAction,p
  const travel=phase==='impact'?p:p*.35;
  if(action==='normal'&&bossPhase===1){
   ctx.strokeStyle='#ffe39c';ctx.lineWidth=2;
-  const center=phase==='windup'?340:460;
+  const center=phase==='windup'?214:250;
   for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(195,center+i*16+p*16,24+i*12,8,0,0,Math.PI*2);ctx.stroke();}
  }else if(action==='stamp'){
   paintStamp(ctx,195,phase==='windup'?150+p*30:180+p*220,1);

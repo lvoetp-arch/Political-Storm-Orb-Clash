@@ -1,6 +1,6 @@
 import {WEN_ART} from '../content/wenArt';
 import {clearWenCache,paintWenSkill,paintGiftOrb,wenPortrait,type WenImages} from './wenPresentation';
-import {clearMiaoCache,paintMiaoPortrait,paintMiaoSkill,type MiaoImages} from './miaoPresentation';
+import {clearMiaoCache,paintMiaoSkill,type MiaoImages} from './miaoPresentation';
 import {paintHanSkill,paintHanPortrait,hanPortrait,paintHanIngot,paintHanSeal,clearHanCache,type HanImages} from './hanPresentation';
 import {MIAO_ART,MIAO_DIALOGUE} from '../content/miaoArt';
 import {HAN_ART,HAN_DIALOGUE} from '../content/hanArt';
@@ -864,9 +864,6 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
   ctx.drawImage(hud, 0, 0, GAME_W, GAME_H);
   if(runtime.stageId==='han' && runtime.combat && (runtime.combat.phase==='windup'||runtime.combat.phase==='impact')) {
     paintHanPortrait(ctx,runtime.han,runtime.battle,runtime.combat.round.action,true,now,runtime.combat.phase);
-  }
-  if(runtime.stageId==='miao' && runtime.combat && (runtime.combat.phase==='windup'||runtime.combat.phase==='impact')) {
-    paintMiaoPortrait(ctx,runtime.miao,runtime.battle,runtime.combat.round.action,true);
   }
   paintBoard(ctx, runtime, now);
   paintCombat(ctx, runtime, now);
