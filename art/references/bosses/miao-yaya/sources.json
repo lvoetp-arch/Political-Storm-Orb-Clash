@@ -1,0 +1,52 @@
+{
+  "characterId": "C007",
+  "name": "喵雅雅",
+  "stage": "miao",
+  "slug": "miao-yaya",
+  "receivedAt": "2026-11-21",
+  "status": "internal-source-reference",
+  "runtimeLoad": false,
+  "releaseApproval": false,
+  "notes": [
+    "遊戲不載入本夾。",
+    "圖內姓名與假 UI 不進玩家畫面。",
+    "內部原型只寫在規格對照，不寫進遊戲文字。"
+  ],
+  "files": [
+    {
+      "path": "art/references/bosses/miao-yaya/user-boards/board-two-phase.png",
+      "description": "兩階段總表",
+      "bytes": 3038832,
+      "sha256": "e1511f417f79a3d4ffbcff3cf3fca0b60a9d22d063e5509295c9e7f36b024573",
+      "runtimeLoad": false
+    },
+    {
+      "path": "art/references/bosses/miao-yaya/user-boards/board-suit-kit.png",
+      "description": "西裝素材板",
+      "bytes": 2740269,
+      "sha256": "ae9b095f77fe1d95b606821a6dadb4f36df55de869ac3319724b84192bbf36f9",
+      "runtimeLoad": false
+    },
+    {
+      "path": "art/references/bosses/miao-yaya/user-boards/board-phase1-skills.png",
+      "description": "第一階段技能",
+      "bytes": 2762083,
+      "sha256": "e99b1f9e3a3e6274c05a79a449031277b0e8a68b16f7a3e4e9f3ad1875e3fb32",
+      "runtimeLoad": false
+    },
+    {
+      "path": "art/references/bosses/miao-yaya/user-boards/board-phase2-skills.png",
+      "description": "第二階段技能",
+      "bytes": 2830259,
+      "sha256": "488749d03e5f6fae19843822ec50012ef768930e0adba2c9e1b1d92a76994554",
+      "runtimeLoad": false
+    },
+    {
+      "path": "art/references/bosses/miao-yaya/user-boards/board-layers.png",
+      "description": "拆件板",
+      "bytes": 3156781,
+      "sha256": "7165728d812b509fc283d9e815791090163109e472d1b2ac38844ce0b2e38e55",
+      "runtimeLoad": false
+    }
+  ]
+}

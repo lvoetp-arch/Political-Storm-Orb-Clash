@@ -24,7 +24,7 @@ function sequence(stage:StageId,seed:number,phase:1|2=1){
  return actions;
 }
 describe('committed seeded enemy plans',()=>{
- for(const stage of ['xu','chiang','shen','wen','cai'] as StageId[])it(`${stage}: deterministic, seed-sensitive, eligible, cooldown-safe, and forecast stable`,()=>{
+ for(const stage of ['xu','chiang','shen','wen','cai','miao'] as StageId[])it(`${stage}: deterministic, seed-sensitive, eligible, cooldown-safe, and forecast stable`,()=>{
   const first=sequence(stage,42);expect(sequence(stage,42)).toEqual(first);
   const variants=Array.from({length:12},(_,seed)=>sequence(stage,seed).join(','));expect(new Set(variants).size).toBeGreaterThan(1);
  });

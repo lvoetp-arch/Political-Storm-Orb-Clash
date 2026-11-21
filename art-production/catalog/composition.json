@@ -62,6 +62,17 @@
     "text": "src/content/wenArt.ts",
     "gameplay": "src/core/battle/round.ts; vows before player damage; props/suitcase at enemy impact only"
   },
+  "miao": {
+    "displayName": "喵雅雅",
+    "bundle": "art/working/bosses/miao-yaya/bundle.json",
+    "portrait": "public/draft/miao-yaya/inquiry-v1.png",
+    "stream": "public/draft/miao-yaya/stream-v1.png",
+    "actions": "public/draft/miao-yaya/actions-v1.png",
+    "background": "public/draft/miao-yaya/chamber-v1.png",
+    "compositor": "src/ui/miaoPresentation.ts",
+    "text": "src/content/miaoArt.ts",
+    "gameplay": "src/core/battle/round.ts; phase-one math ignores ward; stamp counters a connecting hit; phase-two lecture heals; google sorts without resolving"
+  },
   "cai": {
     "displayName": "辣台妹",
     "bundle": "art/working/bosses/cai-yingwen/bundle.json",

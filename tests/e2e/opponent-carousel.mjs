@@ -21,7 +21,7 @@ const settled=async(page,stage)=>{
 };
 const open=async(page,stage='xu')=>{
  await page.goto(`${base}/?screen=select&stage=${stage}&difficulty=hard`);
- await page.waitForFunction(()=>document.querySelectorAll('.carousel-portrait[data-ready=true]').length===5);
+ await page.waitForFunction(()=>document.querySelectorAll('.carousel-portrait[data-ready=true]').length===6);
  await settled(page,stage);
 };
 try{

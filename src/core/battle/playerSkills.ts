@@ -14,6 +14,7 @@ export function skillUnavailable(battle:Battle,board:Board,id:PlayerId):string{
  if(id==='participation'&&battle.playerHp>=TUNING.playerHp)return '目前已滿血';
  if(id==='procedure'&&battle.party.ward)return '減傷仍在生效';
  if(id==='oversight'&&!battle.shortMoveTurns&&!battle.englishTurns&&!board.cells.flat().includes('OBSTACLE'))return '目前沒有可清除的異常';
+ if(id==='pages'&&!(battle.sealTurns&&battle.seals?.length)&&!board.cells.flat().includes('OBSTACLE'))return '目前沒有可翻掉的標籤或干擾珠';
  return '';
 }
 export function castPlayerSkill(previous:Battle,board:Board,id:PlayerId,rng:Rng):{battle:Battle;board:Board;event:PendingEvent|null;reason:string}{
@@ -25,6 +26,15 @@ export function castPlayerSkill(previous:Battle,board:Board,id:PlayerId,rng:Rng)
   const cells:{row:number;col:number}[]=[];board.cells.forEach((row,r)=>row.forEach((kind,c)=>{if(kind&&kind!=='HEART'&&kind!=='OBSTACLE'&&kind!==ability.target)cells.push({row:r,col:c});}));
   let count=0;while(cells.length&&count<ABILITY_TUNING.convertCount){const cell=cells.splice(rng.int(cells.length),1)[0]!;next.cells[cell.row]![cell.col]=ability.target;count++;}
   detail=`轉換 ${count} 顆・回復／障礙不變・首次交換放手後才結算`;
+ }else if(id==='pages'){
+  let removed=0;next.cells=next.cells.map(row=>row.map(kind=>kind==='OBSTACLE'&&removed++<ABILITY_TUNING.convertCount?'WOOD':kind));
+  battle={...battle,seals:[],sealTurns:0};detail=`撕掉鎖定標籤・${Math.min(removed,ABILITY_TUNING.convertCount)} 顆干擾珠改為木珠`;
+ }else if(id==='soccer'){
+  amount=Math.min(TUNING.playerHp-previous.playerHp,Math.floor(TUNING.playerHp*ABILITY_TUNING.healRatio));
+  battle={...battle,playerHp:previous.playerHp+amount};
+  const cells:{row:number;col:number}[]=[];board.cells.forEach((row,r)=>row.forEach((kind,c)=>{if(kind&&kind!=='HEART'&&kind!=='OBSTACLE'&&kind!=='WOOD')cells.push({row:r,col:c});}));
+  let count=0;while(cells.length&&count<8){const cell=cells.splice(rng.int(cells.length),1)[0]!;next.cells[cell.row]![cell.col]=count%2?'HEART':'WOOD';count++;}
+  detail=`回復 ${amount}・落下 ${count} 顆木珠／心珠・放手後才結算`;
  }else if(id==='participation'){
   amount=Math.min(TUNING.playerHp-previous.playerHp,Math.floor(TUNING.playerHp*ABILITY_TUNING.healRatio));battle={...battle,playerHp:previous.playerHp+amount};detail='實際回復已扣除溢補';
  }else if(id==='procedure'){
@@ -33,5 +43,5 @@ export function castPlayerSkill(previous:Battle,board:Board,id:PlayerId,rng:Rng)
   let removed=0;next.cells=next.cells.map(row=>row.map(kind=>kind==='OBSTACLE'&&removed++<ABILITY_TUNING.cleanseCount?'DARK':kind));
   const count=Math.min(removed,ABILITY_TUNING.cleanseCount);battle={...battle,shortMoveTurns:0,englishTurns:0};detail=[...(previous.shortMoveTurns?['清除縮時']:[]),...(previous.englishTurns?['清除英文遮蔽']:[]),...(count?[`移除 ${count} 顆障礙（轉監督珠）`]:[])].join('・');
  }
- return {battle,board:next,event:{turn:previous.turn+1,phase:previous.phase,target:'player',effect:id==='participation'?'heal':'status',category:'player-skill',source:ability.name,amount,detail},reason:''};
+ return {battle,board:next,event:{turn:previous.turn+1,phase:previous.phase,target:'player',effect:id==='participation'||id==='soccer'?'heal':'status',category:'player-skill',source:ability.name,amount,detail},reason:''};
 }

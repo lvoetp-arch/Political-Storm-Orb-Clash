@@ -45,7 +45,7 @@ export function beginGesture(pointerId: number, point: Point, durationMs = MOVE_
   return { pointerId, cell: { col: Math.floor(p.x), row: Math.floor(p.y) }, point: p, deadline: null, swaps: 0, durationMs };
 }
 
-export function moveGesture(board: Board, gesture: Gesture, point: Point, now: number): {
+export function moveGesture(board: Board, gesture: Gesture, point: Point, now: number, blocked?: (cell: Cell) => boolean): {
   board: Board; gesture: Gesture; path: Cell[]; expired: boolean;
 } {
   if (gesture.deadline !== null && now >= gesture.deadline) return { board, gesture, path: [], expired: true };
@@ -55,9 +55,12 @@ export function moveGesture(board: Board, gesture: Gesture, point: Point, now: n
   let cell = gesture.cell;
   let swaps = gesture.swaps;
   const applied: Cell[] = [];
+  let stopped = false;
   for (const next of path) {
+    if (blocked?.(cell) || blocked?.(next)) { stopped = true; break; }
     const step = applyDragStep(current, cell, next);
     if (step.swapped) { current = step.board; cell = next; swaps++; applied.push(next); }
   }
-  return { board: current, gesture: { ...gesture, point: p, cell, swaps, deadline: gesture.deadline ?? (swaps > 0 ? now + gesture.durationMs : null) }, path: applied, expired: false };
+  const landed = stopped ? { x: cell.col + 0.5, y: cell.row + 0.5 } : p;
+  return { board: current, gesture: { ...gesture, point: landed, cell, swaps, deadline: gesture.deadline ?? (swaps > 0 ? now + gesture.durationMs : null) }, path: applied, expired: false };
 }

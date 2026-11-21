@@ -114,6 +114,28 @@
         "armRig": "not-delivered; per-pose arms are flattened into each character sprite"
       },
       "releaseApproval": null
+    },
+    {
+      "id": "C007",
+      "name": "喵雅雅",
+      "slug": "miao-yaya",
+      "variants": ["質詢西裝", "深夜直播"],
+      "kit": "art/working/bosses/miao-yaya/KIT.md",
+      "runtimeSources": "art/working/bosses/miao-yaya/bundle.json",
+      "userSources": "art/references/bosses/miao-yaya/sources.json",
+      "requirements": {
+        "fullbody": "not-delivered",
+        "battleBust": "runtime-preview",
+        "expressions": "middle row of the 3x3 action sheet; not a separate atlas",
+        "winLose": "not-delivered as separate plates",
+        "portraitCrops": "src/content/playerRoster.ts",
+        "scene": "procedural chamber-v1.png, not a mastered plate",
+        "perSkillStoryboard": "docs/bosses/C007-miao-yaya.md",
+        "props": "drawn in src/ui/miaoPresentation.ts; no prop atlas this round",
+        "text": "src/content/miaoArt.ts",
+        "armRig": "not-delivered"
+      },
+      "releaseApproval": null
     }
   ],
   "paused": []

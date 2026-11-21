@@ -34,6 +34,7 @@
 | 問世間 | C004 | `art/working/bosses/wen-shijian/KIT.md` | 可玩預覽圖集 |
 | 魯彥彥 | C005 | （沒有素材夾） | 僅命名 |
 | 辣台妹 | C006 | `art/working/bosses/cai-yingwen/KIT.md` | 四層已對齊，可打人物包 |
+| 喵雅雅 | C007 | `art/working/bosses/miao-yaya/KIT.md` | 可玩預覽；本輪三張去字圖 |
 
 ## 新角色怎麼開夾
 

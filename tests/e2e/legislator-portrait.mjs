@@ -6,7 +6,7 @@ const port=5210,server=spawn(process.execPath,['node_modules/vite/bin/vite.js','
 try{
  for(let i=0;i<100;i++){try{if((await fetch(`http://127.0.0.1:${port}`)).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
  browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})});const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});const errors=[];page.on('pageerror',e=>errors.push(String(e)));await mkdir('test-results/legislator-portrait',{recursive:true});
- await page.goto(`http://127.0.0.1:${port}/?screen=team&stage=shen`);await page.waitForFunction(()=>document.querySelectorAll('.team-roster .team-portrait[data-ready=true]').length===7);
+ await page.goto(`http://127.0.0.1:${port}/?screen=team&stage=shen`);await page.waitForFunction(()=>document.querySelectorAll('.team-roster .team-portrait[data-ready=true]').length===9);
  for(const viewport of [{width:390,height:844},{width:663,height:700},{width:844,height:390}]){
   await page.setViewportSize(viewport);await page.locator('[data-member=knowledge]').scrollIntoViewIfNeeded();
   const measurement=await page.evaluate(async()=>{

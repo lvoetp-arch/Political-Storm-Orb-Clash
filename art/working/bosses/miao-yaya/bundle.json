@@ -1,0 +1,96 @@
+{
+  "characterId": "C007",
+  "name": "喵雅雅",
+  "stage": "miao",
+  "slug": "miao-yaya",
+  "version": 1,
+  "date": "2026-11-21",
+  "authorization": "使用者要求以問世間的製作方式製作喵雅雅。測試分支，非正式發行。",
+  "tool": "image_gen plus procedural chamber",
+  "sources": [
+    {
+      "id": "board-two-phase.png",
+      "description": "兩階段總表"
+    },
+    {
+      "id": "board-suit-kit.png",
+      "description": "西裝素材板"
+    },
+    {
+      "id": "board-phase1-skills.png",
+      "description": "第一階段技能"
+    },
+    {
+      "id": "board-phase2-skills.png",
+      "description": "第二階段技能"
+    },
+    {
+      "id": "board-layers.png",
+      "description": "拆件板"
+    }
+  ],
+  "assets": [
+    {
+      "id": "C007-inquiry-v1",
+      "path": "public/draft/miao-yaya/inquiry-v1.png",
+      "sha256": "382c19e92ee1fd26a2ae78dc26b095d11a5fb8b283616855c82fa781fb5f924c",
+      "bytes": 1057857,
+      "dimensions": [
+        864,
+        1152
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C007-v1",
+      "bakedText": false
+    },
+    {
+      "id": "C007-stream-v1",
+      "path": "public/draft/miao-yaya/stream-v1.png",
+      "sha256": "4749f675ed8f4824ae0082b9c4a123702a4d58841c7e732d7472d99e77df483f",
+      "bytes": 1533434,
+      "dimensions": [
+        864,
+        1152
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C007-v1",
+      "bakedText": false
+    },
+    {
+      "id": "C007-actions-v1",
+      "path": "public/draft/miao-yaya/actions-v1.png",
+      "sha256": "3e708eb8010b5a346056bdf2a051923c451f12e93719170e1eac0605544e1867",
+      "bytes": 1167352,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C007-v1",
+      "bakedText": true,
+      "grid": {
+        "cols": 3,
+        "rows": 3,
+        "note": "要求 3×2，實際 3×3。放大鏡格有無法辨讀的文件線。"
+      }
+    },
+    {
+      "id": "C007-chamber-v1",
+      "path": "public/draft/miao-yaya/chamber-v1.png",
+      "sha256": "96ba8679a8a42b3911e418c61e8fcabf670d94cf42973d70b61cbe4af9d4af12",
+      "bytes": 122177,
+      "dimensions": [
+        1200,
+        780
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "procedural",
+      "bakedText": false,
+      "note": "程式色塊，不是重繪場景。"
+    }
+  ]
+}
