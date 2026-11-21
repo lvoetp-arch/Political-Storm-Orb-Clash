@@ -33,6 +33,8 @@ function score(cue:SoundCue):Note[] {
     case 'english-impact':return [note(880,0,.22,.18),note(554,.1,.2,.16)];
     case 'ocean-windup':return [note(130,0,.6,.18,520),note(195,.2,.5,.14,780)];
     case 'ocean-impact':return [note(260,0,.5,.3,45),note(520,.06,.35,.16,130)];
+    case 'meme-windup':return [note(392,0,.08,.14),note(311,.1,.08,.14),note(247,.2,.16,.16)];
+    case 'meme-impact':return [note(196,0,.2,.18),note(155,.12,.22,.16)];
     case 'heal-windup': return [note(523,0,.2,.15),note(659,.12,.2,.13)];
     case 'heal-impact': return [note(784,0,.3,.17),note(1047,.08,.25,.12)];
     case 'convert-windup': return [note(330,0,.16,.18),note(440,.15,.16,.18)];

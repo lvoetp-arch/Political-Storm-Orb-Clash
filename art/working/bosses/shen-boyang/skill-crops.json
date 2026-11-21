@@ -1,0 +1,159 @@
+{
+  "rule": "Pixel crops of the supplied skill tables. No redraw, recolor, or text removal.",
+  "sources": {
+    "phase1": "art/references/bosses/shen-boyang/skill-tables/phase1-suit-skill-table.png",
+    "phase2": "art/references/bosses/shen-boyang/skill-tables/phase2-rally-skill-table.png"
+  },
+  "crops": [
+    {
+      "id": "suit-normal",
+      "source": "phase1",
+      "box": [
+        22,
+        402,
+        466,
+        516
+      ],
+      "sha256": "7295ca5e720a9cd339e7096757f320e62e1e8f90b556a3a47142479a0891dc13",
+      "size": [
+        444,
+        114
+      ]
+    },
+    {
+      "id": "suit-counter",
+      "source": "phase1",
+      "box": [
+        22,
+        520,
+        466,
+        676
+      ],
+      "sha256": "5a613193e87ee3c6b845c7b7d901554325dd2a27c573159a83fe0cff7f96cbcf",
+      "size": [
+        444,
+        156
+      ]
+    },
+    {
+      "id": "suit-english",
+      "source": "phase1",
+      "box": [
+        22,
+        680,
+        466,
+        812
+      ],
+      "sha256": "54e86863458b703e02a62cc49eafd64838bba2fffeee4dc1b8e4d4471eb103c9",
+      "size": [
+        444,
+        132
+      ]
+    },
+    {
+      "id": "suit-meme",
+      "source": "phase1",
+      "box": [
+        22,
+        818,
+        466,
+        974
+      ],
+      "sha256": "8f6a945814b9184f108fe5cad8692cb70be12fc67033155c38ec4092f895359d",
+      "size": [
+        444,
+        156
+      ]
+    },
+    {
+      "id": "suit-notes",
+      "source": "phase1",
+      "box": [
+        22,
+        1024,
+        468,
+        1156
+      ],
+      "sha256": "4662b297493b08aee2588b73593050191682de0324e27b1b1fc14d264e2dd489",
+      "size": [
+        446,
+        132
+      ]
+    },
+    {
+      "id": "rally-normal",
+      "source": "phase2",
+      "box": [
+        24,
+        450,
+        454,
+        612
+      ],
+      "sha256": "1f349f8c494c1ea0f6ea7e484fe4ae7ae53e37f3aa6de2483aafd45cdc53f0b0",
+      "size": [
+        430,
+        162
+      ]
+    },
+    {
+      "id": "rally-counter",
+      "source": "phase2",
+      "box": [
+        24,
+        616,
+        454,
+        792
+      ],
+      "sha256": "0c70370ee9960276920b8e58ad034592bfa85b2f557e72a2decc4d710b79825a",
+      "size": [
+        430,
+        176
+      ]
+    },
+    {
+      "id": "rally-english",
+      "source": "phase2",
+      "box": [
+        24,
+        798,
+        454,
+        954
+      ],
+      "sha256": "98c5f8736d9945785b308114ef55588a96e37cb56d0ae452f1c5c0eb21beb345",
+      "size": [
+        430,
+        156
+      ]
+    },
+    {
+      "id": "rally-ocean",
+      "source": "phase2",
+      "box": [
+        24,
+        959,
+        454,
+        1115
+      ],
+      "sha256": "a7291b9337e67e3df24b922af48f9446ab0513a85a2f6decbdd8848497f54ecd",
+      "size": [
+        430,
+        156
+      ]
+    },
+    {
+      "id": "rally-heart",
+      "source": "phase2",
+      "box": [
+        22,
+        1194,
+        480,
+        1358
+      ],
+      "sha256": "fdd4ce783549571748a9c21840b7bf9938ac319b2c2784724d3d48f4d19e416a",
+      "size": [
+        458,
+        164
+      ]
+    }
+  ]
+}

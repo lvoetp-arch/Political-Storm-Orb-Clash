@@ -9,14 +9,18 @@ import type { Rng } from '../rng/mulberry32';
 export const TUNING = { bossHp: 1_250_000, playerHp: 238_560, memberAttack: 33_000, teamRecovery: 12_000, enemyDamage: 24_000, shockDamage: 28_000, ultimateDamage: 32_000, shortenedMoveMs: 3000, obstacleCount: 3, maxObstacles: 6 } as const;
 export const SHEN_TUNING={suitHp:600_000,rallyHp:750_000,normalDamage:22_000,counterDamage:18_000,oceanDamage:42_000} as const;
 export type StageId = 'xu' | 'chiang' | 'shen' | 'wen' | 'cai';
-export type Battle = { vowTarget?:number; vowResult?:'met'|'missed'; selection?:EnemySelection; party?:PartyState; stage:StageId; difficulty:Difficulty; phase:1|2; phaseTurn:number; bossMaxHp:number; damageDealt:number; transitionPending:boolean; charging:boolean; counterReady:boolean; englishTurns:number; bossHp: number; playerHp: number; turn: number; shield: boolean; boosted: boolean; shortMoveTurns: number; outcome: 'playing' | 'won' | 'lost' };
-export type EnemyAction = 'normal' | 'defense' | 'shock' | 'ultimate' | 'heal' | 'convert' | 'charge' | 'alarm' | 'counter' | 'english' | 'ocean' | 'vow' | 'gift' | 'suitcase' | 'stand' | 'stand-hit' | 'hike' | 'cat' | 'ice' | 'captain' | 'captain-hit' | 'none';
-export const ACTION_NAMES: Record<EnemyAction,string> = {normal:'言語攻擊',defense:'戰鬥藍',shock:'中指衝擊波',ultimate:'魔音直笛・議場交響曲',heal:'生生有鮮乳',convert:'問 A 答 B',charge:'萬安警報・蓄力',alarm:'萬安警報・全城戒備',counter:'問 A 答 A+',english:'博士學霸・英文溜',ocean:'台北大洋流',vow:'願賭服輸',gift:'禮到，問題也到',suitcase:'行李箱・打包走人',stand:'Over My Dead Body!!・預告','stand-hit':'Over My Dead Body!!',hike:'爬山大絕梗',cat:'貓奴召喚',ice:'社群海巡・吃粉圓冰',captain:'台灣隊長・四重戰略・預告','captain-hit':'台灣隊長・四重戰略',none:'戰鬥結束'};
+export type Battle = { vowTarget?:number; vowResult?:'met'|'missed'; selection?:EnemySelection; party?:PartyState; stage:StageId; difficulty:Difficulty; phase:1|2; phaseTurn:number; bossMaxHp:number; damageDealt:number; transitionPending:boolean; charging:boolean; counterReady:boolean; englishTurns:number; memeTurns?:number; bossHp: number; playerHp: number; turn: number; shield: boolean; boosted: boolean; shortMoveTurns: number; outcome: 'playing' | 'won' | 'lost' };
+export type EnemyAction = 'normal' | 'defense' | 'shock' | 'ultimate' | 'heal' | 'convert' | 'charge' | 'alarm' | 'counter' | 'english' | 'ocean' | 'meme' | 'vow' | 'gift' | 'suitcase' | 'stand' | 'stand-hit' | 'hike' | 'cat' | 'ice' | 'captain' | 'captain-hit' | 'none';
+export const ACTION_NAMES: Record<EnemyAction,string> = {normal:'言語攻擊',defense:'戰鬥藍',shock:'中指衝擊波',ultimate:'魔音直笛・議場交響曲',heal:'生生有鮮乳',convert:'問 A 答 B',charge:'萬安警報・蓄力',alarm:'萬安警報・全城戒備',counter:'問 A 答 A+',english:'博士學霸・英文通',ocean:'台北大洋流',meme:'阿宅迷因補課・嘟嘟嘟',vow:'願賭服輸',gift:'禮到，問題也到',suitcase:'行李箱・打包走人',stand:'Over My Dead Body!!・預告','stand-hit':'Over My Dead Body!!',hike:'爬山大絕梗',cat:'貓奴召喚',ice:'社群海巡・吃粉圓冰',captain:'台灣隊長・四重戰略・預告','captain-hit':'台灣隊長・四重戰略',none:'戰鬥結束'};
 export function actionForTurn(turn: number): EnemyAction {
   const step=(turn-1)%8+1;
   return step===3?'defense':step===5?'shock':step===7?'ultimate':'normal';
 }
-export function moveDuration(battle: Battle): number {return battle.shortMoveTurns>0?DIFFICULTIES[battle.difficulty].shortenedMoveMs:MOVE_TIME_MS;}
+export const SHEN_MEME_PENALTY_MS=1_500;
+export function moveDuration(battle: Battle): number {
+  const base=battle.shortMoveTurns>0?DIFFICULTIES[battle.difficulty].shortenedMoveMs:MOVE_TIME_MS;
+  return Math.max(1_500,base-((battle.memeTurns??0)>0?SHEN_MEME_PENALTY_MS:0));
+}
 export type Round = { battle: Battle; damage: number; healing: number; counterDamage:number; action: EnemyAction };
 export const CHIANG_TUNING={suitHp:600_000,crownHp:750_000,transitionHeal:.15} as const;
 export function bossName(battle:Battle):string {return CHARACTER_NAMES[battle.stage];}
@@ -27,7 +31,8 @@ export function actionName(battle:Battle,action:EnemyAction):string {
     if(action==='shock')return '蜜獾突擊';
     if(action==='ultimate')return '走音直笛';
   }
-  return action==='normal'?(battle.stage==='cai'?'冷靜論述':battle.stage==='wen'?'議場直球':battle.stage==='shen'?'學霸論述':battle.stage==='chiang'?'市長發言':ACTION_NAMES.normal):ACTION_NAMES[action];
+  if(battle.stage==='shen'&&action==='normal')return battle.phase===2?'學霸論述（群眾演說版）':'學霸論述';
+  return action==='normal'?(battle.stage==='cai'?'冷靜論述':battle.stage==='wen'?'議場直球':battle.stage==='chiang'?'市長發言':ACTION_NAMES.normal):ACTION_NAMES[action];
 }
 export function sceneName(battle:Battle):string {return battle.stage==='cai'?'隊長指揮廳':battle.stage==='wen'?'議場・承諾攻防':battle.stage==='shen'?(battle.phase===1?'立院攻防・學霸質詢':'群眾集會・洋流廣場'):battle.stage==='chiang'?(battle.phase===1?'市政發布中心':'王冠主場'):'戰鬥議場';}
 export function actionForBattle(battle:Battle):EnemyAction {
@@ -49,12 +54,12 @@ export function enterCrownPhase(previous:Battle):Battle {
 }
 export function enterRallyPhase(previous:Battle):Battle {
   if(previous.stage!=='shen'||previous.phase!==1||!previous.transitionPending||previous.outcome!=='playing'||previous.playerHp<=0)return previous;
-  return restartPhaseSelection({...previous,phase:2,phaseTurn:0,bossHp:difficultyHp(SHEN_TUNING.rallyHp,previous.difficulty),bossMaxHp:difficultyHp(SHEN_TUNING.rallyHp,previous.difficulty),transitionPending:false,shield:false,boosted:false,charging:false,counterReady:false,englishTurns:0,shortMoveTurns:0});
+  return restartPhaseSelection({...previous,phase:2,phaseTurn:0,bossHp:difficultyHp(SHEN_TUNING.rallyHp,previous.difficulty),bossMaxHp:difficultyHp(SHEN_TUNING.rallyHp,previous.difficulty),transitionPending:false,shield:false,boosted:false,charging:false,counterReady:false,englishTurns:0,memeTurns:0,shortMoveTurns:0});
 }
 export function enterNextPhase(previous:Battle):Battle {return previous.stage==='shen'?enterRallyPhase(previous):enterCrownPhase(previous);}
 export function createBattle(stage:StageId='xu',difficulty:Difficulty='normal',team?:readonly string[],seed?:number): Battle {
   const bossHp=difficultyHp(stage==='shen'?SHEN_TUNING.suitHp:stage==='chiang'?CHIANG_TUNING.suitHp:TUNING.bossHp,difficulty);
-  const battle:Battle={...(team?{party:createParty(team)}:{}),stage,difficulty,phase:1,phaseTurn:0,bossMaxHp:bossHp,damageDealt:0,transitionPending:false,charging:false,counterReady:false,englishTurns:0,bossHp,playerHp:TUNING.playerHp,turn:0,shield:false,boosted:false,shortMoveTurns:0,outcome:'playing'};
+  const battle:Battle={...(team?{party:createParty(team)}:{}),stage,difficulty,phase:1,phaseTurn:0,bossMaxHp:bossHp,damageDealt:0,transitionPending:false,charging:false,counterReady:false,englishTurns:0,memeTurns:0,bossHp,playerHp:TUNING.playerHp,turn:0,shield:false,boosted:false,shortMoveTurns:0,outcome:'playing'};
   return difficulty==='hard'&&seed!==undefined?{...battle,selection:queueEnemyAction(battle,seed)}:battle;
 }
 export function playerRound(previous: Battle, waves: ResolveWave[]): Round {
@@ -73,12 +78,13 @@ export function playerRound(previous: Battle, waves: ResolveWave[]): Round {
   const counterDamage=previous.stage==='shen'&&previous.counterReady&&damage>0&&bossHp>0?Math.min(previous.playerHp+healing,counterDamageValue(previous)):0;
   const playerHp=previous.playerHp+healing-counterDamage;
   const transitionPending=bossHp===0&&(previous.stage==='chiang'||previous.stage==='shen')&&previous.phase===1;
-  const battle:Battle={...previous,vowTarget:undefined,vowResult:previous.vowTarget!==undefined?(vowMet?'met':'missed'):undefined,bossHp,transitionPending,damageDealt:previous.damageDealt+damage,phaseTurn:previous.phaseTurn+1,playerHp,counterReady:previous.counterReady&&damage===0,englishTurns:Math.max(0,previous.englishTurns-1),turn:previous.turn+1,shield:false,shortMoveTurns:Math.max(0,previous.shortMoveTurns-1),outcome:bossHp===0&&!transitionPending?'won':playerHp===0?'lost':'playing'};
+  const keepCounter=previous.counterReady&&bossHp>0&&(previous.stage==='shen'&&previous.phase===2?true:damage===0);
+  const battle:Battle={...previous,vowTarget:undefined,vowResult:previous.vowTarget!==undefined?(vowMet?'met':'missed'):undefined,bossHp,transitionPending,damageDealt:previous.damageDealt+damage,phaseTurn:previous.phaseTurn+1,playerHp,counterReady:keepCounter,englishTurns:Math.max(0,previous.englishTurns-1),memeTurns:Math.max(0,(previous.memeTurns??0)-1),turn:previous.turn+1,shield:false,shortMoveTurns:Math.max(0,previous.shortMoveTurns-1),outcome:bossHp===0&&!transitionPending?'won':playerHp===0?'lost':'playing'};
   return {battle,damage,healing,counterDamage,action:battle.outcome!=='playing'||bossHp===0?'none':actionForBattle(battle)};
 }
 /** Nominal incoming damage, before clamping to remaining HP. Shared by preview and resolution. */
 export function enemyDamageValue(battle:Battle,action:EnemyAction):number {
-  if(['none','defense','heal','charge','counter','english','vow','gift','suitcase','stand','hike','cat','ice','captain'].includes(action)||((action==='alarm'||action==='stand-hit'||action==='captain-hit')&&!battle.charging))return 0;
+  if(['none','defense','heal','charge','counter','english','meme','vow','gift','suitcase','stand','hike','cat','ice','captain'].includes(action)||((action==='alarm'||action==='stand-hit'||action==='captain-hit')&&!battle.charging))return 0;
   const base=battle.stage==='cai'||battle.stage==='wen'?(action==='stand-hit'||action==='captain-hit'?60_000:24_000):battle.stage==='shen'?(action==='ocean'?SHEN_TUNING.oceanDamage:battle.phase===1?18_000:SHEN_TUNING.normalDamage):battle.stage==='chiang'?(action==='alarm'?(battle.phase===1?54000:68000):action==='convert'?(battle.phase===1?12000:18000):(battle.phase===1?20000:28000)):action==='shock'?TUNING.shockDamage:action==='ultimate'?TUNING.ultimateDamage:TUNING.enemyDamage;
   return Math.floor(difficultyDamage(base*(action==='normal'&&battle.boosted?1.5:1),battle.difficulty)*wardMultiplier(battle.party));
 }
@@ -99,6 +105,7 @@ function resolveEnemyAction(previous: Battle, action: Round['action']): {battle:
   if(action==='cat')return {battle:{...previous,bossHp:Math.min(previous.bossMaxHp,previous.bossHp+Math.floor(previous.bossMaxHp*(DIFFICULTIES[previous.difficulty].enemyHeal??.08)))},damage:0};
   if(action==='counter')return {battle:{...previous,counterReady:true,shield:true},damage:0};
   if(action==='english')return {battle:{...previous,englishTurns:1},damage:0};
+  if(action==='meme')return {battle:{...previous,memeTurns:1},damage:0};
   if(action==='alarm'&&!previous.charging)return {battle:active,damage:0};
   if(action==='charge')return {battle:{...previous,charging:true},damage:0};
   if(action==='heal')return {battle:{...previous,bossHp:Math.min(previous.bossMaxHp,previous.bossHp+Math.floor(previous.bossMaxHp*(DIFFICULTIES[previous.difficulty].enemyHeal??(previous.phase===1?.08:.1)))),shield:true},damage:0};
