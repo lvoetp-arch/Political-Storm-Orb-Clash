@@ -1,0 +1,46 @@
+{
+  "characterId": "C008",
+  "name": "韓小魚",
+  "stage": "han",
+  "slug": "han-xiaoyu",
+  "version": 1,
+  "date": "2026-11-21",
+  "authorization": "使用者要求以王世堅的製作方式製作韓小魚。測試分支，非正式發行。",
+  "tool": "image_gen; portraits are chroma-keyed; plaza is a textless night square",
+  "sources": [
+    {"id": "board-overview.png", "description": "角色總覽"},
+    {"id": "board-poses.png", "description": "姿勢、表情、技能與分層"},
+    {"id": "board-phase1.png", "description": "第一階段技能表"},
+    {"id": "board-phase2.png", "description": "第二階段技能表"},
+    {"id": "board-layers.png", "description": "可拆件素材板"}
+  ],
+  "assets": [
+    {
+      "id": "C008-rally-v1",
+      "path": "public/draft/han-xiaoyu/rally-v1.png",
+      "sha256": "0e0f20c509ef2ff454f416f5ee5b0b06bba8e916c115856a52423e86dd4ed6d4",
+      "bytes": 1325761,
+      "dimensions": [864, 1152]
+    },
+    {
+      "id": "C008-hall-v1",
+      "path": "public/draft/han-xiaoyu/hall-v1.png",
+      "sha256": "cb006b9b3e5669dbe83d6feb03b8851c32356a39f541c84905b886ef83638078",
+      "bytes": 1184199,
+      "dimensions": [864, 1152]
+    },
+    {
+      "id": "C008-plaza-v1",
+      "path": "public/draft/han-xiaoyu/plaza-v1.png",
+      "sha256": "f7330539932846d752c2d532720aaa81191b3b19fce0623281d1fe99341e9d86",
+      "bytes": 1798028,
+      "dimensions": [1280, 720]
+    }
+  ],
+  "runtime": [
+    "public/assets/game/han/rally.webp",
+    "public/assets/game/han/hall.webp",
+    "public/assets/game/han/plaza.webp"
+  ],
+  "releaseApproval": null
+}

@@ -1,7 +1,9 @@
 import {WEN_ART} from '../content/wenArt';
 import {clearWenCache,paintWenSkill,paintGiftOrb,wenPortrait,type WenImages} from './wenPresentation';
 import {clearMiaoCache,paintMiaoSkill,type MiaoImages} from './miaoPresentation';
+import {paintHanSkill,hanPortrait,type HanImages} from './hanPresentation';
 import {MIAO_ART} from '../content/miaoArt';
+import {HAN_ART} from '../content/hanArt';
 import {CAI_ART} from '../content/caiArt';
 import {XU_ART} from '../content/xuArt';
 import {CHARACTER_NAMES} from '../content/characterNames';
@@ -27,7 +29,7 @@ import {paintShenSkill} from './shenPresentation';
 import { paintBattleEnding, type EndingStats } from './battleEnding';
 import { BattleAudio } from '../audio/battleAudio';
 import { paintSkillEffect } from './skillEffects';
-import { createBattle, playerRound, enemyAction, spawnObstacles, moveDuration, enterNextPhase, convertCityOrbs, shuffleCrowdBoard, packSuitcase, lureHearts, lureHeartCount, sealPriceTags, recolorFormula, shuffleLeopard, sortClassroom, bossName, sceneName, actionName, TUNING, type StageId, type Battle, type Round } from '../core/battle/round';
+import { createBattle, playerRound, enemyAction, spawnObstacles, moveDuration, enterNextPhase, convertCityOrbs, shuffleCrowdBoard, packSuitcase, lureHearts, lureHeartCount, sealPriceTags, recolorFormula, shuffleLeopard, sortClassroom, moonGlow, dropIngots, sealChamber, bossName, sceneName, actionName, TUNING, type StageId, type Battle, type Round } from '../core/battle/round';
 import { nextExpression, type Expression, type Portraits } from "./portraitRig";
 import { renderScale } from "./renderScale";
 import { paintBattleStage, paintBattleControls, paintBattleIdentity, paintBattleTitle, paintBattleTeam, paintBattlePlayerHp, paintVitalBar, paintBoardTrim, paintBattleBanner } from "./battlePresentation";
@@ -87,6 +89,7 @@ type CombatPlay = { round: Round; phase: 'player' | 'counter' | 'windup' | 'impa
 
 type Runtime = {
   wen:WenImages;
+  han:HanImages;
   miao:MiaoImages;
   miaoPlan:{row:number;col:number}[]|null;
   cai:CaiImages;
@@ -174,6 +177,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
 
   const runtime: Runtime = {
     wen:{question:new Image(),actions:new Image(),expressions:new Image(),props:new Image(),background:new Image()},
+    han:{rally:new Image(),hall:new Image(),background:new Image()},
     miao:{inquiry:new Image(),stream:new Image(),actions:new Image(),background:new Image()},
     miaoPlan:null,
     cai:{pointing:new Image(),actions:new Image(),expressions:new Image(),props:new Image(),background:new Image(),mountain:new Image(),crowd:new Image(),arrows:new Image()},
@@ -581,6 +585,7 @@ function loadStageArt(runtime: Runtime): void {
 function deal(runtime: Runtime): void {
   loadStageArt(runtime);
   if(runtime.stageId==='wen')for(const key of Object.keys(WEN_ART) as (keyof WenImages)[])if(!runtime.wen[key].src)runtime.wen[key].src=WEN_ART[key];
+  if(runtime.stageId==='han')for(const key of Object.keys(HAN_ART) as (keyof HanImages)[])if(!runtime.han[key].src)runtime.han[key].src=HAN_ART[key];
   if(runtime.stageId==='miao')for(const key of Object.keys(MIAO_ART) as (keyof MiaoImages)[])if(!runtime.miao[key].src)runtime.miao[key].src=MIAO_ART[key];
   if(runtime.stageId==='cai')for(const key of Object.keys(CAI_ART) as (keyof CaiImages)[])if(!runtime.cai[key].src)runtime.cai[key].src=CAI_ART[key];
   if(runtime.stageId==='xu')for(const key of Object.keys(XU_ART) as (keyof XuImages)[])if(!runtime.xu[key].src)runtime.xu[key].src=XU_ART[key];
@@ -717,7 +722,7 @@ function tickResolve(runtime: Runtime, now: number): void {
 
 function beginCombat(runtime: Runtime, waves: ResolveWave[], now: number): void {
   const before=runtime.battle;
-  const round = playerRound(before, waves);
+  const round = playerRound(before, waves, runtime.board);
   runtime.battle = round.battle;
   runtime.endingStats.healing+=round.healing;appendEvents(runtime,playerEvents(round,waves,before));
   if(round.damage>0) runtime.audio.play('player-hit');
@@ -740,12 +745,16 @@ function tickCombat(runtime: Runtime, now: number): void {
     if(play.round.action==='suitcase')runtime.suitcasePlan=packSuitcase(runtime.board,createMulberry32(`suitcase-${runtime.seed}-${runtime.turn}`));
     if(play.round.action==='ice')runtime.icePlan=lureHearts(runtime.board,createMulberry32(`ice-${runtime.seed}-${runtime.turn}`),lureHeartCount(runtime.battle));
     const miaoRng=()=>createMulberry32(`miao-${play.round.action}-${runtime.seed}-${runtime.turn}`);
+    const hanRng=()=>createMulberry32(`han-${play.round.action}-${runtime.seed}-${runtime.turn}`);
+    if(play.round.action==='moon')runtime.miaoPlan=moonGlow(runtime.board,hanRng()).cells;
+    if(play.round.action==='fortune')runtime.miaoPlan=dropIngots(runtime.board,hanRng()).cells;
+    if(play.round.action==='ink')runtime.miaoPlan=sealChamber(runtime.board);
     if(play.round.action==='audit')runtime.miaoPlan=sealPriceTags(runtime.board,miaoRng());
     if(play.round.action==='formula')runtime.miaoPlan=recolorFormula(runtime.board,miaoRng(),runtime.battle.lastKind??'WOOD').cells;
     if(play.round.action==='leopard')runtime.miaoPlan=shuffleLeopard(runtime.board,miaoRng()).cells;
     if(play.round.action==='applause')runtime.miaoPlan=lureHearts(runtime.board,miaoRng(),6).cells;
     play.aerial=play.round.action==='normal'&&runtime.battle.boosted;
-    play.phase='windup';play.duration=runtime.stageId==='miao'||runtime.stageId==='cai'||runtime.stageId==='wen'||runtime.stageId==='xu'?(play.round.action==='suitcase'||play.round.action==='ice'||play.round.action==='google'||play.round.action==='leopard'?1300:play.round.action==='normal'?650:1050):play.round.action==='ultimate'||play.round.action==='charge'||play.round.action==='alarm'?1000:play.round.action==='ocean'?1600:play.round.action==='shock'||play.round.action==='convert'?700:500;play.endsAt=now+play.duration;
+    play.phase='windup';play.duration=runtime.stageId==='han'||runtime.stageId==='miao'||runtime.stageId==='cai'||runtime.stageId==='wen'||runtime.stageId==='xu'?(play.round.action==='suitcase'||play.round.action==='ice'||play.round.action==='google'||play.round.action==='leopard'||play.round.action==='bull'?1300:play.round.action==='normal'?650:1050):play.round.action==='ultimate'||play.round.action==='charge'||play.round.action==='alarm'?1000:play.round.action==='ocean'?1600:play.round.action==='shock'||play.round.action==='convert'?700:500;play.endsAt=now+play.duration;
     runtime.expression=play.round.action==='normal'?'attack':'forceful';
     if(play.round.action!=='none')runtime.audio.play(`${play.round.action}-windup`);
   } else if(play.phase==='windup') {
@@ -760,6 +769,13 @@ function tickCombat(runtime: Runtime, now: number): void {
     if(play.round.action==='gift'&&runtime.battle.outcome==='playing')runtime.board=spawnObstacles(runtime.board,createMulberry32(`gift-${runtime.seed}-${runtime.turn}`),DIFFICULTIES[runtime.battle.difficulty].obstacles).board;
     if(play.round.action==='ocean'&&runtime.battle.outcome==='playing')runtime.board=shuffleCrowdBoard(runtime.board,createMulberry32(`ocean-${runtime.seed}-${runtime.turn}`));
     if(play.round.action==='convert'&&runtime.battle.outcome==='playing')runtime.board=convertCityOrbs(runtime.board);
+    if(runtime.stageId==='han'&&runtime.battle.outcome==='playing'){
+      const rng=createMulberry32(`han-${play.round.action}-${runtime.seed}-${runtime.turn}`);
+      if(play.round.action==='moon'){const changed=moonGlow(runtime.board,rng);runtime.board=changed.board;runtime.miaoPlan=changed.cells;}
+      if(play.round.action==='fortune'){const dropped=dropIngots(runtime.board,rng);runtime.board=dropped.board;runtime.miaoPlan=dropped.cells;}
+      if(play.round.action==='ink'){const seals=sealChamber(runtime.board);runtime.miaoPlan=seals;runtime.battle={...runtime.battle,seals,sealTurns:1};}
+      if(play.round.action==='bull')runtime.board=shuffleCrowdBoard(runtime.board,rng);
+    }
     if(runtime.stageId==='miao'&&runtime.battle.outcome==='playing'){
       const rng=createMulberry32(`miao-${play.round.action}-${runtime.seed}-${runtime.turn}`);
       if(play.round.action==='audit'){const seals=sealPriceTags(runtime.board,rng);runtime.miaoPlan=seals;runtime.battle={...runtime.battle,seals,sealTurns:1};}
@@ -796,7 +812,7 @@ function paintForecast(ctx:CanvasRenderingContext2D,runtime:Runtime):void {
   const forecast=forecastForRuntime(runtime);
   const last=latestHealthEvent(runtime.events,'player');
   const receipt=last?`上次${CATEGORY_NAMES[last.category]} ${eventAmount(last)}`:'';
-  const key=[...Object.values(runtime.cai).map(ready),...Object.values(runtime.miao).map(ready),...Object.values(runtime.wen).map(ready),...Object.values(runtime.xu).map(ready),runtime.combat?.aerial,runtime.battle.boosted,runtime.battle.vowTarget,runtime.battle.vowResult,runtime.combat?.phase,runtime.combat?.round.action,runtime.renderScale,runtime.stageId,runtime.battle.phase,runtime.expression,JSON.stringify(forecast),receipt,ready(runtime.plaque),ready(runtime.shenPortrait),ready(runtime.shenSuitPortrait),...Object.values(runtime.cityBodies).map(ready),...Object.values(runtime.portraits).map(ready)].join(':');
+  const key=[...Object.values(runtime.cai).map(ready),...Object.values(runtime.han).map(ready),...Object.values(runtime.miao).map(ready),...Object.values(runtime.wen).map(ready),...Object.values(runtime.xu).map(ready),runtime.combat?.aerial,runtime.battle.boosted,runtime.battle.vowTarget,runtime.battle.vowResult,runtime.combat?.phase,runtime.combat?.round.action,runtime.renderScale,runtime.stageId,runtime.battle.phase,runtime.expression,JSON.stringify(forecast),receipt,ready(runtime.plaque),ready(runtime.shenPortrait),ready(runtime.shenSuitPortrait),...Object.values(runtime.cityBodies).map(ready),...Object.values(runtime.portraits).map(ready)].join(':');
   if(bannerCache?.key!==key){
     const surface=document.createElement('canvas');surface.width=Math.round(390*runtime.renderScale);surface.height=Math.round(109*runtime.renderScale);
     const painter=surface.getContext('2d');if(!painter)return;
@@ -811,11 +827,11 @@ let endingCache:{key:string;surface:HTMLCanvasElement}|null=null;
 function isEnding(runtime:Runtime):boolean {return runtime.battle.outcome!=='playing'&&runtime.combat===null&&runtime.resolvePlay===null&&runtime.phaseTransition===null;}
 function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): void {
   if(isEnding(runtime)) {
-    const key=[...Object.values(runtime.cai).map(ready),...Object.values(runtime.miao).map(ready),...Object.values(runtime.wen).map(ready),...Object.values(runtime.xu).map(ready),runtime.combat?.aerial,runtime.battle.boosted,runtime.battle.vowTarget,runtime.battle.vowResult,runtime.combat?.phase,runtime.combat?.round.action,runtime.stageId,runtime.battle.difficulty,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,...Object.values(runtime.cityBodies).map(ready),runtime.renderScale,runtime.events.length,runtime.battle.outcome,runtime.battle.turn,runtime.battle.bossHp,runtime.endingStats.bestCombo,runtime.endingStats.healing,ready(runtime.background),...Object.values(runtime.portraits).map(ready)].join(':');
+    const key=[...Object.values(runtime.cai).map(ready),...Object.values(runtime.han).map(ready),...Object.values(runtime.miao).map(ready),...Object.values(runtime.wen).map(ready),...Object.values(runtime.xu).map(ready),runtime.combat?.aerial,runtime.battle.boosted,runtime.battle.vowTarget,runtime.battle.vowResult,runtime.combat?.phase,runtime.combat?.round.action,runtime.stageId,runtime.battle.difficulty,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,...Object.values(runtime.cityBodies).map(ready),runtime.renderScale,runtime.events.length,runtime.battle.outcome,runtime.battle.turn,runtime.battle.bossHp,runtime.endingStats.bestCombo,runtime.endingStats.healing,ready(runtime.background),...Object.values(runtime.portraits).map(ready)].join(':');
     if(endingCache?.key!==key) {
       const surface=document.createElement('canvas');surface.width=Math.round(GAME_W*runtime.renderScale);surface.height=Math.round(GAME_H*runtime.renderScale);
       const painter=surface.getContext('2d');
-      if(painter) {painter.scale(runtime.renderScale,runtime.renderScale);paintBattleEnding(painter,runtime.battle,runtime.endingStats,runtime.portraits,runtime.stageId==='miao'?runtime.miao.background:runtime.stageId==='cai'?runtime.cai.background:runtime.stageId==='wen'?runtime.wen.background:runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenChamber:runtime.shenBackground):runtime.stageId==='chiang'?runtime.cityBackground:runtime.background,runtime.stageId==='miao'?(runtime.battle.phase===1?runtime.miao.inquiry:runtime.miao.stream):runtime.stageId==='cai'?caiPortrait(runtime.cai,runtime.battle)??undefined:runtime.stageId==='wen'?wenPortrait(runtime.wen,runtime.battle)??undefined:runtime.stageId==='xu'?xuPortrait(runtime.xu,runtime.battle)??undefined:runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenSuitPortrait:runtime.shenPortrait):runtime.stageId==='chiang'?runtime.cityBodies[runtime.battle.phase===1?'suit':'crown']:undefined,runtime.events);endingCache={key,surface};}
+      if(painter) {painter.scale(runtime.renderScale,runtime.renderScale);paintBattleEnding(painter,runtime.battle,runtime.endingStats,runtime.portraits,runtime.stageId==='han'?runtime.han.background:runtime.stageId==='miao'?runtime.miao.background:runtime.stageId==='cai'?runtime.cai.background:runtime.stageId==='wen'?runtime.wen.background:runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenChamber:runtime.shenBackground):runtime.stageId==='chiang'?runtime.cityBackground:runtime.background,runtime.stageId==='han'?hanPortrait(runtime.han,runtime.battle):runtime.stageId==='miao'?(runtime.battle.phase===1?runtime.miao.inquiry:runtime.miao.stream):runtime.stageId==='cai'?caiPortrait(runtime.cai,runtime.battle)??undefined:runtime.stageId==='wen'?wenPortrait(runtime.wen,runtime.battle)??undefined:runtime.stageId==='xu'?xuPortrait(runtime.xu,runtime.battle)??undefined:runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenSuitPortrait:runtime.shenPortrait):runtime.stageId==='chiang'?runtime.cityBodies[runtime.battle.phase===1?'suit':'crown']:undefined,runtime.events);endingCache={key,surface};}
     }
     if(endingCache)ctx.drawImage(endingCache.surface,0,0,GAME_W,GAME_H);
     return;
@@ -826,7 +842,7 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
     ctx.translate(Math.sin(now*.09)*2*t,0);
   }
   paintStage(ctx, runtime);ctx.restore();
-  const key = [...Object.values(runtime.cai).map(ready),...Object.values(runtime.miao).map(ready),...Object.values(runtime.wen).map(ready),...Object.values(runtime.xu).map(ready),runtime.combat?.aerial,runtime.battle.boosted,runtime.battle.vowTarget,runtime.battle.vowResult,runtime.combat?.phase,runtime.combat?.round.action,runtime.stageId,runtime.battle.difficulty,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,runtime.battle.phaseTurn,runtime.battle.charging,...Object.values(runtime.cityBodies).map(ready),runtime.renderScale, runtime.expression, runtime.paused, runtime.team.join(','), runtime.lastCombo, runtime.debug, runtime.battle.turn, runtime.battle.shield, runtime.battle.outcome, runtime.battle.shortMoveTurns,runtime.battle.sealTurns,runtime.battle.trimTurns,(runtime.battle.seals??[]).length, runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length, ready(runtime.plaque), ready(runtime.reference), ...Object.values(runtime.portraits).map(ready)].join(":");
+  const key = [...Object.values(runtime.cai).map(ready),...Object.values(runtime.han).map(ready),...Object.values(runtime.miao).map(ready),...Object.values(runtime.wen).map(ready),...Object.values(runtime.xu).map(ready),runtime.combat?.aerial,runtime.battle.boosted,runtime.battle.vowTarget,runtime.battle.vowResult,runtime.combat?.phase,runtime.combat?.round.action,runtime.stageId,runtime.battle.difficulty,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,runtime.battle.phaseTurn,runtime.battle.charging,...Object.values(runtime.cityBodies).map(ready),runtime.renderScale, runtime.expression, runtime.paused, runtime.team.join(','), runtime.lastCombo, runtime.debug, runtime.battle.turn, runtime.battle.shield, runtime.battle.outcome, runtime.battle.shortMoveTurns,runtime.battle.sealTurns,runtime.battle.trimTurns,(runtime.battle.seals??[]).length, runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length, ready(runtime.plaque), ready(runtime.reference), ...Object.values(runtime.portraits).map(ready)].join(":");
   let hud = hudCache.get(key);
   if (!hud) {
     hud = document.createElement("canvas"); hud.width = Math.round(GAME_W * runtime.renderScale); hud.height = Math.round(GAME_H * runtime.renderScale);
@@ -850,7 +866,7 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
 
 const stageCache = new Map<string, HTMLCanvasElement>();
 function paintStage(ctx: CanvasRenderingContext2D, runtime: Runtime): void {
-  const key = [...Object.values(runtime.cai).map(ready),...Object.values(runtime.miao).map(ready),...Object.values(runtime.wen).map(ready),...Object.values(runtime.xu).map(ready),runtime.combat?.aerial,runtime.battle.boosted,runtime.battle.vowTarget,runtime.battle.vowResult,runtime.combat?.phase,runtime.combat?.round.action,runtime.stageId,runtime.battle.difficulty,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,ready(runtime.cityAdvisor),ready(runtime.cityBackground),...Object.values(runtime.cityBodies).map(ready),runtime.look, runtime.renderScale, runtime.expression, ready(runtime.background), ready(runtime.boss), ...Object.values(runtime.portraits).map(ready)].join(":");
+  const key = [...Object.values(runtime.cai).map(ready),...Object.values(runtime.han).map(ready),...Object.values(runtime.miao).map(ready),...Object.values(runtime.wen).map(ready),...Object.values(runtime.xu).map(ready),runtime.combat?.aerial,runtime.battle.boosted,runtime.battle.vowTarget,runtime.battle.vowResult,runtime.combat?.phase,runtime.combat?.round.action,runtime.stageId,runtime.battle.difficulty,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,ready(runtime.cityAdvisor),ready(runtime.cityBackground),...Object.values(runtime.cityBodies).map(ready),runtime.look, runtime.renderScale, runtime.expression, ready(runtime.background), ready(runtime.boss), ...Object.values(runtime.portraits).map(ready)].join(":");
   let surface = stageCache.get(key);
   if (!surface) {
     surface = document.createElement("canvas"); surface.width = Math.round(GAME_W * runtime.renderScale); surface.height = Math.round(GAME_H * runtime.renderScale);
@@ -1068,7 +1084,8 @@ function round(
 }
 
 function stageArtReady(runtime: Runtime): boolean {
-  const images = runtime.stageId==='miao' ? Object.values(runtime.miao)
+  const images = runtime.stageId==='han' ? Object.values(runtime.han)
+    : runtime.stageId==='miao' ? Object.values(runtime.miao)
     : runtime.stageId==='cai' ? Object.values(runtime.cai)
     : runtime.stageId==='wen' ? Object.values(runtime.wen)
     : runtime.stageId==='shen' ? [runtime.plaque,runtime.shenBackground,runtime.shenPortrait,runtime.shenSuitPortrait,runtime.shenChamber,runtime.shenOcean,runtime.reference]
@@ -1106,7 +1123,8 @@ function paintCombat(ctx: CanvasRenderingContext2D, runtime: Runtime, now: numbe
   if(combat) {
     const defense=combat.round.action==='defense';
     if(combat.phase!=='player'&&combat.phase!=='counter') {
-      if(battle.stage==='miao')paintMiaoSkill(ctx,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,runtime.board,runtime.miaoPlan??[],battle.phase);
+      if(battle.stage==='han')paintHanSkill(ctx,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,runtime.board,runtime.miaoPlan??[],battle.phase);
+      else if(battle.stage==='miao')paintMiaoSkill(ctx,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,runtime.board,runtime.miaoPlan??[],battle.phase);
       else if(battle.stage==='cai')paintCaiSkill(ctx,runtime.cai,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,runtime.board,runtime.icePlan?.cells??[]);
       else if(battle.stage==='xu')paintXuSkill(ctx,runtime.xu,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,combat.aerial);
       else if(battle.stage==='wen')paintWenSkill(ctx,runtime.wen,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,runtime.board,runtime.suitcasePlan?.cells??[]);
@@ -1116,7 +1134,7 @@ function paintCombat(ctx: CanvasRenderingContext2D, runtime: Runtime, now: numbe
     if(combat.phase==='counter'){
       paintShenSkill(ctx,'counter',1,runtime.reducedMotion,'impact');
     }
-    const label=combat.phase==='counter'?`反擊 −${combat.round.counterDamage.toLocaleString('en-US')}・${battle.stage==='miao'?'退件':'問 A 答 A+'}`:combat.phase==='player'?(combat.damage?`我方攻擊 −${combat.damage.toLocaleString('en-US')}`:'我方未造成傷害'):combat.phase==='windup'?actionName(battle,combat.round.action):combat.round.action==='heal'?`敵方回復 +${combat.healing.toLocaleString('en-US')}・生生有鮮乳`:combat.round.action==='cat'?`敵方回復 +${combat.healing.toLocaleString('en-US')}・貓奴召喚`:combat.round.action==='counter'?'問 A 答 A+・反擊待命':combat.round.action==='english'?'英文遮蔽・持續 1 次轉珠':combat.round.action==='charge'?'蓄力完成・下次敵方行動爆發':defense||combat.round.action==='hike'?'減傷／強化':(battle.stage==='wen'||battle.stage==='cai')&&!combat.damage?enemyForecast(battle,{phase:'impact',action:combat.round.action,damage:0,healing:combat.healing,counterDamage:0}).details[0]:`${combat.round.action==='normal'&&!combat.aerial?'普攻':'技能'} −${combat.damage.toLocaleString('en-US')}・${combat.aerial&&combat.round.action==='normal'?'空戰突襲':actionName(battle,combat.round.action)}`;
+    const label=combat.phase==='counter'?`反擊 −${combat.round.counterDamage.toLocaleString('en-US')}・${battle.stage==='han'?'膝蓋':battle.stage==='miao'?'退件':'問 A 答 A+'}`:combat.phase==='player'?(combat.damage?`我方攻擊 −${combat.damage.toLocaleString('en-US')}`:'我方未造成傷害'):combat.phase==='windup'?actionName(battle,combat.round.action):combat.round.action==='heal'?`敵方回復 +${combat.healing.toLocaleString('en-US')}・生生有鮮乳`:combat.round.action==='cat'?`敵方回復 +${combat.healing.toLocaleString('en-US')}・貓奴召喚`:combat.round.action==='counter'?'問 A 答 A+・反擊待命':combat.round.action==='english'?'英文遮蔽・持續 1 次轉珠':combat.round.action==='charge'?'蓄力完成・下次敵方行動爆發':defense||combat.round.action==='hike'?'減傷／強化':(battle.stage==='wen'||battle.stage==='cai'||battle.stage==='han')&&!combat.damage?enemyForecast(battle,{phase:'impact',action:combat.round.action,damage:0,healing:combat.healing,counterDamage:0}).details[0]:`${combat.round.action==='normal'&&!combat.aerial?'普攻':'技能'} −${combat.damage.toLocaleString('en-US')}・${combat.aerial&&combat.round.action==='normal'?'空戰突襲':actionName(battle,combat.round.action)}`;
     if(combat.phase==='windup'||combat.phase==='counter') {
       paintSkillCallout(ctx,actionName(battle,combat.phase==='counter'?'counter':combat.round.action),Math.max(0,Math.min(1,1-(combat.endsAt-now)/combat.duration)),runtime.reducedMotion,combat.round.action==='captain'||combat.round.action==='captain-hit'||combat.round.action==='stand'||combat.round.action==='stand-hit'||combat.round.action==='ultimate'||combat.round.action==='alarm'||combat.round.action==='ocean');
     }

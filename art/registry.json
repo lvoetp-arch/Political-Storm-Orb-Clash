@@ -79,6 +79,15 @@
       "kit": "art/working/bosses/miao-yaya/KIT.md",
       "status": "preview-kit",
       "notes": "可玩預覽。使用者五張設定表在 references；本輪三張去字圖與程式色塊場景。非正式發行。"
+    },
+    {
+      "id": "C008",
+      "name": "韓小魚",
+      "slug": "han-xiaoyu",
+      "stage": "han",
+      "kit": "art/working/bosses/han-xiaoyu/KIT.md",
+      "status": "preview-kit",
+      "notes": "可玩預覽。使用者五張設定表在 references；兩張去背人像與一張夜間廣場。非正式發行。"
     }
   ]
 }
