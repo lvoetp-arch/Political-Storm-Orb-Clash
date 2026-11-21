@@ -22,6 +22,7 @@ import { renderCombatReport } from './combatReport';
 import './combatReport.css';
 import { DIFFICULTIES, type Difficulty } from '../core/battle/difficulty';
 import {paintShenSkill} from './shenPresentation';
+import {paintChiangSkill} from './chiangPresentation';
 import { paintBattleEnding, type EndingStats } from './battleEnding';
 import { BattleAudio } from '../audio/battleAudio';
 import { paintSkillEffect } from './skillEffects';
@@ -95,6 +96,7 @@ type Runtime = {
   shenBackground:HTMLImageElement;
   shenPortrait:HTMLImageElement;
   cityAdvisor:HTMLImageElement;
+  cityProps:HTMLImageElement;
   cityBackground:HTMLImageElement;
   cityBodies:{suit:HTMLImageElement;crown:HTMLImageElement};
   phaseTransition:{endsAt:number}|null;
@@ -179,6 +181,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     shenBackground:new Image(),
     shenPortrait:new Image(),
     cityAdvisor:new Image(),
+    cityProps:new Image(),
     cityBackground:load('/draft/chiang-wanan/civic-press-preview.png'),
     cityBodies:{suit:load('/draft/chiang-wanan/suit-upper-preview.png'),crown:load('/draft/chiang-wanan/crown-upper-preview.png')},
     phaseTransition:null,
@@ -471,7 +474,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     moveDuration: moveDuration(runtime.battle), obstacles: runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length,
     combatAction: runtime.combat?.round.action ?? null, battle: structuredClone(runtime.battle), combatPhase: runtime.combat?.phase ?? null, debug: runtime.debug,
     expression: runtime.expression, previewing: runtime.previewStartedAt !== null,
-    artReady: (runtime.stageId==='cai'?Object.values(runtime.cai):runtime.stageId==='wen'?Object.values(runtime.wen):runtime.stageId==='shen'?[runtime.plaque,runtime.shenBackground,runtime.shenPortrait,runtime.shenSuitPortrait,runtime.shenChamber,runtime.shenOcean,runtime.reference]:runtime.stageId==='chiang'?[runtime.plaque,runtime.cityBackground,runtime.reference,runtime.cityAdvisor,...Object.values(runtime.cityBodies)]:[runtime.plaque, runtime.background, runtime.reference, runtime.boss, ...Object.values(runtime.portraits), ...Object.values(runtime.xu)]).every(ready),
+    artReady: (runtime.stageId==='cai'?Object.values(runtime.cai):runtime.stageId==='wen'?Object.values(runtime.wen):runtime.stageId==='shen'?[runtime.plaque,runtime.shenBackground,runtime.shenPortrait,runtime.shenSuitPortrait,runtime.shenChamber,runtime.shenOcean,runtime.reference]:runtime.stageId==='chiang'?[runtime.plaque,runtime.cityBackground,runtime.reference,runtime.cityAdvisor,runtime.cityProps,...Object.values(runtime.cityBodies)]:[runtime.plaque, runtime.background, runtime.reference, runtime.boss, ...Object.values(runtime.portraits), ...Object.values(runtime.xu)]).every(ready),
   }) });
 
   const loop = (now: number): void => {
@@ -557,6 +560,7 @@ function deal(runtime: Runtime): void {
   if(runtime.stageId==='xu')for(const key of Object.keys(XU_ART) as (keyof XuImages)[])if(!runtime.xu[key].src)runtime.xu[key].src=XU_ART[key];
   runtime.suitcasePlan=null;runtime.icePlan=null;
   if(runtime.stageId==='chiang'&&!runtime.cityAdvisor.src)runtime.cityAdvisor.src='/draft/chiang-wanan/mysterious-advisor-v1.png';
+  if(runtime.stageId==='chiang'&&!runtime.cityProps.src)runtime.cityProps.src='/draft/chiang-wanan/props-v1.png';
   // Decode Shen's large artwork only when this character is selected.
   if(runtime.stageId==='shen'&&!runtime.shenPortrait.src){runtime.shenPortrait.src='/draft/shen-boyang/rally-speaker-v1.png';runtime.shenBackground.src='/draft/shen-boyang/rally-plaza-v1.png';runtime.shenOcean.src='/draft/shen-boyang/civic-ocean-v2.png';runtime.shenSuitPortrait.src='/draft/shen-boyang/legislature-professional-closeup-v2.png';runtime.shenChamber.src='/draft/shen-boyang/legislature-chamber-v1.png';}
   runtime.audio.stop();runtime.audio.newEncounter();runtime.audio.unlock();
@@ -711,7 +715,7 @@ function tickCombat(runtime: Runtime, now: number): void {
     if(play.round.action==='suitcase')runtime.suitcasePlan=packSuitcase(runtime.board,createMulberry32(`suitcase-${runtime.seed}-${runtime.turn}`));
     if(play.round.action==='ice')runtime.icePlan=lureHearts(runtime.board,createMulberry32(`ice-${runtime.seed}-${runtime.turn}`),lureHeartCount(runtime.battle));
     play.aerial=play.round.action==='normal'&&runtime.battle.boosted;
-    play.phase='windup';play.duration=runtime.stageId==='cai'||runtime.stageId==='wen'||runtime.stageId==='xu'?(play.round.action==='suitcase'||play.round.action==='ice'?1300:play.round.action==='normal'?650:1050):play.round.action==='ultimate'||play.round.action==='charge'||play.round.action==='alarm'?1000:play.round.action==='ocean'?1600:play.round.action==='shock'||play.round.action==='convert'?700:500;play.endsAt=now+play.duration;
+    play.phase='windup';play.duration=runtime.stageId==='cai'||runtime.stageId==='wen'||runtime.stageId==='xu'?(play.round.action==='suitcase'||play.round.action==='ice'?1300:play.round.action==='normal'?650:1050):runtime.stageId==='chiang'?(play.round.action==='normal'?700:play.round.action==='charge'||play.round.action==='alarm'?1100:900):play.round.action==='ultimate'||play.round.action==='charge'||play.round.action==='alarm'?1000:play.round.action==='ocean'?1600:play.round.action==='shock'||play.round.action==='convert'?700:500;play.endsAt=now+play.duration;
     runtime.expression=play.round.action==='normal'?'attack':'forceful';
     if(play.round.action!=='none')runtime.audio.play(`${play.round.action}-windup`);
   } else if(play.phase==='windup') {
@@ -726,7 +730,7 @@ function tickCombat(runtime: Runtime, now: number): void {
     if(play.round.action==='gift'&&runtime.battle.outcome==='playing')runtime.board=spawnObstacles(runtime.board,createMulberry32(`gift-${runtime.seed}-${runtime.turn}`),DIFFICULTIES[runtime.battle.difficulty].obstacles).board;
     if(play.round.action==='ocean'&&runtime.battle.outcome==='playing')runtime.board=shuffleCrowdBoard(runtime.board,createMulberry32(`ocean-${runtime.seed}-${runtime.turn}`));
     if(play.round.action==='convert'&&runtime.battle.outcome==='playing')runtime.board=convertCityOrbs(runtime.board);
-    play.duration=runtime.stageId==='cai'||runtime.stageId==='wen'||runtime.stageId==='xu'?(play.round.action==='suitcase'||play.round.action==='ice'?950:650):play.round.action==='shock'||play.round.action==='ultimate'?600:play.round.action==='ocean'?900:330;play.endsAt=now+play.duration;
+    play.duration=runtime.stageId==='cai'||runtime.stageId==='wen'||runtime.stageId==='xu'?(play.round.action==='suitcase'||play.round.action==='ice'?950:650):runtime.stageId==='chiang'?700:play.round.action==='shock'||play.round.action==='ultimate'?600:play.round.action==='ocean'?900:330;play.endsAt=now+play.duration;
     if(play.round.action==='shock' && result.battle.outcome==='playing') {
       runtime.board=spawnObstacles(runtime.board,createMulberry32(`skill-${runtime.seed}-${runtime.turn}`),DIFFICULTIES[runtime.battle.difficulty].obstacles).board;
     }
@@ -1055,6 +1059,7 @@ function paintCombat(ctx: CanvasRenderingContext2D, runtime: Runtime, now: numbe
       else if(battle.stage==='xu')paintXuSkill(ctx,runtime.xu,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,combat.aerial);
       else if(battle.stage==='wen')paintWenSkill(ctx,runtime.wen,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,runtime.board,runtime.suitcasePlan?.cells??[]);
       else if(battle.stage==='shen')paintShenSkill(ctx,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,runtime.shenOcean);
+      else if(battle.stage==='chiang')paintChiangSkill(ctx,runtime.cityProps,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,battle.phase,runtime.board);
       else paintSkillEffect(ctx,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase);
     }
     if(combat.phase==='counter'){

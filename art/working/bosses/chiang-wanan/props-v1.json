@@ -1,0 +1,36 @@
+{
+  "id": "C002-props-v1",
+  "path": "public/draft/chiang-wanan/props-v1.png",
+  "status": "runtime-preview",
+  "releaseApproval": null,
+  "dimensions": [2048, 1024],
+  "grid": [4, 2],
+  "cell": [512, 512],
+  "sha256": "cc5fa9f2219eb8151f44877c94bea019b472539fbb0923aeba617e20631f9cac",
+  "method": "Uniform cells sampled like C004 props. Illustrations are crops of the user skill sheets, not a replacement portrait.",
+  "unchanged": ["selection portraits", "suit-upper-preview.png", "crown-upper-preview.png"],
+  "sources": [
+    "art/references/bosses/chiang-wanan/skill-sheets/phase1-gold-sheet.png",
+    "art/references/bosses/chiang-wanan/skill-sheets/phase2-gold-sheet.png",
+    "art/references/bosses/chiang-wanan/skill-sheets/phase1-skill-list.png",
+    "art/references/bosses/chiang-wanan/skill-sheets/phase2-skill-list.png"
+  ],
+  "frames": [
+    {"name": "baseball", "rect": [0, 0, 512, 512], "crop": "phase2-gold-sheet 716,676,772,734"},
+    {"name": "dome", "rect": [512, 0, 512, 512], "crop": "phase2-gold-sheet 836,670,1042,774"},
+    {"name": "bubbles", "rect": [1024, 0, 512, 512], "crop": "phase2-gold-sheet 938,392,1038,492"},
+    {"name": "checklist", "rect": [1536, 0, 512, 512], "crop": "phase1-gold-sheet 508,672,624,788"},
+    {"name": "crowd", "rect": [0, 512, 512, 512], "crop": "phase2-gold-sheet 908,858,1030,940"},
+    {"name": "shield", "rect": [512, 512, 512, 512], "crop": "phase1-gold-sheet 508,1052,642,1204"},
+    {"name": "papers", "rect": [1024, 512, 512, 512], "crop": "phase1-gold-sheet 1108,436,1172,552"},
+    {"name": "clipboard", "rect": [1536, 512, 512, 512], "crop": "phase2-gold-sheet 952,534,1046,642"}
+  ],
+  "playback": {
+    "clip": [8, 43, 374, 689],
+    "normal": "phase 1 checklist / phase 2 baseball travel onto the board",
+    "heal": "shield and papers, larger than the portrait frame",
+    "convert": "問A答B bubbles fly onto orb cells",
+    "charge": "clipboard and checklist fall toward the board",
+    "alarm": "dome and crowd land on the board; phase 2 also scatters baseballs"
+  }
+}
