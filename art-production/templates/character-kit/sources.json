@@ -1,0 +1,16 @@
+{
+  "characterId": "<ID>",
+  "name": "<顯示名>",
+  "stage": "<stage>",
+  "slug": "<slug>",
+  "receivedAt": null,
+  "archivedAt": null,
+  "status": "internal-source-reference",
+  "runtimeLoad": false,
+  "releaseApproval": false,
+  "notes": [
+    "遊戲執行時不載入本夾檔案。",
+    "圖內姓名、旗幟、假 UI 不作玩家可見文字或正式識別。"
+  ],
+  "files": []
+}

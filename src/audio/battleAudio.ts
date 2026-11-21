@@ -1,3 +1,4 @@
+import {AUDIO_MIX,musicBusGain} from './mix';
 import {MusicPlayer,nextMusicTrack,readAudioPreferences,MUSIC_TRACKS} from './music';
 import type { EnemyAction } from '../core/battle/round';
 
@@ -6,6 +7,26 @@ type Note = { hz:number; end?:number; at:number; length:number; gain:number; wav
 const note=(hz:number,at=0,length=.16,gain=.22,end?:number):Note=>({hz,at,length,gain,end});
 function score(cue:SoundCue):Note[] {
   switch(cue) {
+    case 'vow-windup':return [note(330,0,.2,.16),note(494,.18,.22,.16)];
+    case 'vow-impact':return [note(659,0,.3,.18),note(330,.12,.25,.14)];
+    case 'gift-windup':return [note(523,0,.12,.15),note(659,.13,.14,.15)];
+    case 'gift-impact':return [note(784,0,.12,.18),note(392,.12,.18,.14)];
+    case 'suitcase-windup':return [note(130,0,.45,.18,390),note(195,.15,.3,.12,585)];
+    case 'suitcase-impact':return [note(587,0,.18,.16),note(440,.14,.18,.16),note(330,.28,.2,.16)];
+    case 'stand-windup':return [note(147,0,.55,.2,294),note(220,.25,.4,.16,440)];
+    case 'stand-impact':return [note(294,0,.35,.18),note(440,.1,.3,.16)];
+    case 'stand-hit-windup':return [note(220,0,.45,.2,880),note(330,.15,.4,.16,990)];
+    case 'stand-hit-impact':return [note(145,0,.35,.3,50),note(587,.05,.28,.18,147)];
+    case 'hike-windup':return [note(196,0,.28,.16),note(294,.16,.24,.16),note(392,.32,.22,.14)];
+    case 'hike-impact':return [note(523,0,.28,.16),note(659,0,.3,.12)];
+    case 'cat-windup':return [note(659,0,.14,.14),note(784,.12,.16,.14),note(988,.24,.18,.12)];
+    case 'cat-impact':return [note(1047,0,.22,.16),note(784,.1,.2,.12)];
+    case 'ice-windup':return [note(523,0,.16,.15),note(440,.14,.16,.14),note(659,.28,.18,.14)];
+    case 'ice-impact':return [note(880,0,.18,.16),note(659,.1,.2,.14)];
+    case 'captain-windup':return [note(174,0,.5,.2,348),note(220,.2,.4,.16,440)];
+    case 'captain-impact':return [note(349,0,.32,.18),note(523,.1,.28,.14)];
+    case 'captain-hit-windup':return [note(220,0,.45,.2,880),note(330,.15,.4,.16,990)];
+    case 'captain-hit-impact':return [note(145,0,.35,.3,50),note(698,.05,.28,.18,147)];
     case 'counter-windup':return [note(392,0,.2,.16),note(587,.16,.2,.16)];
     case 'counter-impact':return [note(784,0,.25,.18),note(988,.08,.2,.15)];
     case 'english-windup':return [note(440,0,.16,.14),note(554,.14,.16,.14),note(659,.28,.16,.14)];
@@ -38,10 +59,13 @@ function score(cue:SoundCue):Note[] {
 
 /** Original synthesized cues; exported so browser acceptance can render actual PCM offline. */
 export function synthesizeCue(ctx:BaseAudioContext,destination:AudioNode,cue:SoundCue,at=ctx.currentTime):OscillatorNode[] {
-  return score(cue).map(n=>{
+  const notes=score(cue);
+  // A brief upper-mid attack makes phone speakers articulate without a sustained shrill tone.
+  if(cue==='match'||cue==='player-hit'||cue.endsWith('-impact'))notes.push(note(cue==='match'?1760:1320,0,.035,.055));
+  return notes.map(n=>{
     const osc=ctx.createOscillator();const envelope=ctx.createGain();
     const start=at+n.at,end=start+n.length;
-    osc.type=n.wave??'sine';osc.frequency.setValueAtTime(n.hz,start);
+    osc.type=n.wave??(n.hz>=220?'triangle':'sine');osc.frequency.setValueAtTime(n.hz,start);
     if(n.end)osc.frequency.exponentialRampToValueAtTime(n.end,end);
     envelope.gain.setValueAtTime(0,start);
     envelope.gain.linearRampToValueAtTime(n.gain,start+.008);
@@ -58,8 +82,10 @@ export class BattleAudio {
   private ctx:AudioContext|null=null;
   private master:GainNode|null=null;
   private musicBus:GainNode|null=null;
+  private musicLevel=0;
   private music:MusicPlayer|null=null;
-  private track=nextMusicTrack();
+  private track=0;
+  private trackChosen=false;
   private lastPlayedAt=-Infinity;
   private musicFinished=false;
   private voices=new Set<OscillatorNode>();
@@ -67,16 +93,17 @@ export class BattleAudio {
   private played=0;
   private lastCue:SoundCue|null=null;
   private available=typeof AudioContext!=='undefined';
-  constructor() {try {this.muted=localStorage.getItem(KEY)==='true';} catch {/* Storage may be disabled. */}}
-  /** Called only from an actual pointer/keyboard action; never queues autoplay. */
+  constructor(private contextProvider?:()=>AudioContext|null) {try {this.muted=localStorage.getItem(KEY)==='true';} catch {/* Storage may be disabled. */}}
+  /** Try at scene entry and on gestures; the browser controls whether resume is permitted. */
   unlock():void {
     const prefs=readAudioPreferences();
     if(this.paused||!this.available||(this.muted&&(prefs.musicMuted||prefs.musicVolume===0))) return;
     try {
-      if(!this.ctx) {this.ctx=new AudioContext();this.master=this.ctx.createGain();this.master.gain.value=.18*prefs.effectsVolume;this.master.connect(this.ctx.destination);this.musicBus=this.ctx.createGain();this.musicBus.gain.value=prefs.musicMuted?0:prefs.musicVolume;this.musicBus.connect(this.ctx.destination);this.music=new MusicPlayer(this.ctx,this.musicBus,this.track);}
-      if(this.master)this.master.gain.value=.18*prefs.effectsVolume;
+      if(!this.trackChosen){this.track=nextMusicTrack();this.trackChosen=true;}
+      if(!this.ctx||this.ctx.state==='closed'||!this.master||!this.musicBus) {this.music?.stop();this.master?.disconnect();this.musicBus?.disconnect();this.ctx=this.contextProvider?this.contextProvider():new AudioContext();if(!this.ctx)return;this.master=this.ctx.createGain();this.master.gain.value=AUDIO_MIX.effects*prefs.effectsVolume;this.master.connect(this.ctx.destination);this.musicBus=this.ctx.createGain();this.musicLevel=prefs.musicMuted?0:musicBusGain(prefs.musicVolume);this.musicBus.gain.value=this.musicLevel;this.musicBus.connect(this.ctx.destination);this.music=new MusicPlayer(this.ctx,this.musicBus,this.track);}
+      if(this.master)this.master.gain.value=AUDIO_MIX.effects*prefs.effectsVolume;
       if(this.ctx.state!=='closed') void this.ctx.resume().then(()=>{if(!this.paused&&!this.musicFinished&&!prefs.musicMuted&&prefs.musicVolume>0)this.music?.start();}).catch(()=>{});
-    } catch {this.available=false;}
+    } catch {this.stop();}
   }
   setMuted(muted:boolean):void {
     this.muted=muted;
@@ -104,12 +131,12 @@ export class BattleAudio {
       this.played++;this.lastCue=cue;
     } catch {this.stop();}
   }
-  newEncounter():void {this.musicFinished=false;this.music?.stop();this.track=nextMusicTrack();if(this.ctx&&this.musicBus)this.music=new MusicPlayer(this.ctx,this.musicBus,this.track);}
+  newEncounter():void {this.musicFinished=false;this.music?.stop();this.track=nextMusicTrack();this.trackChosen=true;if(this.ctx&&this.musicBus)this.music=new MusicPlayer(this.ctx,this.musicBus,this.track);}
   finishEncounter():void {this.musicFinished=true;this.music?.stop();}
   dispose():void {
     this.paused=true;this.music?.stop();this.stop();
     this.master?.disconnect();this.musicBus?.disconnect();
-    if(this.ctx&&this.ctx.state!=='closed')void this.ctx.close().catch(()=>{});
+    if(!this.contextProvider&&this.ctx&&this.ctx.state!=='closed')void this.ctx.close().catch(()=>{});
     this.ctx=null;this.master=null;this.available=false;
   }
   snapshot() {return {muted:this.muted,paused:this.paused,supported:this.available,state:this.ctx?.state??'uninitialized',voices:this.voices.size,played:this.played,lastCue:this.lastCue,musicTrack:MUSIC_TRACKS[this.track]!.id,preferences:readAudioPreferences()};}

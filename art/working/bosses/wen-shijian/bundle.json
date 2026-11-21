@@ -1,0 +1,326 @@
+{
+  "characterId": "C004",
+  "name": "問世間",
+  "stage": "wen",
+  "slug": "wen-shijian",
+  "version": 1,
+  "date": "2026-11-19",
+  "authorization": "使用者本輪明確要求重新編製參考資料成遊戲素材，並讓第四個角色可以玩。僅本地／GitHub 測試整合；非正式發行簽核。",
+  "tool": "image_gen.imagegen",
+  "modelVersion": null,
+  "sources": [
+    {
+      "id": "user-setting-white",
+      "description": "本輪第1張白底設定圖，動作／表情與構圖參考；圖中文字衝突時以文字需求為準。"
+    },
+    {
+      "id": "user-setting-dark",
+      "description": "本輪第2張暗底設定圖，分鏡／道具參考；不採舊符石／錯誤效果。"
+    },
+    {
+      "id": "user-double-ya",
+      "description": "本輪第3張雙手比YA半身，臉、服裝、畫風依據。"
+    },
+    {
+      "id": "user-shrug",
+      "description": "本輪第4張攤手半身，冷面笑匠與認帳反差。"
+    },
+    {
+      "id": "user-red-suitcase",
+      "description": "本輪第5張紅色空箱半身，行李箱獨立於送禮。"
+    }
+  ],
+  "sourceAvailability": "五張使用者附件已於對話檢視；工具未提供可下載原檔路徑，因此不偽稱已將附件原始位元組納入 Git。保存本輪實際生成輸出，SHA256 可追溯。",
+  "generationRounds": {
+    "round1": [
+      "question-v1.png",
+      "actions-v1.png",
+      "expressions-v1.png"
+    ],
+    "round2": [
+      "chamber-v1.png",
+      "props-v1.png",
+      "fullbody-v1.png"
+    ]
+  },
+  "assets": [
+    {
+      "id": "C004-question-v1",
+      "path": "public/draft/wen-shijian/question-v1.png",
+      "sourceOutput": "exec-62da1e31-954e-40ca-b347-45997479ab23.png",
+      "sha256": "d5c3e4e43c5724ce88d47cccd75edba1113fff09e2b40cb5e8cbcc05e44ac4b9",
+      "bytes": 1805308,
+      "dimensions": [
+        1359,
+        1157
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C004-v1",
+      "bakedText": false
+    },
+    {
+      "id": "C004-actions-v1",
+      "path": "public/draft/wen-shijian/actions-v1.png",
+      "sourceOutput": "exec-fd25e4ab-e646-4939-ba4e-51072cf8824c.png",
+      "sha256": "57e74fbf36483ea54a6acbd3005242a47372847171458a5ff210072bfe501786",
+      "bytes": 2590703,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C004-v1",
+      "bakedText": false,
+      "frames": [
+        {
+          "name": "promise",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "gift",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "suitcase-open",
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "last-stand",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "accept-loss",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "double-ya",
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C004-expressions-v1",
+      "path": "public/draft/wen-shijian/expressions-v1.png",
+      "sourceOutput": "exec-2e5c869d-4d77-4840-b257-37a48802b4c5.png",
+      "sha256": "276b816e8d64c26a6d4f79b40794daae604b7bcfdd42583addeb63a72c3a4ced",
+      "bytes": 2627012,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C004-v1",
+      "bakedText": false,
+      "frames": [
+        {
+          "name": "composed",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "questioning",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "gift-pride",
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "weak-spot",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "flustered",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "gracious-acceptance",
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C004-chamber-v1",
+      "path": "public/draft/wen-shijian/chamber-v1.png",
+      "sourceOutput": "exec-7b600fea-aecd-4362-a177-9a0ffc0c9d52.png",
+      "sha256": "08c194f95f4be00ff5c555ce40c74e62c023f11b8423632c39a9708893628c4d",
+      "bytes": 2489332,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C004-v1",
+      "bakedText": false
+    },
+    {
+      "id": "C004-props-v1",
+      "path": "public/draft/wen-shijian/props-v1.png",
+      "sourceOutput": "exec-f9477f09-7d85-4ebc-8587-cb76faa08404.png",
+      "sha256": "06674000ce574ab96e32593424d6740a1a9178771b8cf1778e1b4d1d434f0b8a",
+      "bytes": 2202553,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C004-v1",
+      "bakedText": false,
+      "frames": [
+        {
+          "name": "microphone",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "suitcase-closed",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "suitcase-open",
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "promise-document",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "fictional-gift",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "shield",
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C004-fullbody-v1",
+      "path": "public/draft/wen-shijian/fullbody-v1.png",
+      "sourceOutput": "exec-f4db43c0-e88e-4978-967f-24bb6cbfe1f4.png",
+      "sha256": "b7c81b20940a7601709c3d8f9471296f0e7ff3868560cf3e5702e291603dbebe",
+      "bytes": 1649246,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "status": "setting-preview",
+      "releaseApproval": null,
+      "promptVersion": "C004-v1",
+      "bakedText": false
+    }
+  ],
+  "layers": {
+    "character": "question PNG + action/expression atlas frames; independent character layer",
+    "props": "props atlas; independent microphone/suitcase open/closed/document/fictional gift/shield",
+    "background": "chamber-v1.png",
+    "effects": "src/ui/wenPresentation.ts",
+    "dialogue": "src/content/wenArt.ts",
+    "limitation": "非 PSD／骨架檔；手臂仍在各姿勢人物圖中，未交付可獨立旋轉的肩肘拆件。圖集為固定512格，非所有表情皆為2048px母版。"
+  },
+  "contentReview": {
+    "gift": "通用包裝禮盒，虛構遊戲占位，未宣稱對應真實歷史禮物。",
+    "suitcaseLine": "虛構遊戲台詞",
+    "weakSpotAndUltimate": "使用者指定引述候選，原文及語境待複核；遊戲戲仿演出，非史實背書。",
+    "excluded": [
+      "電影恰吉造型與道具",
+      "歌曲／錄音",
+      "血腥／屍體／自傷",
+      "舊版神魔符石",
+      "未查核政治指控"
+    ]
+  }
+}

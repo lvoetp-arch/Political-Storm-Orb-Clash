@@ -4,6 +4,7 @@ import {keyedSprite} from './keyedSprite';
 const images=new Map<string,HTMLImageElement>();
 const portraits=new Map<string,HTMLCanvasElement>();
 const pending=new Map<string,Promise<HTMLCanvasElement>>();
+export function clearPlayerPortraitCache():void {portraits.clear();pending.clear();}
 export function playerImage(id:string):HTMLImageElement{
  const member=playerMember(id);let image=images.get(member.portrait);
  if(!image){image=new Image();image.src=member.portrait;images.set(member.portrait,image);}return image;

@@ -18,7 +18,7 @@ try {
   const open=async()=>{await page.goto('http://127.0.0.1:5180/?battle=1');await page.waitForFunction(()=>document.querySelector('canvas')?.__boardSnapshot().artReady);};
   const state=()=>page.locator('canvas').evaluate(c=>c.__boardSnapshot());
   await open();
-  assert.equal((await state()).audio.state,'uninitialized','no audio context/autoplay before user input');
+  assert.ok(['running','suspended'].includes((await state()).audio.state),'entry attempts music subject to browser autoplay policy');assert.equal((await state()).audio.played,0);
   // Render real PCM. Reject silence, clipping, unbounded duration and identical skill timbres.
   const renders=await page.evaluate(async()=>{
     const {synthesizeCue}=await import('/src/audio/battleAudio.ts');
@@ -39,7 +39,7 @@ try {
   // Keyboard-accessible mute persists, stops active voices, and never queues missed cues.
   let button=page.getByRole('button',{name:'關閉音效'});
   await button.focus();await page.keyboard.press('Space');assert.equal((await state()).audio.muted,true);
-  await open();assert.equal((await state()).audio.muted,true);assert.equal((await state()).audio.state,'uninitialized');
+  await open();assert.equal((await state()).audio.muted,true);assert.equal((await state()).audio.voices,0,'saved effects mute does not silence separate music channel');
   button=page.getByRole('button',{name:'開啟音效'});assert.equal(await button.getAttribute('aria-pressed'),'true');
   await button.click();await page.waitForFunction(()=>document.querySelector('canvas').__boardSnapshot().audio.state==='running');
   const missTurn=async()=>{await page.mouse.move(45,458);await page.mouse.down();await page.mouse.move(105,458);await page.mouse.move(45,458);await page.mouse.up();};

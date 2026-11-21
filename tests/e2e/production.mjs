@@ -74,7 +74,7 @@ try {
   await noInBattleSelector(page);assert.match(await page.locator('canvas[data-battle]').getAttribute('aria-label'),/小洋洋/);
   assert.match(await page.locator('canvas').getAttribute('aria-label'),/小洋洋/);
   await page.screenshot({path:'test-results/shen-production.png'});
-  for(const stage of ['xu','chiang','shen']){await chooseOpponent(page,stage);assert.match(await page.locator('canvas[data-battle]').getAttribute('aria-label'),new RegExp(({xu:'小心心',chiang:'小灣灣',shen:'小洋洋'})[stage]));}
+  for(const stage of ['xu','chiang','shen','wen','cai']){await chooseOpponent(page,stage);assert.match(await page.locator('canvas[data-battle]').getAttribute('aria-label'),new RegExp(({xu:'小心心',chiang:'小灣灣',shen:'小洋洋',wen:'問世間',cai:'辣台妹'})[stage]));}
   const shenPhone=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
   shenPhone.on('pageerror',e=>errors.push(String(e)));
   await shenPhone.addInitScript(()=>{window.__lines=new Set();const original=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(label,...args){window.__lines.add(label);return original.call(this,label,...args);};});

@@ -1,0 +1,391 @@
+{
+  "characterId": "C006",
+  "name": "辣台妹",
+  "stage": "cai",
+  "slug": "cai-yingwen",
+  "version": 1,
+  "date": "2026-11-20",
+  "authorization": "使用者本輪明確要求開分支把辣台妹設定圖編成可玩關卡與招式特效。僅本地／GitHub 測試整合；非正式發行簽核。C005 仍保留給魯彥彥。",
+  "tool": "image_gen.imagegen",
+  "modelVersion": null,
+  "sources": [
+    {
+      "id": "user-provided-sheets",
+      "path": "art/references/bosses/cai-yingwen/sources.json",
+      "description": "本輪四張技能設定表與三姿勢半身原檔；動作、道具與招式構圖參考。圖中文字衝突時以文字需求與 ADR-010 為準。"
+    },
+    {
+      "id": "user-wen-live",
+      "description": "使用者提供問世間已進遊戲的選關／戰鬥截圖與 live URL，作為第四位可玩模式的對照，不複製其專屬姿勢，也不收入辣台妹來源夾。"
+    }
+  ],
+  "sourceAvailability": "2026-11-20 已將四張技能設定表、三姿勢半身與 A3 分鏡裁切納入 art/references/bosses/cai-yingwen/，雜湊見 sources.json。重製 PNG 以本 bundle 的 SHA256 追溯。爬山／隊長遊戲畫面沿用貓與粉圓冰的做法：人物姿勢加小道具與程式動畫，不鋪整張風景；國旗與台灣地圖不進遊戲圖。",
+  "generationRounds": {
+    "round1": [
+      "pointing-v1.png",
+      "actions-v1.png",
+      "expressions-v1.png"
+    ],
+    "round2": [
+      "office-v1.png",
+      "props-v1.png",
+      "fullbody-v1.png"
+    ],
+    "round3": [
+      "mountain-v1.png",
+      "crowd-v1.png",
+      "ring-v1.png"
+    ],
+    "round4": [
+      "mountain-v1.png",
+      "arrows-v1.png",
+      "crowd-v1.png"
+    ]
+  },
+  "assets": [
+    {
+      "id": "C006-pointing-v1",
+      "path": "public/draft/cai-yingwen/pointing-v1.png",
+      "sourceOutput": "pointing-v1.jpg",
+      "sha256": "496748e7ddc96bb0bff8b58549c9245f53e7a164ceca4f410d381cafe152a2f0",
+      "bytes": 540143,
+      "dimensions": [
+        609,
+        864
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-v1",
+      "bakedText": false
+    },
+    {
+      "id": "C006-actions-v1",
+      "path": "public/draft/cai-yingwen/actions-v1.png",
+      "sourceOutput": "actions-v1.jpg",
+      "sha256": "5d35933c40a1e34bb0fc5b0c096888f734efb88cccda0502dc20a491b6ff79c1",
+      "bytes": 1694267,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-v1",
+      "bakedText": false,
+      "frames": [
+        {
+          "name": "cat",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "ice",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "hike",
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "captain",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "accept",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "victory",
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C006-expressions-v1",
+      "path": "public/draft/cai-yingwen/expressions-v1.png",
+      "sourceOutput": "expressions-v1.jpg",
+      "sha256": "33657a8813090e052ae29cdff93f3e5593dc70a64b0f5d0f66c3e11541c2191f",
+      "bytes": 1480506,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-v1",
+      "bakedText": false,
+      "frames": [
+        {
+          "name": "composed",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "decisive",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "laugh",
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "skeptical",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "concern",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "smile",
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C006-office-v1",
+      "path": "public/draft/cai-yingwen/office-v1.png",
+      "sourceOutput": "office-v1.jpg",
+      "sha256": "facd20ad7ec13a8851ce0edb2f77ec5d67b31cedd429cab362b1bf10f0765e56",
+      "bytes": 1940200,
+      "dimensions": [
+        864,
+        1152
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-v1",
+      "bakedText": false
+    },
+    {
+      "id": "C006-props-v1",
+      "path": "public/draft/cai-yingwen/props-v1.png",
+      "sourceOutput": "props-v1.jpg",
+      "sha256": "c12bb1f0c934199741d74b62356616b93aaf33cb58de01983f389d7a87ad18a5",
+      "bytes": 1454379,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-v1",
+      "bakedText": false,
+      "frames": [
+        {
+          "name": "cat",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "phone",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "backpack",
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "ice",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "papers",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "wind-shield",
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C006-fullbody-v1",
+      "path": "public/draft/cai-yingwen/fullbody-v1.png",
+      "sourceOutput": "fullbody-v1.jpg",
+      "sha256": "dfc3b3a88a51cd67afeabaeee0d571b344508704a5c312662def8d7d00052957",
+      "bytes": 332606,
+      "dimensions": [
+        378,
+        1147
+      ],
+      "status": "setting-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-v1",
+      "bakedText": false
+    },
+    {
+      "id": "C006-mountain-v1",
+      "path": "public/draft/cai-yingwen/mountain-v1.png",
+      "sourceOutput": "cai-hike-mountain-from-a3.jpg",
+      "sha256": "b84ef16507828a09d1e98271027b65dc77e4283329bfb5b5dd96cea468262e81",
+      "bytes": 1898075,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-a3-extract-v1",
+      "bakedText": false,
+      "sourceCells": "art/references/bosses/cai-yingwen A3 hike mountain cells"
+    },
+    {
+      "id": "C006-crowd-v1",
+      "path": "public/draft/cai-yingwen/crowd-v1.png",
+      "sourceOutput": "cai-captain-crowd-from-a3.jpg",
+      "sha256": "fc30d63d62440fdbeeb031e73a6436153b909cb19503af75733ce232edf29f61",
+      "bytes": 460643,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-a3-extract-v1",
+      "bakedText": false,
+      "sourceCells": "art/references/bosses/cai-yingwen A3 captain crowd, flags/maps excluded"
+    },
+    {
+      "id": "C006-ring-v1",
+      "path": "public/draft/cai-yingwen/ring-v1.png",
+      "sourceOutput": "cai-wind-ring-v1.jpg",
+      "sha256": "d9a16f98c03bebe5a2bddbc9d2895622034d1d2aedfef921a30aa046a6004143",
+      "bytes": 992452,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "status": "unused-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-hike-captain-v1",
+      "bakedText": false,
+      "notes": "Previous covering-ring experiment; hike/captain no longer load this file."
+    },
+    {
+      "id": "C006-arrows-v1",
+      "path": "public/draft/cai-yingwen/arrows-v1.png",
+      "sourceOutput": "cai-hike-arrows-from-a3.jpg",
+      "sha256": "f423fdc82bac787f7f973eea8108df05d91dd3524f8409f60dbfe96ebf8d47c5",
+      "bytes": 527676,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C006-a3-extract-v1",
+      "bakedText": false,
+      "sourceCells": "A3 hike arrow cells from user skill sheets"
+    }
+  ],
+  "layers": {
+    "character": "pointing PNG + action/expression atlas frames; independent character layer",
+    "props": "props atlas; independent cat/phone/backpack/ice/papers/wind-shield",
+    "scenic": "A3 hike mountain plate behind backpack pose; A3 gold/green arrows at the right; A3 crowd silhouettes under captain pose; character redrawn on top",
+    "background": "office-v1.png",
+    "effects": "src/ui/caiPresentation.ts paints A3-sourced mountain/arrows/crowd. Does not stamp props[5] wind-shield or ring-v1 over the bust.",
+    "dialogue": "src/content/caiArt.ts",
+    "limitation": "非 PSD／骨架檔；手臂仍在各姿勢人物圖中，未交付可獨立旋轉的肩肘拆件。圖集為固定512格。指揮廳背景偏寫實，屬預覽場景層，非正式 B2-R 定稿。"
+  },
+  "contentReview": {
+    "ice": "粉圓冰是明示虛構的遊戲道具與換珠演出，不對應歷史事件。",
+    "cat": "貓奴召喚是虛構遊戲回復，不加永久護盾。",
+    "captain": "台灣隊長蓄勢／強攻為遊戲機制；「台灣隊，出發！」為虛構台詞。",
+    "excluded": [
+      "現實國旗",
+      "現實政黨徽記",
+      "配音",
+      "血腥／自傷",
+      "舊版神魔符石",
+      "未查核政治指控"
+    ]
+  }
+}

@@ -1,12 +1,25 @@
 {
   "status": "local-listening-candidate",
   "source": "src/audio/music.ts",
-  "method": "Original note arrays and synthesized oscillators, authored in this project on 2026-11-18; no downloaded or sampled recordings",
-  "tracks": ["corridor", "question", "shuffle"],
-  "rotation": "Sequential without adjacent repeats, same encounter keeps the same track across phases",
+  "method": "Local mp3 files in Audio/BGM, decoded once and looped; home uses HTML audio so a phone can start on entry",
+  "tracks": [
+    "bgm_funny_02",
+    "bgm_funny_03",
+    "bgm_funny_04"
+  ],
+  "rotation": "Random without adjacent repeats, including the next visit in the same tab; same encounter keeps the same track across phases",
   "effectsSource": "src/audio/battleAudio.ts",
   "voiceActing": false,
   "sampledLaughter": false,
   "paidApi": false,
-  "review": "Requires human listening on HTC U23 Pro Chrome; not marked approved or final mastered music"
+  "review": "Requires human listening on HTC U23 Pro Chrome; not marked approved or final mastered music",
+  "homeTrack": {
+    "id": "bgm_funny_01",
+    "source": "Audio/BGM/bgm_funny_01.mp3",
+    "method": "Local file, starts when the home screen is entered; first touch retries if the phone blocks autoplay",
+    "review": "listening-candidate"
+  },
+  "lifecycleSource": "src/audio/appAudio.ts",
+  "playbackSource": "src/audio/bufferedLoop.ts",
+  "playbackMethod": "Offline rendering of original scores, native looping buffers; no SFX ducking or per-note JS timers"
 }

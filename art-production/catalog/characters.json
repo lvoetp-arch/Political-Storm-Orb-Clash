@@ -7,6 +7,7 @@
       "variants": [
         "議場風暴"
       ],
+      "kit": "art/working/bosses/xu-qiaoxin/KIT.md",
       "runtimeSources": "inventory.json: usage 非空的本角色項目",
       "requirements": {
         "fullbody": "existing-reference-quality-varies",
@@ -29,6 +30,7 @@
         "市政西裝",
         "王冠主場"
       ],
+      "kit": "art/working/bosses/chiang-wanan/KIT.md",
       "runtimeSources": "inventory.json: usage 非空的本角色項目",
       "requirements": {
         "fullbody": "existing-reference-quality-varies",
@@ -51,6 +53,7 @@
         "立院西裝",
         "群眾便服"
       ],
+      "kit": "art/working/bosses/shen-boyang/KIT.md",
       "runtimeSources": "inventory.json: usage 非空的本角色項目",
       "requirements": {
         "fullbody": "existing-reference-quality-varies",
@@ -64,9 +67,54 @@
         "text": "src/content/characterNames.ts and src/ui/battlePresentation.ts"
       },
       "releaseApproval": null
+    },
+    {
+      "id": "C004",
+      "name": "問世間",
+      "slug": "wen-shijian",
+      "variants": [
+        "承諾攻防"
+      ],
+      "kit": "art/working/bosses/wen-shijian/KIT.md",
+      "runtimeSources": "art/working/bosses/wen-shijian/bundle.json",
+      "requirements": {
+        "fullbody": "setting-preview",
+        "battleBust": "runtime-preview",
+        "expressions": "six 512x512 atlas frames",
+        "winLose": "separate acceptance / double-YA action frames",
+        "portraitCrops": "src/content/playerRoster.ts",
+        "scene": "chamber-v1.png",
+        "perSkillStoryboard": "docs/bosses/C004-wen-shijian.md",
+        "props": "six separate atlas frames",
+        "text": "src/content/wenArt.ts",
+        "armRig": "not-delivered; per-pose arms are flattened into each character sprite"
+      },
+      "releaseApproval": null
+    },
+    {
+      "id": "C006",
+      "name": "辣台妹",
+      "slug": "cai-yingwen",
+      "variants": [
+        "台灣隊長"
+      ],
+      "runtimeSources": "art/working/bosses/cai-yingwen/bundle.json",
+      "userSources": "art/references/bosses/cai-yingwen/sources.json",
+      "kit": "art/working/bosses/cai-yingwen/KIT.md",
+      "requirements": {
+        "fullbody": "setting-preview",
+        "battleBust": "runtime-preview",
+        "expressions": "six 512x512 atlas frames",
+        "winLose": "accept / victory action frames",
+        "portraitCrops": "src/content/playerRoster.ts",
+        "scene": "office-v1.png",
+        "perSkillStoryboard": "docs/bosses/C006-cai-yingwen.md",
+        "props": "six separate atlas frames",
+        "text": "src/content/caiArt.ts",
+        "armRig": "not-delivered; per-pose arms are flattened into each character sprite"
+      },
+      "releaseApproval": null
     }
   ],
-  "paused": [
-    "問世間：停止人物製作；聊天候選未自動核准或納入遊戲"
-  ]
+  "paused": []
 }

@@ -1,4 +1,4 @@
-import {startTeam} from './team-flow-helper.mjs';
+import {dismissHomeNotice,startTeam} from './team-flow-helper.mjs';
 import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -38,7 +38,7 @@ try{
  },production);
  console.log('Rendered red/pink hue gaps:',metrics.map(m=>`${m.mode}/${m.size}px ${m.hueGap.toFixed(1)}°`).join(', '));
  for(const row of metrics){assert.ok(row.hueGap>=45,`red/pink hue separation at ${row.mode}/${row.size}px must be ≥45°, got ${row.hueGap.toFixed(1)}°`);assert.ok(row.orbs[1].luma>row.orbs[0].luma*1.15,'pink body is visibly lighter than red body');}
- await page.waitForFunction(()=>document.querySelectorAll('.carousel-portrait[data-ready=true]').length===3&&document.querySelector('.opponent-picker').dataset.moving==='false');
+ await page.waitForFunction(()=>document.querySelectorAll('.carousel-portrait[data-ready=true]').length===5&&document.querySelector('.opponent-picker').dataset.moving==='false');
  const folder=production?'test-results/visual-polish-production':'docs/acceptance/visual-polish';await mkdir(folder,{recursive:true});
  await page.screenshot({path:`${folder}/selector-393.png`});
  for(const viewport of [{width:393,height:780},{width:360,height:640},{width:780,height:393},{width:393,height:780}]){
@@ -58,7 +58,7 @@ try{
  else await page.waitForLoadState('networkidle');
  await page.screenshot({path:`${folder}/battle-orbs-393.png`});
  await page.getByRole('button',{name:'返回選擇對手',exact:true}).click();await page.getByRole('button',{name:'放棄本場並返回',exact:true}).click();
- await page.getByRole('button',{name:'返回首頁',exact:true}).click();await page.getByRole('button',{name:/開始遊戲/}).waitFor();
+ await page.getByRole('button',{name:'返回首頁',exact:true}).click();await dismissHomeNotice(page);await page.getByRole('button',{name:/開始遊戲/}).waitFor();
  await writeFile(`${folder}/rendered-color-metrics.json`,JSON.stringify(metrics,null,2)+'\n');
  assert.deepEqual(errors,[]);console.log(`PASS ${production?'built':'dev'} warm red vs light pink at actual 54/64px, full-bleed character, floating Home, visible difficulty/Start and unchanged battle entry/exit`);
 }finally{await browser?.close();server.kill();}

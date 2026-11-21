@@ -2,6 +2,8 @@
 
 上位：north-star v1.7、asset-pipeline。此次管理建置不批准新人物、不生圖、不改既有素材、不發布。問世間停止人物製作，聊天候選不自動加入遊戲。
 
+角色素材四層與 agent 調閱見 `art/README.md`、`art/registry.json`。單一角色封裝：`npm run package:character-kit -- --character=cai`。新角色空殼：`npm run scaffold:character-kit`。
+
 ## 一個入口，保留現有檔案位置
 
 - `art-production/catalog/gallery.html`：直接用瀏覽器打開，搜尋人物 ID、分類、檔名與現用狀態。

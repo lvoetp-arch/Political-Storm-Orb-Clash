@@ -43,9 +43,35 @@
     "programmedEffects": [
       "src/ui/skillEffects.ts",
       "src/ui/citySkillEffects.ts",
-      "src/ui/shenPresentation.ts"
+      "src/ui/shenPresentation.ts",
+      "src/ui/wenPresentation.ts",
+      "src/ui/caiPresentation.ts"
     ],
     "audio": "src/audio/battleAudio.ts"
   },
-  "currentScreenshots": "docs/acceptance/handoff-current; use with source layers, not as editable masters"
+  "currentScreenshots": "docs/acceptance/handoff-current; use with source layers, not as editable masters",
+  "wen": {
+    "displayName": "問世間",
+    "bundle": "art/working/bosses/wen-shijian/bundle.json",
+    "portrait": "public/draft/wen-shijian/question-v1.png",
+    "actions": "public/draft/wen-shijian/actions-v1.png",
+    "expressions": "public/draft/wen-shijian/expressions-v1.png",
+    "props": "public/draft/wen-shijian/props-v1.png",
+    "background": "public/draft/wen-shijian/chamber-v1.png",
+    "compositor": "src/ui/wenPresentation.ts",
+    "text": "src/content/wenArt.ts",
+    "gameplay": "src/core/battle/round.ts; vows before player damage; props/suitcase at enemy impact only"
+  },
+  "cai": {
+    "displayName": "辣台妹",
+    "bundle": "art/working/bosses/cai-yingwen/bundle.json",
+    "portrait": "public/draft/cai-yingwen/pointing-v1.png",
+    "actions": "public/draft/cai-yingwen/actions-v1.png",
+    "expressions": "public/draft/cai-yingwen/expressions-v1.png",
+    "props": "public/draft/cai-yingwen/props-v1.png",
+    "background": "public/draft/cai-yingwen/office-v1.png",
+    "compositor": "src/ui/caiPresentation.ts",
+    "text": "src/content/caiArt.ts",
+    "gameplay": "src/core/battle/round.ts; hike shield+boost; cat heal without lasting shield; ice hearts at enemy impact only"
+  }
 }

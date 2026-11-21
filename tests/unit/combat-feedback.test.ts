@@ -51,7 +51,7 @@ describe('enemy feedback follows the actual battle state',()=>{
  });
  it('describes temporary effects and enemy recovery without treating them as player damage',()=>{
   for(const action of ['defense','heal','charge','counter','english'] as EnemyAction[])expect(enemyDamageValue(createBattle('shen'),action)).toBe(0);
-  const heal=enemyForecast({...createBattle('chiang','hard'),phase:2,bossMaxHp:937500},moment('heal'));expect(heal.details[0]).toContain('93,750');
+  const heal=enemyForecast({...createBattle('chiang','hard'),phase:2,bossMaxHp:937500},moment('heal'));expect(heal.details[0]).toContain('112,500');
   const english=enemyForecast(createBattle('shen'),moment('english'));expect(english.details.join(' ')).toContain('8 格');
   const short=enemyForecast({...createBattle(),shortMoveTurns:1},moment('ultimate'));expect(short.warnings.join(' ')).toContain('3 秒');
  });

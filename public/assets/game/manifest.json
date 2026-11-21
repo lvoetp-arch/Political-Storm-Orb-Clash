@@ -1,0 +1,533 @@
+{
+  "generated_at": "2026-11-21",
+  "rule": "Masters are read-only; game copies are independent WebP exports",
+  "assets": [
+    {
+      "id": "home-cover",
+      "master": "art/concepts/home/ensemble-cover-five-v3.jpg",
+      "dest": "public/assets/game/home/ensemble-cover.webp",
+      "url": "/assets/game/home/ensemble-cover.webp",
+      "master_sha256": "5a928b55e107370bb5ad5fd5d1a1d5c8d1e84745a625a73fb6d49401c72a0c91",
+      "dest_sha256": "858a17a8f790f409e7b23ebdee87cb952ed1f1f6435dd44406728a2480dd528c",
+      "master_bytes": 373883,
+      "dest_bytes": 80624,
+      "master_size": [
+        720,
+        1280
+      ],
+      "max_edge": 1024,
+      "format": "webp",
+      "quality": 78
+    },
+    {
+      "id": "xu-idle",
+      "master": "art/approved/bosses/xu-qiaoxin/C001-expression-idle-master-v001.png",
+      "dest": "public/assets/game/xu/expression-idle.webp",
+      "url": "/assets/game/xu/expression-idle.webp",
+      "master_sha256": "8defe2f280ea6a73085167a63cdcc3b3a572a4fcc5002232e9a80fbd7533d3f7",
+      "dest_sha256": "921d0333b1118b894785f83f95b70d58e979bc6b12f6eeec1ac6d9724d24b9e1",
+      "master_bytes": 1909214,
+      "dest_bytes": 188852,
+      "master_size": [
+        1325,
+        1187
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "xu-attack",
+      "master": "art/approved/bosses/xu-qiaoxin/C001-expression-attack-master-v001.png",
+      "dest": "public/assets/game/xu/expression-attack.webp",
+      "url": "/assets/game/xu/expression-attack.webp",
+      "master_sha256": "923e0ec78b4c09b0a58788e24753f977ef8a580da595c7d334e0d51ca3840386",
+      "dest_sha256": "a906753889b98215c9a861608494bbf05c9c411a6c07e952c059d9e294663933",
+      "master_bytes": 1850704,
+      "dest_bytes": 185236,
+      "master_size": [
+        1325,
+        1187
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "xu-forceful",
+      "master": "art/approved/bosses/xu-qiaoxin/C001-expression-forceful-master-v001.png",
+      "dest": "public/assets/game/xu/expression-forceful.webp",
+      "url": "/assets/game/xu/expression-forceful.webp",
+      "master_sha256": "3f1f6dfc846d1888456cf6668575f0c987874b03a8de5d93e82b62c4ae3992b7",
+      "dest_sha256": "31bfa2944ccbfab8f54f5142633093e7f447971269d56fa0ac520c52f463c4d3",
+      "master_bytes": 1857553,
+      "dest_bytes": 186328,
+      "master_size": [
+        1325,
+        1187
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "xu-body",
+      "master": "public/draft/xu-qiaoxin/idle.png",
+      "dest": "public/assets/game/xu/idle-body.webp",
+      "url": "/assets/game/xu/idle-body.webp",
+      "master_sha256": "47ccdc10bfc77916570e4d98511433379885aad4198243c1acc18e3b5cc2e0e0",
+      "dest_sha256": "51065507b09863abe1302166551e676ae8bb2b3b3390b21cc60a1ca6d5c1a665",
+      "master_bytes": 2748258,
+      "dest_bytes": 121122,
+      "master_size": [
+        1272,
+        3072
+      ],
+      "max_edge": 1600,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "xu-bg",
+      "master": "public/draft/scenes/press-storm-candidate-v3.png",
+      "dest": "public/assets/game/xu/press-storm.webp",
+      "url": "/assets/game/xu/press-storm.webp",
+      "master_sha256": "b3813b03a372b09c61fc700559a28a03db6303c17b95601f92b82ca90200eee9",
+      "dest_sha256": "d9eafec4deaba5ad38b16baf1ed679ca282baecb14114f0a8f6fce5a6b530252",
+      "master_bytes": 2823982,
+      "dest_bytes": 278562,
+      "master_size": [
+        1402,
+        1122
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 78
+    },
+    {
+      "id": "xu-actions",
+      "master": "public/draft/xu-qiaoxin/actions-v1.png",
+      "dest": "public/assets/game/xu/actions.webp",
+      "url": "/assets/game/xu/actions.webp",
+      "master_sha256": "3299a9b8780a0c74c667f957c8ae1c31f0ed2a2c0b7105597527333c3ffe530a",
+      "dest_sha256": "64b87c76a8d179f1b47f665255047c88e68f92bafa382e315943839c94c693bc",
+      "master_bytes": 1297663,
+      "dest_bytes": 132472,
+      "master_size": [
+        1152,
+        864
+      ],
+      "max_edge": 1600,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "xu-props",
+      "master": "public/draft/xu-qiaoxin/props-v1.png",
+      "dest": "public/assets/game/xu/props.webp",
+      "url": "/assets/game/xu/props.webp",
+      "master_sha256": "8d090d9bb97d288f53329b98bd8107be6195ba3fa7d5fd0107674721730ae0fe",
+      "dest_sha256": "f2e42c6f22a22501f4dfb965b2179121cb3b629731ccddb2d166996128194932",
+      "master_bytes": 390116,
+      "dest_bytes": 38546,
+      "master_size": [
+        1152,
+        864
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "chiang-suit",
+      "master": "public/draft/chiang-wanan/suit-upper-preview.png",
+      "dest": "public/assets/game/chiang/suit.webp",
+      "url": "/assets/game/chiang/suit.webp",
+      "master_sha256": "bd72f842fe3f9d89559eb1c6cbc3062dc38a09eed6097768e35c4275fd6af67e",
+      "dest_sha256": "f320bad161b84d67abc2594d2d3caedabbd66cd661d9866fcc509c85d1493031",
+      "master_bytes": 1837393,
+      "dest_bytes": 142218,
+      "master_size": [
+        1193,
+        1318
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "chiang-crown",
+      "master": "public/draft/chiang-wanan/crown-upper-preview.png",
+      "dest": "public/assets/game/chiang/crown.webp",
+      "url": "/assets/game/chiang/crown.webp",
+      "master_sha256": "04090c3fd9b4bd5bafe72036b3ccebdbf3e2d27957e421d97f25c52614cabf9e",
+      "dest_sha256": "97e90eac4ecc48af6d5e6841fb04622b24245af1ebf9f3cd251c4eab140aa14b",
+      "master_bytes": 2211896,
+      "dest_bytes": 228756,
+      "master_size": [
+        1312,
+        1199
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "chiang-bg",
+      "master": "public/draft/chiang-wanan/civic-press-preview.png",
+      "dest": "public/assets/game/chiang/civic-press.webp",
+      "url": "/assets/game/chiang/civic-press.webp",
+      "master_sha256": "e6b144ae3b5802dd686558634163e5a159daa31ef058974a19a55179073cde15",
+      "dest_sha256": "b17d879e143f2378dceb63982c5f2c292e9e6fa35ce6f35d4c7118a6c542e569",
+      "master_bytes": 3005314,
+      "dest_bytes": 337112,
+      "master_size": [
+        1374,
+        1145
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 78
+    },
+    {
+      "id": "chiang-advisor",
+      "master": "public/draft/chiang-wanan/mysterious-advisor-v1.png",
+      "dest": "public/assets/game/chiang/advisor.webp",
+      "url": "/assets/game/chiang/advisor.webp",
+      "master_sha256": "0f25a8673c5cf9a2f12ca9ebdc3e43cd846b3e20912e7dc9c99220f5ab4f0ea4",
+      "dest_sha256": "b28a7f5b8e8247625c1982533e454642d3b80c5af68e282e625dc757f221d6d3",
+      "master_bytes": 1304217,
+      "dest_bytes": 141136,
+      "master_size": [
+        1310,
+        1200
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "shen-closeup",
+      "master": "public/draft/shen-boyang/legislature-professional-closeup-v2.png",
+      "dest": "public/assets/game/shen/legislature-closeup.webp",
+      "url": "/assets/game/shen/legislature-closeup.webp",
+      "master_sha256": "e5026c47085892d4f27b44011b132d24726db30257adecbfe953e8c2a25d01cd",
+      "dest_sha256": "2413f460413c03da92c60437e8b0290133f319c13aff3a92c15103e44f9270e6",
+      "master_bytes": 1844149,
+      "dest_bytes": 178360,
+      "master_size": [
+        1254,
+        1254
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "shen-chamber",
+      "master": "public/draft/shen-boyang/legislature-chamber-v1.png",
+      "dest": "public/assets/game/shen/legislature-chamber.webp",
+      "url": "/assets/game/shen/legislature-chamber.webp",
+      "master_sha256": "568d650e805db3ceb691076ab5c7a374e5d28ca7ebddae63eab5c95ed4fb3c95",
+      "dest_sha256": "66b73162e78fdab04228a6de03c017088562d70e47a82bdb0ec8d5543e2923c2",
+      "master_bytes": 2819955,
+      "dest_bytes": 214428,
+      "master_size": [
+        1536,
+        1024
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 78
+    },
+    {
+      "id": "shen-rally",
+      "master": "public/draft/shen-boyang/rally-speaker-v1.png",
+      "dest": "public/assets/game/shen/rally-speaker.webp",
+      "url": "/assets/game/shen/rally-speaker.webp",
+      "master_sha256": "cbcc09d5faca2426098dcc784487b3590f68b2e9c67ead699c82c579fe91b4df",
+      "dest_sha256": "63d0d21fd0e88fe4bbca3cf4cea311ff8e69dc2b969324560e0a8c0bf2bb8278",
+      "master_bytes": 2123516,
+      "dest_bytes": 191514,
+      "master_size": [
+        1163,
+        1352
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "shen-plaza",
+      "master": "public/draft/shen-boyang/rally-plaza-v1.png",
+      "dest": "public/assets/game/shen/rally-plaza.webp",
+      "url": "/assets/game/shen/rally-plaza.webp",
+      "master_sha256": "0388bf1c927d078773f3d89e090c5203470ed6e96bea31ecf94bf8798700cfe5",
+      "dest_sha256": "e1e648f6bd29d10de679f843d2b02907cfd9e07d64773827277cd041851653fe",
+      "master_bytes": 3160635,
+      "dest_bytes": 299038,
+      "master_size": [
+        1536,
+        1024
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 78
+    },
+    {
+      "id": "shen-ocean",
+      "master": "public/draft/shen-boyang/civic-ocean-v2.png",
+      "dest": "public/assets/game/shen/civic-ocean.webp",
+      "url": "/assets/game/shen/civic-ocean.webp",
+      "master_sha256": "4b074cd0dc2a10bf946982886b3da99600d65041444a46eaccb95d16b51aa5aa",
+      "dest_sha256": "78fd2a7138dd8483e52dc8ffd6279037e2da2ef728b0321c29469cff848c1a59",
+      "master_bytes": 2396713,
+      "dest_bytes": 375818,
+      "master_size": [
+        1672,
+        941
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "wen-question",
+      "master": "public/draft/wen-shijian/question-v1.png",
+      "dest": "public/assets/game/wen/question.webp",
+      "url": "/assets/game/wen/question.webp",
+      "master_sha256": "d5c3e4e43c5724ce88d47cccd75edba1113fff09e2b40cb5e8cbcc05e44ac4b9",
+      "dest_sha256": "5398788b4bfa0b5c1f8e33c6a0e76e0c7d87523e2f425da3815f57c47ca38564",
+      "master_bytes": 1805308,
+      "dest_bytes": 188296,
+      "master_size": [
+        1359,
+        1157
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "wen-actions",
+      "master": "public/draft/wen-shijian/actions-v1.png",
+      "dest": "public/assets/game/wen/actions.webp",
+      "url": "/assets/game/wen/actions.webp",
+      "master_sha256": "57e74fbf36483ea54a6acbd3005242a47372847171458a5ff210072bfe501786",
+      "dest_sha256": "d118c7b5a4d7b3dd265dfeb7bbee9491a2ef9287ad2e96c7d18855663eba7d6b",
+      "master_bytes": 2590703,
+      "dest_bytes": 285094,
+      "master_size": [
+        1536,
+        1024
+      ],
+      "max_edge": 1600,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "wen-expressions",
+      "master": "public/draft/wen-shijian/expressions-v1.png",
+      "dest": "public/assets/game/wen/expressions.webp",
+      "url": "/assets/game/wen/expressions.webp",
+      "master_sha256": "276b816e8d64c26a6d4f79b40794daae604b7bcfdd42583addeb63a72c3a4ced",
+      "dest_sha256": "07ca30164da4871958c9cd0fc8a9af77e74daf82de8073b05e70f7ebafe12d12",
+      "master_bytes": 2627012,
+      "dest_bytes": 285064,
+      "master_size": [
+        1536,
+        1024
+      ],
+      "max_edge": 1600,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "wen-props",
+      "master": "public/draft/wen-shijian/props-v1.png",
+      "dest": "public/assets/game/wen/props.webp",
+      "url": "/assets/game/wen/props.webp",
+      "master_sha256": "06674000ce574ab96e32593424d6740a1a9178771b8cf1778e1b4d1d434f0b8a",
+      "dest_sha256": "09342b052a8cbf3f1f338dcdcbd74a08d9a6ace007fa3a955628d8e4802119aa",
+      "master_bytes": 2202553,
+      "dest_bytes": 220994,
+      "master_size": [
+        1536,
+        1024
+      ],
+      "max_edge": 1600,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "wen-chamber",
+      "master": "public/draft/wen-shijian/chamber-v1.png",
+      "dest": "public/assets/game/wen/chamber.webp",
+      "url": "/assets/game/wen/chamber.webp",
+      "master_sha256": "08c194f95f4be00ff5c555ce40c74e62c023f11b8423632c39a9708893628c4d",
+      "dest_sha256": "1022c0823890013fc29b7e5dcc6cfb2de56ab8c5c448e183311cb8dbafa30b1e",
+      "master_bytes": 2489332,
+      "dest_bytes": 179748,
+      "master_size": [
+        1536,
+        1024
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 78
+    },
+    {
+      "id": "cai-pointing",
+      "master": "public/draft/cai-yingwen/pointing-v1.png",
+      "dest": "public/assets/game/cai/pointing.webp",
+      "url": "/assets/game/cai/pointing.webp",
+      "master_sha256": "496748e7ddc96bb0bff8b58549c9245f53e7a164ceca4f410d381cafe152a2f0",
+      "dest_sha256": "02d2dce0b616b1fe54d91ff64103b22b817c7b2548a702c8f3a712e2cdc55032",
+      "master_bytes": 540143,
+      "dest_bytes": 49306,
+      "master_size": [
+        609,
+        864
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "cai-actions",
+      "master": "public/draft/cai-yingwen/actions-v1.png",
+      "dest": "public/assets/game/cai/actions.webp",
+      "url": "/assets/game/cai/actions.webp",
+      "master_sha256": "5d35933c40a1e34bb0fc5b0c096888f734efb88cccda0502dc20a491b6ff79c1",
+      "dest_sha256": "b4be6a53e71d08827fc5344b3bfab15f96560a2cef9a5535d691f8e8542a1665",
+      "master_bytes": 1694267,
+      "dest_bytes": 176052,
+      "master_size": [
+        1536,
+        1024
+      ],
+      "max_edge": 1600,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "cai-expressions",
+      "master": "public/draft/cai-yingwen/expressions-v1.png",
+      "dest": "public/assets/game/cai/expressions.webp",
+      "url": "/assets/game/cai/expressions.webp",
+      "master_sha256": "33657a8813090e052ae29cdff93f3e5593dc70a64b0f5d0f66c3e11541c2191f",
+      "dest_sha256": "f529adb51b68125bd7ac23380bc03590d463c39139328b38d821304c25b6a85b",
+      "master_bytes": 1480506,
+      "dest_bytes": 148178,
+      "master_size": [
+        1536,
+        1024
+      ],
+      "max_edge": 1600,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "cai-props",
+      "master": "public/draft/cai-yingwen/props-v1.png",
+      "dest": "public/assets/game/cai/props.webp",
+      "url": "/assets/game/cai/props.webp",
+      "master_sha256": "c12bb1f0c934199741d74b62356616b93aaf33cb58de01983f389d7a87ad18a5",
+      "dest_sha256": "592d7ba8e174aad5667e5dd4c982955431a7c8d8a3a555acf2b45f7375997fa6",
+      "master_bytes": 1454379,
+      "dest_bytes": 149656,
+      "master_size": [
+        1536,
+        1024
+      ],
+      "max_edge": 1600,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "cai-office",
+      "master": "public/draft/cai-yingwen/office-v1.png",
+      "dest": "public/assets/game/cai/office.webp",
+      "url": "/assets/game/cai/office.webp",
+      "master_sha256": "facd20ad7ec13a8851ce0edb2f77ec5d67b31cedd429cab362b1bf10f0765e56",
+      "dest_sha256": "e60438e0e7bda3066f31869274230c4588f67a917fccb88a2a6dbe18ffc1926c",
+      "master_bytes": 1940200,
+      "dest_bytes": 159042,
+      "master_size": [
+        864,
+        1152
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 78
+    },
+    {
+      "id": "cai-mountain",
+      "master": "public/draft/cai-yingwen/mountain-v1.png",
+      "dest": "public/assets/game/cai/mountain.webp",
+      "url": "/assets/game/cai/mountain.webp",
+      "master_sha256": "b84ef16507828a09d1e98271027b65dc77e4283329bfb5b5dd96cea468262e81",
+      "dest_sha256": "60d07a1397eb0bcb6338a530e287b1c1f7d6ab352cd52a6cd86f0c791eeb8b34",
+      "master_bytes": 1898075,
+      "dest_bytes": 173310,
+      "master_size": [
+        1280,
+        720
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "cai-crowd",
+      "master": "public/draft/cai-yingwen/crowd-v1.png",
+      "dest": "public/assets/game/cai/crowd.webp",
+      "url": "/assets/game/cai/crowd.webp",
+      "master_sha256": "fc30d63d62440fdbeeb031e73a6436153b909cb19503af75733ce232edf29f61",
+      "dest_sha256": "77229b0d118af65bdc51076abab57ade25b29662604d3b95bf47758cea56315d",
+      "master_bytes": 460643,
+      "dest_bytes": 24326,
+      "master_size": [
+        1280,
+        720
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "cai-arrows",
+      "master": "public/draft/cai-yingwen/arrows-v1.png",
+      "dest": "public/assets/game/cai/arrows.webp",
+      "url": "/assets/game/cai/arrows.webp",
+      "master_sha256": "f423fdc82bac787f7f973eea8108df05d91dd3524f8409f60dbfe96ebf8d47c5",
+      "dest_sha256": "8bed431b3fd147f268a8fefa5d83677034e2508cec857aa28f46b6dffd56b6d8",
+      "master_bytes": 527676,
+      "dest_bytes": 33120,
+      "master_size": [
+        1024,
+        1024
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    },
+    {
+      "id": "plaque",
+      "master": "public/draft/ui/laurel-plaque-candidate-v3.png",
+      "dest": "public/assets/game/ui/plaque.webp",
+      "url": "/assets/game/ui/plaque.webp",
+      "master_sha256": "419b174d4a7dc1d38c12b3ad692a07d9e65a9d104ce9f13ce0397f48659977f9",
+      "dest_sha256": "170f58c12ea449d7c9923d0944001298cbc97e9989a025f2ad4c41abb2bb47d6",
+      "master_bytes": 1992763,
+      "dest_bytes": 111954,
+      "master_size": [
+        2172,
+        724
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
+    }
+  ]
+}

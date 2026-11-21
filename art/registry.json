@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "agentLookup": [
+    "先讀 art/README.md，再讀該角色 art/working/bosses/<slug>/KIT.md。",
+    "禁止搬移、改名既有 boss 資料夾。",
+    "禁止另建 art/characters 或其他平行根目錄。",
+    "新角色先經使用者授權，再用 npm run scaffold:character-kit 建立四層空殼。",
+    "顯示名稱與 slug 以 docs/G0-03-Fictional-Names-v1.0.md 為準；C005 仍留給魯彥彥。"
+  ],
+  "layout": {
+    "references": "art/references/bosses/<slug>/",
+    "working": "art/working/bosses/<slug>/",
+    "kit": "art/working/bosses/<slug>/KIT.md",
+    "draft": "public/draft/<slug>/",
+    "spec": "docs/bosses/<id>-<slug>.md",
+    "acceptance": "docs/acceptance/<slug>/",
+    "released": "public/assets/bosses/<slug>/"
+  },
+  "characters": [
+    {
+      "id": "C001",
+      "name": "小心心",
+      "slug": "xu-qiaoxin",
+      "stage": "xu",
+      "kit": "art/working/bosses/xu-qiaoxin/KIT.md",
+      "status": "lookup-only",
+      "notes": "歷史拆件保留原位；不要整理進四層。"
+    },
+    {
+      "id": "C002",
+      "name": "小灣灣",
+      "slug": "chiang-wanan",
+      "stage": "chiang",
+      "kit": "art/working/bosses/chiang-wanan/KIT.md",
+      "status": "lookup-only",
+      "notes": "西裝／皇冠兩套歷史拆件保留原位。"
+    },
+    {
+      "id": "C003",
+      "name": "小洋洋",
+      "slug": "shen-boyang",
+      "stage": "shen",
+      "kit": "art/working/bosses/shen-boyang/KIT.md",
+      "status": "lookup-only",
+      "notes": "立院／群眾歷史拆件保留原位。"
+    },
+    {
+      "id": "C004",
+      "name": "問世間",
+      "slug": "wen-shijian",
+      "stage": "wen",
+      "kit": "art/working/bosses/wen-shijian/KIT.md",
+      "status": "preview-kit",
+      "notes": "可玩預覽圖集在 public/draft/wen-shijian；使用者原圖未入 Git。"
+    },
+    {
+      "id": "C005",
+      "name": "魯彥彥",
+      "slug": null,
+      "stage": null,
+      "kit": null,
+      "status": "named-only",
+      "notes": "僅命名。未授權前不得建素材夾或占用 C005 以外編號。"
+    },
+    {
+      "id": "C006",
+      "name": "辣台妹",
+      "slug": "cai-yingwen",
+      "stage": "cai",
+      "kit": "art/working/bosses/cai-yingwen/KIT.md",
+      "status": "preview-kit",
+      "notes": "四層已對齊；人物封裝 npm run package:character-kit -- --character=cai。"
+    }
+  ]
+}

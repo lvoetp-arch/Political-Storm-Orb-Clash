@@ -1,4 +1,4 @@
-import {startTeam} from './team-flow-helper.mjs';
+import {dismissHomeNotice,startTeam} from './team-flow-helper.mjs';
 import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
 import {mkdir} from 'node:fs/promises';
@@ -10,7 +10,7 @@ const server=spawn(process.execPath,['node_modules/vite/bin/vite.js',...(product
 let output='';server.stdout.on('data',d=>output+=d);server.stderr.on('data',d=>output+=d);
 let browser;
 const base=`http://127.0.0.1:${port}`;
-const names={xu:'小心心',chiang:'小灣灣',shen:'小洋洋'};
+const names={xu:'小心心',chiang:'小灣灣',shen:'小洋洋',wen:'問世間',cai:'辣台妹'};
 try {
   let ready=false;for(let i=0;i<100;i++){
     if(server.exitCode!==null)throw Error(output);
@@ -23,16 +23,31 @@ try {
   const evidence=production?'test-results/game-flow-production':'docs/acceptance/game-flow';await mkdir(evidence,{recursive:true});
   await page.goto(base);await page.locator('.ensemble-art').evaluate(img=>img.decode());
   assert.equal(await page.locator('canvas[data-battle]').count(),0);
-  assert.equal(await page.title(),'政壇風暴：轉珠攻防戰');
-  assert.ok(!/徐巧芯|許小心|徐小心|講灣灣|沉波羊|請別再傳/.test(await page.locator('main').innerText()));
+  assert.equal(await page.title(),'政治轉圈圈');
+  const notice=page.locator('dialog.home-notice');
+  assert.equal(await notice.evaluate(el=>el instanceof HTMLDialogElement&&el.open),false);
+  assert.ok(!/徐巧芯|許小心|徐小心|講灣灣|沉波羊|請別再傳|王世堅|蔡英文/.test(await page.locator('main').innerText()));
+  const hook=await page.locator('.home-hook').boundingBox();
+  const caption=await page.locator('.home-caption').boundingBox();
+  const start=await page.getByRole('button',{name:/開始遊戲/}).boundingBox();
+  const footer=await page.locator('.home-bottom footer').boundingBox();
+  const credit=await page.locator('.home-credit').boundingBox();
+  assert.ok(hook&&caption&&start&&footer&&credit);
+  assert.ok(hook.y<caption.y&&caption.y<start.y&&start.y+start.height<footer.y&&footer.y<credit.y);
+  assert.match(await page.locator('.home-credit').innerText(),/一個人做的/);
   await page.screenshot({path:`${evidence}/home-390.png`});
   for(const size of [{width:393,height:780},{width:360,height:640},{width:844,height:390},{width:1440,height:900},{width:390,height:844}]){
-    await page.setViewportSize(size);
+    await page.setViewportSize(size);if(size.width>size.height&&Math.min(size.width,size.height)<=600){await page.locator('.portrait-orientation').waitFor({state:'visible'});continue;}await page.locator('.portrait-orientation').waitFor({state:'hidden'});
     const bounds=await page.getByRole('button',{name:/開始遊戲/}).boundingBox();
     assert.ok(bounds&&bounds.x>=0&&bounds.y>=0&&bounds.y+bounds.height<=size.height&&bounds.x+bounds.width<=size.width);
   }
   await page.getByRole('button',{name:/開始遊戲/}).click();
-  assert.equal(await page.getByRole('group',{name:'選擇對手'}).getByRole('button').count(),3);
+  await notice.waitFor();
+  assert.match(await notice.innerText(),/akashicnavi@gmail.com/);
+  assert.ok(!/徐巧芯|許小心|徐小心|講灣灣|沉波羊|請別再傳|王世堅|蔡英文/.test(await notice.innerText()));
+  await page.screenshot({path:`${evidence}/home-notice.png`});
+  await dismissHomeNotice(page);
+  assert.equal(await page.getByRole('group',{name:'選擇對手'}).getByRole('button').count(),5);
   assert.equal(await page.getByRole('group',{name:'選擇難度'}).getByRole('button').count(),3);
   const state=()=>page.locator('canvas[data-battle]').evaluate(c=>c.__boardSnapshot());
   const battleReady=async()=>{
@@ -51,13 +66,13 @@ try {
     await page.getByRole('heading',{name:'選擇你的對手',exact:false}).waitFor();
   };
   // Every opponent/difficulty is immediately usable; exiting clears the old runtime.
-  for(const stage of ['xu','chiang','shen'])for(const difficulty of ['easy','normal','hard']){
+  for(const stage of ['xu','chiang','shen','wen','cai'])for(const difficulty of ['easy','normal','hard']){
     await enter(stage,difficulty);
     assert.equal(await page.getByRole('combobox').count(),0);
     assert.match(await page.locator('canvas[data-battle]').getAttribute('aria-label'),new RegExp(names[stage]));
     if(!production){
       const initial=await state();assert.equal(initial.battle.difficulty,difficulty);assert.equal(initial.battle.stage,stage);
-      assert.equal(initial.battle.bossHp,Math.floor((stage==='xu'?1250000:600000)*({easy:.7,normal:1,hard:1.25})[difficulty]));
+      assert.equal(initial.battle.bossHp,Math.floor((stage==='xu'||stage==='wen'||stage==='cai'?1250000:600000)*({easy:.7,normal:1,hard:1.25})[difficulty]));
       await page.getByRole('button',{name:'返回選擇對手',exact:true}).click();assert.equal((await state()).paused,true);
       await page.getByRole('button',{name:'繼續戰鬥',exact:true}).click();assert.equal((await state()).paused,false);assert.equal((await state()).turn,0);
       await page.evaluate(()=>{window.__oldSnapshot=document.querySelector('canvas[data-battle]').__boardSnapshot;});
@@ -68,12 +83,12 @@ try {
       await page.waitForTimeout(80);assert.equal((await page.evaluate(()=>window.__oldSnapshot())).renderedFrames,old.renderedFrames);
     }
   }
-  console.log(production?'PASS all 9 built opponent/difficulty choices, leave and repeated entry':'PASS all 9 opponent/difficulty choices, no in-battle selector, cancel/leave, disposed RAF/audio and repeated entry');
+  console.log(production?'PASS all 15 built opponent/difficulty choices, leave and repeated entry':'PASS all 15 opponent/difficulty choices, no in-battle selector, cancel/leave, disposed RAF/audio and repeated entry');
   await page.getByRole('button',{name:'挑戰小灣灣',exact:true}).click();await page.locator('.opponent-picker[data-selected=chiang][data-moving=false]').waitFor();
   assert.equal(await page.locator('.encounter-info,.feature-list,.opponent-tabs').count(),0);await page.screenshot({path:`${evidence}/selection-390.png`});
   // Scrolling keeps every control reachable in small and landscape layouts.
   for(const size of [{width:360,height:640},{width:844,height:390},{width:390,height:844}]){
-    await page.setViewportSize(size);await page.getByRole('button',{name:/開始挑戰/}).scrollIntoViewIfNeeded();
+    await page.setViewportSize(size);if(size.width>size.height&&Math.min(size.width,size.height)<=600){await page.locator('.portrait-orientation').waitFor({state:'visible'});continue;}await page.locator('.portrait-orientation').waitFor({state:'hidden'});await page.getByRole('button',{name:/開始挑戰/}).scrollIntoViewIfNeeded();
     const bounds=await page.getByRole('button',{name:/開始挑戰/}).boundingBox();assert.ok(bounds.y>=0&&bounds.y+bounds.height<=size.height+1);
   }
   await enter('xu','hard');

@@ -9,10 +9,8 @@
       "path": "art/approved/bosses/xu-qiaoxin/C001-expression-attack-master-v001.png",
       "sha256": "923e0ec78b4c09b0a58788e24753f977ef8a580da595c7d334e0d51ca3840386",
       "bytes": 1850704,
-      "usage": [
-        "src/ui/boardView.ts"
-      ],
-      "status": "runtime-preview",
+      "usage": [],
+      "status": "approved-directory-unverified",
       "releaseApproval": null,
       "licenseStatus": "unverified",
       "bakedText": "not-audited",
@@ -28,10 +26,8 @@
       "path": "art/approved/bosses/xu-qiaoxin/C001-expression-forceful-master-v001.png",
       "sha256": "3f1f6dfc846d1888456cf6668575f0c987874b03a8de5d93e82b62c4ae3992b7",
       "bytes": 1857553,
-      "usage": [
-        "src/ui/boardView.ts"
-      ],
-      "status": "runtime-preview",
+      "usage": [],
+      "status": "approved-directory-unverified",
       "releaseApproval": null,
       "licenseStatus": "unverified",
       "bakedText": "not-audited",
@@ -47,12 +43,8 @@
       "path": "art/approved/bosses/xu-qiaoxin/C001-expression-idle-master-v001.png",
       "sha256": "8defe2f280ea6a73085167a63cdcc3b3a572a4fcc5002232e9a80fbd7533d3f7",
       "bytes": 1909214,
-      "usage": [
-        "src/content/encounters.ts",
-        "src/content/playerRoster.ts",
-        "src/ui/boardView.ts"
-      ],
-      "status": "runtime-preview",
+      "usage": [],
+      "status": "approved-directory-unverified",
       "releaseApproval": null,
       "licenseStatus": "unverified",
       "bakedText": "not-audited",
@@ -160,16 +152,27 @@
       ]
     },
     {
+      "id": "asset-cac63134893114bf",
+      "owner": "shared",
+      "category": "home",
+      "path": "art/concepts/home/ensemble-cover-five-v3.jpg",
+      "sha256": "5a928b55e107370bb5ad5fd5d1a1d5c8d1e84745a625a73fb6d49401c72a0c91",
+      "bytes": 373883,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
       "id": "asset-8260b36ed5130a2e",
       "owner": "shared",
       "category": "home",
       "path": "art/concepts/home/ensemble-cover-light-v2.png",
       "sha256": "c508a7dac62af98309976492c199a599f14d1d1af230fbca54d3f2866a103b3e",
       "bytes": 2396448,
-      "usage": [
-        "src/ui/gameApp.ts"
-      ],
-      "status": "runtime-preview",
+      "usage": [],
+      "status": "reference-or-candidate",
       "releaseApproval": null,
       "licenseStatus": "unverified",
       "bakedText": "not-audited",
@@ -177,6 +180,139 @@
         1024,
         1536
       ]
+    },
+    {
+      "id": "asset-c2412b82d896c357",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/references/bosses/cai-yingwen/a3-user-skill-01-calm-storyboard.png",
+      "sha256": "e4a55560890c6c8d9f9bdf7ee98e2ccef5325eeff73ec61b75a2633e26ff3a87",
+      "bytes": 521017,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        545,
+        354
+      ]
+    },
+    {
+      "id": "asset-8798957afa458e74",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/references/bosses/cai-yingwen/a3-user-skill-02-entrance-storyboard.png",
+      "sha256": "15c9eda27411ad46aa00a39dba40d01ba64c5e9358287f3642ec38a463018ed8",
+      "bytes": 534976,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        541,
+        376
+      ]
+    },
+    {
+      "id": "asset-548cc6f41a6a5c10",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/references/bosses/cai-yingwen/a3-user-skill-03-reform-storyboard.png",
+      "sha256": "11572818615d9a9ba63972e757268f2c329f1875d242b1f988e20e24fdacdbcb",
+      "bytes": 476695,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        536,
+        317
+      ]
+    },
+    {
+      "id": "asset-7813a4a0a3286faa",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/references/bosses/cai-yingwen/a3-user-skill-04-boba-storyboard.png",
+      "sha256": "4e0d381c32eac9d47a5194dccf585b8c21f4ebfd9806520a039b0be7a9da973a",
+      "bytes": 540514,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        551,
+        389
+      ]
+    },
+    {
+      "id": "asset-342e64273c2e4ea9",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/references/bosses/cai-yingwen/skill-sheet-01-calm-command.jpg",
+      "sha256": "e60096c3d2244c291c70fd8625f506ba040b7829c503ccbe2a003dbdab3decd4",
+      "bytes": 372461,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-1c542000b253c8bb",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/references/bosses/cai-yingwen/skill-sheet-02-entrance.jpg",
+      "sha256": "6b50dc58ba1fa2b04c272c88d0daa098b36120a70a3bba8bfbb44b15d07670ed",
+      "bytes": 360663,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-dc0ff7e00ca5b731",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/references/bosses/cai-yingwen/skill-sheet-03-reform.jpg",
+      "sha256": "d74ad31e8855f4bb6f0460615b7eccc3d26809818cdf16ce4abb4efe9bd8a7e8",
+      "bytes": 377328,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-6d1560984dbcf26a",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/references/bosses/cai-yingwen/skill-sheet-04-boba.jpg",
+      "sha256": "db7158c3caed3664f76a2447fd3733ffb5b6dcb5d476f59440a1d3a9876f7a06",
+      "bytes": 351201,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-a1ef7591c55a2801",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/references/bosses/cai-yingwen/three-pose-halfbody.jpg",
+      "sha256": "d94082b680fe4d052ba90e249e54f25fb4de4deec80550938615ad666b72a4c6",
+      "bytes": 214017,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
     },
     {
       "id": "asset-11d1ff9868981d5d",
@@ -755,6 +891,249 @@
         942,
         1670
       ]
+    },
+    {
+      "id": "asset-11a310016ededc4b",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/a-captain-crowd-only.png",
+      "sha256": "6a47a2a88cf6c46f892a7e337bdd496de91aac0ff731c79db8e65d45dea9536e",
+      "bytes": 16724,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        230,
+        42
+      ]
+    },
+    {
+      "id": "asset-8c50ef7afc671509",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/a-captain-effect.png",
+      "sha256": "897e616d2ea43a88a00fb8c6905bd72d6288acd7c02aa0047a5ac53d0fdf9c99",
+      "bytes": 49381,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        295,
+        80
+      ]
+    },
+    {
+      "id": "asset-cb58d53a398967aa",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/a-hike-arrows.png",
+      "sha256": "2c040913eb2a3bd272446dfc2bb994345ea68040617f4addd128b8df39f848f8",
+      "bytes": 11140,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        85,
+        64
+      ]
+    },
+    {
+      "id": "asset-9353c1c00af6ed21",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/a-hike-mountain.png",
+      "sha256": "4ceeaa2dcf3b72347adf0332dc03093af7bf954bf7c88c55fa5b4dcecd23fe7f",
+      "bytes": 16757,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        110,
+        64
+      ]
+    },
+    {
+      "id": "asset-5404b4c799ef78f8",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/a-hike-pose.png",
+      "sha256": "ce447a3755754fed040dcd18f4e98a07801ea2b76ce7d8a780e76ef7a5247d6d",
+      "bytes": 15078,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        100,
+        64
+      ]
+    },
+    {
+      "id": "asset-e33258ed2e97a794",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/b-hike-arrows.png",
+      "sha256": "72495d8ebb34c35c195782b8cef63301ad6e0c207fe3ffada31319ae44d1735d",
+      "bytes": 13721,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        100,
+        55
+      ]
+    },
+    {
+      "id": "asset-2fb89db57119da7c",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/b-hike-mountain.png",
+      "sha256": "4aacd20f3415e57d9838037ac2ea1939a8e97ee2009c1b66620ea8a6105ad649",
+      "bytes": 20987,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        150,
+        55
+      ]
+    },
+    {
+      "id": "asset-c773ec4dbdb77ea5",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/c-captain-crowd-only.png",
+      "sha256": "30eba116a52c4e243ce22d8fadf5257d30a2e22df5dd3ca409d52ead2413f512",
+      "bytes": 13905,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        150,
+        38
+      ]
+    },
+    {
+      "id": "asset-f7a5a9a5a1839fd9",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/c-captain-effect.png",
+      "sha256": "30d8d33c51d3c1c9b73f59093d746e4021e727f854f156d9dcadc49f1f9b86f7",
+      "bytes": 42191,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        220,
+        80
+      ]
+    },
+    {
+      "id": "asset-46af89e678b28cda",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/c-hike-arrows.png",
+      "sha256": "8ccd37418d98423f3b304b43d8e5ccf51668ee4626273d0c4c3e22cfda351108",
+      "bytes": 10212,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        70,
+        64
+      ]
+    },
+    {
+      "id": "asset-07a478fb7c69c9fb",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/c-hike-mountain.png",
+      "sha256": "39374f619c39526915f445454b71f20cbe95bc83759807b0125d818bb7b5ac1a",
+      "bytes": 16101,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        105,
+        64
+      ]
+    },
+    {
+      "id": "asset-b240e08d2e40c3ec",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/c-hike-pose.png",
+      "sha256": "e061f463b273f5d306ef6b95a84cf2580ef64acc573ee23f01e1d80869d5fa9c",
+      "bytes": 14714,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        90,
+        64
+      ]
+    },
+    {
+      "id": "asset-c9eefd0fa6ad84a1",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/cai-captain-crowd-from-a3.jpg",
+      "sha256": "535b3059a4196566308b444b21b2f324d852b92d35dd97e4648e837e76833bac",
+      "bytes": 127963,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-d7ce2ead7326dd76",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/cai-hike-arrows-from-a3.jpg",
+      "sha256": "6fca525926f718c2cbaea275d2fb624d8e5f0ec49695cf71d6a318c833e7979e",
+      "bytes": 143122,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-725bd8caafdfe219",
+      "owner": "C006",
+      "category": "character",
+      "path": "art/working/bosses/cai-yingwen/a3-extracts/cai-hike-mountain-from-a3.jpg",
+      "sha256": "b612675c6a96060acf0d6086b0584726157c5582338501255d8ef8a56d12ddd7",
+      "bytes": 485036,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
     },
     {
       "id": "asset-265f99b58fcfbb55",
@@ -3035,6 +3414,488 @@
       ]
     },
     {
+      "id": "asset-427ca3c215be60a6",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/apple-touch-icon.png",
+      "sha256": "07adc602b2412c0eb4a883ee6ad8bf0b38cae67462a4e00820437a9d4b10bb82",
+      "bytes": 5660,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        180,
+        180
+      ]
+    },
+    {
+      "id": "asset-1dbbe3b59922d66d",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/cai/actions.webp",
+      "sha256": "b4be6a53e71d08827fc5344b3bfab15f96560a2cef9a5535d691f8e8542a1665",
+      "bytes": 176052,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-e472b8f9c486ff33",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/cai/arrows.webp",
+      "sha256": "8bed431b3fd147f268a8fefa5d83677034e2508cec857aa28f46b6dffd56b6d8",
+      "bytes": 33120,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-70dc2bccdd59bda9",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/cai/crowd.webp",
+      "sha256": "77229b0d118af65bdc51076abab57ade25b29662604d3b95bf47758cea56315d",
+      "bytes": 24326,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-e06cbed24348f03a",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/cai/expressions.webp",
+      "sha256": "f529adb51b68125bd7ac23380bc03590d463c39139328b38d821304c25b6a85b",
+      "bytes": 148178,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-36d394c0a62ce60e",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/cai/mountain.webp",
+      "sha256": "60d07a1397eb0bcb6338a530e287b1c1f7d6ab352cd52a6cd86f0c791eeb8b34",
+      "bytes": 173310,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-e19ca1e2eede9d7d",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/cai/office.webp",
+      "sha256": "e60438e0e7bda3066f31869274230c4588f67a917fccb88a2a6dbe18ffc1926c",
+      "bytes": 159042,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-1cc922ad34782104",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/cai/pointing.webp",
+      "sha256": "02d2dce0b616b1fe54d91ff64103b22b817c7b2548a702c8f3a712e2cdc55032",
+      "bytes": 49306,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-3d60c2827fc95abd",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/cai/props.webp",
+      "sha256": "592d7ba8e174aad5667e5dd4c982955431a7c8d8a3a555acf2b45f7375997fa6",
+      "bytes": 149656,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-04c9aa82d7fe37a6",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/chiang/advisor.webp",
+      "sha256": "b28a7f5b8e8247625c1982533e454642d3b80c5af68e282e625dc757f221d6d3",
+      "bytes": 141136,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-6ecab4f0ed59d5f1",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/chiang/civic-press.webp",
+      "sha256": "b17d879e143f2378dceb63982c5f2c292e9e6fa35ce6f35d4c7118a6c542e569",
+      "bytes": 337112,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-912051bdd1e42e28",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/chiang/crown.webp",
+      "sha256": "97e90eac4ecc48af6d5e6841fb04622b24245af1ebf9f3cd251c4eab140aa14b",
+      "bytes": 228756,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-9f97006ac065bb55",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/chiang/suit.webp",
+      "sha256": "f320bad161b84d67abc2594d2d3caedabbd66cd661d9866fcc509c85d1493031",
+      "bytes": 142218,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-8a400509580cc7f3",
+      "owner": "shared",
+      "category": "home",
+      "path": "public/assets/game/home/ensemble-cover.webp",
+      "sha256": "858a17a8f790f409e7b23ebdee87cb952ed1f1f6435dd44406728a2480dd528c",
+      "bytes": 80624,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-baf57a48175a604f",
+      "owner": "shared",
+      "category": "effect",
+      "path": "public/assets/game/shen/civic-ocean.webp",
+      "sha256": "78fd2a7138dd8483e52dc8ffd6279037e2da2ef728b0321c29469cff848c1a59",
+      "bytes": 375818,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-7d69d01e5500b286",
+      "owner": "shared",
+      "category": "scene",
+      "path": "public/assets/game/shen/legislature-chamber.webp",
+      "sha256": "66b73162e78fdab04228a6de03c017088562d70e47a82bdb0ec8d5543e2923c2",
+      "bytes": 214428,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-b2cfb98e24ad0349",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/shen/legislature-closeup.webp",
+      "sha256": "2413f460413c03da92c60437e8b0290133f319c13aff3a92c15103e44f9270e6",
+      "bytes": 178360,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-75682ef58ddfe883",
+      "owner": "shared",
+      "category": "scene",
+      "path": "public/assets/game/shen/rally-plaza.webp",
+      "sha256": "e1e648f6bd29d10de679f843d2b02907cfd9e07d64773827277cd041851653fe",
+      "bytes": 299038,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-9b1b6170502d7f41",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/shen/rally-speaker.webp",
+      "sha256": "63d0d21fd0e88fe4bbca3cf4cea311ff8e69dc2b969324560e0a8c0bf2bb8278",
+      "bytes": 191514,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-e416347fa5f851ab",
+      "owner": "shared",
+      "category": "ui",
+      "path": "public/assets/game/ui/plaque.webp",
+      "sha256": "170f58c12ea449d7c9923d0944001298cbc97e9989a025f2ad4c41abb2bb47d6",
+      "bytes": 111954,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-5b0ccfc42a5e6550",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/wen/actions.webp",
+      "sha256": "d118c7b5a4d7b3dd265dfeb7bbee9491a2ef9287ad2e96c7d18855663eba7d6b",
+      "bytes": 285094,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-65bf475beb4cfb7f",
+      "owner": "shared",
+      "category": "scene",
+      "path": "public/assets/game/wen/chamber.webp",
+      "sha256": "1022c0823890013fc29b7e5dcc6cfb2de56ab8c5c448e183311cb8dbafa30b1e",
+      "bytes": 179748,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-e0e279069b555162",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/wen/expressions.webp",
+      "sha256": "07ca30164da4871958c9cd0fc8a9af77e74daf82de8073b05e70f7ebafe12d12",
+      "bytes": 285064,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-f4199557c4bb0e6d",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/wen/props.webp",
+      "sha256": "09342b052a8cbf3f1f338dcdcbd74a08d9a6ace007fa3a955628d8e4802119aa",
+      "bytes": 220994,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-6542072dd0507f07",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/wen/question.webp",
+      "sha256": "5398788b4bfa0b5c1f8e33c6a0e76e0c7d87523e2f425da3815f57c47ca38564",
+      "bytes": 188296,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-653ff02baa9838cb",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/xu/actions.webp",
+      "sha256": "64b87c76a8d179f1b47f665255047c88e68f92bafa382e315943839c94c693bc",
+      "bytes": 132472,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-2ba100ff7db87761",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/xu/expression-attack.webp",
+      "sha256": "a906753889b98215c9a861608494bbf05c9c411a6c07e952c059d9e294663933",
+      "bytes": 185236,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-3ca6665cc60bb0ff",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/xu/expression-forceful.webp",
+      "sha256": "31bfa2944ccbfab8f54f5142633093e7f447971269d56fa0ac520c52f463c4d3",
+      "bytes": 186328,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-5b4b1b6631b42609",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/xu/expression-idle.webp",
+      "sha256": "921d0333b1118b894785f83f95b70d58e979bc6b12f6eeec1ac6d9724d24b9e1",
+      "bytes": 188852,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-bbea8e6fd71254d1",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/xu/idle-body.webp",
+      "sha256": "51065507b09863abe1302166551e676ae8bb2b3b3390b21cc60a1ca6d5c1a665",
+      "bytes": 121122,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-98378bd96f62d2ed",
+      "owner": "shared",
+      "category": "scene",
+      "path": "public/assets/game/xu/press-storm.webp",
+      "sha256": "d9eafec4deaba5ad38b16baf1ed679ca282baecb14114f0a8f6fce5a6b530252",
+      "bytes": 278562,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-6b0941cecf1b968e",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/assets/game/xu/props.webp",
+      "sha256": "f2e42c6f22a22501f4dfb965b2179121cb3b629731ccddb2d166996128194932",
+      "bytes": 38546,
+      "usage": [
+        "src/content/gameImages.ts"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
       "id": "asset-e4b95cdf2fb69891",
       "owner": "shared",
       "category": "orb",
@@ -3426,7 +4287,7 @@
       "sha256": "53816279ed5071c9e02ea9b54004876b2c5c874bbc11bec433ee61300091c704",
       "bytes": 326081,
       "usage": [
-        "src/ui/boardView.ts"
+        "src/content/gameImages.ts"
       ],
       "status": "runtime-preview",
       "releaseApproval": null,
@@ -3455,18 +4316,184 @@
       ]
     },
     {
+      "id": "asset-32bec8f286ad6fb2",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/actions-v1.png",
+      "sha256": "5d35933c40a1e34bb0fc5b0c096888f734efb88cccda0502dc20a491b6ff79c1",
+      "bytes": 1694267,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-25686c205ad09ba8",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/arrows-v1.png",
+      "sha256": "f423fdc82bac787f7f973eea8108df05d91dd3524f8409f60dbfe96ebf8d47c5",
+      "bytes": 527676,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "asset-f7f8ac7c01f42399",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/crowd-v1.png",
+      "sha256": "fc30d63d62440fdbeeb031e73a6436153b909cb19503af75733ce232edf29f61",
+      "bytes": 460643,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "asset-33ca94ce3131313f",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/expressions-v1.png",
+      "sha256": "33657a8813090e052ae29cdff93f3e5593dc70a64b0f5d0f66c3e11541c2191f",
+      "bytes": 1480506,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-50cebd8bdb90e6d8",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/fullbody-v1.png",
+      "sha256": "dfc3b3a88a51cd67afeabaeee0d571b344508704a5c312662def8d7d00052957",
+      "bytes": 332606,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        378,
+        1147
+      ]
+    },
+    {
+      "id": "asset-9bd51ce5d134202a",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/mountain-v1.png",
+      "sha256": "b84ef16507828a09d1e98271027b65dc77e4283329bfb5b5dd96cea468262e81",
+      "bytes": 1898075,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "asset-59b213dc9325e251",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/office-v1.png",
+      "sha256": "facd20ad7ec13a8851ce0edb2f77ec5d67b31cedd429cab362b1bf10f0765e56",
+      "bytes": 1940200,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        864,
+        1152
+      ]
+    },
+    {
+      "id": "asset-c2575cc5ff6046e0",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/pointing-v1.png",
+      "sha256": "496748e7ddc96bb0bff8b58549c9245f53e7a164ceca4f410d381cafe152a2f0",
+      "bytes": 540143,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        609,
+        864
+      ]
+    },
+    {
+      "id": "asset-04c180c843f57311",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/props-v1.png",
+      "sha256": "c12bb1f0c934199741d74b62356616b93aaf33cb58de01983f389d7a87ad18a5",
+      "bytes": 1454379,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-c31c82636990bc4d",
+      "owner": "C006",
+      "category": "character",
+      "path": "public/draft/cai-yingwen/ring-v1.png",
+      "sha256": "d9a16f98c03bebe5a2bddbc9d2895622034d1d2aedfef921a30aa046a6004143",
+      "bytes": 992452,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
       "id": "asset-f308efcfbfcb8543",
       "owner": "C002",
       "category": "character",
       "path": "public/draft/chiang-wanan/civic-press-preview.png",
       "sha256": "e6b144ae3b5802dd686558634163e5a159daa31ef058974a19a55179073cde15",
       "bytes": 3005314,
-      "usage": [
-        "src/content/encounters.ts",
-        "src/content/playerRoster.ts",
-        "src/ui/boardView.ts"
-      ],
-      "status": "runtime-preview",
+      "usage": [],
+      "status": "reference-or-candidate",
       "releaseApproval": null,
       "licenseStatus": "unverified",
       "bakedText": "not-audited",
@@ -3482,11 +4509,8 @@
       "path": "public/draft/chiang-wanan/crown-upper-preview.png",
       "sha256": "04090c3fd9b4bd5bafe72036b3ccebdbf3e2d27957e421d97f25c52614cabf9e",
       "bytes": 2211896,
-      "usage": [
-        "src/content/playerRoster.ts",
-        "src/ui/boardView.ts"
-      ],
-      "status": "runtime-preview",
+      "usage": [],
+      "status": "reference-or-candidate",
       "releaseApproval": null,
       "licenseStatus": "unverified",
       "bakedText": "not-audited",
@@ -3502,10 +4526,8 @@
       "path": "public/draft/chiang-wanan/mysterious-advisor-v1.png",
       "sha256": "0f25a8673c5cf9a2f12ca9ebdc3e43cd846b3e20912e7dc9c99220f5ab4f0ea4",
       "bytes": 1304217,
-      "usage": [
-        "src/ui/boardView.ts"
-      ],
-      "status": "runtime-preview",
+      "usage": [],
+      "status": "reference-or-candidate",
       "releaseApproval": null,
       "licenseStatus": "unverified",
       "bakedText": "not-audited",
@@ -3521,12 +4543,8 @@
       "path": "public/draft/chiang-wanan/suit-upper-preview.png",
       "sha256": "bd72f842fe3f9d89559eb1c6cbc3062dc38a09eed6097768e35c4275fd6af67e",
       "bytes": 1837393,
-      "usage": [
-        "src/content/encounters.ts",
-        "src/content/playerRoster.ts",
-        "src/ui/boardView.ts"
-      ],
-      "status": "runtime-preview",
+      "usage": [],
+      "status": "reference-or-candidate",
       "releaseApproval": null,
       "licenseStatus": "unverified",
       "bakedText": "not-audited",
@@ -3559,12 +4577,8 @@
       "path": "public/draft/scenes/press-storm-candidate-v3.png",
       "sha256": "b3813b03a372b09c61fc700559a28a03db6303c17b95601f92b82ca90200eee9",
       "bytes": 2823982,
-      "usage": [
-        "src/content/encounters.ts",
-        "src/content/playerRoster.ts",
-        "src/ui/boardView.ts"
-      ],
-      "status": "runtime-preview",
+      "usage": [],
+      "status": "reference-or-candidate",
       "releaseApproval": null,
       "licenseStatus": "unverified",
       "bakedText": "not-audited",
@@ -3580,10 +4594,8 @@
       "path": "public/draft/shen-boyang/civic-ocean-v2.png",
       "sha256": "4b074cd0dc2a10bf946982886b3da99600d65041444a46eaccb95d16b51aa5aa",
       "bytes": 2396713,
-      "usage": [
-        "src/ui/boardView.ts"
-      ],
-      "status": "runtime-preview",
+      "usage": [],
+      "status": "reference-or-candidate",
       "releaseApproval": null,
       "licenseStatus": "unverified",
       "bakedText": "not-audited",
@@ -3599,12 +4611,8 @@
       "path": "public/draft/shen-boyang/legislature-chamber-v1.png",
       "sha256": "568d650e805db3ceb691076ab5c7a374e5d28ca7ebddae63eab5c95ed4fb3c95",
       "bytes": 2819955,
-      "usage": [
-        "src/content/encounters.ts",
-        "src/content/playerRoster.ts",
-        "src/ui/boardView.ts"
-      ],
-      "status": "runtime-preview",
+      "usage": [],
+      "status": "reference-or-candidate",
       "releaseApproval": null,
       "licenseStatus": "unverified",
       "bakedText": "not-audited",
@@ -3620,12 +4628,8 @@
       "path": "public/draft/shen-boyang/legislature-professional-closeup-v2.png",
       "sha256": "e5026c47085892d4f27b44011b132d24726db30257adecbfe953e8c2a25d01cd",
       "bytes": 1844149,
-      "usage": [
-        "src/content/encounters.ts",
-        "src/content/playerRoster.ts",
-        "src/ui/boardView.ts"
-      ],
-      "status": "runtime-preview",
+      "usage": [],
+      "status": "reference-or-candidate",
       "releaseApproval": null,
       "licenseStatus": "unverified",
       "bakedText": "not-audited",
@@ -3658,11 +4662,8 @@
       "path": "public/draft/shen-boyang/rally-plaza-v1.png",
       "sha256": "0388bf1c927d078773f3d89e090c5203470ed6e96bea31ecf94bf8798700cfe5",
       "bytes": 3160635,
-      "usage": [
-        "src/content/playerRoster.ts",
-        "src/ui/boardView.ts"
-      ],
-      "status": "runtime-preview",
+      "usage": [],
+      "status": "reference-or-candidate",
       "releaseApproval": null,
       "licenseStatus": "unverified",
       "bakedText": "not-audited",
@@ -3678,11 +4679,8 @@
       "path": "public/draft/shen-boyang/rally-speaker-v1.png",
       "sha256": "cbcc09d5faca2426098dcc784487b3590f68b2e9c67ead699c82c579fe91b4df",
       "bytes": 2123516,
-      "usage": [
-        "src/content/playerRoster.ts",
-        "src/ui/boardView.ts"
-      ],
-      "status": "runtime-preview",
+      "usage": [],
+      "status": "reference-or-candidate",
       "releaseApproval": null,
       "licenseStatus": "unverified",
       "bakedText": "not-audited",
@@ -3698,16 +4696,133 @@
       "path": "public/draft/ui/laurel-plaque-candidate-v3.png",
       "sha256": "419b174d4a7dc1d38c12b3ad692a07d9e65a9d104ce9f13ce0397f48659977f9",
       "bytes": 1992763,
-      "usage": [
-        "src/ui/boardView.ts"
-      ],
-      "status": "runtime-preview",
+      "usage": [],
+      "status": "reference-or-candidate",
       "releaseApproval": null,
       "licenseStatus": "unverified",
       "bakedText": "not-audited",
       "dimensions": [
         2172,
         724
+      ]
+    },
+    {
+      "id": "asset-3e556a03ed843186",
+      "owner": "C004",
+      "category": "character",
+      "path": "public/draft/wen-shijian/actions-v1.png",
+      "sha256": "57e74fbf36483ea54a6acbd3005242a47372847171458a5ff210072bfe501786",
+      "bytes": 2590703,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-93a1ce00c143fa54",
+      "owner": "C004",
+      "category": "scene",
+      "path": "public/draft/wen-shijian/chamber-v1.png",
+      "sha256": "08c194f95f4be00ff5c555ce40c74e62c023f11b8423632c39a9708893628c4d",
+      "bytes": 2489332,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-34228ae431ba4bcc",
+      "owner": "C004",
+      "category": "character",
+      "path": "public/draft/wen-shijian/expressions-v1.png",
+      "sha256": "276b816e8d64c26a6d4f79b40794daae604b7bcfdd42583addeb63a72c3a4ced",
+      "bytes": 2627012,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-ce3688858881b943",
+      "owner": "C004",
+      "category": "character",
+      "path": "public/draft/wen-shijian/fullbody-v1.png",
+      "sha256": "b7c81b20940a7601709c3d8f9471296f0e7ff3868560cf3e5702e291603dbebe",
+      "bytes": 1649246,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "id": "asset-9bbcfa3aea14a270",
+      "owner": "C004",
+      "category": "character",
+      "path": "public/draft/wen-shijian/props-v1.png",
+      "sha256": "06674000ce574ab96e32593424d6740a1a9178771b8cf1778e1b4d1d434f0b8a",
+      "bytes": 2202553,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "asset-617fd007d9f013c4",
+      "owner": "C004",
+      "category": "character",
+      "path": "public/draft/wen-shijian/question-v1.png",
+      "sha256": "d5c3e4e43c5724ce88d47cccd75edba1113fff09e2b40cb5e8cbcc05e44ac4b9",
+      "bytes": 1805308,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1359,
+        1157
+      ]
+    },
+    {
+      "id": "asset-341b31660376c284",
+      "owner": "C001",
+      "category": "character",
+      "path": "public/draft/xu-qiaoxin/actions-v1.png",
+      "sha256": "3299a9b8780a0c74c667f957c8ae1c31f0ed2a2c0b7105597527333c3ffe530a",
+      "bytes": 1297663,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1152,
+        864
       ]
     },
     {
@@ -3751,16 +4866,65 @@
       "path": "public/draft/xu-qiaoxin/idle.png",
       "sha256": "47ccdc10bfc77916570e4d98511433379885aad4198243c1acc18e3b5cc2e0e0",
       "bytes": 2748258,
-      "usage": [
-        "src/ui/boardView.ts"
-      ],
-      "status": "runtime-preview",
+      "usage": [],
+      "status": "reference-or-candidate",
       "releaseApproval": null,
       "licenseStatus": "unverified",
       "bakedText": "not-audited",
       "dimensions": [
         1272,
         3072
+      ]
+    },
+    {
+      "id": "asset-2c001930d76864d8",
+      "owner": "C001",
+      "category": "character",
+      "path": "public/draft/xu-qiaoxin/props-v1.png",
+      "sha256": "8d090d9bb97d288f53329b98bd8107be6195ba3fa7d5fd0107674721730ae0fe",
+      "bytes": 390116,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1152,
+        864
+      ]
+    },
+    {
+      "id": "asset-94289e11ec9379e2",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/favicon.png",
+      "sha256": "52e83d0e918b30eb5da9a455604bd9021aad344cf79ff391e70071ddb9dbe68b",
+      "bytes": 1189,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        32,
+        32
+      ]
+    },
+    {
+      "id": "asset-8de09174fedcc1c5",
+      "owner": "shared",
+      "category": "character",
+      "path": "public/og-image.png",
+      "sha256": "122cdd086fc9b25d316eb45e8f1520a7dcff5a504075d19372b43c50c156a8ac",
+      "bytes": 759274,
+      "usage": [],
+      "status": "reference-or-candidate",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited",
+      "dimensions": [
+        1200,
+        630
       ]
     },
     {
@@ -3934,12 +5098,72 @@
       ]
     },
     {
+      "id": "asset-1927ed3668a947f3",
+      "owner": "shared",
+      "category": "audio-source",
+      "path": "src/audio/appAudio.ts",
+      "sha256": "90f8f8f1c78fad3ba740088afcb87d134af25e537179b7372521cf069cdfeeb8",
+      "bytes": 3580,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
       "id": "asset-11c05ce142519c57",
       "owner": "shared",
       "category": "audio-source",
       "path": "src/audio/battleAudio.ts",
-      "sha256": "127154f62d679d4309ae69c9cfc84e06793641a48cc3dc7950d9fd00001beabb",
-      "bytes": 7048,
+      "sha256": "c758b269ba43e37aff224a0ad45be471f6917deed78a62b03a445f921a1ab702",
+      "bytes": 9482,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-f63b56b0f6aea9e8",
+      "owner": "shared",
+      "category": "audio-source",
+      "path": "src/audio/bufferedLoop.ts",
+      "sha256": "03e68cac06db043706acd59af43a2bab2873cae13c7482ed1db88d04b9d65c80",
+      "bytes": 1932,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-c1cb1704080e5cb0",
+      "owner": "shared",
+      "category": "audio-source",
+      "path": "src/audio/heroMusic.ts",
+      "sha256": "6b4480c03023f60544d2a42f2f212cd9392426c66540df0c67b16b003448a8ee",
+      "bytes": 2583,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-aabb57bd14b71295",
+      "owner": "shared",
+      "category": "audio-source",
+      "path": "src/audio/mix.ts",
+      "sha256": "cbb9dd1c4a9afaab18bd9e9990b79dd3a7b736fe1997600a8f63c837d8fc75ab",
+      "bytes": 358,
       "usage": [
         "programmatic-runtime-source"
       ],
@@ -3953,8 +5177,8 @@
       "owner": "shared",
       "category": "audio-source",
       "path": "src/audio/music.ts",
-      "sha256": "bf2985a66e4c9dc9bd3f96a769d5462d978a56399737848551d0329c9ea01678",
-      "bytes": 2932,
+      "sha256": "f98f4bc627a913548dbf947de1168673b3d0e71215cf89f3a630a4f9f118fbbd",
+      "bytes": 2458,
       "usage": [
         "programmatic-runtime-source"
       ],
@@ -3970,6 +5194,21 @@
       "path": "src/orbs/civicDesign.ts",
       "sha256": "7bdb06c465fa182e69b3eabe1056494c9e2a6943253c6a461803a2251c6288a7",
       "bytes": 9282,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-a2a89364b73128b7",
+      "owner": "shared",
+      "category": "compositor-or-effect-source",
+      "path": "src/ui/caiPresentation.ts",
+      "sha256": "8afe1f860a6f578735cbf07460ca6097ad12fefb50452b0b8015de0f3dfd8b21",
+      "bytes": 5846,
       "usage": [
         "programmatic-runtime-source"
       ],
@@ -3998,8 +5237,8 @@
       "owner": "shared",
       "category": "compositor-or-effect-source",
       "path": "src/ui/keyedSprite.ts",
-      "sha256": "1c15d099cc8985b14112d61ddeac75993354dbfc74d8d8e8a1b1995384223e5e",
-      "bytes": 2323,
+      "sha256": "65fb96ee8189d4a69c6e004b0b2277f696ea7b0f62908669ec1f7b1646ea8fca",
+      "bytes": 2384,
       "usage": [
         "programmatic-runtime-source"
       ],
@@ -4045,6 +5284,36 @@
       "path": "src/ui/skillEffects.ts",
       "sha256": "67f1b3e49c6db661a7296e255cd7eb1a11e1bbe0f4aff95917efa59bc6e71d68",
       "bytes": 3832,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-18b31a749b412810",
+      "owner": "shared",
+      "category": "compositor-or-effect-source",
+      "path": "src/ui/wenPresentation.ts",
+      "sha256": "0c355c9343aae886de10c1fcf4de1fdd2f294d17a5bfa7a0bd49fef6ee663710",
+      "bytes": 4566,
+      "usage": [
+        "programmatic-runtime-source"
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "licenseStatus": "unverified",
+      "bakedText": "not-audited"
+    },
+    {
+      "id": "asset-1f55fc5635409afb",
+      "owner": "shared",
+      "category": "compositor-or-effect-source",
+      "path": "src/ui/xuPresentation.ts",
+      "sha256": "b1fef8e318ba402f3a770a41d8cd2c219b531f7a6f53360e0f4973085727d6b5",
+      "bytes": 4121,
       "usage": [
         "programmatic-runtime-source"
       ],

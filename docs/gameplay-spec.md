@@ -1,6 +1,6 @@
 # Gameplay Specification｜轉珠與戰鬥詳細規格 v1.3
 
-> 上位依據：`docs/north-star.md` v1.7；Boss 技能定義以 `docs/bosses/G0-03-Boss-Art-Production-Spec-v1.2.md` §1 為準。
+> 上位依據：`docs/north-star.md` v1.10；Boss 技能定義以 `docs/bosses/G0-03-Boss-Art-Production-Spec-v1.2.md` §1 為準。
 > 此處將原企劃中的模糊項目轉成**可實作的初始規格**。標示「暫定」者需在 P1/P2 測試後由負責人簽核，不可當作已驗證平衡值。
 
 ## 1. 棋盤
@@ -154,3 +154,40 @@
 ## 戰鬥觸控與對齊（2026-11-18）
 
 三張隊員卡範圍在 390×844 邏輯座標為 x8–382，間距 8，和珠盤外框左右一致；卡片與 DOM 按鈕共用 `battleTeamLayout.ts`，隨實際 canvas 比例縮放。技能短按直接結算，長按 450ms 只顯示非模態 tooltip；放開、移動超過 12px、多指次要指標或取消不能誤放技能。技能核心仍二次驗證可用與冷卻。暫停由全畫面恢復層接住第一次觸碰直到放開，不把同次輸入交給下方技能／盤面。冷卻／無目標／演出中不閃光；減少動畫下固定亮框。
+
+## 2026-11-18：手機方向與選隊版面
+
+依 north-star 最新補充，手機直式限定；瀏覽器不支援原生鎖定時顯示方向提示、禁止底層輸入並暫停，回直式後觸碰繼續。選隊採單一可視頁面，三席／五造型橫滑／開始鍵同頁，增減角色保留橫向位置，頁面無垂直捲動。見 [正式建置驗收](acceptance/portrait-team/README.md)。
+
+## 2026-11-18：困難選招試玩
+
+每場載入當階段既有完整技能池，頭兩回合普攻，之後依可配置權重／冷卻／最早回合選招，預先儲存 queued；蓄力必接警報，轉場與死亡不補打。seed 與版本供查錯，無觀看重播介面。簡單／一般不變。見 [實作及限制](acceptance/enemy-selection/README.md)。
+
+2026-11-18 音樂進場更新：開頁嘗試首頁熱血曲，普通點擊解鎖後跨選人與組隊共用 AudioContext；進戰鬥立即接戰鬥曲，不必拖珠。音樂靜音仍優先；首次 autoplay 拒絕則提示，不能承諾繞過瀏覽器。見 [驗收](acceptance/music-navigation/README.md)。
+
+2026-11-18 連續播放更新：首頁不再有額外播放鍵；開頁嘗試播放，瀏覽器拒絕時首個正常操作解鎖。音樂改完整 AudioBuffer 循環，消除及其他音效不降 BGM 音量、不重啟 BGM。音量偏好／增益維持，見 [驗收](acceptance/music-continuity/README.md)。
+
+
+## 2026-11-19 C004 問世間任務授權（north-star v1.8）
+
+使用者明確要求「把這些參考資料重新編製成可讓遊戲使用的素材檔，並讓遊戲第四個角色可以玩」。此任務取代先前「停止人物製作／僅命名登錄」對問世間的限制，准許 C004／wen／wen-shijian 的素材加工、試玩整合與測試分支交付；其餘人物與未授權擴充維持原範圍。四位對手、六種造型任選三人；不新增相剋、抽卡或解鎖。以本輪文字技能規格優先於參考圖內文字。
+
+五招為議場直球、願賭服輸、禮到，問題也到、行李箱・打包走人、Over My Dead Body!!（蓄勢／強攻屬同一招）。送禮加可拆障礙；行李箱收走部分攻擊珠再替換；達成承諾 Combo 則主動撤盾。詳 [C004 規格與素材](bosses/C004-wen-shijian.md)／[ADR-009](decisions/ADR-009-wen-playable.md)。所有數值為本地試玩值。
+
+新生成輸出留在 public/draft/wen-shijian，以 bundle.json 記錄來源、SHA256、圖集座標與分層限制；本任務明確授權引用試玩素材，但不代表人工正式美術核准或 P6 發行通過。不覆寫前三人批准母版。僅推 GitHub 測試分支；不合併 main、不部署或重啟 Netlify 自動發布。禮物是明示虛構的通用遊戲道具，引述候選仍待查核，不宣稱真實歷史事件。
+
+
+## 2026-11-19 C006 辣台妹任務授權（north-star v1.9）
+
+使用者確認問世間已以設定圖編成可玩關卡與招式特效，並要求「開個分支試試看辣台妹這個新人物」。此任務准許 C006／cai／cai-yingwen 的素材加工、試玩整合與測試分支交付；C005 魯彥彥仍僅命名。五位對手、七種造型任選三人；不新增相剋、抽卡或解鎖。以本輪文字技能規格優先於參考圖內文字。玩家可見名稱為辣台妹；內部原型僅作取材。
+
+五招為冷靜論述、爬山大絕梗、貓奴召喚、社群海巡・吃粉圓冰、台灣隊長・四重戰略（蓄勢／強攻屬同一招）。爬山為減傷＋下一次普攻強化；貓奴為敵方回復不加永久護盾；粉圓冰把部分攻擊珠改為心珠。詳 [C006 規格與素材](bosses/C006-cai-yingwen.md)／[ADR-010](decisions/ADR-010-cai-playable.md)。所有數值為本地試玩值。
+
+新生成輸出留在 public/draft/cai-yingwen，以 bundle.json 記錄來源、SHA256、圖集座標與分層限制；本任務明確授權引用試玩素材，但不代表人工正式美術核准或 P6 發行通過。不覆寫前四人批准母版。僅推 GitHub 測試分支；不合併 main、不部署或重啟 Netlify 自動發布。粉圓冰與貓奴為明示虛構遊戲機制，引述候選仍待查核，不宣稱真實歷史事件。不使用現實政黨徽記或國旗作為正式識別。
+
+## 2026-11-20 人物素材調閱與封裝（north-star v1.10）
+
+產品範圍不變：五位可玩預覽、C005 魯彥彥仍僅命名、非正式發行。使用者要求一次訂好人物資料夾，避免後續 agent 找不到檔或搬亂舊角色。
+
+調閱入口：`art/README.md`、`art/registry.json`，再讀該角色 `art/working/bosses/<slug>/KIT.md`。四層為 `art/references/bosses/<slug>/`（你給的原圖，遊戲不載入）→ `art/working/bosses/<slug>/`（KIT／Prompt／bundle）→ `public/draft/<slug>/`（預覽 PNG／圖集）→ `public/assets/bosses/<slug>/`＋asset-manifest（released）。禁止搬移 C001–C003 歷史拆件，禁止另建平行根目錄。C006 五張使用者原圖已入 `art/references/bosses/cai-yingwen/`。人物包：`npm run package:character-kit -- --character=cai`。新角色未授權不得開夾；已授權用 `npm run scaffold:character-kit`。可玩預覽為去 UI 圖集＋程式特效；未交付 PSD、肩肘骨架或每招分件 PNG，KIT 不得宣稱這些已存在。
+

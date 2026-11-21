@@ -1,0 +1,68 @@
+{
+  "characterId": "C006",
+  "name": "辣台妹",
+  "stage": "cai",
+  "slug": "cai-yingwen",
+  "receivedAt": "2026-11-19",
+  "archivedAt": "2026-11-20",
+  "status": "internal-source-reference",
+  "runtimeLoad": false,
+  "releaseApproval": false,
+  "notes": [
+    "這些是使用者本輪提供的設定原圖；遊戲執行時不載入本夾 JPG。",
+    "圖內姓名、國旗、舊技能說明、血條與假 UI 不作玩家可見文字或正式識別。",
+    "問世間選關／戰鬥截圖不是辣台妹來源，不收入本夾。"
+  ],
+  "files": [
+    {
+      "id": "user-skill-sheet-01",
+      "path": "art/references/bosses/cai-yingwen/skill-sheet-01-calm-command.jpg",
+      "originalAttachment": "5fd8b5ca-43c5-4f11-a36f-d5ca00c472c7.jpg",
+      "role": "primary-skill-sheet",
+      "title": "冷靜論述／指向領軍設定表",
+      "usedFor": "本輪實作最接近此表：冷靜論述、貓奴召喚、社群海巡・吃粉圓冰、爬山大絕梗、台灣隊長。",
+      "bytes": 372461,
+      "sha256": "e60096c3d2244c291c70fd8625f506ba040b7829c503ccbe2a003dbdab3decd4"
+    },
+    {
+      "id": "user-skill-sheet-02",
+      "path": "art/references/bosses/cai-yingwen/skill-sheet-02-entrance.jpg",
+      "originalAttachment": "329a92ae-628b-40c6-bb92-58617c60ba3c.jpg",
+      "role": "variant-skill-sheet",
+      "title": "進場致意／讀稿發言設定表",
+      "usedFor": "姿勢與道具變體參考；技能文字以 ADR-010 為準。",
+      "bytes": 360663,
+      "sha256": "6b50dc58ba1fa2b04c272c88d0daa098b36120a70a3bba8bfbb44b15d07670ed"
+    },
+    {
+      "id": "user-skill-sheet-03",
+      "path": "art/references/bosses/cai-yingwen/skill-sheet-03-reform.jpg",
+      "originalAttachment": "f9d2e00a-9f71-438e-8da8-16b8aa696319.jpg",
+      "role": "variant-skill-sheet",
+      "title": "台灣隊加油／改革推手設定表",
+      "usedFor": "姿勢與道具變體參考；技能文字以 ADR-010 為準。",
+      "bytes": 377328,
+      "sha256": "d74ad31e8855f4bb6f0460615b7eccc3d26809818cdf16ce4abb4efe9bd8a7e8"
+    },
+    {
+      "id": "user-skill-sheet-04",
+      "path": "art/references/bosses/cai-yingwen/skill-sheet-04-boba.jpg",
+      "originalAttachment": "becf5dbd-fa8d-4c4a-8670-c3700059f6bd.jpg",
+      "role": "variant-skill-sheet",
+      "title": "送珍奶／指揮質詢設定表",
+      "usedFor": "珍奶與手勢變體參考；現行招式採粉圓冰而非珍奶。",
+      "bytes": 351201,
+      "sha256": "db7158c3caed3664f76a2447fd3733ffb5b6dcb5d476f59440a1d3a9876f7a06"
+    },
+    {
+      "id": "user-three-pose",
+      "path": "art/references/bosses/cai-yingwen/three-pose-halfbody.jpg",
+      "originalAttachment": "db6d1f9e-5d22-4b53-b1c9-1e4759eee26a.jpg",
+      "role": "identity-pose-sheet",
+      "title": "三姿勢半身：指向／握拳／吃冰",
+      "usedFor": "臉型、短髮、眼鏡、深藍西裝依據；指向普攻與粉圓冰收尾姿勢。",
+      "bytes": 214017,
+      "sha256": "d94082b680fe4d052ba90e249e54f25fb4de4deec80550938615ad666b72a4c6"
+    }
+  ]
+}

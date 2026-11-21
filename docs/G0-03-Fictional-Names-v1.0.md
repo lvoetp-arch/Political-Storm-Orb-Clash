@@ -1,6 +1,6 @@
 # G0-03｜虛構角色與黨派命名規範 v1.0
 
-狀態：使用者已批准；Codex 維持凍結。上位依據：`docs/north-star.md` v1.5。
+狀態：使用者已批准；Codex 維持凍結。上位依據：`docs/north-star.md` v1.10。
 
 ## 正式角色名稱
 
@@ -9,8 +9,9 @@
 | 徐巧芯 | 小心心 | `C001` | `xu-qiaoxin` | `xu-xiaoxin` | 首批 Boss |
 | 蔣萬安 | 小灣灣 | `C002` | `chiang-wanan` | `jiang-wanwan` | 首批 Boss |
 | 沈伯洋 | 小洋洋 | `C003` | `shen-boyang` | `chen-boyang` | 首批 Boss |
-| 王世堅 | 問世間 | 未指派 | — | `wen-shijian` | 僅命名登錄 |
-| 盧秀燕 | 魯彥彥 | 未指派 | — | `lu-yanyan` | 僅命名登錄 |
+| 王世堅 | 問世間 | `C004` | `wen-shijian` | `wen-shijian` | 2026-11-19 授權第四位試玩角色，stage=`wen` |
+| 蔡英文 | 辣台妹 | `C006` | `cai-yingwen` | `cai-yingwen` | 2026-11-19 授權第五位試玩角色，stage=`cai`；C005 保留給魯彥彥 |
+| 盧秀燕 | 魯彥彥 | 未指派 | — | `lu-yanyan` | 僅命名登錄；C005 編號保留 |
 
 本表是所有文件引用角色 ID 的唯一對照：資產 ID 用於資產檔名與 manifest；現有 slug 用於 `art/`、`public/assets/bosses/` 資料夾；目標 ID 在獲授權遷移前不得使用。
 
@@ -52,3 +53,28 @@
 - 本文件不授權任何角色圖片生成或遊戲程式修改。
 
 2026-11-17 使用者命名修訂：小心心（原顯示名許小心）、小灣灣（原講灣灣）、小洋洋（原沉波羊）。僅更動玩家可見名字，不更動 C001/C002/C003、xu/chiang/shen 或資料夾 slug；歷史素材與審核紀錄不覆寫。
+
+
+## 2026-11-19 C004 問世間任務授權（north-star v1.8）
+
+使用者明確要求「把這些參考資料重新編製成可讓遊戲使用的素材檔，並讓遊戲第四個角色可以玩」。此任務取代先前「停止人物製作／僅命名登錄」對問世間的限制，准許 C004／wen／wen-shijian 的素材加工、試玩整合與測試分支交付；其餘人物與未授權擴充維持原範圍。四位對手、六種造型任選三人；不新增相剋、抽卡或解鎖。以本輪文字技能規格優先於參考圖內文字。
+
+五招為議場直球、願賭服輸、禮到，問題也到、行李箱・打包走人、Over My Dead Body!!（蓄勢／強攻屬同一招）。送禮加可拆障礙；行李箱收走部分攻擊珠再替換；達成承諾 Combo 則主動撤盾。詳 [C004 規格與素材](bosses/C004-wen-shijian.md)／[ADR-009](decisions/ADR-009-wen-playable.md)。所有數值為本地試玩值。
+
+新生成輸出留在 public/draft/wen-shijian，以 bundle.json 記錄來源、SHA256、圖集座標與分層限制；本任務明確授權引用試玩素材，但不代表人工正式美術核准或 P6 發行通過。不覆寫前三人批准母版。僅推 GitHub 測試分支；不合併 main、不部署或重啟 Netlify 自動發布。禮物是明示虛構的通用遊戲道具，引述候選仍待查核，不宣稱真實歷史事件。
+
+
+## 2026-11-19 C006 辣台妹任務授權（north-star v1.9）
+
+使用者確認問世間已以設定圖編成可玩關卡與招式特效，並要求「開個分支試試看辣台妹這個新人物」。此任務准許 C006／cai／cai-yingwen 的素材加工、試玩整合與測試分支交付；C005 魯彥彥仍僅命名。五位對手、七種造型任選三人；不新增相剋、抽卡或解鎖。以本輪文字技能規格優先於參考圖內文字。玩家可見名稱為辣台妹；內部原型僅作取材。
+
+五招為冷靜論述、爬山大絕梗、貓奴召喚、社群海巡・吃粉圓冰、台灣隊長・四重戰略（蓄勢／強攻屬同一招）。爬山為減傷＋下一次普攻強化；貓奴為敵方回復不加永久護盾；粉圓冰把部分攻擊珠改為心珠。詳 [C006 規格與素材](bosses/C006-cai-yingwen.md)／[ADR-010](decisions/ADR-010-cai-playable.md)。所有數值為本地試玩值。
+
+新生成輸出留在 public/draft/cai-yingwen，以 bundle.json 記錄來源、SHA256、圖集座標與分層限制；本任務明確授權引用試玩素材，但不代表人工正式美術核准或 P6 發行通過。不覆寫前四人批准母版。僅推 GitHub 測試分支；不合併 main、不部署或重啟 Netlify 自動發布。粉圓冰與貓奴為明示虛構遊戲機制，引述候選仍待查核，不宣稱真實歷史事件。不使用現實政黨徽記或國旗作為正式識別。
+
+## 2026-11-20 人物素材調閱與封裝（north-star v1.10）
+
+產品範圍不變：五位可玩預覽、C005 魯彥彥仍僅命名、非正式發行。使用者要求一次訂好人物資料夾，避免後續 agent 找不到檔或搬亂舊角色。
+
+調閱入口：`art/README.md`、`art/registry.json`，再讀該角色 `art/working/bosses/<slug>/KIT.md`。四層為 `art/references/bosses/<slug>/`（你給的原圖，遊戲不載入）→ `art/working/bosses/<slug>/`（KIT／Prompt／bundle）→ `public/draft/<slug>/`（預覽 PNG／圖集）→ `public/assets/bosses/<slug>/`＋asset-manifest（released）。禁止搬移 C001–C003 歷史拆件，禁止另建平行根目錄。C006 五張使用者原圖已入 `art/references/bosses/cai-yingwen/`。人物包：`npm run package:character-kit -- --character=cai`。新角色未授權不得開夾；已授權用 `npm run scaffold:character-kit`。可玩預覽為去 UI 圖集＋程式特效；未交付 PSD、肩肘骨架或每招分件 PNG，KIT 不得宣稱這些已存在。
+
