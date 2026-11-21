@@ -12,6 +12,22 @@
       name="description"
       content="風向隨你轉，民調我來扛! 你的下一步，掀起下一場風暴。自由挑選對手 跟你喜歡的人物一起組隊吧"
     />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://political-storm.netlify.app/" />
+    <meta property="og:url" content="https://political-storm.netlify.app/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "政治轉圈圈",
+        "url": "https://political-storm.netlify.app/",
+        "inLanguage": "zh-Hant",
+        "description": "風向隨你轉，民調我來扛! 你的下一步，掀起下一場風暴。自由挑選對手 跟你喜歡的人物一起組隊吧",
+        "applicationCategory": "Game",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+      }
+    </script>
     <meta name="theme-color" content="#17608b" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -111,6 +127,13 @@
         font-size: 12px;
         color: #275c75;
       }
+      .boot-lead {
+        max-width: 20rem;
+        margin: 4px 0 0;
+        font-size: 13px;
+        line-height: 1.55;
+        color: #275c75;
+      }
       #boot [role="progressbar"] {
         width: min(220px, 70vw);
         height: 8px;
@@ -137,8 +160,9 @@
   <body>
     <div id="boot" role="status" aria-live="polite">
       <div class="boot-seal">政</div>
-      <p class="boot-title">政治轉圈圈</p>
+      <h1 class="boot-title">政治轉圈圈</h1>
       <p class="boot-sub">ORB CLASH</p>
+      <p class="boot-lead">風向隨你轉，民調我來扛!<br />你的下一步，掀起下一場風暴。<br />自由挑選對手 跟你喜歡的人物一起組隊吧</p>
       <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8" aria-label="載入進度">
         <i id="boot-bar"></i>
       </div>
