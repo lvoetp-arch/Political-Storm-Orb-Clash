@@ -11,6 +11,6 @@
 - 進站 `#boot` 只等當前畫面（首頁封面或該關戰場），不預載五人全套。
 - 連結預覽：1200×630 `public/og-image.png`，標題為政治轉圈圈，五位對手文案。
 - 正式 `dist/` 省略 `draft/` 與 `showcase/`。
-- 不合併 main、不部署或重啟 Netlify。
+- 寫入當下未批准合併 `main` 或部署 Netlify；同日稍後由 ADR-012 授權併回 `main` 並發布。
 
 此 ADR 細化 north-star v1.12，不另改玩法、技能或角色範圍。

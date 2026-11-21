@@ -1,9 +1,11 @@
 # AGENTS.md — AI 開發代理工程規範
-版本：P0 v1.1｜2026-11-13｜上位依據：`docs/north-star.md` v1.12｜狀態：規格基線（尚未完成程式實作）
+版本：P0 v1.1｜2026-11-13｜上位依據：`docs/north-star.md` v1.13｜狀態：規格基線（尚未完成程式實作）
 
 ## 2026-11-17 使用者本地優先規則（持續有效）
 
 後續變更以本地測試優先。2026-11-17 使用者已確認停止 Netlify 自動部署，並明確授權「你可以推 github 了」；可同步 GitHub 測試分支供本地更新。GitHub 推送授權不等於 Netlify 發布授權：未取得明確指示前，不執行 Netlify 部署、不重新啟用自動建置／發布，也不合併 main。
+
+2026-11-21 本輪例外：使用者明確指示「併回 main & 部署」。將五人政治轉圈圈預覽線（`improve/xu-battle-preview`，含母版保留壓縮套與進站 loading）合併進 `main`，並發布目前 Netlify 站 `political-storm.netlify.app`。此授權取代本輪「不合併 main、不部署」限制；非正式 P6 美術 Gate。後續新的發布或重開常駐自動部署，仍須明確指示。
 
 2026-11-17 本輪例外：使用者明確授權小洋洋同關「立院西裝 → 便服群眾」兩階段；第二階段沿用既有群眾場景。此指示取代舊版「小洋洋首關必為群眾單階段」限制；群眾同框要求適用於第二階段。
 
@@ -122,4 +124,4 @@ tests/{unit,integration,e2e,performance}/
 
 2026-11-20 使用者要求一次訂好人物素材調閱與封裝。以 north-star v1.10 為準：先讀 `art/README.md` 與 `art/registry.json`，再讀該角色 `KIT.md`。禁止搬既有 boss 資料夾。產品範圍不變。
 
-2026-11-21 使用者核定母版不就地壓縮，遊戲另存 WebP；壓圖與 loading 接到五人政治轉圈圈預覽線。以 north-star v1.12 為準。不合併 main、不部署 Netlify。
+2026-11-21 使用者核定母版不就地壓縮，遊戲另存 WebP；壓圖與 loading 接到五人政治轉圈圈預覽線。以 north-star v1.12 為準。同日稍後明確指示併回 `main` 並部署，見 north-star v1.13／ADR-012。
