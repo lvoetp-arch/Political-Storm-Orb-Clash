@@ -29,57 +29,82 @@
       }
       .fade {
         position: absolute;
-        inset: 0 430px 0 0;
-        background: linear-gradient(90deg, #fffdf6 62%, #fffdf6d4 78%, #fffdf600);
+        inset: 0 400px 0 0;
+        background: linear-gradient(90deg, #fffdf6 58%, #fffdf6e6 74%, #fffdf600);
       }
       .copy {
         position: absolute;
         z-index: 2;
-        left: 56px;
-        top: 64px;
-        width: 520px;
+        left: 48px;
+        top: 0;
+        bottom: 0;
+        width: 540px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
         color: #17608b;
       }
       .seal {
         display: inline-grid;
         place-items: center;
-        width: 42px;
-        height: 42px;
+        width: 46px;
+        height: 46px;
         border: 1.5px solid #c87969;
         border-radius: 7px;
         transform: rotate(-5deg);
         color: #c65b4e;
-        font: 900 28px Georgia, "WenQuanYi Micro Hei", serif;
+        font: 900 30px Georgia, "WenQuanYi Micro Hei", serif;
         background: #fffdf6;
       }
       .eyebrow {
         display: flex;
         align-items: center;
         gap: 12px;
-        margin-bottom: 18px;
-        font-size: 15px;
+        margin: 0 0 22px;
+        font-size: 16px;
         font-weight: 700;
         letter-spacing: 0.18em;
         color: #315770;
       }
       .eyebrow b { font-weight: 700; letter-spacing: 0.22em; }
-      .eyebrow span { margin-left: auto; font-size: 12px; letter-spacing: 0.16em; color: #49758c; }
+      .eyebrow span { margin-left: auto; font-size: 13px; letter-spacing: 0.16em; color: #49758c; }
       h1 {
         margin: 0;
         font-family: Georgia, "WenQuanYi Micro Hei", serif;
-        font-size: 68px;
+        font-size: 92px;
         font-weight: 900;
-        line-height: 1.05;
+        line-height: 1.02;
         letter-spacing: -0.04em;
         color: #17608b;
         text-shadow: 2px 3px 0 #fff, 4px 5px 0 #94d6df;
       }
-      h1 em { font-style: normal; color: #e47358; margin-left: 0.05em; text-shadow: 2px 3px 0 #fff, 4px 5px 0 #f5caa3; }
-      .subtitle { display: flex; align-items: center; gap: 14px; margin-top: 14px; color: #275c75; font-weight: 900; font-size: 20px; letter-spacing: 0.16em; }
-      .subtitle i { width: 36px; height: 2px; background: #6bc5cd; }
-      .names { margin-top: 28px; color: #47748a; font-size: 16px; letter-spacing: 0.08em; }
+      h1 em { font-style: normal; color: #e47358; text-shadow: 2px 3px 0 #fff, 4px 5px 0 #f5caa3; }
+      .subtitle {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 22px 0 0;
+        color: #275c75;
+        font-weight: 900;
+        font-size: 24px;
+        letter-spacing: 0.18em;
+      }
+      .subtitle i { flex: 0 0 40px; height: 2px; background: #6bc5cd; }
+      .names {
+        margin: 36px 0 0;
+        color: #47748a;
+        font-size: 22px;
+        line-height: 1.65;
+        letter-spacing: 0.1em;
+        max-width: 500px;
+      }
       .names b { color: #b84e44; }
-      .hook { margin-top: 12px; color: #427086; font-size: 17px; letter-spacing: 0.04em; }
+      .hook {
+        margin: 18px 0 0;
+        color: #427086;
+        font-size: 22px;
+        letter-spacing: 0.06em;
+      }
     </style>
   </head>
   <body>
@@ -92,9 +117,9 @@
           <b>POLITICAL STORM</b>
           <span>ORB CLASH</span>
         </div>
-        <h1>政治<em>轉圈圈</em></h1>
+        <h1>政治<br><em>轉圈圈</em></h1>
         <p class="subtitle"><i></i>風 向 隨 你 轉<i></i></p>
-        <p class="names">小心心　小灣灣　小洋洋　<b>問世間</b>　辣台妹</p>
+        <p class="names">小心心　小灣灣　小洋洋<br><b>問世間</b>　辣台妹</p>
         <p class="hook">組三人隊伍，挑戰五位對手。</p>
       </div>
     </div>
