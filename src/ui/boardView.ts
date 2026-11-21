@@ -21,7 +21,7 @@ import { latestHealthEvent, playerEvents, counterEvent, enemyEvents, phaseHealin
 import { renderCombatReport } from './combatReport';
 import './combatReport.css';
 import { DIFFICULTIES, type Difficulty } from '../core/battle/difficulty';
-import {paintShenAlly,paintShenSkill,shenAllyNudge,shenOrbSplash,type ShenSkillImages} from './shenPresentation';
+import {paintShenAlly,paintShenSkill,type ShenSkillImages} from './shenPresentation';
 import {SHEN_SKILL_ART} from '../content/shenArt';
 import { paintBattleEnding, type EndingStats } from './battleEnding';
 import { BattleAudio } from '../audio/battleAudio';
@@ -874,22 +874,6 @@ function arcPoint(
   };
 }
 
-function boardOrbSplash(runtime:Runtime,now:number,col:number,row:number):{x:number;y:number} {
-  const combat=runtime.combat;
-  if(runtime.stageId==='shen'&&combat&&(combat.phase==='windup'||combat.phase==='impact'||combat.phase==='counter')){
-    const phase=combat.phase==='windup'?'windup':'impact';
-    const action=combat.phase==='counter'?'counter':combat.round.action;
-    const splash=shenOrbSplash(action,phase,1-(combat.endsAt-now)/combat.duration,col,row,runtime.reducedMotion);
-    if(splash.x||splash.y)return splash;
-  }
-  const ally=runtime.allyCast;
-  if(ally){
-    const progress=Math.max(0,Math.min(1,(now-ally.startedAt)/ally.duration));
-    if(progress<1)return shenAllyNudge(ally.id,progress,col,row,ally.cells,runtime.reducedMotion);
-  }
-  return {x:0,y:0};
-}
-
 function paintBoard(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): void {
   runtime.slides = runtime.slides.filter((slide) => now - slide.startedAt < SLIDE_MS);
   const slidingTo = new Set(
@@ -936,11 +920,7 @@ function paintBoard(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number
       const flashing = flashCells.has(`${col},${row}`);
       const radius = flashing ? 25 + Math.sin(now / 45) * 3 : 27;
       if (flashing) ctx.globalAlpha = 0.55 + 0.45 * Math.abs(Math.sin(now / 70));
-      const splash=boardOrbSplash(runtime,now,col,row);
-      ctx.save();
-      if(splash.x||splash.y){ctx.beginPath();ctx.rect(BOARD_LEFT-4,BOARD_TOP-6,COLS*CELL+8,ROWS*CELL+12);ctx.clip();}
-      if(kind==='OBSTACLE'&&runtime.stageId==='wen')paintGiftOrb(ctx,runtime.wen,cx+CELL/2+splash.x,cy+CELL/2+splash.y,radius);else drawOrbShape(ctx, kind, cx + CELL / 2+splash.x, cy + CELL / 2+splash.y, radius);
-      ctx.restore();
+      if(kind==='OBSTACLE'&&runtime.stageId==='wen')paintGiftOrb(ctx,runtime.wen,cx+CELL/2,cy+CELL/2,radius);else drawOrbShape(ctx, kind, cx + CELL / 2, cy + CELL / 2, radius);
       ctx.globalAlpha = 1;
     }
   }
