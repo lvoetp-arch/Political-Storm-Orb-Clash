@@ -4,7 +4,7 @@
 
 > 文件狀態：**核心設計已批准／美術與動畫未驗收**  
 > 整理日期：2026-11-13（同日同步至 north-star v1.2）  
-> 上位依據：`docs/north-star.md` v1.5；美術階段、權限與生成上限以 `docs/G0-03-A0-Art-Governance-and-Unfreeze-Gate-v1.0.md` 為準。
+> 上位依據：`docs/north-star.md` v1.8；美術階段、權限與生成上限以 `docs/G0-03-A0-Art-Governance-and-Unfreeze-Gate-v1.0.md` 為準。
 > 用途：作為三位 MVP Boss 的設計基準、AI 美術製作任務書及 G0-03 驗收依據。  
 > 角色以玩家可見虛構名稱標示，括號內為內部原型（見 `docs/G0-03-Fictional-Names-v1.0.md`）。  
 > **本文件是本次對話整理產物，尚未提交 GitHub。**

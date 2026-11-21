@@ -1,6 +1,6 @@
 # Development Roadmap｜分站工作分解 v1.3
 
-> 上位依據：`docs/north-star.md` v1.7。
+> 上位依據：`docs/north-star.md` v1.8。
 
 專案：政壇風暴：轉珠攻防戰 / Political Storm: Orb Clash。此文件是**規劃基準**，不是已完成工作。週次以每週 20–30 小時、單人＋AI 協作估算；每站由人工 Gate 批准後才進入下一站。
 

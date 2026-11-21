@@ -1,5 +1,5 @@
 # AGENTS.md — AI 開發代理工程規範
-版本：P0 v1.1｜2026-11-13｜上位依據：`docs/north-star.md` v1.7｜狀態：規格基線（尚未完成程式實作）
+版本：P0 v1.1｜2026-11-13｜上位依據：`docs/north-star.md` v1.8｜狀態：規格基線（尚未完成程式實作）
 
 ## 2026-11-17 使用者本地優先規則（持續有效）
 
@@ -26,6 +26,7 @@
 - MVP 3 Boss × 每人 1 時期、各自採可擴充技能庫，不設 1＋3 數量上限；未批准不得加抽卡、3D、後端帳號或多人。
 
 - 2026-11-18 已授權：既有與新增角色皆可擴充技能庫，每場可選配及受條件約束隨機出招；遵守 seed 重播、冷卻與預告一致性，詳 north-star v1.7。文件更新不代表程式完成。
+- 2026-11-21 已授權：AI／使用者原圖為母版，禁止就地壓縮或覆寫；遊戲只讀 `public/assets/game/` 另存匯出檔。印刷／貼紙／贊助用母版。詳 north-star v1.8。不得把壓縮檔寫回 `art/`。
 
 ## 3. 技術決策（提案基線，P0 Gate 批准後鎖定）
 - TypeScript（strict）+ Vite + Phaser 3；Vitest 單元／整合測試、Playwright E2E。
@@ -39,8 +40,8 @@
 src/core/{board,battle,rng}/
 src/content/{characters,variants,skills,stages,dialogue}/
 src/scenes/  src/ui/  src/effects/
-public/assets/{backgrounds,bosses/<slug>,effects,orbs,ui}/   # 已存在；audio/ 待需要時新增
-art/{references,concepts,approved,working,reviews}/          # 已存在；美術工作區（GOV-01）
+public/assets/{game,backgrounds,bosses/<slug>,effects,orbs,ui}/   # game/ 為壓縮匯出；audio/ 待需要時新增
+art/{references,concepts,approved,working,reviews}/          # 母版工作區；禁止就地壓縮（GOV-01／north-star v1.8）
 art-production/{00_style_master,01_prompt_library,07_asset_registry}/  # 已存在；風格、Prompt、資產登錄
 docs/{north-star.md,art-bible.md,asset-pipeline.md,bosses/,acceptance/,decisions/}
 tests/{unit,integration,e2e,performance}/
@@ -66,6 +67,7 @@ tests/{unit,integration,e2e,performance}/
 - UI 支援觸控與滑鼠、避免頁面誤捲、色彩之外的符石形狀、音效靜音與 reduced motion。
 - 不引入未授權照片、外部 API 金鑰、個資到前端或公開 Git。
 - 優先修小範圍，不因圖片難生成就改成幾何圖、低品質卡通或 3D。
+- 遊戲載入過大時只另存匯出套，不刪、不壓、不替換 `art/` 母版；新人物原圖先進 `art/` 再匯出。
 
 ## 7. 每次 PR 必填
 ```text
@@ -82,7 +84,7 @@ tests/{unit,integration,e2e,performance}/
 禁止寫「已測試」「已部署」「已通過美術」而沒有證據。
 
 ## 8. 命令約定
-當專案初始化完成後，於 package.json 提供 `npm run dev`、`npm run build`、`npm run typecheck`、`npm run lint`、`npm run test`、`npm run test:e2e`、`npm run validate:assets`。**目前只是要求，並非已存在可執行命令。**
+當專案初始化完成後，於 package.json 提供 `npm run dev`、`npm run build`、`npm run typecheck`、`npm run lint`、`npm run test`、`npm run test:e2e`、`npm run validate:assets`。**目前只是要求，並非已存在可執行命令。** 遊戲匯出另提供 `npm run export:game-images`：只寫 `public/assets/game/`，禁止寫入或覆寫 `art/` 母版。
 
 ## 9. 停止與升級
 遇到授權不明、真人辨識不足、姿勢與照片不符、政治指控未核實、資產未批准、重大測試失敗或成本超標，停止該工作並回報「問題／證據／選項／建議」，由負責人決定。

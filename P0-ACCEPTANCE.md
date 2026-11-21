@@ -1,6 +1,6 @@
 # P0 驗收表 v1.3
 
-> 上位依據：`docs/north-star.md` v1.7。
+> 上位依據：`docs/north-star.md` v1.8。
 
 ## 已完成：文件規劃
 - [x] 四份核心規範（前版基線）

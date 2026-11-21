@@ -1,5 +1,5 @@
 # Character System｜角色、時期與事件資料 v1.3
-> 上位依據：`docs/north-star.md` v1.7；名稱與 ID 對照以 `docs/G0-03-Fictional-Names-v1.0.md` 為準；技能以 Boss 規格 v1.2 §1 為準。
+> 上位依據：`docs/north-star.md` v1.8；名稱與 ID 對照以 `docs/G0-03-Fictional-Names-v1.0.md` 為準；技能以 Boss 規格 v1.2 §1 為準。
 
 ## 資料關聯
 `character → variant(era) → event → state`，並關聯 `skills[]`, `dialogues[]`, `asset_ids[]`, `source_ids[]`。同一政治人物可有多時期，MVP 每人一個首期關卡；C002 經使用者批准，在同一關內由西裝階段切換皇冠階段，並非另開兩個時期／關卡。C003 同關採立院西裝 → 便服群眾（ADR-003）；其他未批准多時期及變身仍保留 P7。
@@ -76,4 +76,4 @@
 
 最後有效隊伍仍用 `political-storm:last-team:v1` 保存三個我方 ID，不保存所有權或冷卻。缺失／損壞／失效 ID 時重新選隊，儲存被封鎖仍可玩；所有造型直接開放。重試與雙階段保留隊伍的既有規則不變。
 
-人物素材由瀏覽器依來源比例裁切／縮放，重用現有去背程式；每 URL 載入一次，不重繪五官、不覆寫原圖、不宣告新的正式美術核准。裁切、來源與華麗化驗收見 [本輪紀錄](acceptance/opponent-allies/README.md)。
+人物素材由瀏覽器依來源比例裁切／縮放，重用現有去背程式；每 URL 載入一次，不重繪五官、不覆寫原圖、不宣告新的正式美術核准。執行期讀取的是 `public/assets/game/` 匯出檔，母版仍在 `art/`。裁切、來源與華麗化驗收見 [本輪紀錄](acceptance/opponent-allies/README.md)。

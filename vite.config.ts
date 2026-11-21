@@ -1,3 +1,4 @@
+import { rm } from "node:fs/promises";
 import { defineConfig } from "vite";
 import { applySocialMeta, resolveSocialOrigin } from "./scripts/social-meta.ts";
 
@@ -12,6 +13,13 @@ export default defineConfig({
         return applySocialMeta(html, resolveSocialOrigin());
       },
     },
+    {
+      name: "omit-master-previews",
+      apply: "build",
+      async closeBundle() {
+        await rm("dist/draft", { recursive: true, force: true });
+        await rm("dist/showcase", { recursive: true, force: true });
+      },
+    },
   ],
 });
-
