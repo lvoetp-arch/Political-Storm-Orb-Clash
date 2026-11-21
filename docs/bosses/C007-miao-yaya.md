@@ -2,13 +2,13 @@
 
 上位依據：north-star v1.14；使用者 2026-11-21 要求「以王世堅的製作方式製作喵雅雅」。內部原型僅作取材，玩家一律顯示「喵雅雅」。
 
-製作方式對齊問世間：使用者設定表留在 `art/references`，去字預覽圖另存 `public/draft`，遊戲只讀 `public/assets/game` 的 WebP，戰鬥文字與盤面由程式繪製。本輪圖片生成 3 張。場景不是重繪議場，而是程式色塊 `chamber-v1.png`。沒有全身稿、獨立表情圖集、道具圖集、PSD 或骨架。
+製作方式對齊問世間：使用者設定表留在 `art/references`，去字預覽圖另存 `public/draft`，遊戲只讀 `public/assets/game` 的 WebP，戰鬥文字與盤面由程式繪製。選擇頁與戰鬥背景是無文字議場 `chamber-v2.png`。質詢與直播半身使用去背後的 `inquiry-v2.png`、`stream-v2.png`。沒有全身稿、獨立表情圖集、道具圖集、PSD 或骨架。
 
 ## 素材入口
 
 - `art/references/bosses/miao-yaya/user-boards/`：本輪五張設定表。
 - `art/working/bosses/miao-yaya/`：原始 JPG、`bundle.json`、`prompts-v1.json`。
-- `public/draft/miao-yaya/`：`inquiry-v1.png`、`stream-v1.png`、`actions-v1.png`（實測 3×3）、`chamber-v1.png`。
+- `public/draft/miao-yaya/`：`inquiry-v2.png`、`stream-v2.png` 為去背立繪；`actions-v1.png`（實測 3×3）；`chamber-v2.png` 為議場。v1 檔保留，遊戲不再匯出。
 - `src/content/miaoArt.ts`、`src/ui/miaoPresentation.ts`。
 
 放大鏡那一格的文件上有無法辨讀的線條，不當成技能文字。正式美術簽核仍待使用者驗收。

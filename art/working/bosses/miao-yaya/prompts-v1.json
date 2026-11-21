@@ -2,7 +2,7 @@
   "characterId": "C007",
   "promptVersion": "C007-v1",
   "date": "2026-11-21",
-  "limit": "本輪 image_gen 三張。沒有第四張場景重繪。",
+  "limit": "v1 三張人像。v2 補議場，並把質詢、直播改成綠幕後去背。",
   "references": [
     "art/references/bosses/miao-yaya/user-boards/board-suit-kit.png",
     "art/references/bosses/miao-yaya/user-boards/board-two-phase.png",

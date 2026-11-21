@@ -378,13 +378,13 @@
     },
     {
       "id": "miao-inquiry",
-      "master": "public/draft/miao-yaya/inquiry-v1.png",
+      "master": "public/draft/miao-yaya/inquiry-v2.png",
       "dest": "public/assets/game/miao/inquiry.webp",
       "url": "/assets/game/miao/inquiry.webp",
-      "master_sha256": "382c19e92ee1fd26a2ae78dc26b095d11a5fb8b283616855c82fa781fb5f924c",
-      "dest_sha256": "6c77c2f94ca1ee50dbd496a010690421ca1408397dac5356afbc1b06bf0378db",
-      "master_bytes": 1057857,
-      "dest_bytes": 58994,
+      "master_sha256": "90d03ad4de891bbd3e32334e754adce1f5cda004c47cba17ee2cfb450917825a",
+      "dest_sha256": "2aae2214c25a8bd8bff4dcdb290f4b62321c869ed20fa654a1f2233c5eb19b6d",
+      "master_bytes": 1099175,
+      "dest_bytes": 67168,
       "master_size": [
         864,
         1152
@@ -395,13 +395,13 @@
     },
     {
       "id": "miao-stream",
-      "master": "public/draft/miao-yaya/stream-v1.png",
+      "master": "public/draft/miao-yaya/stream-v2.png",
       "dest": "public/assets/game/miao/stream.webp",
       "url": "/assets/game/miao/stream.webp",
-      "master_sha256": "4749f675ed8f4824ae0082b9c4a123702a4d58841c7e732d7472d99e77df483f",
-      "dest_sha256": "a1ae3fff66627592b96a309379374865bb9145664d38508b809d6b1ed49a919e",
-      "master_bytes": 1533434,
-      "dest_bytes": 90730,
+      "master_sha256": "e85af3c747491340cd4fd78fd578e9930195a07365be100a920ae2cf933d79cb",
+      "dest_sha256": "6537127726144e771702fefdb1ba2d7f974894b707857ba12de3ea6e144243a6",
+      "master_bytes": 1575337,
+      "dest_bytes": 97162,
       "master_size": [
         864,
         1152
@@ -429,16 +429,16 @@
     },
     {
       "id": "miao-chamber",
-      "master": "public/draft/miao-yaya/chamber-v1.png",
+      "master": "public/draft/miao-yaya/chamber-v2.png",
       "dest": "public/assets/game/miao/chamber.webp",
       "url": "/assets/game/miao/chamber.webp",
-      "master_sha256": "96ba8679a8a42b3911e418c61e8fcabf670d94cf42973d70b61cbe4af9d4af12",
-      "dest_sha256": "15c5dc4122e611ab3866b52ab94fb9e7bd4dbf6cd8c4f4898aa401e56234e3c4",
-      "master_bytes": 122177,
-      "dest_bytes": 3036,
+      "master_sha256": "aca30527d59a28e1842e0cc1ec67c1a489e7124220874277fa87d7704c82a82a",
+      "dest_sha256": "f051950d23804f7cdd46baa1cf903020ca759b331fa6a658fdd1eeac3501d302",
+      "master_bytes": 2095844,
+      "dest_bytes": 114528,
       "master_size": [
-        1200,
-        780
+        1280,
+        720
       ],
       "max_edge": 1400,
       "format": "webp",

@@ -26,6 +26,7 @@ export function mountOpponentCarousel(host: HTMLElement, options: Options): () =
   let timer: ReturnType<typeof setTimeout> | undefined;
   let disposed = false;
   let touching = false;
+  let nudges = 0;
   let mouse: { id: number; x: number; scroll: number; index: number; time: number } | null = null;
   let width = 0;
   const clamp = (index: number) => Math.max(0, Math.min(ENCOUNTERS.length - 1, index));
@@ -47,11 +48,17 @@ export function mountOpponentCarousel(host: HTMLElement, options: Options): () =
       track.scrollTo({left:destination*width,behavior:'instant'});schedule();return;
     }
     const index = pending ?? nearest();
-    // A debounce fallback must not enable Start between two snapped positions.
-    if(Math.abs(track.scrollLeft - index * track.clientWidth) > 1) {
-      track.scrollTo({left:index * track.clientWidth,behavior:reduced?'instant':'smooth'});
-      schedule();return;
+    const target = index * track.clientWidth;
+    const error = Math.abs(track.scrollLeft - target);
+    // Snap correction must be instant. A smooth correction can fight scroll-snap
+    // and leave Start disabled on the later characters.
+    if(error > 2) {
+      const before = track.scrollLeft;
+      track.scrollTo({left:target,behavior:'instant'});
+      const still = Math.abs(track.scrollLeft - target);
+      if(still > 2 && track.scrollLeft !== before && nudges < 4){nudges += 1;schedule();return;}
     }
+    nudges = 0;
     pending=null;destination = index;selected = index;update();moving(false);
     options.onSelect(ENCOUNTERS[index]!.id);
   };
@@ -59,7 +66,7 @@ export function mountOpponentCarousel(host: HTMLElement, options: Options): () =
     clearTimeout(timer);timer = setTimeout(settle, 140);
   };
   const go = (index: number) => {
-    destination = clamp(index);pending=destination;moving(true);update();
+    destination = clamp(index);pending=destination;nudges=0;moving(true);update();
     track.scrollTo({left:destination * track.clientWidth,behavior:reduced?'instant':'smooth'});
     schedule();
   };

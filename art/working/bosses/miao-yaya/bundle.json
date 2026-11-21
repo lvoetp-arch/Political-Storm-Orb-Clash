@@ -6,7 +6,7 @@
   "version": 1,
   "date": "2026-11-21",
   "authorization": "使用者要求以問世間的製作方式製作喵雅雅。測試分支，非正式發行。",
-  "tool": "image_gen plus procedural chamber",
+  "tool": "image_gen; v2 portraits are chroma-keyed, chamber is a textless hall",
   "sources": [
     {
       "id": "board-two-phase.png",
@@ -90,7 +90,52 @@
       "releaseApproval": null,
       "promptVersion": "procedural",
       "bakedText": false,
-      "note": "程式色塊，不是重繪場景。"
+      "note": "第一版程式色塊，遊戲已改匯出 chamber-v2。"
+    },
+    {
+      "id": "C007-inquiry-v2",
+      "path": "public/draft/miao-yaya/inquiry-v2.png",
+      "sha256": "90d03ad4de891bbd3e32334e754adce1f5cda004c47cba17ee2cfb450917825a",
+      "bytes": 1099175,
+      "dimensions": [
+        864,
+        1152
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C007-v2",
+      "bakedText": false,
+      "note": "綠幕去背，透明底。"
+    },
+    {
+      "id": "C007-stream-v2",
+      "path": "public/draft/miao-yaya/stream-v2.png",
+      "sha256": "e85af3c747491340cd4fd78fd578e9930195a07365be100a920ae2cf933d79cb",
+      "bytes": 1575337,
+      "dimensions": [
+        864,
+        1152
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C007-v2",
+      "bakedText": false,
+      "note": "綠幕去背，透明底。"
+    },
+    {
+      "id": "C007-chamber-v2",
+      "path": "public/draft/miao-yaya/chamber-v2.png",
+      "sha256": "aca30527d59a28e1842e0cc1ec67c1a489e7124220874277fa87d7704c82a82a",
+      "bytes": 2095844,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C007-v2",
+      "bakedText": false,
+      "note": "無文字議場。"
     }
   ]
 }
