@@ -121,18 +121,27 @@ export class BattleAudio {
   /** Try at scene entry and on gestures; the browser controls whether resume is permitted. */
   unlock():void {
     const prefs=readAudioPreferences();
-    if(this.paused||!this.available||(this.muted&&(prefs.musicMuted||prefs.musicVolume===0))) return;
+    if(this.paused||!this.available) return;
+    if(this.muted){this.silence();return;}
     try {
       if(!this.trackChosen){this.track=nextMusicTrack();this.trackChosen=true;}
       if(!this.ctx||this.ctx.state==='closed'||!this.master||!this.musicBus) {this.music?.stop();this.master?.disconnect();this.musicBus?.disconnect();this.ctx=this.contextProvider?this.contextProvider():new AudioContext();if(!this.ctx)return;this.master=this.ctx.createGain();this.master.gain.value=AUDIO_MIX.effects*prefs.effectsVolume;this.master.connect(this.ctx.destination);this.musicBus=this.ctx.createGain();this.musicLevel=prefs.musicMuted?0:musicBusGain(prefs.musicVolume);this.musicBus.gain.value=this.musicLevel;this.musicBus.connect(this.ctx.destination);this.music=new MusicPlayer(this.ctx,this.musicBus,this.track);}
       if(this.master)this.master.gain.value=AUDIO_MIX.effects*prefs.effectsVolume;
-      if(this.ctx.state!=='closed') void this.ctx.resume().then(()=>{if(!this.paused&&!this.musicFinished&&!prefs.musicMuted&&prefs.musicVolume>0)this.music?.start();}).catch(()=>{});
+      if(this.musicBus){this.musicLevel=prefs.musicMuted?0:musicBusGain(prefs.musicVolume);this.musicBus.gain.value=this.musicLevel;}
+      if(this.ctx.state!=='closed') void this.ctx.resume().then(()=>{if(!this.muted&&!this.paused&&!this.musicFinished&&!prefs.musicMuted&&prefs.musicVolume>0)this.music?.start();}).catch(()=>{});
     } catch {this.stop();}
   }
   setMuted(muted:boolean):void {
     this.muted=muted;
     try {localStorage.setItem(KEY,String(muted));} catch {/* Gameplay still works. */}
-    if(muted) this.stop(); else this.unlock();
+    if(muted) this.silence(); else this.unlock();
+  }
+  /** The battle switch silences effects and music. A later gesture must not bring the music back. */
+  private silence():void {
+    this.music?.stop();
+    if(this.musicBus)this.musicBus.gain.value=0;
+    if(this.master)this.master.gain.value=0;
+    this.stop();
   }
   setPaused(paused:boolean):void {
     this.paused=paused;
@@ -163,5 +172,5 @@ export class BattleAudio {
     if(!this.contextProvider&&this.ctx&&this.ctx.state!=='closed')void this.ctx.close().catch(()=>{});
     this.ctx=null;this.master=null;this.available=false;
   }
-  snapshot() {return {muted:this.muted,paused:this.paused,supported:this.available,state:this.ctx?.state??'uninitialized',voices:this.voices.size,played:this.played,lastCue:this.lastCue,musicTrack:MUSIC_TRACKS[this.track]!.id,preferences:readAudioPreferences()};}
+  snapshot() {return {muted:this.muted,paused:this.paused,supported:this.available,state:this.ctx?.state??'uninitialized',voices:this.voices.size,played:this.played,lastCue:this.lastCue,musicGain:this.musicBus?.gain.value??0,musicTrack:MUSIC_TRACKS[this.track]!.id,preferences:readAudioPreferences()};}
 }
