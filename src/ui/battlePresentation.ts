@@ -152,7 +152,8 @@ export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
   energy(ctx);
   const portrait=art.portraits[art.expression];
   if(art.battle.stage==='miao') {
-    paintMiaoPortrait(ctx,art.miao,art.battle,art.combat?.round.action??'none',art.combat?.phase==='windup'||art.combat?.phase==='impact');
+    const acting=art.combat?.phase==='windup'||art.combat?.phase==='impact';
+    if(!acting)paintMiaoPortrait(ctx,art.miao,art.battle,art.combat?.round.action??'none',false);
   } else if(art.battle.stage==='cai') {
     paintCaiPortrait(ctx,art.cai,art.battle,art.combat?.round.action??'none',art.combat?.phase==='windup'||art.combat?.phase==='impact');
   } else if(art.battle.stage==='xu') {

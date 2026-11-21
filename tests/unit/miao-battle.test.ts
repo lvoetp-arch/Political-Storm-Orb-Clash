@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {createBattle,playerRound,enemyAction,forecastAction,enemyDamageValue,counterDamageValue,enterNextPhase,sealPriceTags,recolorFormula,shuffleLeopard,sortClassroom,moveDuration,MIAO_TUNING,TUNING,type EnemyAction} from '../../src/core/battle/round';
+import {createBattle,playerRound,enemyAction,forecastAction,enemyDamageValue,counterDamageValue,enterNextPhase,sealPriceTags,recolorFormula,shuffleLeopard,sortClassroom,moveDuration,actionName,MIAO_TUNING,TUNING,type EnemyAction} from '../../src/core/battle/round';
 import {generateOpeningBoard,type ResolveWave} from '../../src/core/board';
 import {createMulberry32} from '../../src/core/rng';
 import {castPlayerSkill,skillUnavailable} from '../../src/core/battle/playerSkills';
@@ -8,6 +8,13 @@ import {normalizeTeam} from '../../src/content/playerRoster';
 import {moveGesture,beginGesture} from '../../src/core/board/gesture';
 const wave=(combos:number,kind:'FIRE'|'WOOD'='FIRE')=>[{groups:Array.from({length:combos},()=>({kind,cells:[{col:0,row:0},{col:1,row:0},{col:2,row:0}]}))}] as ResolveWave[];
 describe('C007 two-phase classroom encounter',()=>{
+ it('keeps Miao skill names on her own moves',()=>{
+  const battle=createBattle('miao');
+  expect(actionName(battle,'counter')).toBe('退件反擊');
+  expect(actionName(battle,'stamp')).toBe('複製貼上？當我瞎了？');
+  expect(actionName(battle,'convert')).toBe('喵雅雅');
+  expect(actionName({...battle,phase:2},'normal')).toBe('給我坐下聽 35 分鐘！');
+ });
  it('scripts four phase-one skills, then four phase-two skills after transition',()=>{
   let b=createBattle('miao');const actions:EnemyAction[]=[];
   for(let i=0;i<8;i++){const planned=forecastAction(b),r=playerRound(b,[]);expect(r.action).toBe(planned);actions.push(planned);b=enemyAction(r.battle,r.action).battle;}
