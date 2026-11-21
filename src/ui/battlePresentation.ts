@@ -1,6 +1,6 @@
 import {paintWenPortrait,wenPortrait,type WenImages} from './wenPresentation';
 import {paintMiaoPortrait,miaoPortrait,type MiaoImages} from './miaoPresentation';
-import {paintHanPortrait,hanPortrait,type HanImages} from './hanPresentation';
+import {hanPortrait,type HanImages} from './hanPresentation';
 import {MIAO_DIALOGUE} from '../content/miaoArt';
 import {HAN_DIALOGUE} from '../content/hanArt';
 import {WEN_DIALOGUE} from '../content/wenArt';
@@ -151,9 +151,7 @@ export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
   ctx.restore();
   energy(ctx);
   const portrait=art.portraits[art.expression];
-  if(art.battle.stage==='han') {
-    paintHanPortrait(ctx,art.han,art.battle,art.combat?.round.action??'none',art.combat?.phase==='windup'||art.combat?.phase==='impact');
-  } else if(art.battle.stage==='miao') {
+  if(art.battle.stage==='miao') {
     paintMiaoPortrait(ctx,art.miao,art.battle,art.combat?.round.action??'none',art.combat?.phase==='windup'||art.combat?.phase==='impact');
   } else if(art.battle.stage==='cai') {
     paintCaiPortrait(ctx,art.cai,art.battle,art.combat?.round.action??'none',art.combat?.phase==='windup'||art.combat?.phase==='impact');
@@ -332,7 +330,7 @@ export function paintBattleBanner(ctx: Ctx,art: BattleArt,forecast:EnemyForecast
   plaque(ctx,art,0,735,390,102);
   const avatar=art.portraits[art.expression];
   const acting=art.combat?.phase==='windup'||art.combat?.phase==='impact';
-  const cityAvatar=art.battle.stage==='han'?hanPortrait(art.han,art.battle):art.battle.stage==='miao'?miaoPortrait(art.miao,art.battle,art.combat?.round.action??'none',acting):art.battle.stage==='cai'?caiPortrait(art.cai,art.battle):art.battle.stage==='xu'?xuPortrait(art.xu,art.battle,art.combat?.round.action??'none',acting,!!art.combat?.aerial):art.battle.stage==='wen'?wenPortrait(art.wen,art.battle):art.battle.stage==='shen'?keyedSprite(art.battle.phase===1?art.shenSuitPortrait:art.shenPortrait):art.battle.stage==='chiang'?keyedSprite(art.cityBodies[art.battle.phase===1?'suit':'crown']):null;
+  const cityAvatar=art.battle.stage==='han'?hanPortrait(art.han,art.battle,art.combat?.round.action??'none',acting,art.combat?.phase==='impact'?'impact':acting?'windup':'idle'):art.battle.stage==='miao'?miaoPortrait(art.miao,art.battle,art.combat?.round.action??'none',acting):art.battle.stage==='cai'?caiPortrait(art.cai,art.battle):art.battle.stage==='xu'?xuPortrait(art.xu,art.battle,art.combat?.round.action??'none',acting,!!art.combat?.aerial):art.battle.stage==='wen'?wenPortrait(art.wen,art.battle):art.battle.stage==='shen'?keyedSprite(art.battle.phase===1?art.shenSuitPortrait:art.shenPortrait):art.battle.stage==='chiang'?keyedSprite(art.cityBodies[art.battle.phase===1?'suit':'crown']):null;
   if(cityAvatar||ready(avatar)) {
     ctx.save();ctx.beginPath();ctx.moveTo(12,745);ctx.lineTo(98,745);ctx.lineTo(80,824);ctx.lineTo(12,824);ctx.closePath();ctx.clip();
     if(cityAvatar&&(art.battle.stage==='han'||art.battle.stage==='miao'||art.battle.stage==='wen'||art.battle.stage==='cai'||art.battle.stage==='xu'))ctx.drawImage(cityAvatar,0,0,cityAvatar.width,cityAvatar.height,7,738,93,93);else if(cityAvatar&&art.battle.stage==='shen')ctx.drawImage(cityAvatar,cityAvatar.width*(art.battle.phase===1?.12:.15),cityAvatar.height*(art.battle.phase===1?.04:0),cityAvatar.width*(art.battle.phase===1?.76:.64),cityAvatar.height*(art.battle.phase===1?.77:.55),7,738,93,104);else if(cityAvatar)ctx.drawImage(cityAvatar,cityAvatar.width*(art.battle.phase===1?.34:.26),cityAvatar.height*(art.battle.phase===1?0:.04),cityAvatar.width*.43,cityAvatar.height*.48,7,738,93,104);else ctx.drawImage(avatar,460,65,650,780,7,738,93,104);ctx.restore();

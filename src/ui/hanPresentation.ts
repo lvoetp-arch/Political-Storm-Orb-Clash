@@ -1,6 +1,5 @@
 import type {Battle,EnemyAction} from '../core/battle/round';
 import type {Board} from '../core/board';
-import {HAN_DIALOGUE} from '../content/hanArt';
 
 export type HanImages={
   rally:HTMLImageElement;
@@ -27,31 +26,70 @@ function actionFrame(action:EnemyAction,phase:1|2):number {
   if(action==='moon')return 1;
   if(action==='knee')return 2;
   if(action==='fortune')return 3;
-  if(action==='bull')return 5;
-  if(action==='normal'&&phase===2)return 4;
+  if(action==='bull'||action==='ambush')return 5;
+  if((action==='normal'&&phase===2)||action==='ink')return 4;
+  return 0;
+}
+
+let expressionBeat=0;
+let expressionBeatAt=0;
+function expressionFrame(battle:Battle,action:EnemyAction,acting:boolean,now:number):number {
+  if(!acting){
+    if(expressionBeatAt===0)expressionBeatAt=now;
+    if(now-expressionBeatAt>1100){expressionBeatAt=now;expressionBeat=(expressionBeat+1)%3;}
+    return (battle.phase===2?3:0)+expressionBeat;
+  }
   if(action==='ambush')return 3;
-  if(action==='ink')return 5;
-  return phase===2?4:0;
+  if(action==='knee')return 2;
+  if(battle.phase===2)return 5;
+  return 1;
 }
 
-export function hanPortrait(images:HanImages,battle:Battle,action:EnemyAction='none',acting=false):HTMLCanvasElement|HTMLImageElement|null {
+/** Idle cycles the expression sheet. Windup shows that skill's face, impact shows its pose. */
+export function hanPortrait(images:HanImages,battle:Battle,action:EnemyAction='none',acting=false,moment:'idle'|'windup'|'impact'='idle',now=0):HTMLCanvasElement|HTMLImageElement|null {
   const live=battle.phase===2?images.hall:images.rally;
-  if(!acting||battle.outcome!=='playing')return live;
-  if(action==='ambush')return hanFrame(images.expressions,3)??live;
-  if(action==='ink')return hanFrame(images.expressions,2)??live;
-  return hanFrame(images.actions,actionFrame(action,battle.phase))??live;
+  if(battle.outcome!=='playing')return live;
+  if(acting&&moment==='impact')return hanFrame(images.actions,actionFrame(action,battle.phase))??live;
+  return hanFrame(images.expressions,expressionFrame(battle,action,acting,now))??live;
 }
 
-export function paintHanPortrait(ctx:CanvasRenderingContext2D,images:HanImages,battle:Battle,action:EnemyAction,acting:boolean):void {
-  const source=hanPortrait(images,battle,action,acting);if(!source)return;
-  ctx.save();ctx.beginPath();ctx.rect(0,43,390,282);ctx.clip();
-  const w=source instanceof HTMLImageElement?source.naturalWidth:source.width;
-  const h=source instanceof HTMLImageElement?source.naturalHeight:source.height;
-  if(!w||!h){ctx.restore();return;}
-  const width=acting?334:310;
-  const height=width*h/w;
-  const bob=acting?Math.sin(performance.now()/140)*6:0;
-  ctx.drawImage(source,0,0,w,h,(390-width)/2,36+bob,width,height);
+const boxes=new WeakMap<HTMLCanvasElement,{x:number;y:number;w:number;h:number}>();
+function opaqueBox(frame:HTMLCanvasElement):{x:number;y:number;w:number;h:number} {
+  const cached=boxes.get(frame);if(cached)return cached;
+  const ctx=frame.getContext('2d');
+  const fallback={x:0,y:0,w:frame.width,h:frame.height};
+  if(!ctx)return fallback;
+  const data=ctx.getImageData(0,0,frame.width,frame.height).data;
+  let minX=frame.width,minY=frame.height,maxX=0,maxY=0;
+  for(let y=0;y<frame.height;y++)for(let x=0;x<frame.width;x++){
+    if(data[(y*frame.width+x)*4+3]!>24){if(x<minX)minX=x;if(y<minY)minY=y;if(x>maxX)maxX=x;if(y>maxY)maxY=y;}
+  }
+  const box=maxX<minX?fallback:{x:minX,y:minY,w:maxX-minX+1,h:maxY-minY+1};
+  boxes.set(frame,box);return box;
+}
+
+function paintFitted(ctx:CanvasRenderingContext2D,source:HTMLCanvasElement|HTMLImageElement,x:number,y:number,w:number,h:number,align:'center'|'bottom'):void {
+  const sw=source instanceof HTMLImageElement?source.naturalWidth:source.width;
+  const sh=source instanceof HTMLImageElement?source.naturalHeight:source.height;
+  if(!sw||!sh)return;
+  const crop=source instanceof HTMLCanvasElement?opaqueBox(source):{x:0,y:0,w:sw,h:sh};
+  const scale=Math.min(w/crop.w,h/crop.h);
+  const dw=crop.w*scale,dh=crop.h*scale;
+  const dx=x+(w-dw)/2,dy=align==='bottom'?y+h-dh:y+(h-dh)/2;
+  ctx.drawImage(source,crop.x,crop.y,crop.w,crop.h,dx,dy,dw,dh);
+}
+
+export function paintHanPortrait(ctx:CanvasRenderingContext2D,images:HanImages,battle:Battle,action:EnemyAction,acting:boolean,now:number,moment:'idle'|'windup'|'impact'):void {
+  const source=hanPortrait(images,battle,action,acting,moment,now);if(!source)return;
+  ctx.save();
+  if(moment==='impact'){
+    ctx.beginPath();ctx.rect(0,40,390,384);ctx.clip();
+    const bob=Math.sin(now/140)*5;
+    paintFitted(ctx,source,8,46+bob,374,368,'bottom');
+  }else{
+    ctx.beginPath();ctx.rect(0,44,390,230);ctx.clip();
+    paintFitted(ctx,source,48,46,294,220,'center');
+  }
   ctx.restore();
 }
 
@@ -59,49 +97,37 @@ function prop(ctx:CanvasRenderingContext2D,image:HTMLImageElement,index:number,x
   const frame=hanFrame(image,index);if(frame)ctx.drawImage(frame,x-size/2,y-size/2,size,size);
 }
 
-function tag(ctx:CanvasRenderingContext2D,x:number,y:number,text:string,fill='#fff4d2'){
-  ctx.save();ctx.translate(x,y);ctx.fillStyle=fill;ctx.strokeStyle='#1a1030';ctx.lineWidth=4;
-  ctx.font='900 26px sans-serif';ctx.textAlign='center';ctx.strokeText(text,0,0);ctx.fillText(text,0,0);ctx.restore();
-}
-
-/** Poses come from the action sheet. Props travel onto the marked cells. */
+/** The pose stays on the character. Props travel from his hands onto the marked cells. */
 export function paintHanSkill(ctx:CanvasRenderingContext2D,images:HanImages,action:EnemyAction,progress:number,reduced:boolean,phase:'windup'|'impact',_board:Board,cells:readonly {row:number;col:number}[],bossPhase:1|2):void {
   const t=Math.max(0,Math.min(1,progress)),p=reduced?1:t;
-  ctx.save();ctx.beginPath();ctx.rect(8,43,374,689);ctx.clip();
-  const travel=phase==='impact'?p:p*.35;
+  ctx.save();ctx.beginPath();ctx.rect(8,40,374,700);ctx.clip();
+  const travel=phase==='impact'?p:p*.4;
   const fly=(index:number,x:number,y:number,size:number)=>{
-    const fromX=195,fromY=250;
-    prop(ctx,images.props,index,fromX+(x-fromX)*travel,fromY+(y-fromY)*travel,size);
+    prop(ctx,images.props,index,195+(x-195)*travel,210+(y-210)*travel,size);
   };
+  ctx.strokeStyle='#ffe39c';ctx.lineWidth=2;ctx.shadowColor='#f0b429';ctx.shadowBlur=reduced?0:12;
   if(action==='normal'&&bossPhase===1){
-    tag(ctx,195,120,HAN_DIALOGUE.bottle);
-    prop(ctx,images.props,0,150,250+p*20,70);
-    prop(ctx,images.props,1,250,250+p*20,84);
+    const center=phase==='windup'?360:470;
+    for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(195,center+i*16+p*18,24+i*14,8+i*2,0,0,Math.PI*2);ctx.stroke();}
   }else if(action==='moon'){
-    tag(ctx,140,120,HAN_DIALOGUE.moon);
-    prop(ctx,images.props,2,250,110+Math.sin(p*6)*8,96);
-    for(const cell of cells)fly(2,45+cell.col*60,458+cell.row*60,36);
+    prop(ctx,images.props,2,250,120+Math.sin(p*6)*10,120);
+    for(const cell of cells)fly(2,45+cell.col*60,458+cell.row*60,42);
   }else if(action==='knee'){
-    tag(ctx,195,130,HAN_DIALOGUE.knee,'#ffd0d0');
-    ctx.save();ctx.translate(195,250);ctx.rotate(-.4+p*.8);ctx.strokeStyle='#ff5a6a';ctx.lineWidth=6;ctx.beginPath();ctx.arc(0,0,48,0,Math.PI*1.4);ctx.stroke();ctx.restore();
+    ctx.save();ctx.translate(195,430);ctx.rotate(-.5+p*1.1);ctx.strokeStyle='#ff5a6a';ctx.lineWidth=7;ctx.beginPath();ctx.arc(0,0,70,0,Math.PI*1.5);ctx.stroke();ctx.restore();
   }else if(action==='fortune'){
-    tag(ctx,195,120,HAN_DIALOGUE.fortune,'#ffe27a');
-    for(const cell of cells)fly(3,45+cell.col*60,458+cell.row*60,40);
+    for(const cell of cells)fly(3,45+cell.col*60,458+cell.row*60,48);
   }else if(action==='normal'){
-    tag(ctx,195,120,HAN_DIALOGUE.gavel);
-    prop(ctx,images.props,4,210,230+Math.sin(p*8)*16,92);
+    const center=phase==='windup'?340:460;
+    for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(195,center+i*16+p*18,26+i*14,8+i*2,0,0,Math.PI*2);ctx.stroke();}
   }else if(action==='ambush'){
-    tag(ctx,195,120,HAN_DIALOGUE.ambush,'#ffd6ea');
-    const y=150+p*40;
-    ctx.fillStyle='#ff7ad1';ctx.beginPath();ctx.ellipse(195,y,34,26,0,0,Math.PI*2);ctx.fill();
+    const y=90+p*280;
+    ctx.fillStyle='#ff7ad1';ctx.beginPath();ctx.ellipse(195,y,48,32,0,0,Math.PI*2);ctx.fill();
   }else if(action==='ink'){
-    tag(ctx,195,120,HAN_DIALOGUE.ink,'#d7e4ff');
-    for(const cell of cells)fly(5,45+cell.col*60,458+cell.row*60,34);
+    for(const cell of cells)fly(5,45+cell.col*60,458+cell.row*60,46);
   }else if(action==='bull'){
-    tag(ctx,195,120,HAN_DIALOGUE.bull,'#ffe7a8');
-    prop(ctx,images.props,3,120+p*150,240,70);
-    ctx.strokeStyle='#e2b657';ctx.lineWidth=4;
-    for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(40,200+i*28);ctx.lineTo(40+p*300,214+i*28);ctx.stroke();}
+    prop(ctx,images.props,3,80+p*220,300,86);
+    ctx.strokeStyle='#e2b657';ctx.lineWidth=5;
+    for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(20,430+i*36);ctx.lineTo(20+p*340,448+i*36);ctx.stroke();}
   }
   ctx.restore();
 }

@@ -1,7 +1,7 @@
 import {WEN_ART} from '../content/wenArt';
 import {clearWenCache,paintWenSkill,paintGiftOrb,wenPortrait,type WenImages} from './wenPresentation';
 import {clearMiaoCache,paintMiaoSkill,type MiaoImages} from './miaoPresentation';
-import {paintHanSkill,hanPortrait,paintHanIngot,paintHanSeal,clearHanCache,type HanImages} from './hanPresentation';
+import {paintHanSkill,paintHanPortrait,hanPortrait,paintHanIngot,paintHanSeal,clearHanCache,type HanImages} from './hanPresentation';
 import {MIAO_ART} from '../content/miaoArt';
 import {HAN_ART} from '../content/hanArt';
 import {CAI_ART} from '../content/caiArt';
@@ -754,7 +754,7 @@ function tickCombat(runtime: Runtime, now: number): void {
     if(play.round.action==='leopard')runtime.miaoPlan=shuffleLeopard(runtime.board,miaoRng()).cells;
     if(play.round.action==='applause')runtime.miaoPlan=lureHearts(runtime.board,miaoRng(),6).cells;
     play.aerial=play.round.action==='normal'&&runtime.battle.boosted;
-    play.phase='windup';play.duration=runtime.stageId==='han'||runtime.stageId==='miao'||runtime.stageId==='cai'||runtime.stageId==='wen'||runtime.stageId==='xu'?(play.round.action==='suitcase'||play.round.action==='ice'||play.round.action==='google'||play.round.action==='leopard'||play.round.action==='bull'?1300:play.round.action==='normal'?650:1050):play.round.action==='ultimate'||play.round.action==='charge'||play.round.action==='alarm'?1000:play.round.action==='ocean'?1600:play.round.action==='shock'||play.round.action==='convert'?700:500;play.endsAt=now+play.duration;
+    play.phase='windup';play.duration=runtime.stageId==='han'||runtime.stageId==='miao'||runtime.stageId==='cai'||runtime.stageId==='wen'||runtime.stageId==='xu'?(play.round.action==='suitcase'||play.round.action==='ice'||play.round.action==='google'||play.round.action==='leopard'||play.round.action==='bull'?1300:play.round.action==='normal'?650:1050):play.round.action==='ultimate'||play.round.action==='charge'||play.round.action==='alarm'?1000:play.round.action==='ocean'?1600:play.round.action==='shock'||play.round.action==='convert'?700:500;if(runtime.stageId==='han')play.duration=1100;play.endsAt=now+play.duration;
     runtime.expression=play.round.action==='normal'?'attack':'forceful';
     if(play.round.action!=='none')runtime.audio.play(`${play.round.action}-windup`);
   } else if(play.phase==='windup') {
@@ -784,7 +784,7 @@ function tickCombat(runtime: Runtime, now: number): void {
       if(play.round.action==='applause'){const hearts=lureHearts(runtime.board,rng,6);runtime.board=hearts.board;runtime.miaoPlan=hearts.cells;runtime.battle={...runtime.battle,seals:hearts.cells,sealTurns:1};}
       if(play.round.action==='google')runtime.board=sortClassroom(runtime.board);
     }
-    play.duration=runtime.stageId==='cai'||runtime.stageId==='wen'||runtime.stageId==='xu'?(play.round.action==='suitcase'||play.round.action==='ice'?950:650):play.round.action==='shock'||play.round.action==='ultimate'?600:play.round.action==='ocean'?900:330;play.endsAt=now+play.duration;
+    play.duration=runtime.stageId==='cai'||runtime.stageId==='wen'||runtime.stageId==='xu'?(play.round.action==='suitcase'||play.round.action==='ice'?950:650):play.round.action==='shock'||play.round.action==='ultimate'?600:play.round.action==='ocean'?900:330;if(runtime.stageId==='han')play.duration=1100;play.endsAt=now+play.duration;
     if(play.round.action==='shock' && result.battle.outcome==='playing') {
       runtime.board=spawnObstacles(runtime.board,createMulberry32(`skill-${runtime.seed}-${runtime.turn}`),DIFFICULTIES[runtime.battle.difficulty].obstacles).board;
     }
@@ -842,6 +842,9 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
     ctx.translate(Math.sin(now*.09)*2*t,0);
   }
   paintStage(ctx, runtime);ctx.restore();
+  if(runtime.stageId==='han' && !(runtime.combat && (runtime.combat.phase==='windup'||runtime.combat.phase==='impact'))) {
+    paintHanPortrait(ctx,runtime.han,runtime.battle,runtime.combat?.round.action??'none',false,now,'idle');
+  }
   const key = [...Object.values(runtime.cai).map(ready),...Object.values(runtime.han).map(ready),...Object.values(runtime.miao).map(ready),...Object.values(runtime.wen).map(ready),...Object.values(runtime.xu).map(ready),runtime.combat?.aerial,runtime.battle.boosted,runtime.battle.vowTarget,runtime.battle.vowResult,runtime.combat?.phase,runtime.combat?.round.action,runtime.stageId,runtime.battle.difficulty,ready(runtime.shenSuitPortrait),ready(runtime.shenChamber),ready(runtime.shenPortrait),ready(runtime.shenBackground),runtime.battle.counterReady,runtime.battle.englishTurns,runtime.battle.phase,runtime.battle.phaseTurn,runtime.battle.charging,...Object.values(runtime.cityBodies).map(ready),runtime.renderScale, runtime.expression, runtime.paused, runtime.team.join(','), runtime.lastCombo, runtime.debug, runtime.battle.turn, runtime.battle.shield, runtime.battle.outcome, runtime.battle.shortMoveTurns,runtime.battle.sealTurns,runtime.battle.trimTurns,(runtime.battle.seals??[]).length, runtime.board.cells.flat().filter(k=>k==='OBSTACLE').length, ready(runtime.plaque), ready(runtime.reference), ...Object.values(runtime.portraits).map(ready)].join(":");
   let hud = hudCache.get(key);
   if (!hud) {
@@ -859,6 +862,9 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
     hudCache.set(key, hud);
   }
   ctx.drawImage(hud, 0, 0, GAME_W, GAME_H);
+  if(runtime.stageId==='han' && runtime.combat && (runtime.combat.phase==='windup'||runtime.combat.phase==='impact')) {
+    paintHanPortrait(ctx,runtime.han,runtime.battle,runtime.combat.round.action,true,now,runtime.combat.phase);
+  }
   paintBoard(ctx, runtime, now);
   paintCombat(ctx, runtime, now);
   paintForecast(ctx,runtime);
