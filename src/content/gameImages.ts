@@ -39,6 +39,7 @@ export const GAME_IMAGES = {
     actions: '/assets/game/han/actions.webp',
     expressions: '/assets/game/han/expressions.webp',
     props: '/assets/game/han/props.webp',
+    chamber: '/assets/game/han/chamber.webp',
   },
   miao: {
     inquiry: '/assets/game/miao/inquiry.webp',

@@ -3,8 +3,8 @@
   "name": "韓小魚",
   "stage": "han",
   "slug": "han-xiaoyu",
-  "version": 1,
-  "date": "2026-11-21",
+  "version": 2,
+  "date": "2026-11-22",
   "authorization": "使用者要求以王世堅的製作方式製作韓小魚。測試分支，非正式發行。",
   "tool": "image_gen; portraits are chroma-keyed; plaza is a textless night square",
   "sources": [
@@ -113,6 +113,51 @@
         "gavel",
         "book"
       ]
+    },
+    {
+      "id": "C008-actions-v2",
+      "path": "public/draft/han-xiaoyu/actions-v2.png",
+      "sha256": "c05e875d28188b0ed98dc29e0b75fe66a0f42e36704feb9d828b599de156c9b0",
+      "bytes": 1093930,
+      "dimensions": [
+        1026,
+        1026
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C008-v2-battle",
+      "bakedText": false,
+      "note": "3×3 透明。礦泉水、月亮、膝蓋、元寶、喇叭木槌、墨印、突襲、老牛、勝利。"
+    },
+    {
+      "id": "C008-props-v2",
+      "path": "public/draft/han-xiaoyu/props-v2.png",
+      "sha256": "5be7979a6935925cf5d45621ffaadaf3edc4d047a6a4bdb667a4d27c7ca7c1fd",
+      "bytes": 627688,
+      "dimensions": [
+        1026,
+        1026
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C008-v2-battle",
+      "bakedText": false,
+      "note": "3×3 透明。礦泉水、滷肉飯、月亮、元寶、普通木槌、墨印、攝影機、牛、紅爆發。"
+    },
+    {
+      "id": "C008-chamber-v1",
+      "path": "public/draft/han-xiaoyu/chamber-v1.png",
+      "sha256": "4a17f11937d2bfcbca4b4162c78609720a7596ada89149def03062ff8e216655",
+      "bytes": 1209646,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C008-v2-battle",
+      "bakedText": false,
+      "note": "無文字議場內景。"
     }
   ],
   "runtime": [

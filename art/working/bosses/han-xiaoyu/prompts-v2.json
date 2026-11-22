@@ -1,0 +1,26 @@
+{
+  "characterId": "C008",
+  "promptVersion": "C008-v2-battle",
+  "date": "2026-11-22",
+  "limit": "本輪 3 張：透明動作表、透明道具表、議場內景。人像不重畫。",
+  "references": [
+    "public/draft/han-xiaoyu/rally-v1.png",
+    "public/draft/han-xiaoyu/hall-v1.png"
+  ],
+  "outputs": [
+    {
+      "file": "actions-v2.source.jpg",
+      "ask": "3×3 綠幕。同一張臉。礦泉水加滷肉飯、指月、下跪、元寶、喇叭木槌、墨印、攝影機突襲、抱書奔跑、造勢勝利。不要字。",
+      "grid": "3x3"
+    },
+    {
+      "file": "props-v2.source.jpg",
+      "ask": "3×3 綠幕。礦泉水、滷肉飯、月亮、元寶、普通木槌、空白墨印、攝影機、畫風牛、紅爆發。不要字。",
+      "grid": "3x3"
+    },
+    {
+      "file": "chamber-v1.source.jpg",
+      "ask": "16:9 空的議場內景。無人、無字、無旗。"
+    }
+  ]
+}
