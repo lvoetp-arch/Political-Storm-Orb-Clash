@@ -31,7 +31,8 @@ export function actionName(battle:Battle,action:EnemyAction):string {
     if(action==='ultimate')return '走音直笛';
   }
   if(battle.stage==='han')return action==='normal'?(battle.phase===1?'一瓶礦泉水，一碗滷肉飯':'議事槌敲醒・氣氛融洽點'):action==='moon'||action==='knee'||action==='fortune'||action==='ambush'||action==='ink'||action==='bull'?ACTION_NAMES[action]:'韓小魚';
-  return action==='normal'?(battle.stage==='miao'?(battle.phase===1?'數學題：1+1等於多少？':'給我坐下聽 35 分鐘！'):battle.stage==='cai'?'冷靜論述':battle.stage==='wen'?'議場直球':battle.stage==='shen'?'學霸論述':battle.stage==='chiang'?'市長發言':ACTION_NAMES.normal):ACTION_NAMES[action];
+  if(battle.stage==='miao')return action==='normal'?(battle.phase===1?'數學題：1+1等於多少？':'給我坐下聽 35 分鐘！'):action==='counter'?'退件反擊':action==='stamp'||action==='audit'||action==='formula'||action==='leopard'||action==='applause'||action==='google'?ACTION_NAMES[action]:'喵雅雅';
+  return action==='normal'?(battle.stage==='cai'?'冷靜論述':battle.stage==='wen'?'議場直球':battle.stage==='shen'?'學霸論述':battle.stage==='chiang'?'市長發言':ACTION_NAMES.normal):ACTION_NAMES[action];
 }
 export function sceneName(battle:Battle):string {return battle.stage==='han'?(battle.phase===1?'庶民造勢・捲袖藍衫':'國會殿堂・金句議事'):battle.stage==='miao'?(battle.phase===1?'議會質詢・西裝':'深夜直播・補課'):battle.stage==='cai'?'隊長指揮廳':battle.stage==='wen'?'議場・承諾攻防':battle.stage==='shen'?(battle.phase===1?'立院攻防・學霸質詢':'群眾集會・洋流廣場'):battle.stage==='chiang'?(battle.phase===1?'市政發布中心':'王冠主場'):'戰鬥議場';}
 export function actionForBattle(battle:Battle):EnemyAction {
