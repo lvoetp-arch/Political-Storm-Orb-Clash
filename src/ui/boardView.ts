@@ -784,7 +784,7 @@ function tickCombat(runtime: Runtime, now: number): void {
       if(play.round.action==='applause'){const hearts=lureHearts(runtime.board,rng,6);runtime.board=hearts.board;runtime.miaoPlan=hearts.cells;runtime.battle={...runtime.battle,seals:hearts.cells,sealTurns:1};}
       if(play.round.action==='google')runtime.board=sortClassroom(runtime.board);
     }
-    play.duration=runtime.stageId==='cai'||runtime.stageId==='wen'||runtime.stageId==='xu'?(play.round.action==='suitcase'||play.round.action==='ice'?950:650):play.round.action==='shock'||play.round.action==='ultimate'?600:play.round.action==='ocean'?900:330;if(runtime.stageId==='han')play.duration=1100;play.endsAt=now+play.duration;
+    play.duration=runtime.stageId==='cai'||runtime.stageId==='wen'||runtime.stageId==='xu'?(play.round.action==='suitcase'||play.round.action==='ice'?950:650):play.round.action==='shock'||play.round.action==='ultimate'?600:play.round.action==='ocean'?900:330;if(runtime.stageId==='han')play.duration=1100;if(runtime.stageId==='miao')play.duration=900;play.endsAt=now+play.duration;
     if(play.round.action==='shock' && result.battle.outcome==='playing') {
       runtime.board=spawnObstacles(runtime.board,createMulberry32(`skill-${runtime.seed}-${runtime.turn}`),DIFFICULTIES[runtime.battle.difficulty].obstacles).board;
     }
@@ -1143,7 +1143,9 @@ function paintCombat(ctx: CanvasRenderingContext2D, runtime: Runtime, now: numbe
       else paintSkillEffect(ctx,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase);
     }
     if(combat.phase==='counter'){
-      paintShenSkill(ctx,'counter',1,runtime.reducedMotion,'impact');
+      if(battle.stage==='miao')paintMiaoSkill(ctx,'stamp',1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,'impact',runtime.board,runtime.miaoPlan??[],battle.phase);
+      else if(battle.stage==='han')paintHanSkill(ctx,runtime.han,battle.phase===2?'ambush':'knee',1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,'impact',runtime.board,runtime.miaoPlan??[],battle.phase);
+      else paintShenSkill(ctx,'counter',1,runtime.reducedMotion,'impact');
     }
     const label=combat.phase==='counter'?`反擊 −${combat.round.counterDamage.toLocaleString('en-US')}・${battle.stage==='han'?(battle.phase===2?'突襲':'膝蓋'):battle.stage==='miao'?'退件':'問 A 答 A+'}`:combat.phase==='player'?(combat.damage?`我方攻擊 −${combat.damage.toLocaleString('en-US')}`:'我方未造成傷害'):combat.phase==='windup'?actionName(battle,combat.round.action):combat.round.action==='heal'?`敵方回復 +${combat.healing.toLocaleString('en-US')}・生生有鮮乳`:combat.round.action==='cat'?`敵方回復 +${combat.healing.toLocaleString('en-US')}・貓奴召喚`:combat.round.action==='counter'?'問 A 答 A+・反擊待命':combat.round.action==='english'?'英文遮蔽・持續 1 次轉珠':combat.round.action==='charge'?'蓄力完成・下次敵方行動爆發':defense||combat.round.action==='hike'?'減傷／強化':(battle.stage==='wen'||battle.stage==='cai'||battle.stage==='han')&&!combat.damage?enemyForecast(battle,{phase:'impact',action:combat.round.action,damage:0,healing:combat.healing,counterDamage:0}).details[0]:`${combat.round.action==='normal'&&!combat.aerial?'普攻':'技能'} −${combat.damage.toLocaleString('en-US')}・${combat.aerial&&combat.round.action==='normal'?'空戰突襲':actionName(battle,combat.round.action)}`;
     if(combat.phase==='windup'||combat.phase==='counter') {
