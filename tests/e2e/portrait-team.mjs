@@ -17,7 +17,7 @@ try{
   await page.setViewportSize({width,height});await page.locator('.portrait-orientation').waitFor({state:'hidden'});await fit();assert.equal(await page.locator('.team-start').isEnabled(),true);
   await page.locator('.team-start').click();await page.locator('canvas[data-battle]').waitFor();await page.waitForLoadState('networkidle');
   await page.setViewportSize({width:height,height:width});await page.locator('.portrait-orientation').waitFor({state:'visible'});await page.setViewportSize({width,height});await page.locator('.portrait-orientation').waitFor({state:'hidden'});
-  await page.locator('.pause-resume-surface').waitFor({state:'visible'});await page.locator('.pause-resume-surface').tap();await page.locator('.pause-resume-surface').waitFor({state:'hidden'});
+  await page.getByRole('button',{name:'繼續遊戲',exact:true}).waitFor({state:'visible'});await page.getByRole('button',{name:'繼續遊戲',exact:true}).tap();await page.getByRole('button',{name:'繼續遊戲',exact:true}).waitFor({state:'hidden'});
   assert.deepEqual(errors,[]);await context.close();
  }
  const desktop=await browser.newPage({viewport:{width:1440,height:900}});await desktop.goto(base+'/?screen=team');assert.equal(await desktop.locator('.portrait-orientation').isVisible(),false);const s=await desktop.locator('.team-start').boundingBox();assert.ok(s.y+s.height<=900);await desktop.close();

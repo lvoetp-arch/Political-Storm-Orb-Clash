@@ -70,4 +70,4 @@ GitHub: https://github.com/lvoetp-arch/Political-Storm-Orb-Clash
 
 2026-11-18：隊友來源已更正為小心心、小灣灣西裝／皇冠、小洋洋西裝／便服，卡面／出戰席／戰鬥頭像同源；選隊與挑戰底部按鈕改珠光金框及寶石紫藍。[驗收](docs/acceptance/opponent-allies/README.md)。
 
-戰鬥介面：三人卡對齊珠盤外框，可用技能整圈發光；暫停後觸碰畫面任意處繼續。[觸控驗收](docs/acceptance/battle-touch/README.md)。
+戰鬥介面：三人卡對齊珠盤外框，可用技能整圈發光；暫停後可選繼續遊戲或回到選單。[觸控驗收](docs/acceptance/battle-touch/README.md)。
