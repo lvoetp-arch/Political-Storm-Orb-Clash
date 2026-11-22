@@ -21,7 +21,7 @@ try {
   assert.ok(ready, "Vite startup");
   const html = await (await fetch("http://127.0.0.1:5188/")).text();
   assert.match(html, /<title>政治轉圈圈｜風向隨你轉，民調我來扛！<\/title>/);
-  assert.match(html, /property="og:title" content="政治轉圈圈 — 台灣政壇五巨頭轉珠攻防戰"/);
+  assert.match(html, /property="og:title" content="政治轉圈圈 — 台灣政壇轉珠攻防戰"/);
   assert.match(html, /content="5 秒極限轉珠帶風向！挑戰政治人物，你能撐過幾回合？"/);
   assert.match(html, /property="og:image" content="\/og-image\.png"/);
   assert.match(html, /name="twitter:card" content="summary_large_image"/);
