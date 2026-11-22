@@ -378,13 +378,13 @@
     },
     {
       "id": "miao-inquiry",
-      "master": "public/draft/miao-yaya/inquiry-v2.png",
+      "master": "public/draft/miao-yaya/inquiry-v3.png",
       "dest": "public/assets/game/miao/inquiry.webp",
       "url": "/assets/game/miao/inquiry.webp",
-      "master_sha256": "90d03ad4de891bbd3e32334e754adce1f5cda004c47cba17ee2cfb450917825a",
-      "dest_sha256": "2aae2214c25a8bd8bff4dcdb290f4b62321c869ed20fa654a1f2233c5eb19b6d",
-      "master_bytes": 1099175,
-      "dest_bytes": 67168,
+      "master_sha256": "bbfc5749b8d95d7bc73d93fc1a4c5262c72e6fb68608848c7ceef4f9e0ef782f",
+      "dest_sha256": "be77a8a2e6ab8ae27099e08aaefc6b342d7f7b63ef0e9fb282b1f486b9d99b47",
+      "master_bytes": 900381,
+      "dest_bytes": 64186,
       "master_size": [
         864,
         1152
@@ -395,13 +395,13 @@
     },
     {
       "id": "miao-stream",
-      "master": "public/draft/miao-yaya/stream-v2.png",
+      "master": "public/draft/miao-yaya/stream-v3.png",
       "dest": "public/assets/game/miao/stream.webp",
       "url": "/assets/game/miao/stream.webp",
-      "master_sha256": "e85af3c747491340cd4fd78fd578e9930195a07365be100a920ae2cf933d79cb",
-      "dest_sha256": "6537127726144e771702fefdb1ba2d7f974894b707857ba12de3ea6e144243a6",
-      "master_bytes": 1575337,
-      "dest_bytes": 97162,
+      "master_sha256": "186e9b529e65773b5b0030568a4e083b5d7bcb59fe8816feb32a7fa65c2fb198",
+      "dest_sha256": "dc6e711b6437acbb0788ee58f39358ac20fd9a18cb25e0bfa660930636191ba0",
+      "master_bytes": 1223655,
+      "dest_bytes": 95420,
       "master_size": [
         864,
         1152
@@ -412,16 +412,16 @@
     },
     {
       "id": "miao-actions",
-      "master": "public/draft/miao-yaya/actions-v1.png",
+      "master": "public/draft/miao-yaya/actions-v2.png",
       "dest": "public/assets/game/miao/actions.webp",
       "url": "/assets/game/miao/actions.webp",
-      "master_sha256": "3e708eb8010b5a346056bdf2a051923c451f12e93719170e1eac0605544e1867",
-      "dest_sha256": "e80f56c32eb51d43c52517626eb27f6761488e05d7b8766d69f44e55f71cbcc9",
-      "master_bytes": 1167352,
-      "dest_bytes": 88800,
+      "master_sha256": "67c7cfd281278303bfcb8269783732e8b57357671b64f30e74dfd2c70f073a17",
+      "dest_sha256": "e45acac5db49161ad7ce6d2009f0694fbd602aa2160c46322daa595430a304b8",
+      "master_bytes": 1494700,
+      "dest_bytes": 151662,
       "master_size": [
-        1280,
-        720
+        864,
+        1152
       ],
       "max_edge": 1600,
       "format": "webp",
@@ -443,6 +443,40 @@
       "max_edge": 1400,
       "format": "webp",
       "quality": 78
+    },
+    {
+      "id": "miao-stream-room",
+      "master": "public/draft/miao-yaya/stream-room-v1.png",
+      "dest": "public/assets/game/miao/stream-room.webp",
+      "url": "/assets/game/miao/stream-room.webp",
+      "master_sha256": "f004dc3f80b349e6b724333f21137812a31bc260727fae40a74c12126b74dd61",
+      "dest_sha256": "f9897bf497cdbf7097457725189893bcb7fe70c9008bc880025040d64a0ff088",
+      "master_bytes": 913240,
+      "dest_bytes": 46874,
+      "master_size": [
+        1280,
+        720
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 78
+    },
+    {
+      "id": "miao-props",
+      "master": "public/draft/miao-yaya/props-v1.png",
+      "dest": "public/assets/game/miao/props.webp",
+      "url": "/assets/game/miao/props.webp",
+      "master_sha256": "f5d02427f2af9e0f5e5ee5de07858fcd2394c3f58770acdcc30dbc6ac6e0b11f",
+      "dest_sha256": "bf66b89589d772e298ebe7fa56dca4bec6d52a8b9715ec3cff696339a156c61a",
+      "master_bytes": 740903,
+      "dest_bytes": 60110,
+      "master_size": [
+        1024,
+        1024
+      ],
+      "max_edge": 1400,
+      "format": "webp",
+      "quality": 80
     },
     {
       "id": "cai-pointing",
