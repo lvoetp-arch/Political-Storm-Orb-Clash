@@ -315,12 +315,12 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
   };
   const skillButtons=runtime.team.map(id=>{const button=document.createElement('button');button.type='button';button.className='player-skill-button';button.dataset.playerSkill=id;button.setAttribute('aria-keyshortcuts','F1');button.setAttribute('aria-description','短按施放，長按或 F1 查看說明');host.append(button);return button;});
   const skillPresses=skillButtons.map((button,i)=>bindSkillPress(button,{busy:skillBusy,cast:()=>castSkill(runtime.team[i]!),show:()=>showInfo(runtime.team[i]!,button),hide:hideInfo}));
-  let resumePointer:number|null=null;
-  const pauseResume=document.createElement('button');pauseResume.type='button';pauseResume.className='pause-resume-surface';pauseResume.setAttribute('aria-label','觸碰畫面繼續遊戲');pauseResume.hidden=true;host.append(pauseResume);
-  pauseResume.addEventListener('pointerdown',event=>{if(!event.isPrimary||!runtime.paused)return;event.preventDefault();event.stopPropagation();resumePointer=event.pointerId;pauseResume.setPointerCapture(event.pointerId);togglePause();});
-  const endResume=(event:PointerEvent)=>{if(resumePointer!==event.pointerId)return;event.preventDefault();event.stopPropagation();resumePointer=null;if(pauseResume.hasPointerCapture(event.pointerId))pauseResume.releasePointerCapture(event.pointerId);pauseResume.hidden=true;};
-  pauseResume.addEventListener('pointerup',endResume);pauseResume.addEventListener('pointercancel',endResume);
-  pauseResume.addEventListener('click',event=>{event.preventDefault();if(event.detail===0&&runtime.paused){togglePause();pauseResume.hidden=true;}});
+  const pauseMenu=document.createElement('div');pauseMenu.className='pause-menu';pauseMenu.hidden=true;
+  const continueButton=document.createElement('button');continueButton.type='button';continueButton.className='pause-menu-button';continueButton.textContent='繼續遊戲';
+  const menuButton=document.createElement('button');menuButton.type='button';menuButton.className='pause-menu-button pause-menu-leave';menuButton.textContent='回到選單';
+  pauseMenu.append(continueButton,menuButton);host.append(pauseMenu);
+  continueButton.addEventListener('click',()=>{if(runtime.paused)togglePause();});
+  menuButton.addEventListener('click',()=>{options.onReturn();});
   let lostContext=false;
   const resize = () => {
     skillPresses.forEach(press=>press.cancel());
@@ -332,6 +332,9 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     Object.assign(returnButton.style,{left:`${rect.left+(isEnding(runtime)?42:183)*cssScale}px`,top:`${rect.top+(isEnding(runtime)?788:8)*cssScale}px`,width:`${(isEnding(runtime)?306:59)*cssScale}px`,height:`${(isEnding(runtime)?34:28)*cssScale}px`,fontSize:`${(isEnding(runtime)?14:10)*cssScale}px`});
     Object.assign(reportButton.style,{left:`${rect.left+(isEnding(runtime)?14:12)*cssScale}px`,top:`${rect.top+(isEnding(runtime)?8:802)*cssScale}px`,width:`${(isEnding(runtime)?99:78)*cssScale}px`,height:`${32*cssScale}px`,fontSize:`${11*cssScale}px`});
     skillButtons.forEach((button,i)=>{const slot=teamSlot(i);Object.assign(button.style,{left:`${rect.left+slot.x*cssScale}px`,top:`${rect.top+slot.y*cssScale}px`,width:`${slot.width*cssScale}px`,height:`${slot.height*cssScale}px`,fontSize:`${10*cssScale}px`,paddingTop:`${39*cssScale}px`,borderWidth:`${2*cssScale}px` });button.style.setProperty('--skill-label-top',`${41*cssScale}px`);});
+    const pauseWidth=200,pauseLeft=(GAME_W-pauseWidth)/2,pauseTop=BOARD_TOP+56;
+    Object.assign(pauseMenu.style,{left:`${rect.left+pauseLeft*cssScale}px`,top:`${rect.top+pauseTop*cssScale}px`,width:`${pauseWidth*cssScale}px`,gap:`${10*cssScale}px`});
+    for(const button of [continueButton,menuButton])Object.assign(button.style,{height:`${42*cssScale}px`,fontSize:`${16*cssScale}px`,borderWidth:`${2*cssScale}px`,borderRadius:`${10*cssScale}px`});
     const scale = renderScale(rect.width, GAME_W, window.devicePixelRatio || 1);
     const width = Math.round(GAME_W * scale);
     const height = Math.round(GAME_H * scale);
@@ -525,7 +528,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
       if(button.textContent!==label)button.textContent=label;button.dataset.ready=String(!reason&&!skillBusy());
       button.setAttribute('aria-label',`${playerMember(id).name}・${playerMember(id).variant}・${PLAYER_ABILITIES[id].name}，${skillBusy()?'演出或暫停中':reason||'可施放'}`);
     });
-    pauseResume.hidden=(!runtime.paused&&resumePointer===null)||reportDialog.open||leaveDialog.open;
+    pauseMenu.hidden=!runtime.paused||reportDialog.open||leaveDialog.open;
     reportButton.hidden=runtime.phaseTransition!==null;
     const showEnding=isEnding(runtime)&&!runtime.paused;
     if(retryButton.hidden===showEnding) {
@@ -544,8 +547,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     if (runtime.paused) {
       ctx.fillStyle = "rgba(7,3,18,.8)"; ctx.fillRect(0, 48, GAME_W, GAME_H - 48);
       ctx.fillStyle = "#ffe7a0"; ctx.font = "bold 26px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText("已暫停", GAME_W / 2, GAME_H / 2);
-      ctx.font = "14px sans-serif"; ctx.fillText("觸碰畫面繼續", GAME_W / 2, GAME_H / 2 + 32);
+      ctx.fillText("已暫停", GAME_W / 2, BOARD_TOP + 36);
       ctx.textAlign = "left";
     }
     frame=requestAnimationFrame(loop);
@@ -557,7 +559,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
     if(runtime.gesture&&canvas.hasPointerCapture(runtime.gesture.pointerId))canvas.releasePointerCapture(runtime.gesture.pointerId);
     runtime.audio.dispose();endingCache=null;bannerCache=null;hudCache.clear();stageCache.clear();
     if(leaveDialog.open)leaveDialog.close();if(reportDialog.open)reportDialog.close();skillPresses.forEach(press=>press.dispose());
-    for(const node of [canvas,muteButton,retryButton,freshButton,returnButton,leaveDialog,reportButton,reportDialog,tooltip,pauseResume,...skillButtons])node.remove();
+    for(const node of [canvas,muteButton,retryButton,freshButton,returnButton,leaveDialog,reportButton,reportDialog,tooltip,pauseMenu,...skillButtons])node.remove();
   };
 }
 
