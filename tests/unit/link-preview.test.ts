@@ -57,6 +57,13 @@ it('keeps a 1200x630 share image under 1MB for LINE/Discord crawlers',()=>{
   expect(pngSize('public/favicon.png')).toMatchObject({width:32,height:32});
 });
 
+it('names the installable app with the current brand',()=>{
+  const manifest=JSON.parse(readFileSync('public/manifest.webmanifest','utf8'));
+  expect(manifest.name).toBe('政治轉圈圈');
+  expect(manifest.short_name).toBe('政治轉圈圈');
+  expect(manifest.start_url).toBe('/');
+});
+
 it('publishes a sitemap for the game home and keeps review pages out of the index',()=>{
   const robots=readFileSync('public/robots.txt','utf8');
   const sitemap=readFileSync('public/sitemap.xml','utf8');
