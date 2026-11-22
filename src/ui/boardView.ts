@@ -1,6 +1,6 @@
 import {WEN_ART} from '../content/wenArt';
 import {clearWenCache,paintWenSkill,paintGiftOrb,wenPortrait,type WenImages} from './wenPresentation';
-import {clearMiaoCache,paintMiaoSkill,type MiaoImages} from './miaoPresentation';
+import {clearMiaoCache,paintMiaoSkill,miaoPortrait,type MiaoImages} from './miaoPresentation';
 import {paintHanSkill,paintHanPortrait,hanPortrait,paintHanIngot,paintHanSeal,clearHanCache,type HanImages} from './hanPresentation';
 import {MIAO_ART,MIAO_DIALOGUE} from '../content/miaoArt';
 import {HAN_ART,HAN_DIALOGUE} from '../content/hanArt';
@@ -178,7 +178,7 @@ export function mountBoardView(host: HTMLElement, options: BattleViewOptions): (
   const runtime: Runtime = {
     wen:{question:new Image(),actions:new Image(),expressions:new Image(),props:new Image(),background:new Image()},
     han:{rally:new Image(),hall:new Image(),background:new Image(),actions:new Image(),expressions:new Image(),props:new Image()},
-    miao:{inquiry:new Image(),stream:new Image(),actions:new Image(),background:new Image()},
+    miao:{inquiry:new Image(),stream:new Image(),actions:new Image(),props:new Image(),background:new Image(),streamRoom:new Image()},
     miaoPlan:null,
     cai:{pointing:new Image(),actions:new Image(),expressions:new Image(),props:new Image(),background:new Image(),mountain:new Image(),crowd:new Image(),arrows:new Image()},
     xu:{actions:new Image(),props:new Image()},
@@ -831,7 +831,7 @@ function paint(ctx: CanvasRenderingContext2D, runtime: Runtime, now: number): vo
     if(endingCache?.key!==key) {
       const surface=document.createElement('canvas');surface.width=Math.round(GAME_W*runtime.renderScale);surface.height=Math.round(GAME_H*runtime.renderScale);
       const painter=surface.getContext('2d');
-      if(painter) {painter.scale(runtime.renderScale,runtime.renderScale);paintBattleEnding(painter,runtime.battle,runtime.endingStats,runtime.portraits,runtime.stageId==='han'?runtime.han.background:runtime.stageId==='miao'?runtime.miao.background:runtime.stageId==='cai'?runtime.cai.background:runtime.stageId==='wen'?runtime.wen.background:runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenChamber:runtime.shenBackground):runtime.stageId==='chiang'?runtime.cityBackground:runtime.background,runtime.stageId==='han'?hanPortrait(runtime.han,runtime.battle)??undefined:runtime.stageId==='miao'?(runtime.battle.phase===1?runtime.miao.inquiry:runtime.miao.stream):runtime.stageId==='cai'?caiPortrait(runtime.cai,runtime.battle)??undefined:runtime.stageId==='wen'?wenPortrait(runtime.wen,runtime.battle)??undefined:runtime.stageId==='xu'?xuPortrait(runtime.xu,runtime.battle)??undefined:runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenSuitPortrait:runtime.shenPortrait):runtime.stageId==='chiang'?runtime.cityBodies[runtime.battle.phase===1?'suit':'crown']:undefined,runtime.events);endingCache={key,surface};}
+      if(painter) {painter.scale(runtime.renderScale,runtime.renderScale);paintBattleEnding(painter,runtime.battle,runtime.endingStats,runtime.portraits,runtime.stageId==='han'?runtime.han.background:runtime.stageId==='miao'?(runtime.battle.phase===2&&ready(runtime.miao.streamRoom)?runtime.miao.streamRoom:runtime.miao.background):runtime.stageId==='cai'?runtime.cai.background:runtime.stageId==='wen'?runtime.wen.background:runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenChamber:runtime.shenBackground):runtime.stageId==='chiang'?runtime.cityBackground:runtime.background,runtime.stageId==='han'?hanPortrait(runtime.han,runtime.battle)??undefined:runtime.stageId==='miao'?miaoPortrait(runtime.miao,runtime.battle)??undefined:runtime.stageId==='cai'?caiPortrait(runtime.cai,runtime.battle)??undefined:runtime.stageId==='wen'?wenPortrait(runtime.wen,runtime.battle)??undefined:runtime.stageId==='xu'?xuPortrait(runtime.xu,runtime.battle)??undefined:runtime.stageId==='shen'?(runtime.battle.phase===1?runtime.shenSuitPortrait:runtime.shenPortrait):runtime.stageId==='chiang'?runtime.cityBodies[runtime.battle.phase===1?'suit':'crown']:undefined,runtime.events);endingCache={key,surface};}
     }
     if(endingCache)ctx.drawImage(endingCache.surface,0,0,GAME_W,GAME_H);
     return;
@@ -1135,7 +1135,7 @@ function paintCombat(ctx: CanvasRenderingContext2D, runtime: Runtime, now: numbe
     const defense=combat.round.action==='defense';
     if(combat.phase!=='player'&&combat.phase!=='counter') {
       if(battle.stage==='han')paintHanSkill(ctx,runtime.han,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,runtime.board,runtime.miaoPlan??[],battle.phase);
-      else if(battle.stage==='miao')paintMiaoSkill(ctx,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,runtime.board,runtime.miaoPlan??[],battle.phase);
+      else if(battle.stage==='miao')paintMiaoSkill(ctx,runtime.miao,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,runtime.board,runtime.miaoPlan??[],battle.phase);
       else if(battle.stage==='cai')paintCaiSkill(ctx,runtime.cai,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,runtime.board,runtime.icePlan?.cells??[]);
       else if(battle.stage==='xu')paintXuSkill(ctx,runtime.xu,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,combat.aerial);
       else if(battle.stage==='wen')paintWenSkill(ctx,runtime.wen,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase,runtime.board,runtime.suitcasePlan?.cells??[]);
@@ -1143,7 +1143,7 @@ function paintCombat(ctx: CanvasRenderingContext2D, runtime: Runtime, now: numbe
       else paintSkillEffect(ctx,combat.round.action,1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,combat.phase);
     }
     if(combat.phase==='counter'){
-      if(battle.stage==='miao')paintMiaoSkill(ctx,'stamp',1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,'impact',runtime.board,runtime.miaoPlan??[],battle.phase);
+      if(battle.stage==='miao')paintMiaoSkill(ctx,runtime.miao,'stamp',1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,'impact',runtime.board,runtime.miaoPlan??[],battle.phase);
       else if(battle.stage==='han')paintHanSkill(ctx,runtime.han,battle.phase===2?'ambush':'knee',1-(combat.endsAt-now)/combat.duration,runtime.reducedMotion,'impact',runtime.board,runtime.miaoPlan??[],battle.phase);
       else paintShenSkill(ctx,'counter',1,runtime.reducedMotion,'impact');
     }

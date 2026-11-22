@@ -35,5 +35,14 @@ describe('C007 preview kit',()=>{
   const red=chamber.data[mid]??0, green=chamber.data[mid+1]??0, blue=chamber.data[mid+2]??0;
   const spread=Math.max(red,green,blue)-Math.min(red,green,blue);
   expect(spread).toBeGreaterThan(30);
+  const actions=await sharp('public/assets/game/miao/actions.webp').ensureAlpha().raw().toBuffer({resolveWithObject:true});
+  expect(actions.data[3]).toBe(0);
+  expect(actions.data[((80)* (actions.info.width??1)+140)*4+3]).toBeGreaterThan(200);
+  const props=await sharp('public/assets/game/miao/props.webp').ensureAlpha().raw().toBuffer({resolveWithObject:true});
+  expect(props.data[3]).toBe(0);
+  const room=await sharp('public/assets/game/miao/stream-room.webp').ensureAlpha().raw().toBuffer({resolveWithObject:true});
+  const roomWidth=room.info.width??1, roomHeight=room.info.height??1;
+  const sky=(roomHeight*0.35|0)*roomWidth*4+(roomWidth*0.55|0)*4;
+  expect((room.data[sky+2]??0)).toBeGreaterThan(40);
  });
 });

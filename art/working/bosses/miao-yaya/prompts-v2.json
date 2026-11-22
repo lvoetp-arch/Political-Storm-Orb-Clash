@@ -1,0 +1,26 @@
+{
+  "characterId": "C007",
+  "promptVersion": "C007-v2-battle",
+  "date": "2026-11-22",
+  "limit": "本輪 3 張：透明動作表、透明道具表、直播間。人像只做黑邊修補，不重畫。",
+  "references": [
+    "public/draft/miao-yaya/inquiry-v2.png",
+    "public/draft/miao-yaya/stream-v2.png"
+  ],
+  "outputs": [
+    {
+      "file": "actions-v2.source.jpg",
+      "ask": "3×4 綠幕。同一張臉。數學、退件、標價、填空、質詢勝、質詢敗、35 分鐘、石虎抱球、掌聲、空白搜尋框、直播勝、直播敗。不要字。",
+      "grid": "3x4"
+    },
+    {
+      "file": "props-v1.source.jpg",
+      "ask": "3×3 綠幕道具：空白卡、紅印章、黃標價、計時器、石虎足球、空白搜尋框、掌聲、音波、放大鏡。不要字。",
+      "grid": "3x3"
+    },
+    {
+      "file": "stream-room-v1.source.jpg",
+      "ask": "16:9 深夜直播間。無人、無字、無彈幕。麥克風、環形燈、夜景窗、桌上石虎玩偶。"
+    }
+  ]
+}

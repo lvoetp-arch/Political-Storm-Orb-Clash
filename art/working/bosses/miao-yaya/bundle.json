@@ -3,8 +3,8 @@
   "name": "喵雅雅",
   "stage": "miao",
   "slug": "miao-yaya",
-  "version": 1,
-  "date": "2026-11-21",
+  "version": 2,
+  "date": "2026-11-22",
   "authorization": "使用者要求以問世間的製作方式製作喵雅雅。測試分支，非正式發行。",
   "tool": "image_gen; v2 portraits are chroma-keyed, chamber is a textless hall",
   "sources": [
@@ -136,6 +136,81 @@
       "promptVersion": "C007-v2",
       "bakedText": false,
       "note": "無文字議場。"
+    },
+    {
+      "id": "C007-inquiry-v3",
+      "path": "public/draft/miao-yaya/inquiry-v3.png",
+      "sha256": "bbfc5749b8d95d7bc73d93fc1a4c5262c72e6fb68608848c7ceef4f9e0ef782f",
+      "bytes": 900381,
+      "dimensions": [
+        864,
+        1152
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C007-v3",
+      "bakedText": false,
+      "note": "去背後再修一圈黑邊。"
+    },
+    {
+      "id": "C007-stream-v3",
+      "path": "public/draft/miao-yaya/stream-v3.png",
+      "sha256": "186e9b529e65773b5b0030568a4e083b5d7bcb59fe8816feb32a7fa65c2fb198",
+      "bytes": 1223655,
+      "dimensions": [
+        864,
+        1152
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C007-v3",
+      "bakedText": false,
+      "note": "去背後再修一圈黑邊。石虎球仍在下緣。"
+    },
+    {
+      "id": "C007-actions-v2",
+      "path": "public/draft/miao-yaya/actions-v2.png",
+      "sha256": "67c7cfd281278303bfcb8269783732e8b57357671b64f30e74dfd2c70f073a17",
+      "bytes": 1494700,
+      "dimensions": [
+        864,
+        1152
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C007-v2-battle",
+      "bakedText": false,
+      "note": "3×4 透明動作表。"
+    },
+    {
+      "id": "C007-props-v1",
+      "path": "public/draft/miao-yaya/props-v1.png",
+      "sha256": "f5d02427f2af9e0f5e5ee5de07858fcd2394c3f58770acdcc30dbc6ac6e0b11f",
+      "bytes": 740903,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C007-v2-battle",
+      "bakedText": false,
+      "note": "3×3 透明道具。沒有句子。"
+    },
+    {
+      "id": "C007-stream-room-v1",
+      "path": "public/draft/miao-yaya/stream-room-v1.png",
+      "sha256": "f004dc3f80b349e6b724333f21137812a31bc260727fae40a74c12126b74dd61",
+      "bytes": 913240,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "status": "runtime-preview",
+      "releaseApproval": null,
+      "promptVersion": "C007-v2-battle",
+      "bakedText": false,
+      "note": "無文字深夜直播間。"
     }
   ]
 }

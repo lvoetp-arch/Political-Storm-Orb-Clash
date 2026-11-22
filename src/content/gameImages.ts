@@ -44,7 +44,9 @@ export const GAME_IMAGES = {
     inquiry: '/assets/game/miao/inquiry.webp',
     stream: '/assets/game/miao/stream.webp',
     actions: '/assets/game/miao/actions.webp',
+    props: '/assets/game/miao/props.webp',
     chamber: '/assets/game/miao/chamber.webp',
+    streamRoom: '/assets/game/miao/stream-room.webp',
   },
   cai: {
     pointing: '/assets/game/cai/pointing.webp',
