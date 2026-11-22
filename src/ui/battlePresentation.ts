@@ -1,8 +1,8 @@
 import {paintWenPortrait,wenPortrait,type WenImages} from './wenPresentation';
 import {paintMiaoPortrait,miaoPortrait,miaoAvatarSource,type MiaoImages} from './miaoPresentation';
-import {hanPortrait,type HanImages} from './hanPresentation';
+import {hanPortrait,hanAvatarSource,type HanImages} from './hanPresentation';
 import {miaoQuote} from '../content/miaoArt';
-import {HAN_DIALOGUE} from '../content/hanArt';
+import {hanQuote} from '../content/hanArt';
 import {WEN_DIALOGUE} from '../content/wenArt';
 import {paintCaiPortrait,caiPortrait,type CaiImages} from './caiPresentation';
 import {CAI_DIALOGUE} from '../content/caiArt';
@@ -140,13 +140,12 @@ function coverImage(ctx: Ctx,image: HTMLImageElement,dx: number,dy: number,dw: n
 // Region 8: distinct backdrop, light, character, foreground and vignette layers.
 export function paintBattleStage(ctx: Ctx,art: BattleArt): void {
   ctx.fillStyle='#13061c';ctx.fillRect(0,0,390,844);
-  const background=art.battle.stage==='han'?art.han.background:art.battle.stage==='miao'?(art.battle.phase===2&&ready(art.miao.streamRoom)?art.miao.streamRoom:art.miao.background):art.battle.stage==='cai'?art.cai.background:art.battle.stage==='wen'?art.wen.background:art.battle.stage==='shen'?(art.battle.phase===1?art.shenChamber:art.shenBackground):art.battle.stage==='chiang'?art.cityBackground:art.background;
+  const background=art.battle.stage==='han'?(art.battle.phase===2&&ready(art.han.chamber)?art.han.chamber:art.han.background):art.battle.stage==='miao'?(art.battle.phase===2&&ready(art.miao.streamRoom)?art.miao.streamRoom:art.miao.background):art.battle.stage==='cai'?art.cai.background:art.battle.stage==='wen'?art.wen.background:art.battle.stage==='shen'?(art.battle.phase===1?art.shenChamber:art.shenBackground):art.battle.stage==='chiang'?art.cityBackground:art.background;
   if(ready(background)) {
     ctx.save();
     if(art.look === 'balanced')ctx.filter='brightness(90%)';
     if(art.battle.stage==='chiang'&&art.battle.phase===2)ctx.filter='brightness(85%) hue-rotate(30deg)';
-    if(art.battle.stage==='han'&&art.battle.phase===2)ctx.filter='brightness(78%) sepia(42%) hue-rotate(-8deg)';
-    if(art.battle.stage==='miao')coverImage(ctx,background,0,0,390,325);
+    if(art.battle.stage==='han'||art.battle.stage==='miao')coverImage(ctx,background,0,0,390,325);
     else ctx.drawImage(background,0,0,background.naturalWidth,background.naturalHeight,0,0,390,325);
     ctx.restore();
   }
@@ -233,8 +232,10 @@ export function paintBattleIdentity(ctx: Ctx,art: BattleArt): void {
   ctx.font=`900 14px ${FONT}`;ctx.textAlign='center';ctx.fillStyle='#161020';
   if(art.battle.stage==='han') {
     ctx.font=`900 11px ${FONT}`;
-    const quote=art.battle.transitionPending?HAN_DIALOGUE.shift:art.combat?.round.action==='bull'?HAN_DIALOGUE.bull:art.combat?.round.action==='ink'?HAN_DIALOGUE.ink:art.combat?.round.action==='ambush'?HAN_DIALOGUE.ambush:art.combat?.round.action==='fortune'?HAN_DIALOGUE.fortune:art.combat?.round.action==='knee'?HAN_DIALOGUE.knee:art.combat?.round.action==='moon'?HAN_DIALOGUE.moon:art.battle.phase===2?HAN_DIALOGUE.gavel:HAN_DIALOGUE.bottle;
-    (quote.match(/.{1,8}/gu)??[]).forEach((line,i)=>ctx.fillText(line,0,-10+i*17));
+    const acting=art.combat?.phase==='windup'||art.combat?.phase==='impact'||art.combat?.phase==='counter';
+    const quote=hanQuote(art.battle.phase,art.battle.transitionPending?'shift':acting?art.combat?.round.action??'idle':'idle');
+    const lines=quote.length>6?[quote.slice(0,4),quote.slice(4)]:[quote];
+    lines.forEach((line,i)=>ctx.fillText(line,0,-10+i*16));
   } else if(art.battle.stage==='miao') {
     ctx.font=`900 11px ${FONT}`;
     const acting=art.combat?.phase==='windup'||art.combat?.phase==='impact'||art.combat?.phase==='counter';
@@ -342,7 +343,8 @@ export function paintBattleBanner(ctx: Ctx,art: BattleArt,forecast:EnemyForecast
   if(cityAvatar||ready(avatar)) {
     ctx.save();ctx.beginPath();ctx.moveTo(12,745);ctx.lineTo(98,745);ctx.lineTo(80,824);ctx.lineTo(12,824);ctx.closePath();ctx.clip();
     if(cityAvatar&&art.battle.stage==='miao'){const [sx,sy,side]=miaoAvatarSource(cityAvatar.width,cityAvatar.height);ctx.drawImage(cityAvatar,sx,sy,side,side,7,738,93,93);}
-    else if(cityAvatar&&(art.battle.stage==='han'||art.battle.stage==='wen'||art.battle.stage==='cai'||art.battle.stage==='xu'))ctx.drawImage(cityAvatar,0,0,cityAvatar.width,cityAvatar.height,7,738,93,93);else if(cityAvatar&&art.battle.stage==='shen')ctx.drawImage(cityAvatar,cityAvatar.width*(art.battle.phase===1?.12:.15),cityAvatar.height*(art.battle.phase===1?.04:0),cityAvatar.width*(art.battle.phase===1?.76:.64),cityAvatar.height*(art.battle.phase===1?.77:.55),7,738,93,104);else if(cityAvatar)ctx.drawImage(cityAvatar,cityAvatar.width*(art.battle.phase===1?.34:.26),cityAvatar.height*(art.battle.phase===1?0:.04),cityAvatar.width*.43,cityAvatar.height*.48,7,738,93,104);else ctx.drawImage(avatar,460,65,650,780,7,738,93,104);ctx.restore();
+    else if(cityAvatar&&art.battle.stage==='han'){const [sx,sy,side]=hanAvatarSource(cityAvatar.width,cityAvatar.height);ctx.drawImage(cityAvatar,sx,sy,side,side,7,738,93,93);}
+    else if(cityAvatar&&(art.battle.stage==='wen'||art.battle.stage==='cai'||art.battle.stage==='xu'))ctx.drawImage(cityAvatar,0,0,cityAvatar.width,cityAvatar.height,7,738,93,93);else if(cityAvatar&&art.battle.stage==='shen')ctx.drawImage(cityAvatar,cityAvatar.width*(art.battle.phase===1?.12:.15),cityAvatar.height*(art.battle.phase===1?.04:0),cityAvatar.width*(art.battle.phase===1?.76:.64),cityAvatar.height*(art.battle.phase===1?.77:.55),7,738,93,104);else if(cityAvatar)ctx.drawImage(cityAvatar,cityAvatar.width*(art.battle.phase===1?.34:.26),cityAvatar.height*(art.battle.phase===1?0:.04),cityAvatar.width*.43,cityAvatar.height*.48,7,738,93,104);else ctx.drawImage(avatar,460,65,650,780,7,738,93,104);ctx.restore();
   }
   // Skill, effect and timing have their own lines; the portrait is never used as text.
   ctx.save();

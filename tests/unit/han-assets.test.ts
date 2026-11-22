@@ -35,5 +35,11 @@ describe('C008 preview kit',()=>{
   const red=plaza.data[mid]??0, green=plaza.data[mid+1]??0, blue=plaza.data[mid+2]??0;
   const spread=Math.max(red,green,blue)-Math.min(red,green,blue);
   expect(spread).toBeGreaterThan(30);
+  const actions=await sharp('public/assets/game/han/actions.webp').ensureAlpha().raw().toBuffer({resolveWithObject:true});
+  expect(actions.data[3]).toBe(0);
+  const chamber=await sharp('public/assets/game/han/chamber.webp').ensureAlpha().raw().toBuffer({resolveWithObject:true});
+  const chamberWidth=chamber.info.width??1, chamberHeight=chamber.info.height??1;
+  const wood=(chamberHeight*0.55|0)*chamberWidth*4+(chamberWidth*0.5|0)*4;
+  expect((chamber.data[wood]??0)).toBeGreaterThan((chamber.data[wood+2]??0));
  });
 });
