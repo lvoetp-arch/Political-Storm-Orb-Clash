@@ -1,6 +1,6 @@
-# 政壇風暴：轉珠攻防戰 / Political Storm: Orb Clash
+# 政治轉圈圈：轉珠攻防戰 / Political Storm: Orb Clash
 
-**首頁與三位對手挑戰流程本地整合預覽**；規格基線 north-star v1.6，正式美術及發行 Gate 仍依驗收紀錄判定。
+**首頁與七位對手挑戰流程本地整合預覽**；規格基線 north-star v1.6，正式美術及發行 Gate 仍依驗收紀錄判定。
 
 本機預覽：`npm install` 後執行 `npm run dev`（http://localhost:5173）。六種珠子使用原創公民徽記獨立 SVG／PNG，仍屬整合預覽。
 
@@ -26,7 +26,7 @@ GitHub: https://github.com/lvoetp-arch/Political-Storm-Orb-Clash
 
 上述為現行展示；舊參考圖與歷史驗收圖保留追溯，包含舊符石的圖不再作為新版展示。
 
-## 三人挑戰預覽
+## 七人挑戰預覽
 
 遊戲上方人物下拉可選小心心、小灣灣（西裝→皇冠）、小洋洋（群眾集會・洋流廣場）。直接入口分別為 `/`、`/?stage=chiang`、`/?stage=shen`；選人會重開戰鬥，保留既有轉珠規則。
 
@@ -66,8 +66,8 @@ GitHub: https://github.com/lvoetp-arch/Political-Storm-Orb-Clash
 
 下一階段規格：[PR-005：六種功能珠、隊員專長與主動技能](docs/work-items/PR-005-player-specialties-and-skills.md)。2026-11-18 已接上本地能力初版；倍率與冷卻為試玩值。
 
-隊員技能：短按三人卡片施放，長按查看遊戲內小提示（放開不施放）；專長珠傷害 +25%。[能力驗收](docs/acceptance/player-abilities/README.md)。不部署 Netlify。
+隊員技能：短按七人卡片施放，長按查看遊戲內小提示（放開不施放）；專長珠傷害 +25%。[能力驗收](docs/acceptance/player-abilities/README.md)。不部署 Netlify。
 
 2026-11-18：隊友來源已更正為小心心、小灣灣西裝／皇冠、小洋洋西裝／便服，卡面／出戰席／戰鬥頭像同源；選隊與挑戰底部按鈕改珠光金框及寶石紫藍。[驗收](docs/acceptance/opponent-allies/README.md)。
 
-戰鬥介面：三人卡對齊珠盤外框，可用技能整圈發光；暫停後可選繼續遊戲或回到選單。[觸控驗收](docs/acceptance/battle-touch/README.md)。
+戰鬥介面：七人卡對齊珠盤外框，可用技能整圈發光；暫停後可選繼續遊戲或回到選單。[觸控驗收](docs/acceptance/battle-touch/README.md)。
