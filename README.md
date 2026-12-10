@@ -1,3 +1,8 @@
+
+
+https://github.com/user-attachments/assets/ff31b621-14f3-4645-874a-d1f6481d8ed2
+
+
 # 政治轉圈圈：轉珠攻防戰 / Political Storm: Orb Clash
 
 **首頁與七位對手挑戰流程本地整合預覽**；規格基線 north-star v1.6，正式美術及發行 Gate 仍依驗收紀錄判定。
